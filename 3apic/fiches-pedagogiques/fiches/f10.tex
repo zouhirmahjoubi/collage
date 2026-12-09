@@ -1,0 +1,408 @@
+% Fiche S2, chapitre 1 : Équations et inéquations (10 h)
+% Vérification des calculs : verif/f10.py
+\begin{fiche}{2}{1}{Équations et inéquations}{10}
+% Droite graduée (macro locale à la fiche) :
+% \fdixdroite{xmin}{xmax}{borne}{sens du crochet : 1 pour [, -1 pour ]}{extrémité du trait des solutions}
+\newcommand{\fdixdroite}[5]{%
+  \begin{tikzpicture}[x=4mm,y=1mm,font=\scriptsize,baseline=-1mm]
+    \draw[-{Stealth[length=1.6mm]}] (#1-0.5,0) -- (#2+0.6,0);
+    \foreach \k in {#1,...,#2} {\draw (\k,0.7) -- (\k,-0.7);}
+    \draw[line width=1.6pt,sarcelle] (#3,0) -- (#5,0);
+    \draw[line width=1pt,sarcelle] (#3+0.3*#4,1.8) -- (#3,1.8) -- (#3,-1.8) -- (#3+0.3*#4,-1.8);
+    \node[below,inner sep=0.6mm] at (0,-0.8) {$0$};
+    \node[above,inner sep=0.6mm] at (#3,1.8) {$#3$};
+  \end{tikzpicture}}
+
+\cadre{%
+  \item Calcul littéral : réduire, développer, factoriser (chapitre 2).
+  \item Identités remarquables.
+  \item Racines carrées et équation $x^2=a$ (chapitre 1).
+  \item Ordre et opérations (S1, chapitre 6).
+  \item Équations simples (2\textsuperscript{e} année).
+}{%
+  \item Résoudre une équation du premier degré à une inconnue.
+  \item Résoudre une équation produit nul et une équation du type $x^2=a$.
+  \item Mettre en équation et résoudre un problème.
+  \item Résoudre une inéquation du premier degré et représenter ses solutions sur une droite graduée.
+}{%
+  \item Reconnaître une équation et une inéquation du premier degré.
+  \item Appliquer les règles de transformation des égalités et des inégalités.
+  \item Changer le sens d'une inégalité en multipliant par un nombre négatif.
+  \item Rédiger la résolution d'un problème en quatre étapes.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Balance (schéma) pour l'activité.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,42 à 46.
+}
+
+\ouverture{%
+  \rh{I}{Équations du premier degré à une inconnue}{2}
+  \rh{II}{Cas et techniques : produit nul, $x^2=a$}{1,5}
+  \rh{III}{Résolution des problèmes}{1,5}
+  \rh{IV}{Inéquations du premier degré à une inconnue}{2}
+  \rh{V}{Problèmes et inéquations}{1,5}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour une sortie scolaire à Essaouira, le transport en car coûte $1\,200$ DH et l'entrée au musée $30$ DH par élève.
+  \begin{enumerate}
+    \item Exprimer, en fonction du nombre $x$ d'élèves, la dépense totale.
+    \item L'an dernier, la dépense a été de $2\,220$ DH. Combien d'élèves étaient partis ?
+    \item Cette année, l'association du collège dispose de $2\,550$ DH. Combien d'élèves au maximum peuvent partir ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : la question 2 conduit à une équation (partie I), la question 3 à une inéquation (partie V).}
+}
+
+\difficultes{%
+    \item Changer un terme de membre sans changer son signe : $3x+5=2$ donne $3x=2+5$. Revenir à « on soustrait 5 aux deux membres ».
+    \item Diviser mal : $3x=12$ donne $x=12-3$ ou $x=\frac3{12}$. Faire vérifier la solution par substitution.
+    \item Garder le sens de l'inégalité en divisant par un négatif : $-2x<6$ donne $x<-3$. Tester une valeur ($x=0$).
+    \item Oublier une solution : $(x-2)(x+3)=0$ ou $x^2=9$. Écrire les deux cas « ou ».
+}
+
+\begin{deroulement}
+\partie{I}{Équations du premier degré à une inconnue (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait traiter la question 1 et chercher la question 2 par essais.
+}{%
+  Dépense pour $x$ élèves : $1\,200+30x$ (en DH).\\
+  Essais : $x=30$ donne $2\,100$ ; \ $x=35$ donne $2\,250$. La réponse est entre 30 et 35.\\
+  On cherche $x$ tel que $1\,200+30x=2\,220$ : c'est une équation.
+}{%
+  Écrivent l'expression, testent des valeurs, encadrent la réponse.
+}{%
+  Calculer la dépense pour 40 élèves.
+}
+\phase{decouverte}{15}{%
+  Présente une balance en équilibre : trois sacs de masse $x$ et $4\U{kg}$ d'un côté, $19\U{kg}$ de l'autre.
+}{%
+  $3x+4=19$. On enlève $4\U{kg}$ des deux côtés : $3x=15$ ; on partage en trois : $x=5$.\\
+  Vocabulaire : inconnue $x$, premier membre $3x+4$, second membre $19$, solution $5$.
+}{%
+  Traduisent l'équilibre, testent $x=4$ et $x=5$.
+}{%
+  $x=6$ est-il solution de $2x-1=11$ ?
+}
+\phase{institution}{25}{%
+  Dicte la définition, les remarques et la règle de résolution.
+}{%
+  \definition{Une \textbf{équation du premier degré à une inconnue} est une égalité qui peut s'écrire $ax+b=0$, où $a$ et $b$ sont des nombres réels connus ($a\neq0$) et $x$ l'inconnue. Résoudre l'équation, c'est trouver toutes ses solutions.}
+  \exemple[Exemples]{$2x-6=0$ a pour solution $3$. \ $5x+1=3x-7$ s'écrit $2x+8=0$ : solution $-4$.}
+  \remarque{$x^2+1=0$ n'est pas du premier degré. \ $0x=5$ n'a pas de solution ; \ $0x=0$ : tout réel est solution.}
+  \regle{On ne change pas les solutions d'une équation en ajoutant (ou soustrayant) un même nombre aux deux membres, ou en les multipliant (ou divisant) par un même nombre \textbf{non nul}.\\
+  Si $a\neq0$, l'équation $ax+b=0$ a une seule solution : $x=-\frac ba$.}
+}{%
+  Recopient, justifient chaque étape de l'exemple par la règle.
+}{%
+  Résoudre $x+7=3$.
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait vérifier chaque solution par substitution.
+}{%
+  \consigne{Exercice d'application.} Résoudre :\\
+  $4x-12=0$ ; \ $3x+7=2x-5$ ; \ $5(x-2)=3x+4$ ; \ $\frac x2+\frac13=\frac x3+1$ ; \ $\sqrt2\,x-2=0$ ; \ $2(x+1)-3=2x+5$.\\[1mm]
+  Réponses : $3$ ; \ $-12$ ; \ $7$ ; \ $4$ (on multiplie par $6$ : $3x+2=2x+6$) ; \ $\frac2{\sqrt2}=\sqrt2$ ;\\
+  pas de solution ($2x-1=2x+5$ donne $0x=6$).
+}{%
+  Regroupent les termes en $x$ dans un membre, isolent $x$, vérifient.
+}{%
+  Erreur fréquente : $5(x-2)=5x-2$.
+}
+\phase{application}{20}{%
+  Revient à la question 2 de la situation-problème, fait rédiger la réponse.
+}{%
+  $1\,200+30x=2\,220$, \ $30x=1\,020$, \ $x=34$.\\
+  Vérification : $1\,200+30\times34=2\,220$. \ 34 élèves étaient partis.
+}{%
+  Résolvent, vérifient, rédigent une phrase réponse.
+}{%
+  La solution est-elle un nombre entier ? Pourquoi est-ce nécessaire ?
+}
+\phase{evaluation}{15}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  Résoudre $7x-3=4x+9$. \ Réponse : $3x=12$, donc $x=4$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs de signe.
+}
+
+\partie{II}{Cas et techniques : produit nul, équation $x^2=a$ (1 h 30 min)}
+\phase{decouverte}{10}{%
+  Fait chercher deux nombres dont le produit est nul, puis les solutions de $(x-3)(x+2)=0$.
+}{%
+  $a\times b=0$ : l'un des facteurs est nul.\\
+  $(x-3)(x+2)=0$ : $x=3$ ou $x=-2$ (on vérifie : $0\times5=0$ et $(-5)\times0=0$).
+}{%
+  Testent des valeurs, trouvent les deux solutions.
+}{%
+  Combien de solutions a $(x-1)(x-4)=0$ ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété du produit nul et la règle, montre qu'il faut parfois factoriser d'abord.
+}{%
+  \propriete[Propriété : le produit nul]{Pour tous nombres réels $a$ et $b$ : \ $a\times b=0$ équivaut à $a=0$ ou $b=0$.}
+  \regle{Pour résoudre $(ax+b)(cx+d)=0$, on résout $ax+b=0$ ou $cx+d=0$.\\
+  Exemple : $(x-3)(2x+5)=0$ : $x=3$ ou $x=-\frac52$.}
+  \remarque[Remarques]{On factorise d'abord : $x^2-4x=0$ s'écrit $x(x-4)=0$, solutions $0$ et $4$ ;\\ $x^2-9=0$ s'écrit $(x-3)(x+3)=0$, solutions $3$ et $-3$.}
+}{%
+  Recopient, factorisent avant d'appliquer la propriété.
+}{%
+  Résoudre $x(x+6)=0$.
+}
+\phase{institution}{15}{%
+  Rappelle la propriété du chapitre 1 et la relie au produit nul.
+}{%
+  \propriete[Propriété : les solutions de l'équation $x^2=a$]{Si $a>0$ : deux solutions, $\sqrt a$ et $-\sqrt a$. \ Si $a=0$ : une solution, $0$. \ Si $a<0$ : pas de solution.}
+  \exemple[Exemples]{$x^2=5$ : $x=\sqrt5$ ou $x=-\sqrt5$. \ $x^2=-4$ : pas de solution.}
+}{%
+  Recopient, comparent avec la méthode par factorisation.
+}{%
+  Résoudre $x^2=81$.
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait choisir la méthode (produit nul, factorisation ou $x^2=a$).
+}{%
+  \consigne{Exercice d'application.} Résoudre :\\
+  $(x+4)(3x-6)=0$ ; \ $x(5x+1)=0$ ; \ $x^2-16=0$ ; \ $4x^2=9$ ; \ $x^2+7=0$ ;\\
+  $(2x-1)^2-9=0$ ; \ $x^2=6x$ ; \ $(x-1)(x+3)-(x-1)(2x+1)=0$.\\[1mm]
+  Réponses : $-4$ ou $2$ ; \ $0$ ou $-\frac15$ ; \ $4$ ou $-4$ ; \ $\frac32$ ou $-\frac32$ ; \ pas de solution ;\\
+  $(2x-4)(2x+2)=0$ : $2$ ou $-1$ ; \ $x(x-6)=0$ : $0$ ou $6$ ; \ $(x-1)(-x+2)=0$ : $1$ ou $2$.
+}{%
+  Factorisent, appliquent la propriété, vérifient.
+}{%
+  Erreur fréquente : diviser $x^2=6x$ par $x$ et perdre la solution $0$.
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison et explique la consigne.
+}{%
+  Résoudre $(3x-2)(x+5)=0$ ; \ $x^2-25=0$ ; \ $9x^2-4=0$.\\
+  Réponses : $\frac23$ ou $-5$ ; \ $5$ ou $-5$ ; \ $\frac23$ ou $-\frac23$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{III}{Résolution des problèmes (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Pose un problème d'âges, laisse chercher par essais puis propose de nommer l'inconnue.
+}{%
+  Un père a 42 ans, son fils 12 ans. Dans combien d'années l'âge du père sera-t-il le double de celui du fils ?\\
+  $42+x=2(12+x)$, \ $42+x=24+2x$, \ $x=18$. \ Vérification : $60=2\times30$.
+}{%
+  Cherchent par essais, puis écrivent l'équation.
+}{%
+  Que représente $x$ ici ?
+}
+\phase{institution}{20}{%
+  Énonce la règle en quatre étapes, l'applique à un problème de périmètre.
+}{%
+  \methode[Règle : mise en équation d'un problème]{1. Choisir l'inconnue. \ 2. Traduire l'énoncé par une équation. \ 3. Résoudre l'équation. \ 4. Vérifier et répondre à la question par une phrase.}
+  \exemple{La longueur d'un rectangle dépasse sa largeur de $5\U{cm}$ et son périmètre est $58\U{cm}$. Largeur $x$ : $2(x+x+5)=58$, \ $4x+10=58$, \ $x=12$. \ Largeur $12\U{cm}$, longueur $17\U{cm}$.}
+}{%
+  Recopient, repèrent les quatre étapes dans l'exemple.
+}{%
+  Pourquoi vérifier la solution dans l'énoncé ?
+}
+\phase{application}{35}{%
+  Distribue trois problèmes, fait travailler en groupes, chaque groupe présente un problème.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Trouver trois entiers consécutifs dont la somme est $147$.\\
+  2) Ahmed achète 3 cahiers et 2 stylos pour $44$ DH. Un stylo coûte $3$ DH de moins qu'un cahier. Prix d'un cahier ?\\
+  3) Si on augmente de $3\U{cm}$ le côté d'un carré, son aire augmente de $39\U{cm^2}$. Côté du carré ?\\[1mm]
+  Réponses : 1) $x+(x+1)+(x+2)=147$, $x=48$ : $48$, $49$, $50$.\\
+  2) $3x+2(x-3)=44$, $x=10$ : cahier $10$ DH, stylo $7$ DH.\\
+  3) $(x+3)^2=x^2+39$, $6x+9=39$, $x=5$ : côté $5\U{cm}$.
+}{%
+  Travaillent en groupes, rédigent les quatre étapes.
+}{%
+  Erreur fréquente : répondre $x=48$ sans donner les trois nombres.
+}
+\phase{evaluation}{20}{%
+  Propose deux petits problèmes à résoudre seul.
+}{%
+  1) Un nombre augmenté de son double vaut $51$ : $x+2x=51$, \ $x=17$.\\
+  2) Une classe de 36 élèves compte 4 filles de plus que de garçons : $x+(x+4)=36$, \ $x=16$ : 16 garçons et 20 filles.
+}{%
+  Résolvent seuls, rédigent la phrase réponse.
+}{%
+  Relever les erreurs de mise en équation.
+}
+
+\partie{IV}{Inéquations du premier degré à une inconnue (2 h)}
+\phase{decouverte}{15}{%
+  Fait tester des valeurs dans $2x-3<5$, puis décrire toutes les valeurs qui conviennent.
+}{%
+  $x=0$ : $-3<5$ vrai ; \ $x=-2$ : $-7<5$ vrai ; \ $x=3{,}9$ : $4{,}8<5$ vrai ;\\
+  $x=4$ : $5<5$ faux ; \ $x=5$ : $7<5$ faux. \ Les solutions sont les nombres $x<4$.
+}{%
+  Testent, classent les valeurs, conjecturent l'ensemble des solutions.
+}{%
+  $x=4$ est-il solution de $2x-3\le5$ ?
+}
+\phase{institution}{25}{%
+  Dicte la définition et les remarques, montre la représentation sur une droite graduée.
+}{%
+  \definition{Une \textbf{inéquation du premier degré à une inconnue} est une inégalité qui peut s'écrire $ax+b<0$ (ou $>$, $\le$, $\ge$), avec $a\neq0$. Résoudre l'inéquation, c'est trouver toutes ses solutions.}
+  \remarque[Remarques]{Une inéquation a en général une infinité de solutions. Exemples : $3x-1>0$ ; \ $2x+5\le x-1$.}
+  Représentation sur une droite graduée (le crochet est tourné vers les solutions si la borne est solution) :\\[1mm]
+  $x<4$ : \ \fdixdroite{-2}{6}{4}{1}{-2.5} \qquad $x\ge-1$ : \ \fdixdroite{-3}{5}{-1}{1}{5.6}
+}{%
+  Recopient, représentent $x\le2$ et $x>-3$.
+}{%
+  La borne est-elle solution ? Sens du crochet ?
+}
+\phase{institution}{20}{%
+  Énonce la règle de résolution en s'appuyant sur le chapitre Ordre et opérations.
+}{%
+  \regle{On ne change pas les solutions d'une inéquation en ajoutant un même nombre aux deux membres, ou en les multipliant (divisant) par un même nombre \textbf{positif}.\\
+  Si on multiplie (divise) par un nombre \textbf{négatif}, on change le sens de l'inégalité.}
+  \exemple[Exemples]{$3x-7>5$ : \ $3x>12$, \ $x>4$. \quad $-2x+1\le7$ : \ $-2x\le6$, \ $x\ge-3$ (on divise par $-2$).}
+}{%
+  Recopient, entourent l'étape où le sens change.
+}{%
+  Résoudre $-x>2$.
+}
+\phase{application}{35}{%
+  Distribue l'exercice, fait représenter chaque ensemble de solutions.
+}{%
+  \consigne{Exercice d'application.} Résoudre et représenter les solutions sur une droite graduée :\\
+  $5x-3\ge2x+9$ ; \ $4-3x<10$ ; \ $2(x-1)\le5x+7$ ; \ $\frac x3-1>\frac x2$.\\[1mm]
+  Réponses : $3x\ge12$, \ $x\ge4$ ; \ $-3x<6$, \ $x>-2$ ; \ $-3x\le9$, \ $x\ge-3$ ;\\
+  on multiplie par $6$ : $2x-6>3x$, \ $-x>6$, \ $x<-6$.
+}{%
+  Résolvent, représentent, vérifient avec une valeur.
+}{%
+  Erreur fréquente : $-3x<6$ donne $x<-2$.
+}
+\phase{evaluation}{15}{%
+  Deux questions sur l'ardoise, correction immédiate.
+}{%
+  1) $-1$ est-il solution de $3x+4\le2$ ? \ $3\times(-1)+4=1\le2$ : oui.\\
+  2) Résoudre $-x+5>2$ : \ $-x>-3$, \ $x<3$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les élèves qui ne changent pas le sens.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison.
+}{%
+  Résoudre $7x-2\ge4x+10$ et $1-2x>x+7$.\\
+  Réponses : $x\ge4$ ; \ $x<-2$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\pagebreak
+\partie{V}{Problèmes et inéquations (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Revient à la question 3 de la situation-problème.
+}{%
+  $1\,200+30x\le2\,550$, \ $30x\le1\,350$, \ $x\le45$.\\
+  $x$ est un nombre entier d'élèves : 45 élèves au maximum.
+}{%
+  Écrivent l'inéquation, la résolvent, interprètent.
+}{%
+  Pourquoi utiliser $\le$ et non $=$ ?
+}
+\phase{institution}{15}{%
+  Énonce la règle et la remarque, traite un exemple de comparaison de tarifs.
+}{%
+  \regle{Mêmes étapes que pour une équation : choisir l'inconnue, écrire l'inéquation, la résoudre, choisir parmi les solutions celles qui conviennent et répondre.}
+  \remarque{L'inconnue est souvent un entier naturel : on ne garde que les solutions entières.}
+  \exemple{Salle de sport : tarif A, $50$ DH par mois et $2$ DH la séance ; tarif B, $5$ DH la séance. A est moins cher si $50+2x<5x$, soit $x>\frac{50}3\approx16{,}7$ : à partir de 17 séances.}
+}{%
+  Recopient, vérifient pour 16 et 17 séances.
+}{%
+  Comparer les deux tarifs pour 20 séances.
+}
+\phase{application}{35}{%
+  Distribue l'exercice, fait travailler en binômes.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Yassine a obtenu $12$ et $9$ aux deux premiers devoirs. Quelle note minimale lui faut-il au troisième pour avoir une moyenne d'au moins $11$ ?\\
+  2) Un rectangle a pour largeur $6\U{cm}$ et pour longueur $x\U{cm}$. Son périmètre ne dépasse pas $40\U{cm}$ et son aire est au moins $48\U{cm^2}$. Encadrer $x$.\\[1mm]
+  Réponses : 1) $\frac{12+9+x}3\ge11$, \ $21+x\ge33$, \ $x\ge12$ : au moins $12$.\\
+  2) $2(x+6)\le40$ donne $x\le14$ ; \ $6x\ge48$ donne $x\ge8$ : \ $8\le x\le14$.
+}{%
+  Écrivent les inéquations, les résolvent, répondent.
+}{%
+  Erreur fréquente : oublier de multiplier tout le membre par $3$.
+}
+\phase{evaluation}{15}{%
+  Problème flash à résoudre seul.
+}{%
+  Forfait téléphone : $30$ DH plus $0{,}5$ DH par minute. Budget : $80$ DH.\\
+  $30+0{,}5x\le80$, \ $0{,}5x\le50$, \ $x\le100$ : 100 minutes au maximum.
+}{%
+  Résolvent seuls.
+}{%
+  Relever les erreurs pour le soutien.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison et annonce l'évaluation.
+}{%
+  Location de vélo : tarif A, $20$ DH l'heure ; tarif B, $50$ DH plus $10$ DH l'heure. À partir de combien d'heures B est-il plus avantageux ?\\
+  Réponse : $50+10x<20x$, \ $x>5$ : à partir de 6 heures.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\pagebreak
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau comparatif équation et inéquation.
+}{%
+  Équation $ax+b=0$ ($a\neq0$) : une solution $-\frac ba$. \ Produit nul : $ab=0$ équivaut à $a=0$ ou $b=0$. \ $x^2=a$ : selon le signe de $a$.\\
+  Inéquation : mêmes règles, mais le sens change si on multiplie ou divise par un négatif ; solutions représentées sur une droite graduée.\\
+  Problème : inconnue, mise en équation, résolution, vérification et réponse.
+}{%
+  Complètent le tableau dans leur cahier.
+}{%
+  Questions orales rapides.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) Résoudre $6x-5=2x+7$ ; \ $(2x+1)(x-4)=0$ ; \ $x^2=12$.\\
+    \hspace*{\fill}$x=3$ ; \ $x=-\frac12$ ou $x=4$ ; \ $x=2\sqrt3$ ou $x=-2\sqrt3$
+    \item (2 pts) Résoudre $3-2x\ge7$ et représenter les solutions. \hfill $x\le-2$
+    \item (3 pts) Un père a 38 ans, ses enfants 8 et 12 ans. Dans combien d'années l'âge du père sera-t-il égal à la somme des âges de ses enfants ?\\
+    \hspace*{\fill}$38+x=20+2x$ : dans $18$ ans
+    \item (2 pts) Salle de jeux : entrée $15$ DH, puis $4$ DH la partie. Avec $60$ DH, combien de parties au maximum ?\\
+    \hspace*{\fill}$15+4x\le60$, $x\le11{,}25$ : $11$ parties
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Résoudre $2x+3=11$ ($x=4$) et $-3x>9$ ($x<-3$).\\
+  \consigne{Approfondissement.} Résoudre $(x-1)^2=4x^2$. \ Réponse : $(x-1-2x)(x-1+2x)=0$, soit $(-x-1)(3x-1)=0$ : $x=-1$ ou $x=\frac13$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

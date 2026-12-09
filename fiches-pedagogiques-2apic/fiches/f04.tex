@@ -1,0 +1,389 @@
+% Fiche S1, chapitre 4 : Produit et quotient des nombres rationnels (10 h)
+% Vérification des calculs : verif/f04.py
+\begin{fiche}{1}{4}{Produit et quotient des nombres rationnels}{10}
+
+\cadre{%
+  \item Règle des signes du produit et du quotient de relatifs.
+  \item Rationnels : signe, simplification (chapitre 1).
+  \item Somme et différence de rationnels (chapitre 3).
+  \item Produit de fractions (1\textsuperscript{re} année).
+}{%
+  \item Multiplier des rationnels avec la règle des signes.
+  \item Reconnaître $\frac ab=a\times\frac1b$.
+  \item Déterminer l'inverse d'un rationnel non nul ; $\frac1a=a^{-1}$.
+  \item Calculer le quotient de deux rationnels.
+  \item Calculer des expressions (quatre opérations, priorités).
+}{%
+  \item Appliquer $\frac ab\times\frac cd=\frac{ac}{bd}$.
+  \item Simplifier avant de multiplier.
+  \item Ne pas confondre inverse et opposé.
+  \item Diviser en multipliant par l'inverse.
+  \item Résoudre des problèmes concrets.
+}{%
+  \item Tableau, craies de couleur.
+  \item Calculatrice.
+  \item Manuel, fiche d'exercices.
+  \item Ardoises.
+}{%
+  \item Programme et orientations pédagogiques, cycle collégial.
+  \item Manuel EspritMATHS 2AC, chapitre 4.
+}
+
+\ouverture{%
+  \rh{I}{Produit de deux nombres rationnels}{2}
+  \rh{II}{Inverse d'un nombre rationnel non nul}{1,5}
+  \rh{III}{Quotient de deux nombres rationnels}{2}
+  \rh{IV}{Priorités opératoires et calcul d'expressions}{2,5}
+  \rh{V}{Synthèse, évaluation, soutien}{2}
+}{%
+  Une coopérative féminine de Safi prépare $\frac{45}{2}\U{kg}$ de couscous.
+  \begin{enumerate}
+    \item Elle vend les $\frac23$ de sa production au souk. Quelle masse vend-elle ?
+    \item Elle met le reste dans des sachets de $\frac34\U{kg}$. Combien de sachets remplit-elle ?
+    \item Dans sa chambre froide, la température baisse de $\frac34\dg\mathrm{C}$ par heure. Quelle est la variation en $6$ heures ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : multiplier des rationnels, y compris négatifs (partie I), puis diviser par un rationnel (partie III).}
+}
+
+\difficultes{%
+    \item Garder le dénominateur commun : $\frac23\times\frac53=\frac{10}{3}$. Revenir à la règle et au calcul d'une aire.
+    \item Se tromper de signe avec plusieurs facteurs : compter les facteurs négatifs (pair ou impair).
+    \item Confondre inverse et opposé : inverse de $-\frac23$ écrit $\frac23$. Produit égal à $1$, somme égale à $0$.
+    \item Ignorer les priorités : $\frac12+\frac12\times\frac43=\frac43$. Souligner d'abord l'opération prioritaire.
+}
+
+\begin{deroulement}
+\partie{I}{Produit de deux nombres rationnels (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait reconnaître l'opération de chaque question.
+}{%
+  Question 1 : prendre les $\frac23$ d'une masse, c'est multiplier : $\frac23\times\frac{45}{2}$.\\
+  Question 3 : $6$ baisses de $\frac34\dg\mathrm{C}$ : $6\times\left(-\frac34\right)$.\\
+  Question 2 : combien de fois $\frac34$ dans la masse restante ? C'est une division (partie III).
+}{%
+  Proposent l'opération, estiment les résultats.
+}{%
+  « Les $\frac23$ de » : addition ou multiplication ?
+}
+\phase{rappel}{10}{%
+  Fait rappeler la règle des signes et le produit de deux fractions positives.
+}{%
+  \rappel{$(-4)\times(-2{,}5)=10$ ; \ $(-3)\times5=-15$ ; \ $\frac25\times\frac37=\frac{2\times3}{5\times7}=\frac{6}{35}$.}
+}{%
+  Répondent oralement.
+}{%
+  Calculer $\frac34\times\frac57$ \ ($\frac{15}{28}$).
+}
+\phase{decouverte}{20}{%
+  Fait calculer deux produits de deux façons : avec les écritures décimales, puis en appliquant la règle des fractions et la règle des signes.
+}{%
+  \consigne{Activité 1.} $\left(-\frac34\right)\times\frac25$ : \ $(-0{,}75)\times0{,}4=-0{,}3$ \ et \ $\frac{(-3)\times2}{4\times5}=\frac{-6}{20}=-\frac{3}{10}=-0{,}3$.\\
+  $\frac{-1}{2}\times\frac{-6}{5}$ : \ $(-0{,}5)\times(-1{,}2)=0{,}6$ \ et \ $\frac{(-1)\times(-6)}{2\times5}=\frac{6}{10}=0{,}6$.\\
+  La règle des fractions s'applique aussi aux rationnels négatifs.
+}{%
+  Calculent à la calculatrice, comparent les deux résultats.
+}{%
+  Signe de $\frac{-2}{3}\times\frac{5}{-7}$ ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété et la règle des signes, traite les exemples.
+}{%
+  \propriete[Produit de deux rationnels]{Pour $a$, $b$, $c$, $d$ relatifs avec $b\neq0$ et $d\neq0$ : \quad $\dfrac ab\times\dfrac cd=\dfrac{a\times c}{b\times d}$ \quad et \quad $k\times\dfrac ab=\dfrac{k\times a}{b}$.}
+  \regle[Signe d'un produit]{Le produit de deux rationnels de même signe est positif ; de signes contraires, il est négatif. Un produit de facteurs non nuls est positif si le nombre de facteurs négatifs est pair, négatif s'il est impair.}
+  \exemple[Exemples]{$\frac{-3}{5}\times\frac27=-\frac{6}{35}$ ; \ $\frac{-4}{3}\times\frac{-5}{9}=\frac{20}{27}$ ; \ $6\times\left(-\frac34\right)=-\frac{18}{4}=-\frac92$.}
+}{%
+  Recopient, déterminent d'abord le signe, puis la valeur.
+}{%
+  Calculer $\frac{-2}{9}\times\frac{-3}{4}$ \ ($\frac16$).
+}
+\phase{institution}{15}{%
+  Montre comment simplifier avant de multiplier et comment trouver le signe d'un long produit.
+}{%
+  \methode[Simplifier avant de multiplier]{On cherche d'abord le signe, puis on décompose et on simplifie :\\
+  $\frac{-14}{15}\times\frac{25}{-21}=+\frac{14\times25}{15\times21}=\frac{2\times7\times5\times5}{3\times5\times3\times7}=\frac{10}{9}$.}
+  \exemple{$\left(-\frac12\right)\times\frac43\times\left(-\frac38\right)\times(-2)$ : trois facteurs négatifs, donc négatif ; \ $=-\frac{1\times4\times3\times2}{2\times3\times8}=-\frac{24}{48}=-\frac12$.}
+}{%
+  Décomposent, barrent les facteurs communs.
+}{%
+  Combien de facteurs négatifs ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, exige un résultat irréductible.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $A=\frac{-2}{3}\times\frac57$ ; \ $B=\frac{-9}{4}\times\frac{-8}{3}$ ; \ $C=-5\times\frac{7}{-10}$ ; \ $D=\frac{12}{-35}\times\frac{-21}{16}$ ;\\
+  $E=\left(-\frac23\right)\times\frac94\times\left(-\frac56\right)\times\left(-\frac25\right)$.\\[1mm]
+  Réponses : $A=-\frac{10}{21}$ ; \ $B=\frac{72}{12}=6$ ; \ $C=\frac{35}{10}=\frac72$ ; \ $D=\frac{9}{20}$ ; \ $E=-\frac12$.
+}{%
+  Calculent seuls, puis comparent leurs méthodes.
+}{%
+  Erreur fréquente : $C=-\frac72$.
+}
+\phase{application}{10}{%
+  Revient aux questions 1 et 3 de la situation-problème.
+}{%
+  1) $\frac23\times\frac{45}{2}=\frac{90}{6}=15\U{kg}$ vendus. \ 3) $6\times\left(-\frac34\right)=-\frac92\dg\mathrm{C}$ : la température baisse de $4{,}5\dg\mathrm{C}$.
+}{%
+  Calculent, interprètent le signe.
+}{%
+  Quelle masse reste-t-il ? ($\frac{15}{2}\U{kg}$)
+}
+\phase{evaluation}{10}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  1) Sans calculer, donner le signe de $\frac{-3}{4}\times\frac{5}{-2}\times\left(-\frac19\right)$. \ 2) Calculer $\frac{-6}{5}\times\frac{10}{9}$.\\
+  Réponses : 1) négatif (trois facteurs négatifs) ; \ 2) $-\frac{60}{45}=-\frac43$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Repérer les erreurs de signe.
+}
+
+\partie{II}{Inverse d'un nombre rationnel non nul (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait chercher le nombre qui, multiplié par un nombre donné, donne $1$. Fait comparer $\frac34$ et $3\times\frac14$.
+}{%
+  \consigne{Activité 2.} Compléter : $\frac35\times\ldots=1$ ; \ $(-4)\times\ldots=1$ ; \ $\frac{-2}{7}\times\ldots=1$ ; \ $0\times\ldots=1$.\\
+  Réponses : $\frac53$ ; \ $-\frac14$ ; \ $-\frac72$ ; \ impossible, car $0\times x=0$.\\
+  $\frac34=0{,}75$ et $3\times\frac14=3\times0{,}25=0{,}75$ : \ $\frac34=3\times\frac14$.
+}{%
+  Cherchent par essais, remarquent que numérateur et dénominateur s'échangent.
+}{%
+  Par quel nombre multiplier $\frac29$ pour obtenir $1$ ?
+}
+\phase{institution}{25}{%
+  Dicte la définition, la notation $a^{-1}$ et les remarques.
+}{%
+  \definition[Inverse d'un rationnel]{Deux nombres sont \textbf{inverses} lorsque leur produit est égal à $1$.\\
+  Si $a\neq0$ et $b\neq0$, l'inverse de $\frac ab$ est $\frac ba$, car $\frac ab\times\frac ba=1$.\\
+  L'inverse d'un relatif non nul $a$ est $\dfrac1a$, noté aussi $a^{-1}$ : \quad $a^{-1}=\dfrac1a$.}
+  \remarque[Remarques]{$0$ n'a pas d'inverse. Un nombre et son inverse ont le même signe. L'opposé de $\frac ab$ est $-\frac ab$ (leur somme vaut $0$) ; l'inverse est $\frac ba$ (leur produit vaut $1$).}
+  \exemple[Exemples]{Inverse de $\frac{-2}{7}$ : $-\frac72$ ; de $-4$ : $-\frac14$ ; de $0{,}2=\frac15$ : $5$ ; \ $\left(\frac35\right)^{-1}=\frac53$ ; \ $8^{-1}=\frac18$.}
+}{%
+  Recopient, donnent l'inverse et l'opposé de plusieurs nombres.
+}{%
+  Inverse et opposé de $-\frac{3}{8}$ ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété $\frac ab=a\times\frac1b$ et l'illustre.
+}{%
+  \propriete[Quotient et inverse]{Pour $a$ relatif et $b$ relatif non nul : \quad $\dfrac ab=a\times\dfrac1b=a\times b^{-1}$.}
+  \exemple[Exemples]{$\frac73=7\times\frac13$ ; \ $\frac{-5}{9}=-5\times\frac19$ ; \ prendre le tiers de $12$ : $\frac13\times12=\frac{12}{3}=4$ ; \ $\frac{6}{-11}=6\times\left(-\frac{1}{11}\right)$.}
+}{%
+  Recopient, écrivent d'autres exemples.
+}{%
+  Compléter : $\frac{-6}{11}=-6\times\ldots$
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait vérifier chaque inverse par un produit.
+}{%
+  \consigne{Exercice d'application.} 1) Donner l'inverse de : $\frac49$ ; $-\frac{11}{6}$ ; $-7$ ; $\frac18$ ; $1{,}25$ ; $\frac{-3}{-10}$.\\
+  2) Calculer : $5^{-1}$ ; \ $\left(-\frac23\right)^{-1}$ ; \ $(0{,}1)^{-1}$.\\[1mm]
+  Réponses : 1) $\frac94$ ; $-\frac{6}{11}$ ; $-\frac17$ ; $8$ ; $1{,}25=\frac54$ donc $\frac45$ ; $\frac{10}{3}$. \ 2) $\frac15$ ; $-\frac32$ ; $10$.\\
+  Vérification : $\left(-\frac{11}{6}\right)\times\left(-\frac{6}{11}\right)=1$.
+}{%
+  Écrivent le décimal en fraction avant d'inverser.
+}{%
+  Erreur fréquente : inverse de $-7$ égal à $7$.
+}
+\phase{evaluation}{10}{%
+  Propose un vrai ou faux, corrige aussitôt.
+}{%
+  1) L'inverse de $-5$ est $5$. \ 2) $\left(\frac{-1}{4}\right)^{-1}=-4$. \ 3) L'opposé de $\frac23$ est $\frac32$. \ 4) $0$ a un inverse.\\
+  Réponses : 1) faux ($-\frac15$) ; \ 2) vrai ; \ 3) faux ($-\frac23$) ; \ 4) faux.
+}{%
+  Répondent sur l'ardoise, justifient.
+}{%
+  Relever les confusions inverse et opposé.
+}
+
+\partie{III}{Quotient de deux nombres rationnels (2 h)}
+\phase{decouverte}{20}{%
+  Revient à la question 2 : fait trouver le nombre de sachets par un raisonnement, puis par un produit.
+}{%
+  \consigne{Activité 3.} Il reste $\frac{45}{2}-15=\frac{15}{2}\U{kg}$, soit $7{,}5\U{kg}$.\\
+  $4$ sachets contiennent $3\U{kg}$ ; $7{,}5\U{kg}$, c'est $2{,}5$ fois $3\U{kg}$ : $2{,}5\times4=10$ sachets.\\
+  On cherche $\frac{15}{2}\div\frac34$ et on constate : $\frac{15}{2}\times\frac43=\frac{60}{6}=10$.\\
+  Diviser par $\frac34$ revient à multiplier par $\frac43$, son inverse.
+}{%
+  Raisonnent par étapes, comparent avec le produit par l'inverse.
+}{%
+  Combien de sachets avec $6\U{kg}$ ? ($8$)
+}
+\phase{institution}{25}{%
+  Énonce la propriété du quotient, traite les exemples en commençant par le signe.
+}{%
+  \propriete[Quotient de deux rationnels]{Pour $b$, $c$, $d$ non nuls : \quad $\dfrac ab\div\dfrac cd=\dfrac{\;\frac ab\;}{\frac cd}=\dfrac ab\times\dfrac dc$.\\
+  Diviser par un nombre non nul, c'est multiplier par son inverse. Le signe suit la règle du produit.}
+  \exemple[Exemples]{$\frac{-8}{3}\div\frac49=\frac{-8}{3}\times\frac94=-\frac{72}{12}=-6$ ; \ $\frac56\div(-10)=\frac56\times\left(-\frac{1}{10}\right)=-\frac{1}{12}$ ;\\
+  $\dfrac{\frac{-3}{4}}{\frac{-9}{8}}=\frac34\times\frac89=\frac23$.}
+}{%
+  Recopient, soulignent le nombre qu'on inverse.
+}{%
+  Calculer $\frac12\div\frac{-3}{4}$ \ ($-\frac23$).
+}
+\phase{institution}{15}{%
+  Présente les écritures fractionnaires « à étages » avec un entier.
+}{%
+  \methode[Écritures à étages]{$\dfrac{a}{\frac cd}=a\times\dfrac dc$ \quad et \quad $\dfrac{\frac ab}{c}=\dfrac ab\times\dfrac1c$ \quad ($b$, $c$, $d$ non nuls).\\
+  $\dfrac{6}{\frac{-3}{5}}=6\times\left(-\frac53\right)=-10$ ; \ $\dfrac{\frac74}{-14}=\frac74\times\left(-\frac{1}{14}\right)=-\frac18$.}
+}{%
+  Repèrent le trait de fraction principal.
+}{%
+  Quel est le trait principal dans $\dfrac{\frac74}{-14}$ ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait passer plusieurs élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $A=\frac58\div\frac{-15}{4}$ ; \ $B=\frac{-7}{9}\div\frac{-14}{3}$ ; \ $C=-12\div\frac35$ ; \ $D=\frac{10}{-21}\div5$ ; \ $E=\dfrac{\frac25}{\frac{-4}{15}}$ ; \ $F=\dfrac{-\frac94}{-3}$.\\[1mm]
+  Réponses : $A=\frac58\times\frac{4}{-15}=-\frac16$ ; \ $B=\frac79\times\frac{3}{14}=\frac16$ ; \ $C=-12\times\frac53=-20$ ;\\
+  $D=-\frac{10}{21}\times\frac15=-\frac{2}{21}$ ; \ $E=\frac25\times\left(-\frac{15}{4}\right)=-\frac32$ ; \ $F=\frac94\times\frac13=\frac34$.
+}{%
+  Écrivent le produit par l'inverse, puis simplifient.
+}{%
+  Erreur fréquente : $A=\frac85\times\frac{-15}{4}$.
+}
+\phase{application}{20}{%
+  Propose deux problèmes concrets.
+}{%
+  \consigne{Problèmes.} 1) Un ruban de $\frac{21}{4}\U{m}$ est coupé en morceaux de $\frac78\U{m}$. Combien de morceaux ?\\
+  2) Un plongeur descend de $\frac{27}{2}\U{m}$ en $\frac94$ minutes, régulièrement. Quelle est la variation de son altitude par minute ?\\[1mm]
+  Réponses : 1) $\frac{21}{4}\div\frac78=\frac{21}{4}\times\frac87=6$ morceaux. \ 2) $-\frac{27}{2}\div\frac94=-\frac{27}{2}\times\frac49=-6\U{m}$ par minute.
+}{%
+  Choisissent l'opération, calculent, rédigent une phrase réponse.
+}{%
+  Pourquoi le résultat de 2) est-il négatif ?
+}
+\phase{evaluation}{10}{%
+  Question flash, correction immédiate.
+}{%
+  $\frac{-4}{5}\div\frac{2}{15}=-\frac{4}{5}\times\frac{15}{2}=-6$ ; \ $\frac37\div(-6)=-\frac{1}{14}$ ; \ $\dfrac{-1}{\frac13}=-3$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Qui inverse le premier nombre ?
+}
+
+\partie{IV}{Priorités opératoires et calcul d'expressions (2 h 30 min)}
+\phase{rappel}{15}{%
+  Fait rappeler les priorités opératoires sur des décimaux relatifs.
+}{%
+  \rappel[Priorités opératoires]{On calcule d'abord entre parenthèses (les plus intérieures d'abord), puis les multiplications et les divisions, enfin les additions et les soustractions, de gauche à droite.\\
+  $7-3\times(-2)=7+6=13$ ; \ $(7-3)\times(-2)=-8$.}
+}{%
+  Énoncent les règles, calculent les deux exemples.
+}{%
+  Calculer $10-4\div(-2)$ \ ($12$).
+}
+\phase{decouverte}{20}{%
+  Présente deux réponses d'élèves pour $\frac12+\frac12\times\frac43$, fait trancher avec la calculatrice.
+}{%
+  \consigne{Activité 4.} Rania : $\left(\frac12+\frac12\right)\times\frac43=\frac43$. \ Yassine : $\frac12+\frac23=\frac36+\frac46=\frac76$.\\
+  La calculatrice affiche $\frac76$ : la multiplication est prioritaire, Yassine a raison. Rania a calculé une autre expression, avec des parenthèses.
+}{%
+  Comparent les deux calculs, retrouvent la règle.
+}{%
+  Où placer des parenthèses pour obtenir $\frac43$ ?
+}
+\phase{institution}{20}{%
+  Présente la méthode de calcul d'une expression et la rédaction ligne par ligne.
+}{%
+  \methode[Calculer une expression]{1) Repérer les parenthèses et l'opération prioritaire ; 2) calculer étape par étape en écrivant chaque ligne ; 3) simplifier dès que possible ; 4) donner un résultat irréductible.}
+  \exemple[Exemples]{$A=\frac23-\frac13\div\frac{-1}{2}=\frac23-\frac13\times(-2)=\frac23+\frac23=\frac43$.\\
+  $B=\left(\frac34-2\right)\times\frac{8}{-5}=\left(-\frac54\right)\times\left(-\frac85\right)=\frac{40}{20}=2$.}
+}{%
+  Recopient, soulignent à chaque ligne l'opération effectuée.
+}{%
+  Quelle opération est prioritaire dans $A$ ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait corriger au tableau en détaillant chaque étape.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $C=\frac{-3}{5}+\frac25\times\frac{-15}{4}$ ; \ $D=\left(\frac12-\frac56\right)\div\frac{-2}{9}$ ; \ $E=\frac74-\frac34\times\left(\frac13-1\right)$ ; \ $F=\dfrac{\frac12+\frac13}{\frac12-\frac13}$.\\[1mm]
+  Réponses : $C=-\frac35-\frac32=-\frac{6}{10}-\frac{15}{10}=-\frac{21}{10}$ ; \ $D=\left(-\frac13\right)\times\left(-\frac92\right)=\frac32$ ;\\
+  $E=\frac74-\frac34\times\left(-\frac23\right)=\frac74+\frac12=\frac94$ ; \ $F=\frac56\div\frac16=5$.
+}{%
+  Travaillent individuellement, puis comparent avec leur voisin.
+}{%
+  Erreur fréquente : $C=\left(\frac{-3}{5}+\frac25\right)\times\frac{-15}{4}$.
+}
+\phase{application}{30}{%
+  Propose deux problèmes à traduire par une seule expression.
+}{%
+  \consigne{Problèmes.} 1) Un champ de $\frac{15}{4}\U{ha}$ près de Berkane est planté aux $\frac25$ de clémentiniers ; le reste est partagé en $3$ parcelles égales. Aire de chaque parcelle ?\\
+  2) Températures relevées à Ifrane à quatre heures de la nuit : $-\frac52$ ; $-\frac34$ ; $\frac12$ ; $-\frac54$ (en $\dg\mathrm{C}$). Calculer leur moyenne.\\[1mm]
+  Réponses : 1) $\left(\frac{15}{4}-\frac25\times\frac{15}{4}\right)\div3=\left(\frac{15}{4}-\frac32\right)\div3=\frac94\times\frac13=\frac34\U{ha}$.\\
+  2) $\left(-\frac52-\frac34+\frac12-\frac54\right)\div4=\frac{-16}{4}\div4=-1\dg\mathrm{C}$.
+}{%
+  Écrivent l'expression avant de calculer, rédigent une phrase réponse.
+}{%
+  Pourquoi des parenthèses dans l'expression de la moyenne ?
+}
+\phase{evaluation}{20}{%
+  Petit test écrit, corrigé collectivement.
+}{%
+  $G=\frac56-\frac12\times\frac{-2}{3}$ ; \ $H=\left(-\frac32\right)\div\left(\frac14-1\right)$.\\
+  Réponses : $G=\frac56+\frac13=\frac76$ ; \ $H=\left(-\frac32\right)\times\left(-\frac43\right)=2$.
+}{%
+  Rédigent seuls sur le cahier.
+}{%
+  Relever les erreurs de priorité pour le soutien.
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  1) $K=\left(\frac23\right)^{-1}-\frac12\times\left(1-\frac45\right)\div\frac15$.\\
+  2) Combien de verres de $\frac{3}{16}\U{L}$ remplit-on avec $\frac32\U{L}$ ? On en boit les $\frac34$ : combien en reste-t-il ?\\
+  Réponses : 1) $K=\frac32-\frac12=1$ ; \ 2) $8$ verres ; $\frac34\times8=6$ bus, il en reste $2$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (2 h)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau des quatre opérations sur les rationnels.
+}{%
+  $\frac ac\pm\frac bc=\frac{a\pm b}{c}$ ; \ $\frac ab\times\frac cd=\frac{a\times c}{b\times d}$ (règle des signes) ; \ inverse de $\frac ab$ : $\frac ba$, \ $a^{-1}=\frac1a$ ; \ $\frac ab=a\times\frac1b$ ;
+  $\frac ab\div\frac cd=\frac ab\times\frac dc$ ; \ priorités : parenthèses, puis $\times$ et $\div$, puis $+$ et $-$.
+}{%
+  Complètent le tableau, donnent un exemple pour chaque ligne.
+}{%
+  Un exemple oral pour chaque règle.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) Calculer : $A=\frac{-4}{9}\times\frac{15}{-8}$ ; \ $B=\frac{7}{10}\div\left(-\frac{14}{5}\right)$ ; \ $C=\left(-\frac32\right)\times\frac49\times(-6)$.
+    \item (2 pts) Donner l'inverse et l'opposé de $-\frac58$, puis calculer $\left(\frac27\right)^{-1}$.
+    \item (3 pts) Calculer : $D=\frac13-\frac23\times\frac{-5}{4}$ ; \ $E=\left(\frac34-\frac56\right)\div\frac{-1}{3}$.
+    \item (2 pts) Combien de flacons de $\frac{3}{20}\U{L}$ remplit-on avec $\frac92\U{L}$ d'huile d'argan ? On en vend les $\frac23$ : combien en reste-t-il ?
+  \end{enumerate}
+  Réponses : 1) $A=\frac56$ ; $B=-\frac14$ ; $C=4$. \ 2) inverse $-\frac85$ ; opposé $\frac58$ ; $\frac72$. \ 3) $D=\frac76$ ; $E=\frac14$. \ 4) $\frac92\times\frac{20}{3}=30$ flacons ; $20$ vendus, il en reste $10$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{55}{%
+  Forme deux groupes selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Groupe 1.} $\frac{-2}{5}\times\frac34=-\frac{3}{10}$ ; \ inverse de $-6$ : $-\frac16$ ; \ $\frac49\div\frac23=\frac23$.\\
+  \consigne{Groupe 2.} $\frac{-1}{2}-\frac32\times\frac13=-1$ ; \ $\left(1-\frac14\right)\div\left(1+\frac12\right)=\frac34\times\frac23=\frac12$.\\
+  \consigne{Approfondissement.} $P=\left(1-\frac12\right)\times\left(1-\frac13\right)\times\cdots\times\left(1-\frac{1}{10}\right)$.\\
+  Réponse : $P=\frac12\times\frac23\times\frac34\times\cdots\times\frac{9}{10}=\frac{1}{10}$ (simplifications en chaîne).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche au tableau.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

@@ -1,0 +1,28 @@
+% =====================================================================
+%  Mathématiques 1APIC : exercices et corrigés
+%  Pr. Zouhir Mahjoubi, Lycée Collégial Ibno Sina, 2026/2027
+%
+%  Reconstruire :  .\compiler.ps1
+%  (generer.py -> gen/, couverture LuaLaTeX, puis pdflatex en 3 passes)
+% =====================================================================
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\input{preambule.tex}
+\makeatletter
+\input{pages/livre-macros.tex}
+\makeatother
+
+\begin{document}
+\pagestyle{simple}
+\pagenumbering{roman}
+\IfFileExists{couverture/couverture.pdf}{%
+  \includepdf[pages=1,pagecommand={\thispagestyle{vide}}]{couverture/couverture.pdf}}{}
+\makeatletter
+\input{pages/debut.tex}
+\makeatother
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{gen/chapitres.tex}
+\IfFileExists{couverture/couverture.pdf}{%
+  \clearpage
+  \includepdf[pages=2,pagecommand={\thispagestyle{vide}}]{couverture/couverture.pdf}}{}
+\end{document}

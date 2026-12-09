@@ -1,0 +1,16 @@
+% !TeX program = pdflatex
+%
+% Série d’exercices nº 1 : Ordre et opérations (3 APIC), deux pages par feuille.
+% Chaque feuille A4 paysage porte deux pages côte à côte (format A5).
+%
+% Compiler d'abord serie-1-ordre-operations-3apic.tex, puis ce fichier :
+%   pdflatex -aux-directory=build serie-1-ordre-operations-3apic-2en1.tex
+% Impression recto verso : retourner sur le bord court.
+
+\documentclass{article}
+\usepackage[a4paper, landscape]{geometry}
+\usepackage{pdfpages}
+
+\begin{document}
+\includepdf[pages=-, nup=2x1]{serie-1-ordre-operations-3apic.pdf}
+\end{document}

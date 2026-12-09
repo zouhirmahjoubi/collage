@@ -1,0 +1,426 @@
+% Fiche S2, chapitre 15 : Ordre et opérations (10 h)
+% Vérification des calculs : verif/f15.py
+\begin{fiche}{2}{15}{Ordre et opérations}{10}
+
+\cadre{%
+  \item Comparaison des nombres décimaux relatifs (1\textsuperscript{re} année).
+  \item Fractions : réduction au même dénominateur (chapitres 1 et 3).
+  \item Calcul littéral et équations (chapitres 8 et 12).
+  \item Droite graduée.
+}{%
+  \item Comparer deux nombres rationnels.
+  \item Utiliser les règles liées à l'ordre et l'addition.
+  \item Utiliser les règles liées à l'ordre et la multiplication (multiplier les deux membres d'une inégalité par un nombre positif).
+}{%
+  \item Lire et écrire $<$, $>$, $\le$, $\ge$ ; représenter $x\ge a$ ou $x<a$ sur une droite graduée.
+  \item Comparer deux nombres par le signe de leur différence.
+  \item Ajouter (ou soustraire) un même nombre aux deux membres d'une inégalité.
+  \item Multiplier les deux membres d'une inégalité par un nombre strictement positif.
+  \item Encadrer un nombre ou une expression, donner une valeur approchée.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Droites graduées imprimées.
+  \item Calculatrice.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial (2\textsuperscript{e} année).
+  \item Manuel EspritMATHS 2AC, chapitre 10.
+}
+
+\ouverture{%
+  \rh{I}{Comparer deux nombres rationnels}{2}
+  \rh{II}{Ordre et addition}{2}
+  \rh{III}{Ordre et multiplication}{2}
+  \rh{IV}{Encadrement et valeurs approchées}{2}
+  \rh{V}{Synthèse, évaluation, soutien}{2}
+}{%
+  Le club environnement du collège organise une sortie à Essaouira. La location du car coûte $1\,800$ DH. Chaque élève participant paie $60$ DH et la coopérative du collège ajoute $300$ DH.
+  \begin{enumerate}
+    \item Si $24$ élèves participent, l'argent réuni suffit-il pour payer le car ?
+    \item On note $n$ le nombre d'élèves participants. Écrire l'inégalité que doit vérifier $n$ pour que le car soit payé.
+    \item Combien d'élèves faut-il au minimum pour pouvoir partir ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : comparer deux nombres (partie I), puis transformer l'inégalité en retranchant $300$ (ordre et addition, partie II) et en multipliant par $\frac1{60}$ (ordre et multiplication, partie III).}
+}
+
+\difficultes{%
+    \item Comparer des négatifs comme des positifs ($-7>-3$ car $7>3$) : placer les nombres sur une droite graduée, le plus grand est le plus à droite.
+    \item Comparer des fractions par leurs numérateurs ($\frac58>\frac23$ car $5>2$, faux) : réduire au même dénominateur ou étudier le signe de la différence.
+    \item Confondre $<$ et $\le$ (oublier que $3$ vérifie $x\ge3$) : lire l'inégalité à voix haute, tourner le crochet du bon côté.
+    \item Transformer un seul membre, ou multiplier par un nombre négatif : la règle exige un facteur positif ($2<5$, mais $-2>-5$).
+}
+
+\begin{deroulement}
+\partie{I}{Comparer deux nombres rationnels (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait traiter la question 1 par binômes, garde les questions 2 et 3 pour les parties II et III.
+}{%
+  Avec $24$ élèves : $24\times60+300=1\,440+300=1\,740$ DH.\\
+  $1\,740<1\,800$ : l'argent ne suffit pas, il manque $60$ DH.\\
+  Il faut traduire « l'argent réuni est supérieur ou égal à $1\,800$ » : c'est une \textbf{inégalité}.
+}{%
+  Calculent, comparent, proposent d'ajouter des élèves.
+}{%
+  Et avec $26$ élèves ? \ ($1\,860\ge1\,800$, oui)
+}
+\phase{rappel}{15}{%
+  Fait ranger des décimaux relatifs, puis comparer des fractions.
+}{%
+  Ranger dans l'ordre croissant : $-2{,}5$ ; $1{,}2$ ; $-0{,}8$ ; $0$ ; $-3$.\\
+  Réponse : $-3<-2{,}5<-0{,}8<0<1{,}2$.\\
+  $\frac{-5}{7}<\frac27$ (même dénominateur) ; \ $\frac34=\frac{9}{12}$ et $\frac56=\frac{10}{12}$, donc $\frac34<\frac56$.
+}{%
+  Placent les nombres sur une droite graduée, réduisent au même dénominateur.
+}{%
+  Erreur fréquente : $-3>-2{,}5$.
+}
+\phase{institution}{15}{%
+  Dicte les notations, montre la représentation sur une droite graduée.
+}{%
+  \definition[Notations]{$a<b$ : « $a$ est strictement inférieur à $b$ » ; \ $a\le b$ : « $a$ est inférieur ou égal à $b$ ». De même : $a>b$ et $a\ge b$. \ « $x$ est positif » s'écrit $x\ge0$.}
+  \begin{minipage}[t]{0.52\linewidth}\vspace{0pt}\raggedright
+  Sur une droite graduée, le plus grand de deux nombres est le plus à droite.\\
+  Crochet tourné vers la partie coloriée : le nombre est compris ($-2$) ; tourné vers l'extérieur : il est exclu ($1$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4.6mm,y=4.6mm,font=\scriptsize]
+    \foreach \h in {2.8,0}{%
+      \draw[line width=0.5pt,-{Stealth[length=1.4mm]}] (-4.4,\h) -- (4.6,\h);
+      \foreach \k in {-4,...,4}{\draw (\k,\h+0.15) -- (\k,\h-0.15);}
+      \foreach \k in {-4,-2,0,2,4}{\node[anchor=north,inner sep=0pt] at (\k,\h-0.5) {$\k$};}
+    }
+    \draw[rouge,line width=1.6pt] (-2,2.8) -- (4.3,2.8);
+    \draw[rouge,line width=1pt] (-1.75,3.15) -- (-2,3.15) -- (-2,2.45) -- (-1.75,2.45);
+    \node[above,inner sep=1pt] at (2.4,3.15) {$x\ge-2$};
+    \draw[rouge,line width=1.6pt] (-4.3,0) -- (1,0);
+    \draw[rouge,line width=1pt] (1.25,0.35) -- (1,0.35) -- (1,-0.35) -- (1.25,-0.35);
+    \node[above,inner sep=1pt] at (-2.4,0.35) {$x<1$};
+    \node[anchor=north,inner sep=0pt] at (1,-0.5) {$1$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, lisent les inégalités à voix haute.
+}{%
+  Le nombre $-2$ vérifie-t-il $x\ge-2$ ? \ Et $1$ vérifie-t-il $x<1$ ?
+}
+\phase{decouverte}{15}{%
+  Fait compléter un tableau : pour chaque couple, calculer $a-b$, puis comparer $a$ et $b$.
+}{%
+  {\renewcommand{\arraystretch}{1.25}\begin{tabular}{|c|c|c|c|c|}
+  \hline
+  $a$ & $5$ & $-2$ & $-\frac34$ & $\frac75$\\\hline
+  $b$ & $9$ & $-6$ & $-\frac23$ & $1{,}4$\\\hline
+  $a-b$ & $-4$ & $4$ & $-\frac1{12}$ & $0$\\\hline
+  comparaison & $a<b$ & $a>b$ & $a<b$ & $a=b$\\\hline
+  \end{tabular}}
+}{%
+  Calculent les différences, cherchent un lien entre le signe de $a-b$ et l'ordre.
+}{%
+  Si $a-b$ est négatif, quel nombre est le plus grand ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété du signe de la différence, traite un exemple.
+}{%
+  \propriete[Signe de la différence]{Soient $a$ et $b$ deux nombres rationnels.\\
+  Si $a-b>0$, alors $a>b$ ; \ si $a-b<0$, alors $a<b$ ; \ si $a-b=0$, alors $a=b$.}
+  \exemple{Comparer $a=\frac58$ et $b=\frac35$ : \ $a-b=\frac{25}{40}-\frac{24}{40}=\frac1{40}>0$, donc $\frac58>\frac35$.}
+  \remarque{Si $a<b$ et $b<c$, alors $a<c$.}
+}{%
+  Recopient, refont l'exemple au brouillon.
+}{%
+  Comparer $\frac12$ et $\frac{3}{7}$ \ ($\frac12>\frac37$).
+}
+\phase{application}{25}{%
+  Distribue l'exercice, exige le calcul de la différence pour a), b) et d).
+}{%
+  \consigne{Exercice d'application.} Comparer :\\
+  a) $\frac49$ et $\frac37$ ; \ b) $-\frac56$ et $-\frac78$ ; \ c) $\frac{13}{4}$ et $3{,}2$ ; \ d) $x+\frac13$ et $x+\frac14$.\\
+  e) Traduire : « $x$ est négatif ou nul » ; « $y$ est strictement supérieur à $-3$ ».\\[1mm]
+  Réponses : a) $\frac{28}{63}-\frac{27}{63}=\frac1{63}>0$, donc $\frac49>\frac37$ ;\\
+  b) $-\frac{20}{24}+\frac{21}{24}=\frac1{24}>0$, donc $-\frac56>-\frac78$ ;\\
+  c) $3{,}25-3{,}2=0{,}05>0$, donc $\frac{13}4>3{,}2$ ; \ e) $x\le0$ ; \ $y>-3$ ;\\
+  d) la différence vaut $\frac1{12}>0$, donc $x+\frac13>x+\frac14$.
+}{%
+  Calculent les différences, concluent par une phrase.
+}{%
+  Pour d) : la différence ne dépend pas de $x$.
+}
+\phase{evaluation}{15}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  1) Comparer $-\frac23$ et $-\frac34$. \ 2) Ranger dans l'ordre croissant : $\frac12$ ; $-\frac13$ ; $\frac25$ ; $-1$.\\
+  Réponses : 1) $-\frac23-\left(-\frac34\right)=\frac1{12}>0$, donc $-\frac23>-\frac34$. \ 2) $-1<-\frac13<\frac25<\frac12$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs sur les négatifs.
+}
+
+\partie{II}{Ordre et addition (2 h)}
+\phase{decouverte}{20}{%
+  Omar a $12$ ans et sa sœur Hiba $15$ ans. Fait comparer leurs âges dans $5$ ans, puis il y a $3$ ans.
+}{%
+  Aujourd'hui : $12<15$. \ Dans $5$ ans : $17<20$. \ Il y a $3$ ans : $9<12$.\\
+  L'ordre ne change pas : $(12+5)-(15+5)=12-15=-3$.\\
+  En général : $(a+c)-(b+c)=a-b$, donc $a+c$ et $b+c$ sont dans le même ordre que $a$ et $b$.
+}{%
+  Calculent les âges, expliquent pourquoi l'écart reste $3$ ans.
+}{%
+  Comparer $12-7$ et $15-7$.
+}
+\phase{institution}{25}{%
+  Énonce la propriété, la justifie avec la différence, traite les exemples.
+}{%
+  \propriete[Ordre et addition]{Soient $a$, $b$ et $c$ des nombres rationnels.\\
+  Si $a<b$, alors $a+c<b+c$ \ et \ $a-c<b-c$.\\
+  On obtient une inégalité de même sens en ajoutant (ou en soustrayant) un même nombre aux deux membres. C'est vrai aussi avec $\le$, $>$ et $\ge$.}
+  \exemple[Exemples]{Si $x<3$, alors $x+4<7$. \ Si $x\ge5$, alors $x-8\ge-3$. \ Si $x+7<2$, alors $x<-5$.\\
+  $\frac23<\frac34$, donc $\frac23+1\,999<\frac34+1\,999$.}
+}{%
+  Recopient, écrivent l'opération faite sur les deux membres.
+}{%
+  Si $y\ge-1$, alors $y+6\ldots$ \ ($y+6\ge5$)
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait justifier chaque réponse par la propriété.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Compléter : $x<4$ donc $x+3<\ldots$ ; \ $y\ge-2$ donc $y-5\ge\ldots$ ; \ $t-6>1$ donc $t>\ldots$ ; \ $z+\frac12\le3$ donc $z\le\ldots$\\
+  2) Comparer sans calculer : $A=-\frac57+2{,}38$ et $B=-\frac47+2{,}38$.\\
+  3) Quels sont les nombres $x$ tels que $x-\frac34\ge\frac12$ ?\\[1mm]
+  Réponses : 1) $7$ ; $-7$ ; $7$ ; $\frac52$. \ 2) $-\frac57<-\frac47$, donc $A<B$. \ 3) $x\ge\frac12+\frac34$, soit $x\ge\frac54$.
+}{%
+  Ajoutent ou retranchent le même nombre aux deux membres.
+}{%
+  Erreur fréquente : $t-6>1$ donne $t>-5$.
+}
+\phase{institution}{20}{%
+  Montre comment additionner deux inégalités de même sens, puis comment encadrer $x+c$.
+}{%
+  \propriete[Addition membre à membre]{Si $a<b$ et $c<d$, alors $a+c<b+d$ (de même avec $\le$).\\
+  En effet : $a+c<b+c$ et $b+c<b+d$.}
+  \exemple[Exemples]{Si $2<x<5$ et $1<y<3$, alors $3<x+y<8$.\\
+  Si $-2\le x\le5$, alors $-2+3\le x+3\le5+3$, soit $1\le x+3\le8$.}
+  \remarque{On ne soustrait pas deux inégalités membre à membre : $1<5$ et $0<4$, mais $1-0<5-4$ est faux.}
+}{%
+  Recopient, refont le deuxième exemple avec $x-2$.
+}{%
+  Encadrer $x-2$ \ ($-4\le x-2\le3$).
+}
+\phase{application}{20}{%
+  Propose deux problèmes concrets d'encadrement d'une somme.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Un triangle a pour côtés $x$, $y$ et $4$ (en cm), avec $3\le x\le3{,}5$ et $5\le y\le6$. Encadrer son périmètre $P$.\\
+  2) Hiba possède entre $35$ DH et $50$ DH ; sa mère lui donne $20$ DH. Encadrer la somme qu'elle possède.\\[1mm]
+  Réponses : 1) $3+5+4\le P\le3{,}5+6+4$ : $12\le P\le13{,}5$. \ 2) De $55$ à $70$ DH.
+}{%
+  Écrivent les encadrements, additionnent membre à membre.
+}{%
+  Erreur fréquente : oublier le côté de $4$ cm.
+}
+\phase{evaluation}{10}{%
+  Question flash, puis un « vrai ou faux ».
+}{%
+  Si $x>-1$, alors $x+6>5$. \ Vrai ou faux : « si $x<2$, alors $x+3<4$ » ?\\
+  Faux : $x+3<5$ ; contre-exemple $x=1{,}5$.
+}{%
+  Répondent sur l'ardoise, cherchent un contre-exemple.
+}{%
+  Qui ajoute $3$ à un seul membre ?
+}
+
+\partie{III}{Ordre et multiplication (2 h)}
+\phase{decouverte}{20}{%
+  Un cahier A coûte $6{,}50$ DH et un cahier B $7{,}25$ DH. Fait comparer le prix de $3$ cahiers, de $10$ cahiers, la moitié de chaque prix, puis les nombres $6{,}5\times(-1)$ et $7{,}25\times(-1)$.
+}{%
+  $6{,}5<7{,}25$ ; \ $19{,}5<21{,}75$ ; \ $65<72{,}5$ ; \ $3{,}25<3{,}625$.\\
+  Multiplier par un nombre positif conserve l'ordre.\\
+  Mais $-6{,}5>-7{,}25$ : multiplier par $-1$ change l'ordre.
+}{%
+  Calculent les prix, comparent, observent le dernier cas.
+}{%
+  Comparer $6{,}5\times4$ et $7{,}25\times4$.
+}
+\phase{institution}{25}{%
+  Énonce la propriété, la justifie par le signe de la différence, insiste sur la condition $c>0$.
+}{%
+  \propriete[Ordre et multiplication]{Soient $a$, $b$ et $c$ des nombres rationnels, avec $c>0$.\\
+  Si $a<b$, alors $ac<bc$ et $\frac ac<\frac bc$. \ De même : si $a\le b$ et $c\ge0$, alors $ac\le bc$.\\
+  En effet : $ac-bc=(a-b)\times c$ (négatif fois positif) est négatif.}
+  \remarque{La propriété exige $c>0$ : \ $2<5$, mais $2\times(-1)>5\times(-1)$.}
+  \exemple[Exemples]{Si $x\le2$, alors $3x\le6$. \ Si $4x>10$, alors $x>\frac{10}4=\frac52$. \ Si $\frac23x\le4$, on multiplie par $\frac32>0$ : $x\le6$.}
+}{%
+  Recopient, entourent le nombre positif utilisé.
+}{%
+  Si $5x<20$, alors $x\ldots$ \ ($x<4$)
+}
+\phase{application}{25}{%
+  Distribue l'exercice, revient aux questions 2 et 3 de la situation-problème.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Compléter : $a<b$ donc $5a\ldots5b$ ; \ $x>-3$ donc $2x>\ldots$ ; \ $\frac x4\le1{,}5$ donc $x\le\ldots$ ; \ $7y<21$ donc $y<\ldots$\\
+  2) Comparer sans calculer : $A=\frac57\times13{,}4$ et $B=\frac57\times13{,}04$.\\
+  3) Situation : $60n+300\ge1\,800$, donc $60n\ge1\,500$, donc $n\ge\frac{1\,500}{60}$, soit $n\ge25$.\\[1mm]
+  Réponses : 1) $<$ ; $-6$ ; $6$ ; $3$. \ 2) $13{,}4>13{,}04$ et $\frac57>0$, donc $A>B$. \ 3) Il faut au moins $25$ élèves ($25\times60+300=1\,800$).
+}{%
+  Justifient chaque étape par une propriété (addition, puis multiplication).
+}{%
+  Pourquoi peut-on diviser par $60$ sans changer le sens ?
+}
+\phase{institution}{15}{%
+  Présente deux méthodes : encadrer une expression, comparer deux expressions.
+}{%
+  \methode[Encadrer $ax+b$ (avec $a>0$)]{Si $1\le x\le3$, alors $2\le2x\le6$ (on multiplie par $2$), puis $7\le2x+5\le11$ (on ajoute $5$).}
+  \methode[Comparer deux expressions]{On étudie le signe de leur différence. Si $x>4$ : $3x-(2x+4)=x-4>0$, donc $3x>2x+4$.}
+}{%
+  Recopient, notent l'opération faite à chaque étape.
+}{%
+  Si $1\le x\le3$, encadrer $3x$ \ ($3\le3x\le9$).
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait dessiner les deux figures du problème.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) On sait que $-1\le x\le2$. Encadrer : $x+4$ ; \ $3x$ ; \ $3x-1$ ; \ $\frac12x+1$.\\
+  2) Un triangle équilatéral a pour côté $x$ cm ; un rectangle a pour longueur $x$ cm et pour largeur $3$ cm. On suppose $x>6$. Comparer leurs périmètres $P_1$ et $P_2$.\\[1mm]
+  Réponses : 1) $3\le x+4\le6$ ; \ $-3\le3x\le6$ ; \ $-4\le3x-1\le5$ ; \ $\frac12\le\frac12x+1\le2$.\\
+  2) $P_1=3x$, $P_2=2x+6$, \ $P_1-P_2=x-6>0$ : le triangle a le plus grand périmètre.
+}{%
+  Multiplient puis ajoutent, écrivent la différence des périmètres.
+}{%
+  Pour $x=6$, que se passe-t-il ? \ ($P_1=P_2=18$)
+}
+\phase{evaluation}{10}{%
+  Question flash, correction immédiate.
+}{%
+  Si $3x<12$, alors $x<4$. \ Si $x\ge2$, alors $5x\ge10$ et $5x-3\ge7$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Qui oublie de multiplier le second membre ?
+}
+
+\partie{IV}{Encadrement et valeurs approchées (2 h)}
+\phase{decouverte}{20}{%
+  Une couturière de Fès partage $11$ m de tissu en $3$ coupons égaux. Fait calculer la longueur d'un coupon à la calculatrice, puis au centimètre près.
+}{%
+  $11\div3=3{,}6666\ldots$ : on ne peut pas couper exactement $\frac{11}3$ m au mètre ruban.\\
+  $3\times3{,}66=10{,}98<11$ et $3\times3{,}67=11{,}01>11$, donc $3{,}66<\frac{11}3<3{,}67$.\\
+  Un coupon mesure $3{,}66$ m (un peu moins) ou $3{,}67$ m (un peu plus).
+}{%
+  Calculent, vérifient par une multiplication.
+}{%
+  Pourquoi la calculatrice ne donne-t-elle pas la valeur exacte ?
+}
+\phase{institution}{25}{%
+  Dicte les définitions et les exemples.
+}{%
+  \definition[Encadrement et valeurs approchées]{Soient $a$, $b$ et $x$ des nombres rationnels, avec $a<b$.\\
+  L'écriture $a\le x\le b$ (ou avec $<$) est un \textbf{encadrement} de $x$ ; le nombre $b-a$ est son \textbf{amplitude}.\\
+  $a$ est une \textbf{valeur approchée par défaut} de $x$ et $b$ une \textbf{valeur approchée par excès} de $x$, à $b-a$ près.}
+  \exemple[Exemples]{$3{,}66<\frac{11}3<3{,}67$ (amplitude $0{,}01$) : $3{,}66$ et $3{,}67$ sont des valeurs approchées de $\frac{11}3$ à $0{,}01$ près, par défaut et par excès. \ $4{,}28<\frac{30}7<4{,}29$.}
+  \remarque{L'arrondi au centième de $\frac{11}3$ est $3{,}67$ : c'est la valeur approchée la plus proche.}
+}{%
+  Recopient, cherchent un encadrement de $\frac{11}3$ d'amplitude $0{,}1$.
+}{%
+  Encadrement de $\frac{11}{3}$ d'amplitude $0{,}1$ ? \ ($3{,}6<\frac{11}3<3{,}7$)
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait utiliser la calculatrice puis contrôler par une multiplication.
+}{%
+  \consigne{Exercice d'application.} 1) Encadrer avec une amplitude $0{,}01$ : $\frac56$ ; \ $\frac{29}7$ ; \ $-\frac23$.\\
+  2) Donner les valeurs approchées par défaut et par excès de $\frac56$ à $0{,}1$ près.\\[1mm]
+  Réponses : 1) $0{,}83<\frac56<0{,}84$ ; \ $4{,}14<\frac{29}7<4{,}15$ ; \ $-0{,}67<-\frac23<-0{,}66$.\\
+  2) $0{,}8$ par défaut et $0{,}9$ par excès.
+}{%
+  Calculent, écrivent les encadrements, contrôlent.
+}{%
+  Erreur fréquente : $-0{,}66<-\frac23<-0{,}67$.
+}
+\phase{application}{20}{%
+  Fait encadrer l'aire et le périmètre d'un plateau rond (gsaa) à l'aide d'un encadrement de $\pi$.
+}{%
+  Une gsaa a un rayon de $25$ cm. On sait que $3{,}14<\pi<3{,}15$.\\
+  Aire : $A=\pi\times25^2=625\pi$ ; on multiplie par $625>0$ : $1\,962{,}5<A<1\,968{,}75$.\\
+  Périmètre : $P=2\times\pi\times25=50\pi$ ; \ $157<P<157{,}5$ \ (aire en $\mathrm{cm^2}$, périmètre en cm).
+}{%
+  Écrivent la formule, multiplient les trois membres par le même nombre positif.
+}{%
+  Pourquoi le sens des inégalités est-il conservé ?
+}
+\phase{application}{20}{%
+  Propose deux problèmes de la vie courante.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Un litre d'huile d'olive coûte entre $62{,}5$ DH et $70$ DH selon les souks. Encadrer le prix $p$ de $4$ litres.\\
+  2) Un rectangle mesure $L$ sur $\ell$ (en cm), avec $7{,}5\le L\le7{,}6$ et $4{,}2\le\ell\le4{,}3$. Encadrer son périmètre $P$.\\[1mm]
+  Réponses : 1) $250\le p\le280$. \ 2) $15\le2L\le15{,}2$ et $8{,}4\le2\ell\le8{,}6$ : $23{,}4\le P\le23{,}8$.
+}{%
+  Multiplient, puis additionnent membre à membre.
+}{%
+  Quelle est l'amplitude de l'encadrement de $P$ ? \ ($0{,}4$)
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  1) On sait que $2\le x\le3$. Encadrer $5x+2$.\\
+  2) Encadrer le périmètre d'un cercle de rayon $10$ cm, sachant que $3{,}14<\pi<3{,}15$.\\
+  Réponses : 1) $12\le5x+2\le17$. \ 2) $P=20\pi$ : $62{,}8<P<63$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (2 h)}
+\phase{synthese}{20}{%
+  Construit avec la classe le résumé du chapitre, avec un exemple pour chaque règle.
+}{%
+  Comparer : étudier le signe de $a-b$.\\
+  Ordre et addition : si $a<b$, alors $a+c<b+c$ et $a-c<b-c$.\\
+  Ordre et multiplication : si $a<b$ et $c>0$, alors $ac<bc$.\\
+  Encadrement $a\le x\le b$ : amplitude $b-a$ ; $a$ par défaut, $b$ par excès.
+}{%
+  Complètent le résumé dans leur cahier.
+}{%
+  Un exemple oral pour chaque règle.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Comparer $\frac7{12}$ et $\frac59$. Ranger dans l'ordre croissant : $-\frac32$ ; $0{,}4$ ; $-2$ ; $\frac13$.
+    \item (2 pts) Compléter : si $x<5$, alors $x-3<\ldots$ ; \ si $y\ge-1$, alors $4y\ge\ldots$
+    \item (3 pts) On sait que $-2\le x\le4$. Encadrer $x+5$ ; \ $3x$ ; \ $\frac12x-1$.
+    \item (3 pts) Nadia commande des gâteaux à $12$ DH pièce et paie $15$ DH de livraison. Elle dispose de $200$ DH. Combien de gâteaux peut-elle commander au maximum ?
+  \end{enumerate}
+  Réponses : 1) $\frac{21}{36}-\frac{20}{36}=\frac1{36}>0$, donc $\frac7{12}>\frac59$ ; \ $-2<-\frac32<\frac13<0{,}4$. \ 2) $2$ ; $-4$.\\
+  3) $3\le x+5\le9$ ; \ $-6\le3x\le12$ ; \ $-2\le\frac12x-1\le1$.\\
+  4) $12n+15\le200$, \ $12n\le185$, \ $n\le\frac{185}{12}\approx15{,}4$ : au plus $15$ gâteaux.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{55}{%
+  Forme deux groupes selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Groupe 1.} Compléter par $<$ ou $>$ : $-7\ldots-4$ ; \ $\frac35\ldots\frac45$ ; \ $-\frac12\ldots-\frac13$ ; \ $0\ldots-2{,}5$.\\
+  Réponses : $<$ ; $<$ ; $<$ ; $>$.\\
+  \consigne{Groupe 2.} On sait que $1<x<2$. Encadrer $2x+3$ et $x-4$. \ Réponses : $5<2x+3<7$ ; \ $-3<x-4<-2$.\\
+  \consigne{Approfondissement.} 1) On suppose $x>3$. Comparer $\frac{x+1}4$ et $\frac x3$.\\
+  2) Comparer $\frac{2\,025}{2\,026}$ et $\frac{2\,026}{2\,027}$ (écrire chacun sous la forme $1-\ldots$).\\
+  Réponses : 1) $\frac{x+1}4-\frac x3=\frac{3-x}{12}<0$, donc $\frac{x+1}4<\frac x3$.\\
+  2) la différence vaut $\frac1{2\,027}-\frac1{2\,026}<0$, donc $\frac{2\,025}{2\,026}<\frac{2\,026}{2\,027}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche au tableau.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

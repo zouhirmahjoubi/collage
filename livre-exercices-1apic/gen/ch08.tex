@@ -1,0 +1,676 @@
+% Fichier généré par generer.py depuis sources/ch08.tex : ne pas modifier
+\debutchapitre{8}{Périmètres et aires}{1}{sarcelle}{Géométrie}
+\begin{objectifs}
+\begin{itemize}
+\item Calculer le périmètre d'un polygone, d'un rectangle, d'un carré et d'un cercle.
+\item Calculer l'aire d'un rectangle, d'un carré, d'un triangle, d'un parallélogramme, d'un losange, d'un trapèze et d'un disque.
+\item Calculer l'aire d'une figure composée en ajoutant ou en retirant des aires.
+\item Convertir des unités d'aire : $\mathrm{mm^2}$, $\mathrm{cm^2}$, $\mathrm{dm^2}$, $\mathrm{m^2}$, are, hectare, $\mathrm{km^2}$.
+\item Résoudre des problèmes de la vie courante (clôture, carrelage, peinture, terrain).
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Périmètre et aire}
+Le \textbf{périmètre} d'une figure est la longueur de son contour : pour un polygone, on additionne les longueurs des côtés, exprimées dans la même unité. L'\textbf{aire} mesure la surface intérieure ; on l'exprime en carreaux, en $\mathrm{cm^2}$, en $\mathrm{m^2}$... Pour une figure composée, on découpe et on additionne, ou on retire une partie.
+\regle{Formules (avec $\pi\approx3,14$)}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Figure & Périmètre & Aire\\
+\midrule
+Rectangle (longueur $L$, largeur $\ell$) & $2\times(L+\ell)$ & $L\times\ell$\\
+Carré (côté $c$) & $4\times c$ & $c\times c$\\
+Triangle (base $b$, hauteur $h$) & somme des côtés & $b\times h\div2$\\
+Parallélogramme (base $b$, hauteur $h$) & somme des côtés & $b\times h$\\
+Losange (côté $c$, diagonales $D$ et $d$) & $4\times c$ & $D\times d\div2$\\
+Trapèze (bases $B$ et $b$, hauteur $h$) & somme des côtés & $(B+b)\times h\div2$\\
+Cercle et disque (rayon $r$) & $2\times\pi\times r$ & $\pi\times r\times r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\regle{Unités d'aire}
+$1\U{m^2}=100\U{dm^2}=10\,000\U{cm^2}$ \qquad $1\U{cm^2}=100\U{mm^2}$ \qquad $1\U{km^2}=100\U{ha}$\\
+$1\U{a}=100\U{m^2}$ \qquad $1\U{ha}=100\U{a}=10\,000\U{m^2}$. On passe d'une unité d'aire à la suivante en multipliant ou en divisant par $100$.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{8}{1}{1}{Périmètre d'un polygone}
+Calcule le périmètre de chaque figure (figures réduites, longueurs en $\mathrm{cm}$).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (4,3);
+\coordinate (D) at (6.5,0);
+\coordinate (E) at (12.5,0);
+\coordinate (F) at (9.5,4);
+\coordinate (G) at (6.5,4);
+\draw[trait,remplie] (A) -- (B) -- (C) -- cycle;
+\draw[trait,remplie] (D) -- (E) -- (F) -- (G) -- cycle;
+\draw[line width=0.5pt] ($(B)!2.2mm!(A)$) -- ($(B)!2.2mm!(A)+(B)!2.2mm!(C)-(B)$) -- ($(B)!2.2mm!(C)$); \draw[line width=0.5pt] ($(D)!2.2mm!(E)$) -- ($(D)!2.2mm!(E)+(D)!2.2mm!(G)-(D)$) -- ($(D)!2.2mm!(G)$); \draw[line width=0.5pt] ($(G)!2.2mm!(D)$) -- ($(G)!2.2mm!(D)+(G)!2.2mm!(F)-(G)$) -- ($(G)!2.2mm!(F)$);
+\node[below] at ($(A)!0.5!(B)$) {$4$};
+\node[right] at ($(B)!0.5!(C)$) {$3$};
+\node[above left] at ($(A)!0.5!(C)$) {$5$};
+\node[below] at ($(D)!0.5!(E)$) {$6$};
+\node[above right] at ($(E)!0.5!(F)$) {$5$};
+\node[above] at ($(F)!0.5!(G)$) {$3$};
+\node[left] at ($(G)!0.5!(D)$) {$4$};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above]{C}{C}
+\point[below left]{D}{D} \point[below right]{E}{E} \point[above right]{F}{F} \point[above left]{G}{G}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Le triangle $ABC$.
+\item Le quadrilatère $DEFG$.
+\item Un hexagone dont les six côtés mesurent $2,5\U{cm}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{2}{1}{Rectangles et carrés}
+\begin{questions}
+\item Calcule le périmètre d'un rectangle de longueur $7,5\U{m}$ et de largeur $4,2\U{m}$.
+\item Calcule le périmètre d'un carré de côté $6,5\U{cm}$.
+\item Un carré a un périmètre de $34\U{cm}$. Calcule la longueur de son côté.
+\item Un rectangle a un périmètre de $50\U{cm}$ et une longueur de $15\U{cm}$. Calcule sa largeur.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{3}{1}{Périmètre d'un cercle}
+On prend $\pi\approx3,14$.
+\begin{questions}
+\item Calcule le périmètre d'un cercle de rayon $5\U{cm}$.
+\item Calcule le périmètre d'un cercle de diamètre $12\U{cm}$.
+\item La roue d'une brouette a un diamètre de $40\U{cm}$. Quelle distance parcourt-elle en un tour ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{4}{1}{Aires de rectangles et de carrés}
+\begin{questions}
+\item Calcule l'aire d'un rectangle de longueur $8\U{cm}$ et de largeur $5,5\U{cm}$.
+\item Calcule l'aire d'un carré de côté $7\U{m}$.
+\item Le terrain de handball du collège mesure $40\U{m}$ sur $20\U{m}$. Calcule son aire.
+\item Un carré a une aire de $64\U{cm^2}$. Quelle est la longueur de son côté ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{5}{1}{Aire d'un triangle}
+Calcule l'aire de chaque triangle (figures réduites).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55]
+\coordinate (A) at (0,0);
+\coordinate (B) at (6,0);
+\coordinate (C) at (2,4);
+\coordinate (H) at (2,0);
+\draw[trait,remplie] (A) -- (B) -- (C) -- cycle;
+\draw[constr,dashed] (C) -- (H);
+\draw[line width=0.5pt] ($(H)!2.2mm!(C)$) -- ($(H)!2.2mm!(C)+(H)!2.2mm!(B)-(H)$) -- ($(H)!2.2mm!(B)$);
+\node[below] at (4.2,0) {$6\U{cm}$};
+\node[right,font=\footnotesize] at ($(C)!0.5!(H)$) {$4\U{cm}$};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above]{C}{C} \point[below]{H}{H}
+\coordinate (D) at (9,0);
+\coordinate (E) at (13,0);
+\coordinate (F) at (14.5,3);
+\coordinate (K) at (14.5,0);
+\draw[trait,remplie] (D) -- (E) -- (F) -- cycle;
+\draw[constr,dashed] (E) -- (K) -- (F);
+\draw[line width=0.5pt] ($(K)!2.2mm!(E)$) -- ($(K)!2.2mm!(E)+(K)!2.2mm!(F)-(K)$) -- ($(K)!2.2mm!(F)$);
+\node[below] at ($(D)!0.5!(E)$) {$4\U{cm}$};
+\node[right,font=\footnotesize] at ($(F)!0.5!(K)$) {$3\U{cm}$};
+\point[below left]{D}{D} \point[below]{E}{E} \point[above]{F}{F} \point[below right]{K}{K}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Le triangle $ABC$ : base $AB=6\U{cm}$, hauteur $CH=4\U{cm}$.
+\item Le triangle $DEF$ : base $DE=4\U{cm}$, hauteur $FK=3\U{cm}$ (la hauteur tombe à l'extérieur du triangle).
+\item Un triangle rectangle dont les côtés de l'angle droit mesurent $5\U{cm}$ et $3\U{cm}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{6}{1}{Parallélogramme, losange, trapèze}
+Calcule l'aire de chaque figure (figures réduites).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.45]
+\coordinate (P1) at (0,0);
+\coordinate (P2) at (7,0);
+\coordinate (P3) at (9,4);
+\coordinate (P4) at (2,4);
+\coordinate (P5) at (2,0);
+\draw[trait,remplie] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+\draw[constr,dashed] (P4) -- (P5);
+\draw[line width=0.5pt] ($(P5)!2.2mm!(P4)$) -- ($(P5)!2.2mm!(P4)+(P5)!2.2mm!(P2)-(P5)$) -- ($(P5)!2.2mm!(P2)$);
+\node[below] at ($(P1)!0.5!(P2)$) {$7\U{cm}$};
+\node[right,font=\footnotesize] at ($(P4)!0.5!(P5)$) {$4\U{cm}$};
+\node at (4.5,-1.6) {parallélogramme};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.45]
+\coordinate (L1) at (0,2);
+\coordinate (L2) at (4,4.5);
+\coordinate (L3) at (8,2);
+\coordinate (L4) at (4,-0.5);
+\draw[trait,remplie] (L1) -- (L2) -- (L3) -- (L4) -- cycle;
+\draw[constr,dashed] (L1) -- (L3) (L2) -- (L4);
+\node[above,font=\footnotesize] at (2,2) {$8\U{cm}$};
+\node[right,font=\footnotesize] at (4,0.9) {$5\U{cm}$};
+\node at (4,-1.6) {losange};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.45]
+\coordinate (T1) at (0,0);
+\coordinate (T2) at (9,0);
+\coordinate (T3) at (7,4);
+\coordinate (T4) at (2,4);
+\coordinate (T5) at (2,0);
+\draw[trait,remplie] (T1) -- (T2) -- (T3) -- (T4) -- cycle;
+\draw[constr,dashed] (T4) -- (T5);
+\draw[line width=0.5pt] ($(T5)!2.2mm!(T4)$) -- ($(T5)!2.2mm!(T4)+(T5)!2.2mm!(T2)-(T5)$) -- ($(T5)!2.2mm!(T2)$);
+\node[below] at ($(T1)!0.5!(T2)$) {$9\U{cm}$};
+\node[above] at ($(T3)!0.5!(T4)$) {$5\U{cm}$};
+\node[right,font=\footnotesize] at ($(T4)!0.5!(T5)$) {$4\U{cm}$};
+\node at (4.5,-1.6) {trapèze};
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+\begin{exercice}{8}{7}{1}{Aire d'un disque}
+On prend $\pi\approx3,14$. Calcule l'aire :
+\begin{questions}
+\item d'un disque de rayon $3\U{cm}$ ;
+\item d'un disque de diamètre $10\U{m}$ ;
+\item d'un disque de rayon $1,5\U{cm}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{8}{1}{Conversions d'aires}
+Complète.
+\begin{center}
+\begin{tabular}{ll}
+$3,5\U{m^2}=\ldots\U{cm^2}$ & $1\,250\U{cm^2}=\ldots\U{m^2}$\\[3pt]
+$7\U{cm^2}=\ldots\U{mm^2}$ & $4,2\U{ha}=\ldots\U{m^2}$\\[3pt]
+$85\,000\U{m^2}=\ldots\U{ha}$ & $2,3\U{km^2}=\ldots\U{ha}$\\[3pt]
+$650\U{a}=\ldots\U{ha}$ & $0,8\U{dm^2}=\ldots\U{cm^2}$
+\end{tabular}
+\end{center}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{8}{9}{2}{La fenêtre de Salma}
+La fenêtre de la chambre de Salma est formée d'un rectangle de $1,2\U{m}$ sur $1,5\U{m}$ surmonté d'un demi-disque de diamètre $1,2\U{m}$ (figure réduite).
+\begin{center}
+\begin{tikzpicture}[fig,scale=1.6]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1.2,0);
+\coordinate (C) at (1.2,1.5);
+\coordinate (D) at (0,1.5);
+\fill[chap!12] (A) -- (B) -- (C) arc[start angle=0,end angle=180,radius=0.6] -- cycle;
+\draw[trait] (D) -- (A) -- (B) -- (C) arc[start angle=0,end angle=180,radius=0.6];
+\draw[constr,dashed] (C) -- (D);
+\node[below] at ($(A)!0.5!(B)$) {$1,2\U{m}$};
+\node[right] at ($(B)!0.5!(C)$) {$1,5\U{m}$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule la longueur du contour de la fenêtre.
+\item Calcule l'aire de la vitre.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{10}{2}{Le plan d'un appartement}
+Voici le plan d'un appartement (dimensions en mètres, figure réduite).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (A) at (0,0);
+\coordinate (B) at (8,0);
+\coordinate (C) at (8,5);
+\coordinate (D) at (3,5);
+\coordinate (E) at (3,7);
+\coordinate (F) at (0,7);
+\draw[trait,remplie] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+\node[below] at ($(A)!0.5!(B)$) {$8$};
+\node[right] at ($(B)!0.5!(C)$) {$5$};
+\node[above] at ($(C)!0.5!(D)$) {$5$};
+\node[right] at ($(D)!0.5!(E)$) {$2$};
+\node[above] at ($(E)!0.5!(F)$) {$3$};
+\node[left] at ($(F)!0.5!(A)$) {$7$};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C}
+\point[below right]{D}{D} \point[above right]{E}{E} \point[above left]{F}{F}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule le périmètre de l'appartement.
+\item Calcule son aire en découpant la figure en deux rectangles. Vérifie avec un autre découpage.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{11}{2}{Le jardin et le bassin}
+\begin{minipage}[c]{0.62\linewidth}
+Un jardin carré de $12\U{m}$ de côté est couvert de gazon, sauf un bassin circulaire de rayon $2\U{m}$ placé en son centre (figure réduite). On prend $\pi\approx3,14$.
+\begin{questions}
+\item Calcule l'aire du jardin, puis l'aire du bassin.
+\item Calcule l'aire couverte de gazon.
+\item Un sac de graines permet de semer $25\U{m^2}$ de gazon. Combien de sacs faut-il acheter ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.3]
+\coordinate (A) at (0,0);
+\coordinate (B) at (12,0);
+\coordinate (C) at (12,12);
+\coordinate (D) at (0,12);
+\coordinate (O) at (6,6);
+\fill[chap!12] (A) -- (B) -- (C) -- (D) -- cycle;
+\fill[white] (O) circle (2);
+\draw[trait] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[trait] (O) circle (2);
+\draw[cote] (O) -- (8,6);
+\fill (O) circle (3pt);
+\node[right,font=\footnotesize] at (8,6) {$2\U{m}$};
+\node[below] at ($(A)!0.5!(B)$) {$12\U{m}$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{8}{12}{2}{Carreler une chambre}
+La chambre de Karim est un rectangle de $4,5\U{m}$ sur $3,6\U{m}$. On la couvre de carreaux carrés de $30\U{cm}$ de côté, vendus $6,50$ DH l'un.
+\begin{questions}
+\item Calcule l'aire de la chambre en $\mathrm{m^2}$, puis l'aire d'un carreau en $\mathrm{m^2}$.
+\item Combien faut-il de carreaux ? Vérifie en comptant les carreaux sur la longueur et sur la largeur.
+\item Quel est le prix des carreaux ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{13}{2}{Un terrain près d'Agadir}
+Un agriculteur possède un terrain rectangulaire de $250\U{m}$ sur $160\U{m}$ près d'Agadir.
+\begin{questions}
+\item Calcule l'aire du terrain en $\mathrm{m^2}$, puis en hectares.
+\item Il veut clôturer le terrain avec un grillage à $18$ DH le mètre. Calcule le prix du grillage.
+\item L'installation du goutte-à-goutte coûte $12\,000$ DH par hectare. Calcule ce coût.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{14}{2}{Retrouver une dimension}
+\begin{questions}
+\item Un rectangle a une aire de $54\U{cm^2}$ et une longueur de $9\U{cm}$. Calcule sa largeur, puis son périmètre.
+\item Un triangle a une aire de $24\U{cm^2}$ et une base de $8\U{cm}$. Calcule la hauteur relative à cette base.
+\item Un losange a une aire de $30\U{cm^2}$ et une diagonale de $10\U{cm}$. Calcule l'autre diagonale.
+\item Un parallélogramme a une aire de $42\U{m^2}$ et une hauteur de $3,5\U{m}$. Calcule la base correspondante.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{15}{2}{La roue du vélo}
+La roue du vélo de Mehdi a un diamètre de $70\U{cm}$ ($\pi\approx3,14$).
+\begin{questions}
+\item Quelle distance, en mètres, parcourt le vélo quand la roue fait un tour ?
+\item Quelle distance parcourt-il quand la roue fait $500$ tours ?
+\item Combien de tours fait la roue sur un trajet de $2,198\U{km}$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{16}{2}{Mêmes aires sur un quadrillage}
+Sur ce quadrillage, l'unité d'aire est le carreau.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.45]
+\draw[grille] (0,0) grid (20,4);
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (5,3);
+\coordinate (D) at (1,3);
+\coordinate (E) at (7,0);
+\coordinate (F) at (13,0);
+\coordinate (G) at (9,4);
+\coordinate (H) at (15,0);
+\coordinate (I) at (20,0);
+\coordinate (J) at (19,3);
+\coordinate (K) at (16,3);
+\draw[trait,remplie] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[trait,remplie] (E) -- (F) -- (G) -- cycle;
+\draw[trait,remplie] (H) -- (I) -- (J) -- (K) -- cycle;
+\node at (2.5,1.5) {$\mathcal{F}_1$};
+\node at (9.7,1.3) {$\mathcal{F}_2$};
+\node at (17.5,1.5) {$\mathcal{F}_3$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Donne la nature de chaque figure : $\mathcal{F}_1$, $\mathcal{F}_2$ et $\mathcal{F}_3$.
+\item Calcule l'aire de chaque figure en carreaux. Que remarques-tu ?
+\item Explique, en découpant et en recollant, pourquoi $\mathcal{F}_1$ a la même aire qu'un rectangle de $4$ carreaux sur $3$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{17}{2}{Une couronne}
+On prend $\pi\approx3,14$. La figure est formée de deux cercles de même centre $O$, de rayons $5\U{cm}$ et $3\U{cm}$ (figure réduite). Calcule l'aire de la partie colorée.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.4]
+\coordinate (O) at (0,0);
+\fill[chap!12,even odd rule] (O) circle (5) (O) circle (3);
+\draw[trait] (O) circle (5) (O) circle (3);
+\draw[cote] (O) -- (5,0);
+\draw[cote] (O) -- (0,3);
+\fill (O) circle (4pt);
+\node[below left] at (O) {$O$};
+\node[below,font=\footnotesize] at (4,0) {$5$};
+\node[left,font=\footnotesize] at (0,1.6) {$3$};
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{8}{18}{3}{Le stade}
+\begin{minipage}[c]{0.6\linewidth}
+La pelouse d'un stade est formée d'un rectangle de $100\U{m}$ sur $60\U{m}$ et de deux demi-disques de diamètre $60\U{m}$ placés aux extrémités (figure réduite).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.032]
+\coordinate (A) at (0,0);
+\coordinate (B) at (100,0);
+\coordinate (C) at (100,60);
+\coordinate (D) at (0,60);
+\fill[chap!12] (A) -- (B) arc[start angle=-90,end angle=90,radius=30] -- (D) arc[start angle=90,end angle=270,radius=30] -- cycle;
+\draw[trait] (A) -- (B) arc[start angle=-90,end angle=90,radius=30] -- (D) arc[start angle=90,end angle=270,radius=30] -- cycle;
+\draw[constr,dashed] (A) -- (D) (B) -- (C);
+\node[below] at ($(A)!0.5!(B)$) {$100\U{m}$};
+\node[left,font=\footnotesize] at (100,30) {$60\U{m}$};
+\end{tikzpicture}
+\end{minipage}
+\begin{questions}
+\item Calcule le périmètre de la pelouse ($\pi\approx3,14$).
+\item Hamza fait $5$ tours de pelouse en courant. Quelle distance parcourt-il ?
+\item Calcule l'aire de la pelouse.
+\item Un sac d'engrais traite $500\U{m^2}$. Combien de sacs faut-il pour toute la pelouse ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{19}{3}{Même périmètre, aires différentes}
+On veut construire des rectangles de périmètre $24\U{cm}$ dont la longueur et la largeur sont des nombres entiers de centimètres.
+\begin{questions}
+\item Que vaut la somme $L+\ell$ ?
+\item Recopie et complète le tableau avec toutes les possibilités.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Longueur $L$ (cm) & $11$ & $10$ & & & & \\ \hline
+Largeur $\ell$ (cm) & $1$ & & & & & \\ \hline
+Aire (cm$^2$) & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+\item Ces rectangles ont-ils la même aire ? Lequel a la plus grande aire ? Quelle est sa forme ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{20}{3}{Agrandir une figure}
+\begin{questions}
+\item Calcule le périmètre et l'aire d'un carré de côté $3\U{cm}$, puis d'un carré de côté $6\U{cm}$.
+\item Quand on double le côté d'un carré, par combien est multiplié le périmètre ? et l'aire ?
+\item Fais de même pour deux disques de rayons $2\U{cm}$ et $4\U{cm}$ ($\pi\approx3,14$).
+\item Sans calculer, dis par combien est multipliée l'aire d'un carré quand on triple son côté. Vérifie avec le carré de côté $3\U{cm}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{21}{3}{Un triangle dans un rectangle}
+\begin{minipage}[c]{0.6\linewidth}
+$ABCD$ est un rectangle avec $AB=10\U{cm}$ et $AD=6\U{cm}$. Le point $M$ appartient au côté $\seg{DC}$, avec $DM=4\U{cm}$ (figure réduite).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.4]
+\coordinate (A) at (0,0);
+\coordinate (B) at (10,0);
+\coordinate (C) at (10,6);
+\coordinate (D) at (0,6);
+\coordinate (M) at (4,6);
+\fill[chap!12] (A) -- (B) -- (M) -- cycle;
+\draw[trait] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[trait] (A) -- (M) -- (B);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[above]{M}{M}
+\end{tikzpicture}
+\end{minipage}
+\begin{questions}
+\item Calcule l'aire du rectangle $ABCD$.
+\item Calcule l'aire du triangle $ADM$ et celle du triangle $BCM$.
+\item Déduis-en l'aire du triangle coloré $ABM$. Retrouve-la avec la formule de l'aire d'un triangle.
+\item Si l'on déplace $M$ sur le segment $\seg{DC}$, l'aire du triangle $ABM$ change-t-elle ? Explique.
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{22}{3}{Peindre un mur}
+\begin{minipage}[c]{0.52\linewidth}
+Imane veut peindre un mur rectangulaire de $5\U{m}$ sur $2,8\U{m}$. Dans ce mur, il y a une fenêtre de $1,2\U{m}$ sur $1\U{m}$ et une porte de $0,9\U{m}$ sur $2,1\U{m}$, qu'on ne peint pas (figure réduite).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=1]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (5,2.8);
+\coordinate (D) at (0,2.8);
+\fill[chap!12] (A) -- (B) -- (C) -- (D) -- cycle;
+\fill[white] (0.8,1.2) rectangle (2,2.2);
+\fill[white] (3.4,0) rectangle (4.3,2.1);
+\draw[trait] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[trait] (0.8,1.2) rectangle (2,2.2);
+\draw[trait] (3.4,0) rectangle (4.3,2.1);
+\node[font=\scriptsize] at (1.4,1.7) {fenêtre};
+\node[font=\scriptsize,rotate=90] at (3.85,1.05) {porte};
+\node[below] at ($(A)!0.5!(B)$) {$5\U{m}$};
+\node[right] at ($(B)!0.5!(C)$) {$2,8\U{m}$};
+\end{tikzpicture}
+\end{minipage}
+\begin{questions}
+\item Calcule l'aire à peindre.
+\item Elle passe deux couches de peinture. Quelle aire totale doit-elle couvrir ?
+\item Un pot de peinture couvre $6\U{m^2}$ et coûte $85$ DH. Combien de pots doit-elle acheter et combien va-t-elle payer ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{8}{23}{3}{Une grande pizza ou deux petites}
+Dans une pizzeria de Marrakech, Nour hésite entre une grande pizza de $30\U{cm}$ de diamètre à $60$ DH et deux petites pizzas de $20\U{cm}$ de diamètre à $30$ DH chacune. Les pizzas sont des disques de même épaisseur ($\pi\approx3,14$).
+\begin{questions}
+\item Calcule l'aire de la grande pizza.
+\item Calcule l'aire totale des deux petites pizzas.
+\item Les deux choix coûtent-ils le même prix ? Quel est le choix le plus avantageux ? De combien de $\mathrm{cm^2}$ ?
+\end{questions}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{8}{1}{1}{Périmètre d'un polygone}
+On additionne les longueurs de tous les côtés.
+\begin{questions}
+\item $AB+BC+CA=4+3+5=\rep{$12\U{cm}$}$.
+\item $DE+EF+FG+GD=6+5+3+4=\rep{$18\U{cm}$}$.
+\item $6\times2,5=\rep{$15\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{2}{1}{Rectangles et carrés}
+\begin{questions}
+\item $P=2\times(L+\ell)=2\times(7,5+4,2)=2\times11,7=\rep{$23,4\U{m}$}$.
+\item $P=4\times c=4\times6,5=\rep{$26\U{cm}$}$.
+\item $4\times c=34$, donc $c=34\div4=\rep{$8,5\U{cm}$}$.
+\item $L+\ell=50\div2=25\U{cm}$, donc $\ell=25-15=\rep{$10\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{3}{1}{Périmètre d'un cercle}
+$P=2\times\pi\times r$, ou encore $P=\pi\times D$ car le diamètre $D$ vaut $2\times r$.
+\begin{questions}
+\item $P=2\times3,14\times5=\rep{$31,4\U{cm}$}$.
+\item $P=3,14\times12=\rep{$37,68\U{cm}$}$.
+\item En un tour, la roue parcourt son périmètre : $3,14\times40=\rep{$125,6\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{4}{1}{Aires de rectangles et de carrés}
+\begin{questions}
+\item $\mathcal{A}=L\times\ell=8\times5,5=\rep{$44\U{cm^2}$}$.
+\item $\mathcal{A}=c\times c=7\times7=\rep{$49\U{m^2}$}$.
+\item $\mathcal{A}=40\times20=\rep{$800\U{m^2}$}$.
+\item On cherche le nombre $c$ tel que $c\times c=64$ : $8\times8=64$, donc \rep{$c=8\U{cm}$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{5}{1}{Aire d'un triangle}
+$\mathcal{A}=b\times h\div2$, où $h$ est la hauteur relative à la base $b$.
+\begin{questions}
+\item $\mathcal{A}=6\times4\div2=\rep{$12\U{cm^2}$}$.
+\item $\mathcal{A}=4\times3\div2=\rep{$6\U{cm^2}$}$ : la formule reste la même quand la hauteur est à l'extérieur.
+\item Dans un triangle rectangle, un côté de l'angle droit est la hauteur relative à l'autre : $\mathcal{A}=5\times3\div2=\rep{$7,5\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{6}{1}{Parallélogramme, losange, trapèze}
+\begin{questions}
+\item Parallélogramme : $\mathcal{A}=b\times h=7\times4=\rep{$28\U{cm^2}$}$.
+\item Losange de diagonales $8\U{cm}$ et $5\U{cm}$ : $\mathcal{A}=D\times d\div2=8\times5\div2=\rep{$20\U{cm^2}$}$.
+\item Trapèze : $\mathcal{A}=(B+b)\times h\div2=(9+5)\times4\div2=14\times4\div2=\rep{$28\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{7}{1}{Aire d'un disque}
+$\mathcal{A}=\pi\times r\times r$. Attention : il faut le \textbf{rayon}, pas le diamètre.
+\begin{questions}
+\item $\mathcal{A}=3,14\times3\times3=3,14\times9=\rep{$28,26\U{cm^2}$}$.
+\item Le rayon est $10\div2=5\U{m}$ : $\mathcal{A}=3,14\times5\times5=3,14\times25=\rep{$78,5\U{m^2}$}$.
+\item $\mathcal{A}=3,14\times1,5\times1,5=3,14\times2,25=\rep{$7,065\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{8}{1}{Conversions d'aires}
+D'une unité d'aire à la suivante, on multiplie ou on divise par $100$.
+\begin{center}
+\begin{tabular}{ll}
+$3,5\U{m^2}=3,5\times10\,000=\rep{$35\,000\U{cm^2}$}$ & $1\,250\U{cm^2}=1\,250\div10\,000=\rep{$0,125\U{m^2}$}$\\[4pt]
+$7\U{cm^2}=7\times100=\rep{$700\U{mm^2}$}$ & $4,2\U{ha}=4,2\times10\,000=\rep{$42\,000\U{m^2}$}$\\[4pt]
+$85\,000\U{m^2}=85\,000\div10\,000=\rep{$8,5\U{ha}$}$ & $2,3\U{km^2}=2,3\times100=\rep{$230\U{ha}$}$\\[4pt]
+$650\U{a}=650\div100=\rep{$6,5\U{ha}$}$ & $0,8\U{dm^2}=0,8\times100=\rep{$80\U{cm^2}$}$
+\end{tabular}
+\end{center}
+\end{corrige}
+\begin{corrige}{8}{9}{2}{La fenêtre de Salma}
+\begin{questions}
+\item Le contour comprend trois côtés du rectangle et un demi-cercle de diamètre $1,2\U{m}$.\\
+Demi-cercle : $3,14\times1,2\div2=1,884\U{m}$. Côtés : $1,5+1,2+1,5=4,2\U{m}$.\\
+Contour : $4,2+1,884=\rep{$6,084\U{m}$}$.
+\item Rectangle : $1,2\times1,5=1,8\U{m^2}$. Demi-disque de rayon $0,6\U{m}$ : $3,14\times0,6\times0,6\div2=0,5652\U{m^2}$.\\
+Aire de la vitre : $1,8+0,5652=\rep{$2,3652\U{m^2}$}$.
+\end{questions}
+\remarque{le segment en pointillés ne fait pas partie du contour.}
+\end{corrige}
+\begin{corrige}{8}{10}{2}{Le plan d'un appartement}
+\begin{questions}
+\item $P=8+5+5+2+3+7=\rep{$30\U{m}$}$.
+\item Découpage horizontal : un rectangle $8\times5$ et un rectangle $3\times2$ :\\
+$8\times5+3\times2=40+6=\rep{$46\U{m^2}$}$.\\
+Découpage vertical : un rectangle $3\times7$ et un rectangle $5\times5$ : $21+25=46\U{m^2}$. On trouve la même aire.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.45]
+\coordinate (A) at (0,0);
+\coordinate (B) at (8,0);
+\coordinate (C) at (8,5);
+\coordinate (D) at (3,5);
+\coordinate (E) at (3,7);
+\coordinate (F) at (0,7);
+\draw[trait,remplie] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+\draw[chap,dashed,line width=0.6pt] (0,5) -- (D);
+\node at (4,2.5) {$40$}; \node at (1.5,6) {$6$};
+\end{tikzpicture}\hspace{12mm}
+\begin{tikzpicture}[fig,scale=0.45]
+\coordinate (A) at (0,0);
+\coordinate (B) at (8,0);
+\coordinate (C) at (8,5);
+\coordinate (D) at (3,5);
+\coordinate (E) at (3,7);
+\coordinate (F) at (0,7);
+\draw[trait,remplie] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+\draw[chap,dashed,line width=0.6pt] (3,0) -- (D);
+\node at (1.5,3.5) {$21$}; \node at (5.5,2.5) {$25$};
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{8}{11}{2}{Le jardin et le bassin}
+\begin{questions}
+\item Jardin : $12\times12=\rep{$144\U{m^2}$}$. Bassin : $3,14\times2\times2=\rep{$12,56\U{m^2}$}$.
+\item On retire l'aire du bassin : $144-12,56=\rep{$131,44\U{m^2}$}$.
+\item $131,44\div25=5,2576$ : $5$ sacs ne suffisent pas ($5\times25=125\U{m^2}$), il faut \rep{$6$ sacs}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{12}{2}{Carreler une chambre}
+\begin{questions}
+\item Chambre : $4,5\times3,6=\rep{$16,2\U{m^2}$}$. Carreau : $30\U{cm}=0,3\U{m}$ et $0,3\times0,3=\rep{$0,09\U{m^2}$}$.
+\item $16,2\div0,09=\rep{$180$ carreaux}$.\\
+Vérification : sur la longueur $450\div30=15$ carreaux, sur la largeur $360\div30=12$ carreaux, et $15\times12=180$.
+\item $180\times6,50=\rep{$1\,170$ DH}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{13}{2}{Un terrain près d'Agadir}
+\begin{questions}
+\item $250\times160=\rep{$40\,000\U{m^2}$}$ ; comme $1\U{ha}=10\,000\U{m^2}$, l'aire vaut $40\,000\div10\,000=\rep{$4\U{ha}$}$.
+\item Périmètre : $2\times(250+160)=2\times410=820\U{m}$. Prix : $820\times18=\rep{$14\,760$ DH}$.
+\item $4\times12\,000=\rep{$48\,000$ DH}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{14}{2}{Retrouver une dimension}
+\begin{questions}
+\item $L\times\ell=54$, donc $\ell=54\div9=\rep{$6\U{cm}$}$, et $P=2\times(9+6)=\rep{$30\U{cm}$}$.
+\item $b\times h\div2=24$, donc $b\times h=48$ et $h=48\div8=\rep{$6\U{cm}$}$.
+\item $D\times d\div2=30$, donc $D\times d=60$ et $d=60\div10=\rep{$6\U{cm}$}$.
+\item $b\times h=42$, donc $b=42\div3,5=\rep{$12\U{m}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{15}{2}{La roue du vélo}
+\begin{questions}
+\item Un tour correspond au périmètre de la roue : $3,14\times70=219,8\U{cm}=\rep{$2,198\U{m}$}$.
+\item $500\times2,198=\rep{$1\,099\U{m}$}$.
+\item $2,198\U{km}=2\,198\U{m}$ et $2\,198\div2,198=\rep{$1\,000$ tours}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{16}{2}{Mêmes aires sur un quadrillage}
+\begin{questions}
+\item $\mathcal{F}_1$ est un \rep{parallélogramme}, $\mathcal{F}_2$ un \rep{triangle}, $\mathcal{F}_3$ un \rep{trapèze}.
+\item $\mathcal{F}_1$ : base $4$, hauteur $3$, $\mathcal{A}=4\times3=\rep{$12$ carreaux}$.\\
+$\mathcal{F}_2$ : base $6$, hauteur $4$, $\mathcal{A}=6\times4\div2=\rep{$12$ carreaux}$.\\
+$\mathcal{F}_3$ : bases $5$ et $3$, hauteur $3$, $\mathcal{A}=(5+3)\times3\div2=\rep{$12$ carreaux}$.\\
+Les trois figures ont la même aire, alors qu'elles ont des formes différentes.
+\item On découpe le petit triangle de gauche du parallélogramme et on le recolle à droite : on obtient un rectangle de base $4$ et de hauteur $3$, donc d'aire $12$ carreaux.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{17}{2}{Une couronne}
+On retire l'aire du petit disque à l'aire du grand disque.
+\begin{itemize}
+\item Grand disque : $3,14\times5\times5=3,14\times25=78,5\U{cm^2}$.
+\item Petit disque : $3,14\times3\times3=3,14\times9=28,26\U{cm^2}$.
+\item Couronne : $78,5-28,26=\rep{$50,24\U{cm^2}$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{8}{18}{3}{Le stade}
+\begin{questions}
+\item Les deux demi-cercles forment un cercle entier de diamètre $60\U{m}$ : $3,14\times60=188,4\U{m}$.\\
+Périmètre : $100+100+188,4=\rep{$388,4\U{m}$}$.
+\item $5\times388,4=\rep{$1\,942\U{m}$}$.
+\item Rectangle : $100\times60=6\,000\U{m^2}$. Les deux demi-disques forment un disque de rayon $30\U{m}$ : $3,14\times30\times30=2\,826\U{m^2}$.\\
+Aire : $6\,000+2\,826=\rep{$8\,826\U{m^2}$}$.
+\item $8\,826\div500=17,652$ : $17$ sacs ne suffisent pas, il faut \rep{$18$ sacs}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{19}{3}{Même périmètre, aires différentes}
+\begin{questions}
+\item $2\times(L+\ell)=24$, donc \rep{$L+\ell=12\U{cm}$}.
+\item
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Longueur $L$ (cm) & $11$ & $10$ & $9$ & $8$ & $7$ & $6$\\ \hline
+Largeur $\ell$ (cm) & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\ \hline
+Aire (cm$^2$) & \rep{$11$} & \rep{$20$} & \rep{$27$} & \rep{$32$} & \rep{$35$} & \rep{$36$}\\ \hline
+\end{tabular}
+\end{center}
+\item Non : le périmètre est le même, mais les aires sont différentes. La plus grande aire est \rep{$36\U{cm^2}$}, pour $L=\ell=6\U{cm}$ : c'est \rep{un carré}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{20}{3}{Agrandir une figure}
+\begin{questions}
+\item Côté $3\U{cm}$ : $P=4\times3=\rep{$12\U{cm}$}$ et $\mathcal{A}=3\times3=\rep{$9\U{cm^2}$}$.\\
+Côté $6\U{cm}$ : $P=4\times6=\rep{$24\U{cm}$}$ et $\mathcal{A}=6\times6=\rep{$36\U{cm^2}$}$.
+\item $24\div12=2$ : le périmètre est \rep{multiplié par $2$}. $36\div9=4$ : l'aire est \rep{multipliée par $4$}.
+\item Rayon $2$ : $P=2\times3,14\times2=12,56\U{cm}$ et $\mathcal{A}=3,14\times2\times2=12,56\U{cm^2}$.\\
+Rayon $4$ : $P=2\times3,14\times4=25,12\U{cm}$ et $\mathcal{A}=3,14\times4\times4=50,24\U{cm^2}$.\\
+Le périmètre est multiplié par $25,12\div12,56=\rep{$2$}$ et l'aire par $50,24\div12,56=\rep{$4$}$.
+\item Les deux côtés du carré sont multipliés par $3$, donc l'aire est multipliée par $3\times3=\rep{$9$}$.\\
+Vérification : le carré de côté $9\U{cm}$ a une aire de $81\U{cm^2}$, et $81\div9=9$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{21}{3}{Un triangle dans un rectangle}
+\begin{questions}
+\item $10\times6=\rep{$60\U{cm^2}$}$.
+\item $ADM$ est rectangle en $D$ : $\mathcal{A}=DM\times AD\div2=4\times6\div2=\rep{$12\U{cm^2}$}$.\\
+$MC=10-4=6\U{cm}$ ; $BCM$ est rectangle en $C$ : $\mathcal{A}=MC\times BC\div2=6\times6\div2=\rep{$18\U{cm^2}$}$.
+\item $60-12-18=\rep{$30\U{cm^2}$}$. Avec la formule : la base est $AB=10\U{cm}$ et la hauteur issue de $M$ est égale à $AD=6\U{cm}$, donc $10\times6\div2=30\U{cm^2}$.
+\item \rep{Non} : quelle que soit la position de $M$ sur $\seg{DC}$, la base $AB$ reste $10\U{cm}$ et la hauteur reste $6\U{cm}$. L'aire vaut toujours $30\U{cm^2}$, la moitié de celle du rectangle.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{22}{3}{Peindre un mur}
+\begin{questions}
+\item Mur : $5\times2,8=14\U{m^2}$. Fenêtre : $1,2\times1=1,2\U{m^2}$. Porte : $0,9\times2,1=1,89\U{m^2}$.\\
+Aire à peindre : $14-1,2-1,89=\rep{$10,91\U{m^2}$}$.
+\item $2\times10,91=\rep{$21,82\U{m^2}$}$.
+\item $21,82\div6\approx3,64$ : trois pots ne suffisent pas ($3\times6=18\U{m^2}$), il faut \rep{$4$ pots}. Prix : $4\times85=\rep{$340$ DH}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{8}{23}{3}{Une grande pizza ou deux petites}
+\begin{questions}
+\item Rayon $15\U{cm}$ : $3,14\times15\times15=3,14\times225=\rep{$706,5\U{cm^2}$}$.
+\item Rayon $10\U{cm}$ : une petite pizza a une aire de $3,14\times10\times10=314\U{cm^2}$, les deux font $2\times314=\rep{$628\U{cm^2}$}$.
+\item Oui : $2\times30=60$ DH dans les deux cas. Pour le même prix, \rep{la grande pizza est plus avantageuse}, de $706,5-628=\rep{$78,5\U{cm^2}$}$.
+\end{questions}
+\remarque{le diamètre de la grande pizza n'est pas le double de celui d'une petite, et pourtant elle est plus grande que les deux petites réunies.}
+\end{corrige}

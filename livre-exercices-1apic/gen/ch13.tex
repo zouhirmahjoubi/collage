@@ -1,0 +1,705 @@
+% Fichier généré par generer.py depuis sources/ch13.tex : ne pas modifier
+\debutchapitre{13}{Symétrie centrale}{2}{sarcelle}{Géométrie}
+\begin{objectifs}
+\begin{itemize}
+\item Construire le symétrique d'un point par rapport à un point, sur papier blanc et sur quadrillage.
+\item Construire le symétrique d'un segment, d'une droite, d'une demi-droite, d'un angle et d'un cercle.
+\item Utiliser les propriétés de conservation : longueurs, alignement, parallélisme, mesures d'angles.
+\item Construire le symétrique d'une figure et reconnaître un centre de symétrie.
+\item Justifier un résultat à l'aide de la symétrie centrale.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Symétrique d'un point}
+Dire que $A'$ est le symétrique de $A$ par rapport à $O$ signifie que $O$ est le milieu de $\seg{AA'}$. Le symétrique de $O$ est $O$ lui-même.
+\regle{Segment, droite, demi-droite}
+Le symétrique d'un segment est un segment de \textbf{même longueur}.\\
+Le symétrique d'une droite est une droite qui lui est \textbf{parallèle} (si la droite passe par $O$, elle est sa propre symétrique). Le symétrique d'une demi-droite $\ddte{Ax}$ est une demi-droite $\ddte{A'x'}$ parallèle, de sens contraire.\\
+Le symétrique de points alignés est formé de points alignés.
+\regle{Angle et cercle}
+Le symétrique d'un angle est un angle de \textbf{même mesure}.\\
+Le symétrique d'un cercle de centre $A$ et de rayon $r$ est le cercle de centre $A'$ (symétrique de $A$) et de \textbf{même rayon} $r$.
+\regle{Centre de symétrie}
+Le point $O$ est un centre de symétrie d'une figure si le symétrique de cette figure par rapport à $O$ est la figure elle-même.
+\regle{Sur un quadrillage}
+Pour aller de $A$ à $O$, on compte les carreaux (horizontalement puis verticalement) ; on refait le même déplacement à partir de $O$ pour arriver en $A'$.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{13}{1}{1}{Symétriques de points sur quadrillage}
+\begin{minipage}{\linewidth}
+Reproduis la figure sur un quadrillage, puis construis les points $A'$, $B'$ et $C'$, symétriques respectifs de $A$, $B$ et $C$ par rapport à $O$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-4) grid[step=1] (5,4);
+\point[below right]{0,0}{O}
+\point[above]{-4,1}{A} \point[above]{2,3}{B} \point[right]{3,-2}{C}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\end{exercice}
+\begin{exercice}{13}{2}{1}{Vrai ou faux}
+Le point $A'$ est le symétrique du point $A$ par rapport au point $O$. Dis si chaque affirmation est vraie ou fausse. Justifie.
+\begin{questions}
+\item $O$ est le milieu du segment $\seg{AA'}$.
+\item Si $OA=3\U{cm}$, alors $AA'=6\U{cm}$.
+\item Le symétrique du point $O$ par rapport à $O$ est le point $O$.
+\item $A$ est le symétrique de $A'$ par rapport à $O$.
+\item Si $B$ est un point tel que $OB=OA$, alors $B$ est le symétrique de $A$ par rapport à $O$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{3}{1}{Longueurs conservées}
+\begin{questions}
+\item Le segment $\seg{A'B'}$ est le symétrique du segment $\seg{AB}$ par rapport à un point $O$, et $AB=4,5\U{cm}$. Combien mesure $A'B'$ ?
+\item Le triangle $EFG$ a pour côtés $EF=3\U{cm}$, $FG=4,2\U{cm}$ et $EG=5\U{cm}$. Le triangle $E'F'G'$ est son symétrique par rapport à un point $O$. Donne les longueurs des côtés de $E'F'G'$, puis son périmètre.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{4}{1}{Symétrique d'un segment}
+\begin{minipage}{\linewidth}
+Reproduis la figure, puis construis les symétriques des segments $\seg{EF}$ et $\seg{GH}$ par rapport à $O$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-4) grid[step=1] (5,5);
+\draw[trait] (-4,2)--(-1,4) (-2,-1)--(4,2);
+\point[left]{-4,2}{E} \point[above]{-1,4}{F} \point[below]{-2,-1}{G} \point[above]{4,2}{H}
+\point[below right]{0,0}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Compare les longueurs $EF$ et $E'F'$. Que remarques-tu pour les droites $\dte{EF}$ et $\dte{E'F'}$ ?
+\item Que remarques-tu pour le segment $\seg{G'H'}$ ? Explique.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{5}{1}{Symétrique d'une droite}
+\begin{minipage}{\linewidth}
+Reproduis la figure. La droite $(d)$ passe par $A$ et $B$ ; la droite $(\Delta)$ passe par $O$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-6,-5) grid[step=1] (6,5);
+\draw[trait] (-6,0)--(4,5) node[pos=0.95,below right] {$(d)$};
+\draw[trait] (-5,5)--(5,-5) node[pos=0.04,right] {$(\Delta)$};
+\point[below right]{-4,1}{A} \point[below right]{2,4}{B} \point[below left]{0,0}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Construis la droite $(d')$, symétrique de $(d)$ par rapport à $O$. Que remarques-tu ?
+\item Quelle est la symétrique de la droite $(\Delta)$ par rapport à $O$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{6}{1}{Angles conservés}
+\begin{questions}
+\item L'angle $\ang{A'B'C'}$ est le symétrique de l'angle $\ang{ABC}$ par rapport à un point $O$, et $\ang{ABC}=48\dg$. Quelle est la mesure de $\ang{A'B'C'}$ ?
+\item Dans le triangle $EFG$, $\ang{GEF}=35\dg$ et $\ang{EFG}=65\dg$. Le triangle $E'F'G'$ est le symétrique de $EFG$ par rapport à un point $O$. Donne la mesure de chacun des angles du triangle $E'F'G'$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{7}{1}{Symétrique d'un cercle}
+Le cercle $(\mathcal{C})$ a pour centre $A$ et pour rayon $2,5\U{cm}$. Le point $O$ est tel que $OA=4\U{cm}$.
+\begin{questions}
+\item Construis le cercle $(\mathcal{C}')$, symétrique de $(\mathcal{C})$ par rapport à $O$.
+\item Quels sont le centre et le rayon de $(\mathcal{C}')$ ?
+\item Calcule la distance entre les centres des deux cercles.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{8}{1}{Qui a un centre de symétrie}
+\begin{questions}
+\item Parmi ces lettres écrites en capitales bâton, lesquelles ont un centre de symétrie ?
+\begin{center}
+{\sffamily\Huge A\quad H\quad N\quad S\quad T\quad X\quad Z\quad E\quad K}
+\end{center}
+\item Parmi les figures suivantes, lesquelles ont un centre de symétrie ? Précise lequel.\\
+un segment \quad ; \quad un cercle \quad ; \quad un triangle équilatéral \quad ; \quad un rectangle.
+\end{questions}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{13}{9}{2}{La petite maison}
+\begin{minipage}{\linewidth}
+Reproduis la figure, puis construis la symétrique de la maison $KLMNP$ par rapport au point $O$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.45cm,y=0.45cm,handle active characters in code]
+\draw[grille] (-7,-4) grid[step=1] (7,6);
+\draw[trait,remplie] (-6,0)--(-2,0)--(-2,3)--(-4,5)--(-6,3)--cycle;
+\point[below]{-6,0}{K} \point[below]{-2,0}{L} \point[right]{-2,3}{M} \point[above]{-4,5}{N} \point[left]{-6,3}{P}
+\point[below right]{0,1}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Construis $K'$, $L'$, $M'$, $N'$ et $P'$, puis trace la figure symétrique.
+\item Le côté d'un carreau représente $1\U{cm}$. Calcule l'aire de la maison $KLMNP$, puis celle de sa symétrique.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{10}{2}{Points alignés}
+Les points $A$, $B$ et $C$ sont alignés dans cet ordre, avec $AB=2\U{cm}$ et $BC=3\U{cm}$. Le point $O$ n'est pas sur la droite $\dte{AC}$. On construit $A'$, $B'$ et $C'$, symétriques de $A$, $B$ et $C$ par rapport à $O$.
+\begin{questions}
+\item Les points $A'$, $B'$ et $C'$ sont-ils alignés ? Justifie.
+\item Calcule $A'B'$, $B'C'$ et $A'C'$. Le point $B'$ est-il entre $A'$ et $C'$ ?
+\item Que peux-tu dire des droites $\dte{AC}$ et $\dte{A'C'}$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{11}{2}{Symétrique d'une demi-droite}
+\begin{minipage}{\linewidth}
+Reproduis la figure. On considère la demi-droite $\ddte{AB}$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-4,-4) grid[step=1] (7,5);
+\draw[trait] (-3,0)--(1,4);
+\point[below right]{-3,0}{A} \point[right]{-1,2}{B} \point[below left]{1,0}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Construis la demi-droite $\ddte{A'B'}$, symétrique de $\ddte{AB}$ par rapport à $O$.
+\item Compare les directions et les sens des deux demi-droites.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{12}{2}{Un triangle et son symétrique}
+On construit un triangle $ABC$ tel que $AB=5\U{cm}$, $\ang{BAC}=40\dg$ et $\ang{ABC}=60\dg$. Le point $O$ est le milieu de $\seg{BC}$ et $A'$ est le symétrique de $A$ par rapport à $O$.
+\begin{questions}
+\item Quels sont les symétriques de $B$ et de $C$ par rapport à $O$ ? Quel est le symétrique du triangle $ABC$ ?
+\item Calcule $\ang{ACB}$.
+\item Déduis-en $A'C$ et les mesures des angles $\ang{A'CB}$, $\ang{CBA'}$ et $\ang{BA'C}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{13}{2}{Deux cercles qui se touchent}
+Le cercle $(\mathcal{C})$ a pour centre $A$ et passe par le point $O$, avec $OA=2,5\U{cm}$. On construit son symétrique $(\mathcal{C}')$ par rapport à $O$.
+\begin{questions}
+\item Quels sont le centre et le rayon de $(\mathcal{C}')$ ? Calcule $AA'$.
+\item Démontre que $(\mathcal{C}')$ passe aussi par $O$.
+\item La droite $\dte{OA}$ recoupe $(\mathcal{C})$ en $E$. Où se trouve $E'$, symétrique de $E$ ? Calcule $EE'$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{14}{2}{Retrouver le centre}
+\begin{minipage}{\linewidth}
+Sur le quadrillage, $A'$ est le symétrique de $A$ par rapport à un point $O$ que l'on a effacé.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-2) grid[step=1] (3,6);
+\point[below]{-4,1}{A} \point[above]{2,3}{A'} \point[right]{0,-1}{B}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Retrouve le point $O$. Explique ta méthode.
+\item Construis $B'$, symétrique de $B$ par rapport à $O$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{15}{2}{Angles opposés par le sommet}
+\begin{minipage}{\linewidth}
+Les droites $\dte{AC}$ et $\dte{BD}$ se coupent en $O$ ; $C$ est le symétrique de $A$ et $D$ le symétrique de $B$ par rapport à $O$. On sait que $\ang{AOB}=35\dg$ et $AB=1,5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,handle active characters in code]
+\coordinate (O) at (0,0); \coordinate (A) at (190:2.6); \coordinate (B) at (225:{2.6*cos(35)+sqrt(1.5^2-(2.6*sin(35))^2)});
+\coordinate (C) at (10:2.6); \coordinate (D) at ($(B)!2!(O)$);
+\draw[trait] (A)--(C) (B)--(D);
+\draw[trait,dashed] (A)--(B) (C)--(D);
+\pic[draw,angle radius=8mm,"$35\dg$",angle eccentricity=1.45] {angle=A--O--B};
+\point[left]{A}{A} \point[below left]{B}{B} \point[right]{C}{C} \point[above right]{D}{D} \point[above]{O}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Quel est le symétrique de l'angle $\ang{AOB}$ ? Déduis-en $\ang{COD}$.
+\item Calcule $\ang{BOC}$, puis $\ang{AOD}$.
+\item Calcule $CD$. Que peux-tu dire des droites $\dte{AB}$ et $\dte{CD}$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{16}{2}{Aire et périmètre conservés}
+\begin{minipage}{\linewidth}
+Sur ce quadrillage, le côté d'un carreau représente $1\U{cm}$. On mesure $AC=5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-7,-3) grid[step=1] (7,3);
+\draw[trait,remplie] (-6,-1)--(-2,-1)--(-2,2)--cycle;
+\point[below left]{-6,-1}{A} \point[below right]{-2,-1}{B} \point[above]{-2,2}{C} \point[below]{0,0}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Construis le triangle $A'B'C'$, symétrique du triangle $ABC$ par rapport à $O$.
+\item Donne les longueurs $A'B'$, $B'C'$ et $A'C'$. Calcule le périmètre de $A'B'C'$.
+\item Calcule l'aire du triangle $A'B'C'$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{17}{2}{Tracer une parallèle par symétrie}
+On donne une droite $(d)$ et un point $M$ qui n'est pas sur $(d)$. On veut tracer la parallèle à $(d)$ passant par $M$ en utilisant une symétrie centrale.
+\begin{questions}
+\item Place un point $A$ sur $(d)$ et construis le milieu $O$ du segment $\seg{AM}$. Quel est le symétrique de $A$ par rapport à $O$ ?
+\item Place un autre point $B$ sur $(d)$ et construis son symétrique $B'$ par rapport à $O$. Explique pourquoi la droite $\dte{MB'}$ est la parallèle cherchée.
+\end{questions}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{13}{18}{3}{Symétrie sur un quadrillage repéré}
+\begin{minipage}{\linewidth}
+Sur ce quadrillage, chaque point est repéré par deux nombres : son abscisse, lue sur l'axe horizontal, et son ordonnée, lue sur l'axe vertical. Par exemple, $A(2\,;3)$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-3,-4) grid[step=1] (5,6);
+\draw[axe] (-3,0)--(5.4,0); \draw[axe] (0,-4)--(0,6.4);
+\foreach \k in {-2,-1,1,2,3,4} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+\foreach \k in {-3,-2,-1,1,2,3,4,5} \node[left,font=\scriptsize] at (0,\k) {$\k$};
+\point[above right]{2,3}{A} \point[above left]{-1,4}{B} \point[right]{3,-2}{C} \point[below right]{1,1}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Lis les coordonnées de $B$, $C$ et $O$.
+\item Construis $A'$, $B'$ et $C'$, symétriques de $A$, $B$ et $C$ par rapport à $O$, et donne leurs coordonnées. Que remarques-tu ?
+\item Le point $E'(-2\,;5)$ est le symétrique d'un point $E$ par rapport à $O$. Trouve les coordonnées de $E$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{19}{3}{Compléter pour avoir un centre de symétrie}
+\begin{minipage}{\linewidth}
+Reproduis la figure. Complète-la pour que le point $O$ soit un centre de symétrie de la figure obtenue, qui doit être une ligne fermée.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-4) grid[step=1] (5,4);
+\draw[trait] (-4,-1)--(-4,2)--(-1,3)--(1,1)--(4,1);
+\point[left]{-4,-1}{K} \point[left]{-4,2}{L} \point[above]{-1,3}{M} \point[above]{1,1}{N} \point[right]{4,1}{P}
+\point[below]{0,0}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Quel est le symétrique de $K$ par rapport à $O$ ? Et celui de $P$ ?
+\item Termine la figure et explique ta construction.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{20}{3}{Démontrer avec la symétrie}
+\begin{minipage}{\linewidth}
+On considère quatre points $A$, $B$, $C$, $D$ tels que $O$ soit à la fois le milieu de $\seg{AC}$ et le milieu de $\seg{BD}$. On sait que $AB=4,5\U{cm}$ et $BC=3\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (4.5,0); \coordinate (D) at (65:3);
+\coordinate (C) at ($(B)+(D)$); \coordinate (O) at ($(A)!0.5!(C)$);
+\draw[trait] (A)--(C) (B)--(D);
+\draw[code1] (A)--(O); \draw[code1] (O)--(C); \draw[code2] (B)--(O); \draw[code2] (O)--(D);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Quels sont les symétriques de $A$ et de $B$ par rapport à $O$ ? Quel est le symétrique du segment $\seg{AB}$ ?
+\item Démontre que $CD=AB$ et que $\dte{CD}\parallel\dte{AB}$.
+\item Démontre de même que $AD=BC$ et $\dte{AD}\parallel\dte{BC}$, puis calcule le périmètre du quadrilatère $ABCD$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{21}{3}{Un triangle et son symétrique accolé}
+\begin{minipage}{\linewidth}
+Dans le triangle $ABC$, $\ang{ABC}=50\dg$ et $\ang{BCA}=70\dg$. Le point $O$ est le milieu de $\seg{AC}$, et $B'$ est le symétrique de $B$ par rapport à $O$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8,handle active characters in code]
+\coordinate (B) at (0,0); \coordinate (C) at (5,0);
+\coordinate (B1) at (50:7); \coordinate (C1) at ($(C)+(110:7)$);
+\coordinate (A) at (intersection of B--B1 and C--C1);
+\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (Bp) at ($(B)!2!(O)$);
+\draw[trait] (A)--(B)--(C)--cycle;
+\draw[constr,dashed] (B)--(Bp);
+\draw[trait,chap] (A)--(Bp)--(C);
+\draw[code1] (A)--(O); \draw[code1] (O)--(C);
+\pic[draw,angle radius=6mm,"$50\dg$",angle eccentricity=1.7] {angle=C--B--A};
+\pic[draw,angle radius=6mm,"$70\dg$",angle eccentricity=1.7] {angle=A--C--B};
+\point[above]{A}{A} \point[below left]{B}{B} \point[below]{C}{C} \point[left]{O}{O} \point[right]{Bp}{B'}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Calcule $\ang{BAC}$.
+\item Quel est le symétrique du triangle $ABC$ par rapport à $O$ ? Déduis-en les mesures des angles $\ang{AB'C}$, $\ang{B'AC}$ et $\ang{ACB'}$.
+\item Démontre que $\dte{AB'}\parallel\dte{BC}$.
+\item Calcule $\ang{BAB'}$, puis $\ang{ABC}+\ang{BAB'}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{22}{3}{Combien de centres de symétrie}
+Combien chacune de ces figures a-t-elle de centres de symétrie ? Précise où ils se trouvent.
+\begin{questions}
+\item Un segment $\seg{AB}$ de longueur $6\U{cm}$.
+\item Une droite $(d)$.
+\item Deux droites parallèles $(d_1)$ et $(d_2)$ distantes de $4\U{cm}$.
+\item Deux cercles de même centre $A$, de rayons $2\U{cm}$ et $3\U{cm}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{13}{23}{3}{Deux symétries à la suite}
+\begin{minipage}{\linewidth}
+Reproduis la figure. On construit $A'$, symétrique de $A$ par rapport à $O$, puis $A''$, symétrique de $A'$ par rapport à $O'$. On fait de même pour $B$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.45cm,y=0.45cm,handle active characters in code]
+\draw[grille] (-3,-3) grid[step=1] (8,5);
+\point[above]{-2,2}{A} \point[below]{1,-1}{B} \point[below left]{0,0}{O} \point[below right]{3,1}{O'}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Construis $A'$, $A''$, $B'$ et $B''$.
+\item Pour aller de $A$ à $A''$, de combien de carreaux se déplace-t-on (horizontalement et verticalement) ? Et pour aller de $B$ à $B''$ ? Compare avec le trajet de $O$ à $O'$.
+\item Que peux-tu dire des droites $\dte{AA''}$, $\dte{BB''}$ et $\dte{OO'}$ ?
+\end{questions}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{13}{1}{1}{Symétriques de points sur quadrillage}
+Pour aller de $A$ à $O$, on se déplace de $4$ carreaux vers la droite et de $1$ carreau vers le bas. On refait le même déplacement à partir de $O$ : on obtient $A'$. De même pour $B'$ et $C'$. Le point $O$ est le milieu de chacun des segments $\seg{AA'}$, $\seg{BB'}$ et $\seg{CC'}$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-4) grid[step=1] (5,4);
+\draw[constr,dashed] (-4,1)--(4,-1) (2,3)--(-2,-3) (3,-2)--(-3,2);
+\point[below right]{0,0}{O}
+\point[above]{-4,1}{A} \point[above]{2,3}{B} \point[right]{3,-2}{C}
+\begin{scope}[chap]
+\point[right]{4,-1}{A'} \point[below]{-2,-3}{B'} \point[left]{-3,2}{C'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\rep{$A'$, $B'$, $C'$ placés comme sur la figure}
+\end{corrige}
+\begin{corrige}{13}{2}{1}{Vrai ou faux}
+\begin{questions}
+\item \vf{Vrai} : c'est la définition du symétrique d'un point.
+\item \vf{Vrai} : $O$ est le milieu de $\seg{AA'}$, donc $AA'=2\times OA=2\times3=\rep{$6\U{cm}$}$.
+\item \vf{Vrai} : $O$ est son propre symétrique.
+\item \vf{Vrai} : $O$ est aussi le milieu de $\seg{A'A}$.
+\item \vf{Faux} : il faut aussi que $A$, $O$ et $B$ soient alignés (avec $O$ entre $A$ et $B$). Par exemple, un point $B$ du cercle de centre $O$ passant par $A$ vérifie $OB=OA$ sans être le symétrique de $A$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{3}{1}{Longueurs conservées}
+La symétrie centrale conserve les longueurs.
+\begin{questions}
+\item $A'B'=AB=\rep{$4,5\U{cm}$}$.
+\item $E'F'=EF=\rep{$3\U{cm}$}$, $F'G'=FG=\rep{$4,2\U{cm}$}$ et $E'G'=EG=\rep{$5\U{cm}$}$.\\
+Périmètre de $E'F'G'$ : $3+4,2+5=\rep{$12,2\U{cm}$}$ (le même que celui de $EFG$).
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{4}{1}{Symétrique d'un segment}
+On construit les symétriques des extrémités, puis on les relie.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-4) grid[step=1] (5,5);
+\draw[trait] (-4,2)--(-1,4) (-2,-1)--(4,2);
+\draw[trait,chap] (4,-2)--(1,-4) (2,1)--(-4,-2);
+\draw[constr,dashed] (-4,2)--(4,-2) (-1,4)--(1,-4);
+\point[left]{-4,2}{E} \point[above]{-1,4}{F} \point[below right]{-2,-1}{G} \point[above]{4,2}{H}
+\point[below right]{0,0}{O}
+\begin{scope}[chap]
+\point[right]{4,-2}{E'} \point[right]{1,-4}{F'} \point[above]{2,1}{G'} \point[left]{-4,-2}{H'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item La symétrie centrale conserve les longueurs : \rep{$E'F'=EF$}. Les droites $\dte{EF}$ et $\dte{E'F'}$ sont \rep{parallèles} (pour aller de $E$ à $F$ : $3$ carreaux à droite et $2$ vers le haut ; de $E'$ à $F'$ : $3$ à gauche et $2$ vers le bas).
+\item Le point $O$ est sur $\seg{GH}$ (pour aller de $G$ à $O$ comme de $O$ à $H$, on avance de $2$ carreaux à droite pour $1$ vers le haut). Le segment $\seg{G'H'}$ est donc \rep{sur la même droite que $\seg{GH}$}. Il a la même longueur que $\seg{GH}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{5}{1}{Symétrique d'une droite}
+\begin{questions}
+\item Il suffit de construire les symétriques de deux points de $(d)$ : $A'$ et $B'$. La droite $(d')$ est la droite $\dte{A'B'}$. On remarque que \rep{$(d')$ est parallèle à $(d)$}.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-6,-5) grid[step=1] (6,5);
+\draw[trait] (-6,0)--(4,5) node[pos=0.95,below right] {$(d)$};
+\draw[trait] (-5,5)--(5,-5) node[pos=0.04,right] {$(\Delta)$};
+\draw[trait,chap] (6,0)--(-4,-5) node[pos=0.95,above left] {$(d')$};
+\draw[constr,dashed] (-4,1)--(4,-1) (2,4)--(-2,-4);
+\point[below right]{-4,1}{A} \point[below right]{2,4}{B} \point[below left]{0,0}{O}
+\begin{scope}[chap]
+\point[above left]{4,-1}{A'} \point[above left]{-2,-4}{B'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item La droite $(\Delta)$ passe par $O$ : le symétrique de chacun de ses points est encore sur $(\Delta)$. Sa symétrique est \rep{la droite $(\Delta)$ elle-même}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{6}{1}{Angles conservés}
+La symétrie centrale conserve les mesures des angles.
+\begin{questions}
+\item $\ang{A'B'C'}=\ang{ABC}=\rep{$48\dg$}$.
+\item $\ang{G'E'F'}=\rep{$35\dg$}$ et $\ang{E'F'G'}=\rep{$65\dg$}$.\\
+Dans $EFG$ : $\ang{EGF}=180-35-65=80\dg$, donc $\ang{E'G'F'}=\rep{$80\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{7}{1}{Symétrique d'un cercle}
+\begin{questions}
+\item On construit $A'$, symétrique de $A$ par rapport à $O$, puis le cercle de centre $A'$ de même rayon.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55,handle active characters in code]
+\coordinate (O) at (0,0); \coordinate (A) at (-4,0); \coordinate (Ap) at (4,0);
+\draw[trait] (A) circle (2.5); \draw[trait,chap] (Ap) circle (2.5);
+\draw[constr] (A)--(Ap);
+\draw[code1] (A)--(O); \draw[code1] (O)--(Ap);
+\draw[constr] (A)--($(A)+(60:2.5)$) node[midway,left] {$2,5\U{cm}$};
+\node at (-4,-3) {$(\mathcal{C})$}; \node[chap] at (4,-3) {$(\mathcal{C}')$};
+\point[below]{O}{O} \point[below]{A}{A} \point[below]{Ap}{A'}
+\end{tikzpicture}
+\end{center}
+\item Le centre de $(\mathcal{C}')$ est \rep{$A'$, symétrique de $A$}, et son rayon est le même : \rep{$2,5\U{cm}$}.
+\item $O$ est le milieu de $\seg{AA'}$, donc $AA'=2\times4=\rep{$8\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{8}{1}{Qui a un centre de symétrie}
+\begin{questions}
+\item Une lettre a un centre de symétrie si, retournée d'un demi-tour autour de ce point, elle se superpose à elle-même : \rep{H, N, S, X et Z}. Les lettres A, T, E et K n'en ont pas.
+\item \begin{itemize}
+\item Un segment : \rep{oui}, son milieu.
+\item Un cercle : \rep{oui}, son centre.
+\item Un triangle équilatéral : \rep{non} (un demi-tour envoie un sommet sur un point qui n'est pas un sommet).
+\item Un rectangle : \rep{oui}, le point d'intersection de ses diagonales.
+\end{itemize}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{9}{2}{La petite maison}
+\begin{questions}
+\item Pour chaque sommet, on compte les carreaux jusqu'à $O$ et on refait le même déplacement après $O$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.45cm,y=0.45cm,handle active characters in code]
+\draw[grille] (-7,-4) grid[step=1] (7,6);
+\draw[trait,remplie] (-6,0)--(-2,0)--(-2,3)--(-4,5)--(-6,3)--cycle;
+\draw[trait,chap] (6,2)--(2,2)--(2,-1)--(4,-3)--(6,-1)--cycle;
+\draw[constr,dashed] (-4,5)--(4,-3);
+\point[below]{-6,0}{K} \point[below]{-2,0}{L} \point[right]{-2,3}{M} \point[above]{-4,5}{N} \point[left]{-6,3}{P}
+\point[below right]{0,1}{O}
+\begin{scope}[chap]
+\point[above]{6,2}{K'} \point[above]{2,2}{L'} \point[left]{2,-1}{M'} \point[below]{4,-3}{N'} \point[right]{6,-1}{P'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item La maison est formée d'un rectangle de $4\U{cm}$ sur $3\U{cm}$ et d'un triangle de base $4\U{cm}$ et de hauteur $2\U{cm}$.\\
+Aire : $4\times3+\dfrac{4\times2}{2}=12+4=\rep{$16\U{cm^2}$}$.\\
+La symétrie centrale conserve les longueurs et les angles, donc la figure symétrique est superposable à la maison : son aire est aussi \rep{$16\U{cm^2}$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{10}{2}{Points alignés}
+\begin{questions}
+\item Le symétrique de points alignés est formé de points alignés : \rep{$A'$, $B'$, $C'$ sont alignés}.
+\item Les longueurs sont conservées : $A'B'=AB=\rep{$2\U{cm}$}$ et $B'C'=BC=\rep{$3\U{cm}$}$.\\
+$AC=2+3=5\U{cm}$, donc $A'C'=\rep{$5\U{cm}$}$. Comme $A'B'+B'C'=2+3=5=A'C'$, \rep{$B'$ est entre $A'$ et $C'$}.
+\item La droite $\dte{A'C'}$ est la symétrique de $\dte{AC}$ : elles sont \rep{parallèles}.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75,handle active characters in code]
+\coordinate (O) at (0.5,0.5);
+\coordinate (A) at (-4,1); \coordinate (B) at ($(A)+(1.6,1.2)$); \coordinate (C) at ($(B)+(2.4,1.8)$);
+\coordinate (Ap) at ($(A)!2!(O)$); \coordinate (Bp) at ($(B)!2!(O)$); \coordinate (Cp) at ($(C)!2!(O)$);
+\draw[trait] ($(A)!-0.15!(C)$)--($(C)!-0.15!(A)$);
+\draw[trait,chap] ($(Ap)!-0.15!(Cp)$)--($(Cp)!-0.15!(Ap)$);
+\draw[constr,dashed] (A)--(Ap) (B)--(Bp) (C)--(Cp);
+\point[above left]{A}{A} \point[above left]{B}{B} \point[above left]{C}{C} \point[left]{O}{O}
+\begin{scope}[chap]
+\point[below right]{Ap}{A'} \point[below right]{Bp}{B'} \point[below right]{Cp}{C'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{11}{2}{Symétrique d'une demi-droite}
+\begin{questions}
+\item On construit $A'$ et $B'$ ; la symétrique de $\ddte{AB}$ est la demi-droite $\ddte{A'B'}$, d'origine $A'$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-4,-4) grid[step=1] (7,5);
+\draw[trait] (-3,0)--(1,4);
+\draw[trait,chap] (5,0)--(1,-4);
+\draw[constr,dashed] (-3,0)--(5,0) (-1,2)--(3,-2);
+\point[below right]{-3,0}{A} \point[right]{-1,2}{B} \point[below left]{1,0}{O}
+\begin{scope}[chap]
+\point[above]{5,0}{A'} \point[left]{3,-2}{B'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Les deux demi-droites sont \rep{parallèles et de sens contraires} : $\ddte{AB}$ « monte » vers la droite ($2$ carreaux à droite pour $2$ vers le haut), alors que $\ddte{A'B'}$ « descend » vers la gauche ($2$ carreaux à gauche pour $2$ vers le bas).
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{12}{2}{Un triangle et son symétrique}
+\begin{questions}
+\item $O$ est le milieu de $\seg{BC}$, donc \rep{le symétrique de $B$ est $C$} et \rep{celui de $C$ est $B$}. Le symétrique du triangle $ABC$ est le triangle \rep{$A'CB$}.
+\item $\ang{ACB}=180-40-60=\rep{$80\dg$}$.
+\item Le segment $\seg{A'C}$ est le symétrique de $\seg{AB}$ : $A'C=AB=\rep{$5\U{cm}$}$.\\
+Les angles sont conservés : $\ang{A'CB}=\ang{ABC}=\rep{$60\dg$}$, $\ang{CBA'}=\ang{BCA}=\rep{$80\dg$}$ et $\ang{BA'C}=\ang{CAB}=\rep{$40\dg$}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0);
+\coordinate (A1) at (40:7); \coordinate (B1) at ($(B)+(120:7)$);
+\coordinate (C) at (intersection of A--A1 and B--B1);
+\coordinate (O) at ($(B)!0.5!(C)$); \coordinate (Ap) at ($(A)!2!(O)$);
+\draw[trait] (A)--(B)--(C)--cycle;
+\draw[trait,chap] (Ap)--(C)--(B)--cycle;
+\draw[constr,dashed] (A)--(Ap);
+\draw[code1] (B)--(O); \draw[code1] (O)--(C); \draw[code2] (A)--(O); \draw[code2] (O)--(Ap);
+\point[below left]{A}{A} \point[below]{B}{B} \point[above]{C}{C} \point[below left]{O}{O} \point[above right]{Ap}{A'}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{13}{2}{Deux cercles qui se touchent}
+\begin{questions}
+\item Le centre est \rep{$A'$}, symétrique de $A$, et le rayon reste \rep{$2,5\U{cm}$}. $AA'=2\times2,5=\rep{$5\U{cm}$}$.
+\item $OA'=OA=2,5\U{cm}$ : la distance de $O$ au centre $A'$ est égale au rayon, donc \rep{$O$ est sur $(\mathcal{C}')$}. Les deux cercles se touchent en $O$.
+\item $E$ est sur $(\mathcal{C})$, donc $E'$ est sur $(\mathcal{C}')$, sur la droite $\dte{OA}$, de l'autre côté de $O$. $\seg{OE}$ est un diamètre : $OE=2\times2,5=5\U{cm}$, donc $OE'=5\U{cm}$ et $EE'=5+5=\rep{$10\U{cm}$}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6,handle active characters in code]
+\coordinate (O) at (0,0); \coordinate (A) at (-2.5,0); \coordinate (Ap) at (2.5,0);
+\coordinate (E) at (-5,0); \coordinate (Ep) at (5,0);
+\draw[trait] (A) circle (2.5); \draw[trait,chap] (Ap) circle (2.5);
+\draw[constr] (E)--(Ep);
+\point[below right]{O}{O} \point[below]{A}{A} \point[below]{Ap}{A'} \point[left]{E}{E} \point[right]{Ep}{E'}
+\node at (-2.5,-3) {$(\mathcal{C})$}; \node[chap] at (2.5,-3) {$(\mathcal{C}')$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{14}{2}{Retrouver le centre}
+\begin{questions}
+\item $O$ est le milieu de $\seg{AA'}$. De $A$ à $A'$, on se déplace de $6$ carreaux vers la droite et de $2$ vers le haut ; la moitié du trajet est $3$ carreaux vers la droite et $1$ vers le haut. On part de $A$ : \rep{$O$ est à $3$ carreaux à droite et $1$ carreau au-dessus de $A$}.
+\item De $B$ à $O$ : $1$ carreau vers la gauche et $3$ vers le haut. On refait ce trajet à partir de $O$ pour placer $B'$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-2) grid[step=1] (3,6);
+\draw[constr,dashed] (-4,1)--(2,3) (0,-1)--(-2,5);
+\point[below]{-4,1}{A} \point[above]{2,3}{A'} \point[right]{0,-1}{B}
+\begin{scope}[chap]
+\point[below right]{-1,2}{O} \point[left]{-2,5}{B'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\rep{$B'$ placé comme sur la figure}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{15}{2}{Angles opposés par le sommet}
+\begin{questions}
+\item Le symétrique de $A$ est $C$, celui de $O$ est $O$, celui de $B$ est $D$ : le symétrique de $\ang{AOB}$ est \rep{$\ang{COD}$}. Les angles sont conservés : $\ang{COD}=\rep{$35\dg$}$.
+\item $A$, $O$, $C$ sont alignés, donc $\ang{AOB}$ et $\ang{BOC}$ sont supplémentaires : $\ang{BOC}=180-35=\rep{$145\dg$}$.\\
+$\ang{AOD}$ est le symétrique de $\ang{COB}$, donc $\ang{AOD}=\rep{$145\dg$}$.
+\item $\seg{CD}$ est le symétrique de $\seg{AB}$ : $CD=AB=\rep{$1,5\U{cm}$}$, et \rep{$\dte{CD}\parallel\dte{AB}$} (le symétrique d'une droite lui est parallèle).
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{16}{2}{Aire et périmètre conservés}
+\begin{questions}
+\item On construit les symétriques des trois sommets en comptant les carreaux.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-7,-3) grid[step=1] (7,3);
+\draw[trait,remplie] (-6,-1)--(-2,-1)--(-2,2)--cycle;
+\draw[trait,chap] (6,1)--(2,1)--(2,-2)--cycle;
+\angledroit{6,1}{2,1}{2,-2}
+\point[below left]{-6,-1}{A} \point[below right]{-2,-1}{B} \point[above]{-2,2}{C} \point[below]{0,0}{O}
+\begin{scope}[chap]
+\point[above right]{6,1}{A'} \point[above left]{2,1}{B'} \point[below]{2,-2}{C'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Les longueurs sont conservées : $A'B'=AB=\rep{$4\U{cm}$}$, $B'C'=BC=\rep{$3\U{cm}$}$ et $A'C'=AC=\rep{$5\U{cm}$}$.\\
+Périmètre : $4+3+5=\rep{$12\U{cm}$}$.
+\item Le triangle $A'B'C'$ est rectangle en $B'$ (les angles sont conservés). Aire : $\dfrac{4\times3}{2}=\rep{$6\U{cm^2}$}$, la même que celle de $ABC$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{17}{2}{Tracer une parallèle par symétrie}
+\begin{questions}
+\item $O$ est le milieu de $\seg{AM}$, donc \rep{le symétrique de $A$ est $M$}.
+\item La droite $\dte{MB'}$ est la symétrique de la droite $\dte{AB}$, c'est-à-dire de $(d)$, par rapport à $O$. Le symétrique d'une droite est une droite parallèle : \rep{$\dte{MB'}\parallel(d)$}, et elle passe par $M$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (4,1); \coordinate (M) at (1,3);
+\coordinate (O) at ($(A)!0.5!(M)$); \coordinate (Bp) at ($(B)!2!(O)$);
+\draw[trait] ($(A)!-0.6!(B)$)--($(A)!1.5!(B)$) node[below] {$(d)$};
+\draw[trait,chap] ($(Bp)!-0.15!(M)$)--($(Bp)!1.9!(M)$) node[above] {$(d')$};
+\draw[constr,dashed] (A)--(M) (B)--(Bp);
+\draw[code1] (A)--(O); \draw[code1] (O)--(M);
+\point[below]{A}{A} \point[below]{B}{B} \point[above left]{M}{M} \point[right]{O}{O} \point[above]{Bp}{B'}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{18}{3}{Symétrie sur un quadrillage repéré}
+\begin{questions}
+\item \rep{$B(-1\,;4)$}, \rep{$C(3\,;-2)$} et \rep{$O(1\,;1)$}.
+\item De $A$ à $O$ : $1$ vers la gauche et $2$ vers le bas, donc \rep{$A'(0\,;-1)$}.\\
+De $B$ à $O$ : $2$ vers la droite et $3$ vers le bas, donc \rep{$B'(3\,;-2)$}.\\
+De $C$ à $O$ : $2$ vers la gauche et $3$ vers le haut, donc \rep{$C'(-1\,;4)$}.\\
+On remarque que \rep{$B'=C$ et $C'=B$} : $B$ et $C$ sont symétriques par rapport à $O$, donc $O$ est le milieu de $\seg{BC}$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-3,-4) grid[step=1] (5,6);
+\draw[axe] (-3,0)--(5.4,0); \draw[axe] (0,-4)--(0,6.4);
+\foreach \k in {-2,-1,1,2,3,4} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+\foreach \k in {-3,-2,-1,1,2,3,4,5} \node[left,font=\scriptsize] at (0,\k) {$\k$};
+\draw[constr,dashed] (2,3)--(0,-1) (-1,4)--(3,-2) (-2,5)--(4,-3);
+\point[above right]{2,3}{A} \point[left]{-1,4}{B=C'} \point[right]{3,-2}{C=B'} \point[below right]{1,1}{O}
+\begin{scope}[chap]
+\point[below right]{0,-1}{A'} \point[left]{-2,5}{E'} \point[right]{4,-3}{E}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item $O$ est le milieu de $\seg{EE'}$. De $E'$ à $O$ : $3$ vers la droite et $4$ vers le bas ; on refait ce trajet à partir de $O$ : \rep{$E(4\,;-3)$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{19}{3}{Compléter pour avoir un centre de symétrie}
+\begin{questions}
+\item De $K$ à $O$ : $4$ carreaux vers la droite et $1$ vers le haut ; le même trajet à partir de $O$ arrive en $P$. Donc \rep{le symétrique de $K$ est $P$}, et \rep{celui de $P$ est $K$}.
+\item On construit $L'$, $M'$ et $N'$, symétriques de $L$, $M$ et $N$. Le symétrique de la ligne $KLMNP$ est la ligne $PL'M'N'K$ : elle part de $P$ et revient en $K$, ce qui ferme la figure.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-5,-4) grid[step=1] (5,4);
+\draw[trait] (-4,-1)--(-4,2)--(-1,3)--(1,1)--(4,1);
+\draw[trait,chap] (4,1)--(4,-2)--(1,-3)--(-1,-1)--(-4,-1);
+\point[left]{-4,-1}{K} \point[left]{-4,2}{L} \point[above]{-1,3}{M} \point[above]{1,1}{N} \point[right]{4,1}{P}
+\point[below]{0,0}{O}
+\begin{scope}[chap]
+\point[right]{4,-2}{L'} \point[below]{1,-3}{M'} \point[below]{-1,-1}{N'}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\rep{figure complétée par la ligne $PL'M'N'K$}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{20}{3}{Démontrer avec la symétrie}
+\begin{questions}
+\item $O$ est le milieu de $\seg{AC}$ et de $\seg{BD}$ : le symétrique de $A$ est $C$ et celui de $B$ est $D$. Le symétrique de $\seg{AB}$ est \rep{$\seg{CD}$}.
+\item La symétrie conserve les longueurs, donc $CD=AB=\rep{$4,5\U{cm}$}$. Le symétrique de la droite $\dte{AB}$ est la droite $\dte{CD}$, qui lui est parallèle : \rep{$\dte{CD}\parallel\dte{AB}$}.
+\item Le symétrique de $\seg{BC}$ est $\seg{DA}$, donc $AD=BC=3\U{cm}$ et $\dte{AD}\parallel\dte{BC}$.\\
+Périmètre : $AB+BC+CD+DA=4,5+3+4,5+3=\rep{$15\U{cm}$}$.
+\remarque{un quadrilatère dont les côtés opposés sont parallèles s'appelle un parallélogramme (chapitre suivant).}
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{21}{3}{Un triangle et son symétrique accolé}
+\begin{questions}
+\item $\ang{BAC}=180-50-70=\rep{$60\dg$}$.
+\item Le symétrique de $A$ est $C$, celui de $C$ est $A$ et celui de $B$ est $B'$ : le symétrique de $ABC$ est le triangle \rep{$CB'A$}. Les angles sont conservés :\\
+$\ang{AB'C}=\ang{CBA}=\rep{$50\dg$}$ ; \quad $\ang{B'AC}=\ang{BCA}=\rep{$70\dg$}$ ; \quad $\ang{ACB'}=\ang{CAB}=\rep{$60\dg$}$.
+\item La droite $\dte{AB'}$ est la symétrique de la droite $\dte{CB}$ par rapport à $O$, donc \rep{$\dte{AB'}\parallel\dte{BC}$}.
+\item $\ang{BAB'}=\ang{BAC}+\ang{CAB'}=60+70=\rep{$130\dg$}$, et $\ang{ABC}+\ang{BAB'}=50+130=\rep{$180\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{22}{3}{Combien de centres de symétrie}
+\begin{questions}
+\item \rep{Un seul} : le milieu $I$ de $\seg{AB}$, à $6\div2=3\U{cm}$ de chaque extrémité. Le symétrique de $A$ par rapport à un autre point n'est pas sur le segment.
+\item \rep{Une infinité} : chaque point $O$ de $(d)$ est un centre de symétrie, car la symétrique d'une droite qui passe par $O$ est la droite elle-même.
+\item \rep{Une infinité} : tous les points de la droite $(\Delta)$ parallèle à $(d_1)$ et $(d_2)$, située à mi-distance, c'est-à-dire à $4\div2=\rep{$2\U{cm}$}$ de chacune. Pour un tel point $O$, la symétrique de $(d_1)$ est parallèle à $(d_1)$ et passe à $2\U{cm}$ de l'autre côté de $O$ : c'est $(d_2)$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6,handle active characters in code]
+\draw[trait] (-3,2)--(5,2) node[right] {$(d_1)$};
+\draw[trait] (-3,-2)--(5,-2) node[right] {$(d_2)$};
+\draw[trait,chap,dashed] (-3,0)--(5,0) node[right] {$(\Delta)$};
+\coordinate (O) at (0,0); \coordinate (M) at (-1.5,2); \coordinate (Mp) at (1.5,-2);
+\draw[constr] (M)--(Mp);
+\draw[cote] (4,0)--(4,2); \node[right] at (4,1) {$2\U{cm}$};
+\point[below right]{O}{O} \point[above]{M}{M} \point[below]{Mp}{M'}
+\end{tikzpicture}
+\end{center}
+\item \rep{Un seul} : le centre commun $A$ (chaque cercle a pour symétrique lui-même par rapport à son centre, et aucun autre point ne convient).
+\end{questions}
+\end{corrige}
+\begin{corrige}{13}{23}{3}{Deux symétries à la suite}
+\begin{questions}
+\item De $A$ à $O$ : $2$ à droite et $2$ vers le bas, donc $A'$ est à $2$ carreaux à droite et $2$ en dessous de $O$. De $A'$ à $O'$ : $1$ à droite et $3$ vers le haut, donc $A''$ est à $1$ à droite et $3$ au-dessus de $O'$. De même pour $B'$ et $B''$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.45cm,y=0.45cm,handle active characters in code]
+\draw[grille] (-3,-3) grid[step=1] (8,5);
+\draw[constr,dashed] (-2,2)--(2,-2)--(4,4) (1,-1)--(-1,1)--(7,1);
+\draw[->,trait,chap] (-2,2)--(4,4); \draw[->,trait,chap] (1,-1)--(7,1); \draw[->,trait] (0,0)--(3,1);
+\point[above]{-2,2}{A} \point[below]{1,-1}{B} \point[below left]{0,0}{O} \point[below right]{3,1}{O'}
+\begin{scope}[chap]
+\point[below]{2,-2}{A'} \point[above]{4,4}{A''} \point[above left]{-1,1}{B'} \point[above]{7,1}{B''}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item De $A$ à $A''$ : \rep{$6$ carreaux à droite et $2$ vers le haut} ; de $B$ à $B''$ : \rep{le même trajet}. De $O$ à $O'$ : $3$ à droite et $1$ vers le haut. Le trajet de $A$ à $A''$ est \rep{le double} de celui de $O$ à $O'$.
+\item Les trois droites ont la même direction ($3$ carreaux à droite pour $1$ vers le haut) : \rep{elles sont parallèles}, et $AA''=BB''=2\times OO'$.
+\end{questions}
+\end{corrige}

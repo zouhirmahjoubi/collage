@@ -1,0 +1,399 @@
+% Fiche S2, chapitre 16 : Deux droites parallèles et une sécante (7 h)
+% Vérification des calculs et des figures : verif/f16.py
+\begin{fiche}{2}{16}{Deux droites parallèles et une sécante}{7}
+
+\cadre{%
+  \item Droites parallèles, droites perpendiculaires : tracé à la règle et à l'équerre.
+  \item Mesure d'un angle au rapporteur ; angle plat ($180\dg$).
+  \item Angles opposés par le sommet, angles supplémentaires.
+  \item Somme des angles d'un triangle ; parallélogramme.
+}{%
+  \item Reconnaître des angles alternes-internes et des angles correspondants.
+  \item Utiliser les angles formés par deux droites parallèles et une sécante pour calculer une mesure.
+  \item Démontrer que deux droites sont parallèles à l'aide d'angles égaux.
+  \item Utiliser les propriétés de parallélisme et de perpendicularité.
+}{%
+  \item Nommer les deux paires d'angles alternes-internes et les quatre paires d'angles correspondants.
+  \item Connaître la propriété directe et la propriété réciproque, et les distinguer.
+  \item Calculer des angles en justifiant chaque étape.
+  \item Rédiger une courte démonstration : « on sait que ..., or ..., donc ... ».
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, rapporteur.
+  \item Crayons de couleur.
+  \item Manuel de l'élève, fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,156 à 167.
+}
+
+\ouverture{%
+  \rh{I}{Angles formés par deux droites et une sécante}{1,5}
+  \rh{II}{Droites parallèles et angles}{2,5}
+  \rh{III}{Propriétés de parallélisme et de perpendicularité}{1,5}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Sur le plan de la ville, l'avenue Hassan II et l'avenue Mohammed V sont parallèles. La rue des Oliviers les coupe toutes les deux. Au premier carrefour, elle fait un angle de $65\dg$ avec l'avenue Hassan II.
+  \begin{enumerate}
+    \item Sans mesurer, quels angles la rue fait-elle avec l'avenue Mohammed V au second carrefour ?
+    \item Au parking du collège, un peintre trace deux lignes blanches qui coupent la bordure du trottoir. Avec un rapporteur seulement, comment peut-il vérifier que ses deux lignes sont parallèles ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : nommer les angles formés par deux droites et une sécante (partie I), puis découvrir que des droites parallèles donnent des angles égaux, et réciproquement (partie II).}
+}
+
+\difficultes{%
+    \item Confondre alternes-internes et correspondants : colorier la bande entre les deux droites, puis regarder le côté de la sécante.
+    \item Croire que deux angles alternes-internes sont toujours égaux : montrer une figure où les droites ne sont pas parallèles.
+    \item Utiliser la propriété directe pour prouver un parallélisme : écrire l'hypothèse et la conclusion de chaque propriété.
+    \item Mesurer sur une figure à main levée : rappeler qu'on calcule et qu'on justifie, sans rapporteur.
+}
+
+\begin{deroulement}
+\partie{I}{Angles formés par deux droites et une sécante (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait schématiser les deux avenues et la rue, recueille les propositions.
+}{%
+  Schéma : deux droites $(d_1)$ et $(d_2)$ (les avenues) coupées par une troisième droite $(\Delta)$ (la rue). On dit que $(\Delta)$ est une \textbf{sécante} commune aux deux droites.\\
+  Au carrefour $A$ on connaît un angle ($65\dg$) ; on cherche les angles au carrefour $B$. Les conjectures sont notées au tableau et seront vérifiées dans la partie II.
+}{%
+  Font le schéma à main levée, colorient l'angle de $65\dg$, proposent des réponses.
+}{%
+  Combien d'angles la sécante forme-t-elle avec les deux droites ? (8)
+}
+\phase{rappel}{15}{%
+  Rappelle les angles opposés par le sommet et les angles supplémentaires sur une figure.
+}{%
+  \rappel[Rappel]{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  Deux angles \textbf{opposés par le sommet} ont la même mesure.\\
+  Deux angles adjacents dont les côtés non communs forment une droite sont \textbf{supplémentaires} : leur somme vaut $180\dg$.\\
+  Ici $\ang{xOy}=72\dg$, donc $\ang{x'Oy'}=72\dg$ et $\ang{yOx'}=\ang{y'Ox}=180\dg-72\dg=108\dg$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,line join=round,font=\scriptsize]
+    \coordinate (O) at (0,0); \coordinate (x) at (1.3,0); \coordinate (x2) at (-1.3,0);
+    \coordinate (y) at ({1.1*cos(72)},{1.1*sin(72)}); \coordinate (y2) at ({-1.1*cos(72)},{-1.1*sin(72)});
+    \draw[line width=0.6pt] (x2) -- (x) (y2) -- (y);
+    \pic[draw,"$72\dg$",angle radius=4mm,angle eccentricity=1.7] {angle=x--O--y};
+    \node[below] at (x) {$x$}; \node[below] at (x2) {$x'$}; \node[right] at (y) {$y$}; \node[left] at (y2) {$y'$};
+    \node[below left] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Calculent les trois autres angles, justifient oralement.
+}{%
+  Deux angles supplémentaires : l'un mesure $40\dg$, l'autre ? ($140\dg$)
+}
+\phase{decouverte}{15}{%
+  Projette la figure des huit angles, fait colorier deux angles « entre les droites, de part et d'autre de la sécante », puis deux angles « placés de la même façon ».
+}{%
+  \consigne{Activité 1.} Sur la figure ci-dessous, colorier en rouge les angles 3 et 5, en vert les angles 1 et 5.\\
+  Les angles rouges sont entre $(d_1)$ et $(d_2)$ (\textbf{internes}) et de part et d'autre de $(\Delta)$ (\textbf{alternes}).\\
+  Les angles verts sont du même côté de $(\Delta)$ et dans la même position, l'un par rapport à $(d_1)$, l'autre par rapport à $(d_2)$.
+}{%
+  Colorient, expliquent le sens des mots « alterne » et « interne ».
+}{%
+  Les angles 4 et 6 sont-ils placés comme les angles 3 et 5 ?
+}
+\phase{institution}{20}{%
+  Dicte les deux définitions sur la figure de référence, puis la remarque.
+}{%
+  \definition[Définitions]{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  Deux droites $(d_1)$ et $(d_2)$ sont coupées par une sécante $(\Delta)$.\\
+  \textbf{Angles alternes-internes} : entre les deux droites, de part et d'autre de la sécante, de sommets différents. Deux paires : 3 et 5 ; 4 et 6.\\
+  \textbf{Angles correspondants} : du même côté de la sécante, placés de la même façon par rapport à chaque droite. Quatre paires : 1 et 5 ; 2 et 6 ; 3 et 7 ; 4 et 8.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,line join=round,font=\scriptsize]
+    \coordinate (B) at (0,0); \coordinate (A) at ({1.6/tan(60)},1.6);
+    \draw[line width=0.6pt] (-0.9,1.6) -- (2.1,1.6) node[right] {$(d_1)$};
+    \draw[line width=0.6pt] (-0.9,0) -- (2.1,0) node[right] {$(d_2)$};
+    \draw[line width=0.6pt] ({-0.8*cos(60)},{-0.8*sin(60)}) -- ($(A)+({0.8*cos(60)},{0.8*sin(60)})$) node[above] {$(\Delta)$};
+    \foreach \n/\b in {1/30,2/120,3/210,4/300}{\node at ($(A)+({0.42*cos(\b)},{0.42*sin(\b)})$) {\n};}
+    \foreach \n/\b in {5/30,6/120,7/210,8/300}{\node at ($(B)+({0.42*cos(\b)},{0.42*sin(\b)})$) {\n};}
+    \fill (A) circle (0.7pt) (B) circle (0.7pt);
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Ces angles existent toujours, même si les droites $(d_1)$ et $(d_2)$ ne sont pas parallèles.}
+}{%
+  Recopient les définitions, repassent chaque paire de la même couleur.
+}{%
+  Citer l'angle correspondant à l'angle 2. (l'angle 6)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait justifier chaque réponse par la position des angles.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} Les droites $(EF)$ et $(GH)$ sont coupées par la sécante $\dte{MN}$ en $A$ et en $B$. Vrai ou faux ?\\
+  1) $\ang{EAB}$ et $\ang{ABH}$ sont alternes-internes.\\
+  2) $\ang{MAF}$ et $\ang{ABH}$ sont correspondants.\\
+  3) $\ang{FAB}$ et $\ang{ABG}$ sont alternes-internes.\\
+  4) $\ang{EAM}$ et $\ang{GBN}$ sont correspondants.\\
+  5) $\ang{EAB}$ et $\ang{ABG}$ sont alternes-internes.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,line join=round,font=\scriptsize]
+    \coordinate (B) at (0,0); \coordinate (A) at ({1.5/tan(65)},1.5);
+    \coordinate (E) at ($(A)+(-1.5,0)$); \coordinate (F) at ($(A)+(1.3,0)$);
+    \coordinate (G) at (-1.5,0); \coordinate (H) at (1.5,0);
+    \coordinate (M) at ($(A)+({0.7*cos(65)},{0.7*sin(65)})$); \coordinate (N) at ({-0.7*cos(65)},{-0.7*sin(65)});
+    \draw[line width=0.6pt] ($(E)+(-0.25,0)$) -- ($(F)+(0.25,0)$);
+    \draw[line width=0.6pt] ($(G)+(-0.25,0)$) -- ($(H)+(0.25,0)$);
+    \draw[line width=0.6pt] ($(N)+({-0.2*cos(65)},{-0.2*sin(65)})$) -- ($(M)+({0.2*cos(65)},{0.2*sin(65)})$);
+    \foreach \p in {A,B,E,F,G,H,M,N}{\fill (\p) circle (0.7pt);}
+    \node[above] at (E) {$E$}; \node[above] at (F) {$F$}; \node[below] at (G) {$G$}; \node[below] at (H) {$H$};
+    \node[above left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[left] at (M) {$M$}; \node[right] at (N) {$N$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  Réponses : 1) vrai ; 2) vrai ; 3) vrai ; 4) faux, le correspondant de $\ang{EAM}$ est $\ang{GBA}$ ; 5) faux, ils sont du même côté de la sécante ; l'alterne-interne de $\ang{EAB}$ est $\ang{ABH}$.
+}{%
+  Repèrent chaque angle sur la figure en suivant les lettres, répondent et corrigent les phrases fausses.
+}{%
+  Erreur fréquente : lire $\ang{EAB}$ avec le sommet $E$ (le sommet est la lettre du milieu).
+}
+\phase{devoir}{5}{%
+  Donne un court exercice à faire à la maison.
+}{%
+  Sur la figure des huit angles : citer l'angle alterne-interne à l'angle 4 et l'angle correspondant à l'angle 7.\\
+  Réponses : l'angle 6 ; l'angle 3.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Droites parallèles et angles (2 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait tracer deux droites parallèles et une sécante, puis deux droites non parallèles, et fait mesurer les angles au rapporteur.
+}{%
+  \consigne{Activité 2.} 1) Tracer $(d_1)\parallel(d_2)$ (règle et équerre) et une sécante $(\Delta)$. Mesurer les angles 3 et 5, puis les angles 1 et 5.\\
+  2) Recommencer avec deux droites $(d_1)$ et $(d_2)$ non parallèles.\\
+  Constat : avec des droites parallèles, angle 3 $=$ angle 5 et angle 1 $=$ angle 5. Avec des droites non parallèles, ces mesures sont différentes.
+}{%
+  Tracent, mesurent, comparent leurs mesures avec celles du voisin.
+}{%
+  Que peut-on dire des angles alternes-internes quand les droites sont parallèles ?
+}
+\phase{institution}{20}{%
+  Énonce les deux propriétés directes, fait réciter « si ... alors ... ».
+}{%
+  \propriete[Propriété 1 : angles alternes-internes]{Si deux droites parallèles sont coupées par une sécante, alors les angles alternes-internes ont la même mesure.}
+  \propriete[Propriété 2 : angles correspondants]{Si deux droites parallèles sont coupées par une sécante, alors les angles correspondants ont la même mesure.}
+  \exemple{Sur la figure des huit angles, si $(d_1)\parallel(d_2)$ : angle 3 $=$ angle 5 et angle 4 $=$ angle 6 (alternes-internes) ; angle 1 $=$ angle 5, angle 2 $=$ angle 6, angle 3 $=$ angle 7 et angle 4 $=$ angle 8 (correspondants).}
+}{%
+  Recopient, soulignent l'hypothèse « deux droites parallèles ».
+}{%
+  Quelle est l'hypothèse de la propriété 1 ? Quelle est sa conclusion ?
+}
+\phase{application}{25}{%
+  Fait calculer les huit angles en citant à chaque fois la propriété utilisée, puis revient à la question 1 de la situation.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} $(d_1)\parallel(d_2)$ et l'angle 1 mesure $55\dg$. Donner la mesure des sept autres angles.\\[0.5mm]
+  Réponses : angle 3 $=55\dg$ (opposé par le sommet à l'angle 1) ; angle 2 $=180\dg-55\dg=125\dg$ ; angle 4 $=125\dg$ ; correspondants : angle 5 $=55\dg$, angle 6 $=125\dg$, angle 7 $=55\dg$, angle 8 $=125\dg$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,line join=round,font=\scriptsize]
+    \coordinate (B) at (0,0); \coordinate (A) at ({1.5/tan(55)},1.5);
+    \coordinate (F) at ($(A)+(1,0)$); \coordinate (M) at ($(A)+({0.75*cos(55)},{0.75*sin(55)})$);
+    \draw[line width=0.6pt] (-1.1,1.5) -- (2.4,1.5) node[right] {$(d_1)$};
+    \draw[line width=0.6pt] (-1.1,0) -- (2.4,0) node[right] {$(d_2)$};
+    \draw[line width=0.6pt] ({-0.75*cos(55)},{-0.75*sin(55)}) -- (M) node[above] {$(\Delta)$};
+    \pic[draw,sarcelle,angle radius=3mm] {angle=F--A--M};
+    \foreach \n/\b in {1/27.5,2/117.5,3/207.5,4/297.5}{\node at ($(A)+({0.48*cos(\b)},{0.48*sin(\b)})$) {\n};}
+    \foreach \n/\b in {5/27.5,6/117.5,7/207.5,8/297.5}{\node at ($(B)+({0.48*cos(\b)},{0.48*sin(\b)})$) {\n};}
+    \node[text=sarcelle] at (1.95,1.8) {$55\dg$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  \consigne{Retour à la situation.} Les avenues sont parallèles : au second carrefour, la rue fait un angle de $65\dg$ (angle correspondant) et un angle de $180\dg-65\dg=115\dg$.
+}{%
+  Calculent, rédigent sur le modèle : « $(d_1)\parallel(d_2)$ et les angles 1 et 5 sont correspondants, donc ... ».
+}{%
+  Erreur fréquente : oublier de citer le parallélisme des droites dans la justification.
+}
+\phase{institution}{20}{%
+  Pose la question 2 de la situation, énonce les propriétés réciproques et les compare aux propriétés directes.
+}{%
+  \propriete[Propriété 3 : réciproque]{Si deux droites coupées par une sécante forment deux angles alternes-internes de même mesure, alors ces deux droites sont parallèles.}
+  \propriete[Propriété 4 : réciproque]{Si deux droites coupées par une sécante forment deux angles correspondants de même mesure, alors ces deux droites sont parallèles.}
+  \remarque{Si deux angles alternes-internes (ou correspondants) n'ont pas la même mesure, les droites ne sont pas parallèles.}
+  \consigne{Retour à la situation.} La bordure est une sécante commune aux deux lignes : le peintre mesure les deux angles correspondants ; s'ils sont égaux, les lignes sont parallèles.
+}{%
+  Recopient, comparent hypothèse et conclusion des propriétés 1 et 3.
+}{%
+  Pour démontrer que deux droites sont parallèles, quelle propriété utilise-t-on ?
+}
+\phase{application}{30}{%
+  Donne l'exercice (la figure de la partie I est à main levée), fait rédiger chaque cas au tableau.
+}{%
+  \consigne{Exercice d'application.} Sur la figure de l'exercice de la partie I, les droites $(EF)$ et $(GH)$ sont-elles parallèles ? Justifier.\\
+  a) $\ang{EAB}=74\dg$ et $\ang{ABH}=74\dg$ ; \ b) $\ang{MAF}=105\dg$ et $\ang{ABH}=105\dg$ ;\\
+  c) $\ang{FAB}=107\dg$ et $\ang{ABH}=73\dg$ ; \ d) $\ang{EAB}=81\dg$ et $\ang{ABH}=79\dg$ ;\\
+  e) $\ang{FAB}=98\dg$ et $\ang{ABH}=98\dg$.\\[1mm]
+  Réponses : a) alternes-internes égaux : parallèles. \ b) correspondants égaux : parallèles. \ c) $\ang{EAB}=180\dg-107\dg=73\dg=\ang{ABH}$ (alternes-internes) : parallèles. \ d) $81\dg\neq79\dg$ : non parallèles. \ e) $\ang{EAB}=180\dg-98\dg=82\dg\neq98\dg$ : non parallèles ($\ang{FAB}$ et $\ang{ABH}$ ne sont ni alternes-internes ni correspondants).
+}{%
+  Nomment la paire d'angles, comparent les mesures, concluent.
+}{%
+  Erreur fréquente (cas e) : conclure « parallèles » car les deux angles ont la même mesure.
+}
+\phase{evaluation}{20}{%
+  Propose un exercice court, ramasse quelques copies, corrige aussitôt.
+}{%
+  \consigne{Évaluation formative.} Sur la même figure, $(EF)\parallel(GH)$ et $\ang{EAM}=115\dg$. Calculer $\ang{EAB}$, $\ang{ABH}$, $\ang{GBA}$ et $\ang{HBN}$ en justifiant.\\
+  Réponses : $\ang{EAB}=180\dg-115\dg=65\dg$ ($M$, $A$, $B$ alignés) ; $\ang{ABH}=65\dg$ (alternes-internes) ; $\ang{GBA}=115\dg$ (correspondant de $\ang{EAM}$) ; $\ang{HBN}=115\dg$ (opposé par le sommet à $\ang{GBA}$).
+}{%
+  Répondent seuls, puis comparent avec la correction.
+}{%
+  Relever les justifications manquantes pour le soutien.
+}
+\phase{devoir}{15}{%
+  Donne l'exercice sur le parallélogramme, fait faire la figure en classe.
+}{%
+  \consigne{Exercice.} $ABCD$ est un parallélogramme et $\ang{DAB}=58\dg$. On prolonge $\seg{AB}$ au-delà de $B$ par un point $E$. Calculer $\ang{CBE}$, $\ang{ABC}$, $\ang{BCD}$ et $\ang{CDA}$.\\
+  Réponses : $\ang{CBE}=58\dg$ (correspondants, $\dte{AD}\parallel\dte{BC}$) ; $\ang{ABC}=122\dg$ ; $\ang{BCD}=58\dg$ (alternes-internes, $\dte{DC}\parallel\dte{AB}$) ; $\ang{CDA}=360\dg-(58\dg+122\dg+58\dg)=122\dg$.
+}{%
+  Font la figure, repèrent la sécante utilisée pour chaque angle.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Propriétés de parallélisme et de perpendicularité (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait réaliser les deux constructions de l'activité, puis demande une justification avec les angles.
+}{%
+  \consigne{Activité 3.} 1) Tracer $(D)\parallel(D')$ et une droite $(\Delta)$ perpendiculaire à $(D)$. Que dire de $(\Delta)$ et $(D')$ ?\\
+  2) Tracer une droite $(\Delta)$ et deux droites $(D)$ et $(D')$ perpendiculaires à $(\Delta)$. Que dire de $(D)$ et $(D')$ ?\\
+  Constats : 1) $(\Delta)\perp(D')$ : les angles correspondants mesurent $90\dg$. \ 2) $(D)\parallel(D')$ : les angles correspondants sont égaux ($90\dg$).
+}{%
+  Construisent à l'équerre, contrôlent, expliquent avec les angles correspondants.
+}{%
+  Pourquoi les angles correspondants sont-ils droits dans la question 1 ?
+}
+\phase{institution}{25}{%
+  Énonce les trois propriétés avec une figure pour chacune.
+}{%
+  \propriete[Propriétés de parallélisme et de perpendicularité]{%
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  \textbf{P1.} Si deux droites sont parallèles, alors toute droite perpendiculaire à l'une est perpendiculaire à l'autre.\\
+  Si $(D_1)\parallel(D_2)$ et $(\Delta)\perp(D_1)$, alors $(\Delta)\perp(D_2)$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.27\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (P) at (0.8,0.9); \coordinate (Q) at (0.8,0); \coordinate (R) at (1.6,0.9); \coordinate (S) at (1.6,0); \coordinate (T) at (0.8,1.3);
+    \draw[line width=0.6pt] (0,0.9) -- (1.8,0.9) node[right] {$(D_1)$} (0,0) -- (1.8,0) node[right] {$(D_2)$};
+    \draw[line width=0.6pt] (0.8,-0.3) -- (0.8,1.3) node[above] {$(\Delta)$};
+    \angledroit{R}{P}{T} \angledroit{S}{Q}{P}
+  \end{tikzpicture}
+  \end{minipage}\\[1.5mm]
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  \textbf{P2.} Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.\\
+  Si $(D_1)\perp(\Delta)$ et $(D_2)\perp(\Delta)$, alors $(D_1)\parallel(D_2)$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.27\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (P) at (0.6,0); \coordinate (Q) at (1.4,0); \coordinate (R) at (0.6,1); \coordinate (S) at (1.4,1);
+    \draw[line width=0.6pt] (0,0) -- (1.8,0) node[right] {$(\Delta)$};
+    \draw[line width=0.6pt] (0.6,-0.3) -- (0.6,1.1) node[above] {$(D_1)$} (1.4,-0.3) -- (1.4,1.1) node[above] {$(D_2)$};
+    \angledroit{Q}{P}{R} \angledroit{S}{Q}{P}
+  \end{tikzpicture}
+  \end{minipage}\\[1.5mm]
+  \textbf{P3.} Si deux droites sont parallèles à une même droite, alors elles sont parallèles.\\
+  Si $(D_1)\parallel(\Delta)$ et $(D_2)\parallel(\Delta)$, alors $(D_1)\parallel(D_2)$.}
+}{%
+  Recopient, refont chaque figure codée dans le cahier.
+}{%
+  Deux droites perpendiculaires à une même droite sont-elles perpendiculaires entre elles ? (non, parallèles)
+}
+\phase{application}{30}{%
+  Fait construire la figure du premier exercice en vraie grandeur, puis fait rédiger le second exercice en citant les propriétés.
+}{%
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice 1.} $ABC$ est un triangle tel que $AB=6\U{cm}$, $AC=5\U{cm}$ et $BC=4\U{cm}$. $(D)$ est la perpendiculaire à $\dte{BC}$ en $C$, $(D')$ la perpendiculaire à $\dte{BC}$ en $B$. Montrer que $(D)\parallel(D')$.\\
+  Réponse : $(D)\perp\dte{BC}$ et $(D')\perp\dte{BC}$ ; deux droites perpendiculaires à une même droite sont parallèles (P2), donc $(D)\parallel(D')$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.27\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round,font=\scriptsize]
+    \coordinate (B) at (0,0); \coordinate (C) at (4,0); \coordinate (A) at (3.375,4.961);
+    \coordinate (B1) at (0,5.6); \coordinate (C1) at (4,5.6);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[sarcelle,line width=0.6pt] (0,-0.7) -- (B1) node[above] {$(D')$} (4,-0.7) -- (C1) node[above] {$(D)$};
+    \angledroit{C}{B}{B1} \angledroit{B}{C}{C1}
+    \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[left] at (A) {$A$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  \consigne{Exercice 2.} $(d_1)\parallel(d_2)$, $(\Delta)\perp(d_1)$ et $(d_3)\parallel(\Delta)$. Démontrer que $(\Delta)\perp(d_2)$, puis que $(d_3)\perp(d_1)$.\\
+  Réponses : $(d_1)\parallel(d_2)$ et $(\Delta)\perp(d_1)$, donc $(\Delta)\perp(d_2)$ (P1). \ $(\Delta)\parallel(d_3)$ et $(d_1)\perp(\Delta)$, donc $(d_1)\perp(d_3)$ (P1).
+}{%
+  Construisent au compas et à l'équerre, rédigent en trois lignes : on sait que, or, donc.
+}{%
+  Erreur fréquente : utiliser les longueurs $6$, $5$, $4$ dans la démonstration (elles ne servent qu'à la figure).
+}
+\phase{evaluation}{15}{%
+  Fait compléter les phrases, puis tracer une figure à main levée pour chacune.
+}{%
+  \consigne{Évaluation formative.} Compléter :\\
+  1) Si $(d_1)\parallel(\Delta)$ et $(d_2)\parallel(\Delta)$, alors ... \ 2) Si $(d_1)\perp(\Delta)$ et $(d_2)\perp(\Delta)$, alors ... \ 3) Si $(d_1)\parallel(d_2)$ et $(\Delta)\perp(d_1)$, alors ...\\
+  Réponses : 1) $(d_1)\parallel(d_2)$ ; \ 2) $(d_1)\parallel(d_2)$ ; \ 3) $(\Delta)\perp(d_2)$.
+}{%
+  Complètent et illustrent par une figure codée.
+}{%
+  Les figures sont-elles codées (angles droits) ?
+}
+\phase{devoir}{5}{%
+  Donne la construction à faire à la maison.
+}{%
+  Tracer une droite $(d)$ et deux points $A$ et $B$ hors de $(d)$. Construire les perpendiculaires à $(d)$ passant par $A$ et par $B$. Que dire de ces deux droites ? Justifier.\\
+  Réponse : elles sont parallèles (perpendiculaires à la même droite $(d)$).
+}{%
+  Notent le travail.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau « je veux ... / j'utilise ... ».
+}{%
+  Calculer un angle : droites parallèles $\Rightarrow$ angles alternes-internes égaux, angles correspondants égaux ; angles opposés par le sommet ; angles supplémentaires.\\
+  Démontrer que deux droites sont parallèles : deux angles alternes-internes (ou correspondants) égaux ; ou deux droites perpendiculaires (ou parallèles) à une même droite.\\
+  Démontrer que deux droites sont perpendiculaires : P1.
+}{%
+  Complètent le tableau, donnent un exemple pour chaque ligne.
+}{%
+  Questions orales : « angles alternes-internes de $50\dg$ et $50\dg$ : que conclure ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) Sur la figure des huit angles, $(d_1)\parallel(d_2)$ et l'angle 2 mesure $108\dg$. Donner la mesure des angles 1, 6 et 7 en justifiant.
+    \item (2 pts) Deux droites coupées par une sécante forment deux angles alternes-internes de $47\dg$ et $43\dg$. Sont-elles parallèles ?
+    \item (2 pts) Deux droites coupées par une sécante forment deux angles correspondants de $64\dg$. Sont-elles parallèles ?
+    \item (3 pts) $(d_1)\parallel(d_2)$, $(\Delta)\perp(d_1)$ et $(d_3)\perp(d_2)$. Montrer que $(\Delta)\perp(d_2)$, puis que $(\Delta)\parallel(d_3)$.
+  \end{enumerate}
+  Réponses : 1) angle 1 $=72\dg$ (supplémentaire), angle 6 $=108\dg$ (correspondant à l'angle 2), angle 7 $=72\dg$ (correspondant à l'angle 3, opposé à l'angle 1) ; \ 2) non ($47\dg\neq43\dg$) ; \ 3) oui ; \ 4) P1 donne $(\Delta)\perp(d_2)$, puis P2 donne $(\Delta)\parallel(d_3)$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} $(d_1)\parallel(d_2)$ et, sur la figure des huit angles, l'angle 2 mesure le double de l'angle 1. Trouver les huit angles.\\
+  Réponse : angle 1 $+$ angle 2 $=180\dg$, $3\times$ angle 1 $=180\dg$ : angles 1, 3, 5, 7 : $60\dg$ ; angles 2, 4, 6, 8 : $120\dg$.\\
+  \consigne{Approfondissement.} $(d_1)\parallel(d_2)$, $A$ sur $(d_1)$, $B$ sur $(d_2)$, $M$ entre les deux droites. $E$ sur $(d_1)$ et $F$ sur $(d_2)$ sont du côté de $M$, $\ang{MAE}=40\dg$ et $\ang{MBF}=35\dg$. Calculer $\ang{AMB}$.\\
+  Réponse : par $M$, on trace la parallèle à $(d_1)$ ; avec les angles alternes-internes : $\ang{AMB}=40\dg+35\dg=75\dg$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

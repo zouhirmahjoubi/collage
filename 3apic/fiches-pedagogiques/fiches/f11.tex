@@ -1,0 +1,461 @@
+% Fiche S2, chapitre 2 : Vecteurs et translation (10 h)
+% Vérification des calculs et des figures : verif/f11.py
+\begin{fiche}{2}{2}{Vecteurs et translation}{10}
+% styles locaux à cette fiche : quadrillage et flèches
+\tikzset{
+  onzeq/.style={filet,line width=0.3pt},
+  onzev/.style={-{Stealth[length=1.8mm]},line width=0.8pt},
+  onzep/.style={circle,fill,inner sep=0.8pt},
+}
+
+\cadre{%
+  \item Parallélogramme : diagonales de même milieu.
+  \item Milieu d'un segment, symétrie centrale.
+  \item Droites parallèles.
+  \item Repérage sur un quadrillage.
+}{%
+  \item Reconnaître et construire deux vecteurs égaux.
+  \item Construire la somme de deux vecteurs et utiliser la relation de Chasles.
+  \item Construire le produit d'un vecteur par un nombre réel.
+  \item Construire l'image d'une figure par une translation et utiliser ses propriétés.
+}{%
+  \item Connaître les caractéristiques d'un vecteur.
+  \item Relier l'égalité de deux vecteurs et le parallélogramme.
+  \item Caractériser le milieu d'un segment par une égalité vectorielle.
+  \item Définir la translation et ses propriétés de conservation.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Papier quadrillé, papier calque.
+  \item Manuel de l'élève.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,47 à 53.
+}
+
+\ouverture{%
+  \rh{I}{Le vecteur}{1}
+  \rh{II}{Égalité de deux vecteurs}{1,5}
+  \rh{III}{Somme de deux vecteurs}{1,5}
+  \rh{IV}{Produit d'un vecteur par un nombre réel}{2}
+  \rh{V}{La translation}{1}
+  \rh{VI}{Image de figures par une translation}{1,5}
+  \rh{VII}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Dans un jeu sur quadrillage, chaque appui sur une touche déplace le dessin d'un robot de 3 carreaux vers la droite et 2 carreaux vers le haut.
+  \begin{enumerate}
+    \item Le robot part de la case $A$. Où arrive-t-il ? Tous les points du dessin bougent-ils de la même façon ?
+    \item Après ce déplacement, on en fait un second : 1 carreau à droite et 4 carreaux vers le bas. Quel déplacement unique donne le même résultat ?
+    \item Comment décrire un déplacement de façon précise ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : introduire le vecteur (direction, sens, longueur), la somme de deux vecteurs et la translation.}
+}
+
+\difficultes{%
+    \item Confondre $\vect{AB}=\vect{CD}$ et $AB=CD$ : faire préciser direction, sens et longueur.
+    \item Ordre des lettres : $\vect{AB}=\vect{CD}$ donne $ABDC$ parallélogramme, pas $ABCD$ ; faire tracer.
+    \item Chasles mal appliqué ($\vect{AB}+\vect{CB}=\vect{AC}$) : l'extrémité du premier doit être l'origine du second.
+    \item Oublier le changement de sens de $k\,\vect{AB}$ quand $k<0$ : construire sur quadrillage.
+}
+
+\begin{deroulement}
+\partie{I}{Le vecteur (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème sur un quadrillage, fait déplacer un triangle découpé.
+}{%
+  Le déplacement est le même pour tous les points : 3 carreaux à droite, 2 vers le haut.\\
+  Pour le décrire, il faut une direction, un sens et une longueur : c'est un \textbf{vecteur}.
+}{%
+  Déplacent le dessin, comptent les carreaux, décrivent le mouvement.
+}{%
+  Le point $B$ du dessin bouge-t-il comme le point $A$ ?
+}
+\phase{institution}{20}{%
+  Définit le vecteur $\vect{AB}$ et ses trois caractéristiques sur une figure.
+}{%
+  \begin{minipage}[c]{0.66\linewidth}\raggedright
+  \definition[Caractéristiques d'un vecteur non nul]{Soient $A$ et $B$ deux points distincts. Le vecteur $\vect{AB}$ est caractérisé par :
+  \begin{itemize}
+    \item sa \textbf{direction} : celle de la droite $\dte{AB}$ ;
+    \item son \textbf{sens} : de $A$ vers $B$ ;
+    \item sa \textbf{longueur} (ou norme) : la distance $AB$.
+  \end{itemize}
+  $A$ est l'origine, $B$ l'extrémité.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.32\linewidth}\centering
+  \begin{tikzpicture}[scale=0.42,font=\footnotesize]
+    \draw[onzeq] (-1,-1) grid (5,3);
+    \draw[dashed,grisclair] (-0.9,-0.6)--(3.9,2.6);
+    \draw[onzev,marine] (0,0)--(3,2);
+    \node[below right] at (0,0){$A$}; \node[above left] at (3,2){$B$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, décrivent les caractéristiques de $\vect{AB}$ sur la figure.
+}{%
+  Quelle est la différence entre $\vect{AB}$ et $\seg{AB}$ ?
+}
+\phase{institution}{10}{%
+  Présente le vecteur nul et le vecteur opposé.
+}{%
+  \definition[Vecteur nul, vecteur opposé]{Le vecteur $\vect{AA}$ est le \textbf{vecteur nul}, noté $\vec0$ (il n'a ni direction ni sens, sa longueur est 0).\\
+  Le vecteur $\vect{BA}$ est l'\textbf{opposé} de $\vect{AB}$ : même direction, même longueur, sens contraire. On écrit $\vect{BA}=-\vect{AB}$.}
+}{%
+  Recopient, comparent $\vect{AB}$ et $\vect{BA}$.
+}{%
+  Le vecteur $\vect{MM}$ a-t-il une direction ?
+}
+\phase{application}{15}{%
+  Fait reconnaître les caractéristiques de vecteurs tracés sur quadrillage.
+}{%
+  \consigne{Exercice d'application.} $ABCD$ est un rectangle. Donner la direction, le sens et la longueur de $\vect{AB}$ et de $\vect{CD}$ si $AB=5\U{cm}$. Les vecteurs $\vect{AB}$ et $\vect{CD}$ sont-ils égaux ?\\
+  Réponse : même direction (côtés parallèles), même longueur $5\U{cm}$, sens contraires : $\vect{CD}=-\vect{AB}$, ils ne sont pas égaux.
+}{%
+  Comparent les caractéristiques une à une.
+}{%
+  Erreur fréquente : conclure à l'égalité à cause des longueurs.
+}
+
+\partie{II}{Égalité de deux vecteurs (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait tracer sur quadrillage $\vect{AB}$ et $\vect{CD}$ de même déplacement (3 à droite, 1 vers le haut), puis le quadrilatère $ABDC$.
+}{%
+  $\vect{AB}$ et $\vect{CD}$ ont la même direction, le même sens et la même longueur.\\
+  Le quadrilatère $ABDC$ est un parallélogramme.
+}{%
+  Tracent, comparent, reconnaissent le parallélogramme.
+}{%
+  Dans quel ordre faut-il lire les sommets du parallélogramme ?
+}
+\phase{institution}{25}{%
+  Énonce la définition et les propriétés, insiste sur l'ordre des lettres.
+}{%
+  \definition{Deux vecteurs non nuls sont \textbf{égaux} s'ils ont la même direction, le même sens et la même longueur.}
+  \begin{minipage}[c]{0.68\linewidth}\raggedright
+  \propriete[Propriétés importantes]{$\vect{AB}=\vect{CD}$ \ \textbf{équivaut à} \ $ABDC$ est un parallélogramme, \\
+  \textbf{équivaut à} \ $\seg{AD}$ et $\seg{BC}$ ont le même milieu.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.3\linewidth}\centering
+  \begin{tikzpicture}[scale=0.42,font=\footnotesize]
+    \draw[onzeq] (0,0) grid (4,4);
+    \draw[dashed,grisclair] (0,0)--(1,3) (3,1)--(4,4);
+    \draw[onzev,marine] (0,0)--(3,1); \draw[onzev,marine] (1,3)--(4,4);
+    \node[below] at (0,0){$A$}; \node[below] at (3,1){$B$}; \node[left] at (1,3){$C$}; \node[above] at (4,4){$D$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{Si $\vect{AB}=\vect{CD}$, alors $\vect{AC}=\vect{BD}$. \ $I$ est le milieu de $\seg{AB}$ équivaut à $\vect{AI}=\vect{IB}$.}
+}{%
+  Recopient, vérifient la propriété sur leur figure.
+}{%
+  Si $ABCD$ est un parallélogramme, quel vecteur est égal à $\vect{AB}$ ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait coder la figure, corrige au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item $ABCD$ est un parallélogramme de centre $O$. Citer un vecteur égal à $\vect{AB}$, à $\vect{AO}$, à $\vect{BO}$ et à $\vect{AD}$.
+    \item $A$, $B$, $C$ sont trois points non alignés. Construire $D$ tel que $\vect{AB}=\vect{CD}$. Quelle est la nature de $ABDC$ ? Quel vecteur est égal à $\vect{AC}$ ?
+  \end{enumerate}
+  Réponses : 1) $\vect{DC}$ ; $\vect{OC}$ ; $\vect{OD}$ ; $\vect{BC}$. \ 2) $ABDC$ est un parallélogramme ; $\vect{AC}=\vect{BD}$.
+}{%
+  Construisent au compas ou sur quadrillage, justifient par la propriété.
+}{%
+  Erreur fréquente : $\vect{AB}=\vect{CD}$ dans le parallélogramme $ABCD$.
+}
+\phase{evaluation}{20}{%
+  Pose trois questions vrai ou faux, fait justifier.
+}{%
+  $ABCD$ est un parallélogramme. a) $\vect{AB}=\vect{CD}$ ; \ b) $\vect{AD}=\vect{BC}$ ; \ c) $\vect{BA}=\vect{CD}$.\\
+  Réponses : a) faux ($\vect{AB}=\vect{DC}$) ; b) vrai ; c) vrai (opposés de $\vect{AB}$ et $\vect{DC}$, qui sont égaux).
+}{%
+  Répondent sur l'ardoise, justifient par une figure.
+}{%
+  Relever les erreurs d'ordre des lettres.
+}
+
+\partie{III}{Somme de deux vecteurs (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Reprend la question 2 de la situation : deux déplacements successifs sur quadrillage.
+}{%
+  Déplacement 1 : de $A$ à $B$ (3 à droite, 2 en haut). Déplacement 2 : de $B$ à $C$ (1 à droite, 4 en bas).\\
+  Résultat : de $A$ à $C$, soit 4 carreaux à droite et 2 vers le bas.
+}{%
+  Tracent les deux flèches, lisent le déplacement total.
+}{%
+  Le résultat dépend-il de l'ordre des deux déplacements ?
+}
+\phase{institution}{25}{%
+  Énonce la relation de Chasles et la règle du parallélogramme.
+}{%
+  \propriete[Relation de Chasles]{Pour tous points $A$, $B$ et $C$ : \quad $\vect{AB}+\vect{BC}=\vect{AC}$.}
+  \begin{minipage}[c]{0.6\linewidth}\raggedright
+  \propriete[Règle du parallélogramme]{$\vect{AB}+\vect{AC}=\vect{AD}$ \ où $ABDC$ est un parallélogramme.}
+  \exemple[Exemples]{$\vect{MN}+\vect{NP}=\vect{MP}$ ; \ $\vect{AB}+\vect{BA}=\vec0$ ; \ $\vect{AB}-\vect{AC}=\vect{AB}+\vect{CA}=\vect{CB}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\linewidth}\centering
+  \begin{tikzpicture}[scale=0.37,font=\footnotesize]
+    \draw[onzeq] (0,0) grid (4,4);
+    \draw[onzev,marine] (0,0)--(3,1); \draw[onzev,marine] (3,1)--(4,4); \draw[onzev,rouge] (0,0)--(4,4);
+    \node[below] at (0,0){$A$}; \node[right] at (3,1){$B$}; \node[above] at (4,4){$C$};
+    \begin{scope}[shift={(5,0)}]
+      \draw[onzeq] (0,0) grid (4,4);
+      \draw[dashed,grisclair] (3,1)--(4,3)--(1,2);
+      \draw[onzev,marine] (0,0)--(3,1); \draw[onzev,marine] (0,0)--(1,2); \draw[onzev,rouge] (0,0)--(4,3);
+      \node[below] at (0,0){$A$}; \node[right] at (3,1){$B$}; \node[left] at (1,2){$C$}; \node[above] at (4,3){$D$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, construisent la somme par les deux méthodes.
+}{%
+  Simplifier $\vect{EF}+\vect{FG}$.
+}
+\phase{application}{30}{%
+  Donne l'exercice, fait écrire chaque étape de Chasles.
+}{%
+  \consigne{Exercice d'application.} Simplifier :\\
+  $\vec u=\vect{AC}+\vect{CB}$ ; \ $\vec v=\vect{BA}+\vect{AC}+\vect{CD}$ ; \ $\vec w=\vect{MN}-\vect{PN}$ ; \ $\vec z=\vect{AB}+\vect{CA}-\vect{CB}$.\\[1mm]
+  Réponses : $\vec u=\vect{AB}$ ; \ $\vec v=\vect{BD}$ ; \ $\vec w=\vect{MN}+\vect{NP}=\vect{MP}$ ; \ $\vec z=\vect{CA}+\vect{AB}+\vect{BC}=\vec0$.
+}{%
+  Réordonnent les termes, remplacent une soustraction par l'opposé.
+}{%
+  Erreur fréquente : $\vect{MN}-\vect{PN}=\vect{MP}$ écrit sans justification.
+}
+\phase{devoir}{20}{%
+  Donne le travail à la maison.
+}{%
+  $ABC$ est un triangle. Construire $D$ tel que $\vect{AD}=\vect{AB}+\vect{AC}$ et $E$ tel que $\vect{BE}=\vect{BA}+\vect{BC}$.\\
+  Simplifier $\vect{AB}+\vect{DC}+\vect{BD}$.\\
+  Réponses : $ABDC$ et $BAEC$ sont des parallélogrammes ; $\vect{AB}+\vect{BD}+\vect{DC}=\vect{AC}$.
+}{%
+  Notent le travail, commencent la construction.
+}{%
+  Correction en début de séance.
+}
+
+\partie{IV}{Produit d'un vecteur par un nombre réel (2 h)}
+\phase{decouverte}{15}{%
+  Fait construire sur quadrillage $\vect{AB}+\vect{AB}$, puis le vecteur opposé à $\vect{AB}$.
+}{%
+  $\vect{AB}+\vect{AB}$ a la même direction et le même sens que $\vect{AB}$, et une longueur double : on le note $2\vect{AB}$.\\
+  $-\vect{AB}$ a la même direction, la même longueur, le sens contraire.
+}{%
+  Construisent, mesurent, comparent les longueurs.
+}{%
+  Comment construire $3\vect{AB}$ ?
+}
+\phase{institution}{25}{%
+  Dicte la définition, illustre les cas $k>0$ et $k<0$.
+}{%
+  \definition{Soit $\vec u$ un vecteur non nul et $k$ un nombre réel non nul. Le vecteur $k\vec u$ a :
+  \begin{itemize}
+    \item la même direction que $\vec u$ ;
+    \item le même sens que $\vec u$ si $k>0$, le sens contraire si $k<0$ ;
+    \item une longueur égale à $k$ fois celle de $\vec u$ si $k>0$, à $-k$ fois si $k<0$.
+  \end{itemize}}
+  \begin{minipage}[c]{0.68\linewidth}\raggedright
+  \remarque{$0\,\vec u=\vec0$ et $k\,\vec0=\vec0$. Si $\vect{AC}=k\,\vect{AB}$, alors $A$, $B$ et $C$ sont alignés.}
+  \exemple[Exemples]{$\vect{AB}+\vect{AB}+\vect{AB}=3\vect{AB}$ ; \ $-2\vect{AB}=2\vect{BA}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.3\linewidth}\centering
+  \begin{tikzpicture}[scale=0.4,font=\footnotesize]
+    \draw[onzeq] (0,0) grid (6,4);
+    \draw[onzev,marine] (0,3)--node[above]{$\vec u$}(2,4);
+    \draw[onzev,rouge] (0,0)--node[above left,inner sep=1pt]{$2\vec u$}(4,2);
+    \draw[onzev,vert] (6,3)--node[below right,inner sep=1pt]{$-\vec u$}(4,2);
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, construisent $\frac12\vec u$ et $-2\vec u$.
+}{%
+  Quel est le sens de $-3\vec u$ ?
+}
+\phase{institution}{20}{%
+  Énonce la caractérisation vectorielle du milieu et les règles de calcul.
+}{%
+  \propriete[Vecteurs et milieu]{$I$ est le milieu de $\seg{AB}$ \ équivaut à \ $\vect{AI}=\vect{IB}$ \ équivaut à \ $\vect{AB}=2\vect{AI}$ \ équivaut à \ $\vect{IA}+\vect{IB}=\vec0$.}
+  \exemple[Propriétés importantes]{pour tous réels $a$, $b$ et tous vecteurs $\vec u$, $\vec v$ :\\
+  $a(\vec u+\vec v)=a\vec u+a\vec v$ ; \quad $(a+b)\vec u=a\vec u+b\vec u$ ; \quad $a(b\vec u)=(ab)\vec u$.}
+}{%
+  Recopient, vérifient sur un exemple numérique.
+}{%
+  Si $\vect{AB}=2\vect{AI}$, que représente $I$ ?
+}
+\phase{application}{35}{%
+  Distribue les deux exercices, fait passer des élèves au tableau.
+}{%
+  \consigne{Exercice 1.} Simplifier : $\vec a=2\vect{AB}+3\vect{AB}$ ; \ $\vec b=3(\vect{AB}+\vect{BC})$ ; \ $\vec c=2\vect{AB}-2\vect{AC}$.\\
+  Réponses : $\vec a=5\vect{AB}$ ; \ $\vec b=3\vect{AC}$ ; \ $\vec c=2(\vect{AB}+\vect{CA})=2\vect{CB}$.\\[1mm]
+  \consigne{Exercice 2.} Sur quadrillage, $\vect{AB}$ : 2 carreaux à droite, 1 en haut ; $\vect{AC}$ : 1 à droite, 3 en haut. Placer $M$, $N$, $P$ : $\vect{AM}=2\vect{AB}$, $\vect{AN}=-\vect{AC}$, $\vect{AP}=\vect{AB}+\vect{AC}$.\\
+  Réponses (depuis $A$) : $M$ (4 droite, 2 haut) ; $N$ (1 gauche, 3 bas) ; $P$ (3 droite, 4 haut).
+}{%
+  Calculent, construisent en comptant les carreaux.
+}{%
+  Erreur fréquente : $2\vect{AB}-2\vect{AC}=2\vect{BC}$.
+}
+\phase{evaluation}{25}{%
+  Pose une question écrite courte, corrigée aussitôt.
+}{%
+  $I$ est le milieu de $\seg{AB}$ et $AB=6\U{cm}$. Compléter : $\vect{AB}=\dots\vect{AI}$ ; \ $\vect{IA}+\vect{IB}=\dots$ ; \ $\vect{AI}=\dots\vect{AB}$ ; \ longueur $AI=\dots$\\
+  Réponses : $2$ ; \ $\vec0$ ; \ $\frac12$ ; \ $3\U{cm}$.
+}{%
+  Complètent seuls, s'autocorrigent.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{V}{La translation (1 h)}
+\phase{decouverte}{10}{%
+  Fait glisser un calque le long d'une flèche $\vect{AB}$ et marquer les nouvelles positions de trois points.
+}{%
+  Chaque point $M$ se déplace en $M'$ avec $\vect{MM'}=\vect{AB}$ : c'est une translation.
+}{%
+  Glissent le calque, marquent et relient les points.
+}{%
+  Les flèches $\vect{MM'}$ sont-elles égales ?
+}
+\phase{institution}{25}{%
+  Dicte la définition et la propriété caractéristique.
+}{%
+  \begin{minipage}[c]{0.64\linewidth}\raggedright
+  \definition{Soit $\vec u$ un vecteur. L'image d'un point $M$ par la \textbf{translation} de vecteur $\vec u$ est le point $M'$ tel que $\vect{MM'}=\vec u$.}
+  \propriete[Propriété caractéristique]{Si $M'$ et $N'$ sont les images de $M$ et $N$ par une translation, alors $\vect{M'N'}=\vect{MN}$, donc $M'N'=MN$ : la translation conserve les distances.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.34\linewidth}\centering
+  \begin{tikzpicture}[scale=0.42,font=\footnotesize]
+    \draw[onzeq] (0,0) grid (6,3);
+    \draw[thick,marine] (0,0)--(2,0)--(1,2)--cycle;
+    \draw[thick,rouge] (4,1)--(6,1)--(5,3)--cycle;
+    \draw[onzev,grisclair,line width=0.5pt] (0,0)--(4,1); \draw[onzev,grisclair,line width=0.5pt] (1,2)--(5,3);
+    \node[below] at (0,0){$A$}; \node[below] at (2,0){$B$}; \node[left] at (1,2){$C$};
+    \node[below] at (4,1){$A'$}; \node[right] at (6,1){$B'$}; \node[above] at (5,3){$C'$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, vérifient $\vect{AA'}=\vect{BB'}=\vect{CC'}$ sur la figure.
+}{%
+  L'image de $A$ par la translation de vecteur $\vect{AB}$ est ...
+}
+\phase{application}{25}{%
+  Fait construire l'image d'un triangle sur quadrillage, puis corriger.
+}{%
+  \consigne{Exercice d'application.} Sur quadrillage, $ABC$ comme sur la figure précédente et $\vec u$ : 4 carreaux à droite et 1 vers le haut. Construire $A'$, $B'$, $C'$ images de $A$, $B$, $C$, puis comparer $A'B'$ et $AB$.\\
+  Réponse : $A'B'C'$ est le triangle rouge ; $A'B'=AB=2$ carreaux, car $\vect{A'B'}=\vect{AB}$.\\
+  $ABCD$ est un parallélogramme : l'image de $D$ par la translation de vecteur $\vect{AB}$ est $C$, car $\vect{DC}=\vect{AB}$.
+}{%
+  Comptent les carreaux, construisent, comparent les longueurs.
+}{%
+  Erreur fréquente : déplacer seulement un sommet.
+}
+
+\partie{VI}{Image de figures par une translation (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait construire sur quadrillage l'image d'une droite, d'un segment et d'un cercle par une translation.
+}{%
+  L'image d'une droite est une droite parallèle ; l'image d'un segment est un segment de même longueur ; l'image d'un cercle est un cercle de même rayon.
+}{%
+  Construisent les images de deux points de chaque figure, concluent.
+}{%
+  Combien de points faut-il pour construire l'image d'une droite ?
+}
+\phase{institution}{15}{%
+  Énonce les propriétés sur les droites, demi-droites et segments.
+}{%
+  \propriete[Propriétés 1 à 4]{Par une translation, si $A'$ et $B'$ sont les images de $A$ et $B$ :
+  \begin{itemize}
+    \item la droite $\dte{AB}$ a pour image la droite $\dte{A'B'}$, et $\dte{A'B'}\parallel\dte{AB}$ ;
+    \item la demi-droite $\seg{AB)}$ a pour image la demi-droite $\seg{A'B')}$ ;
+    \item le segment $\seg{AB}$ a pour image le segment $\seg{A'B'}$, et $A'B'=AB$.
+  \end{itemize}}
+}{%
+  Recopient, illustrent chaque propriété sur quadrillage.
+}{%
+  Quelle est l'image d'une droite parallèle à $\vec u$ ?
+}
+\phase{institution}{15}{%
+  Énonce les propriétés sur les angles et les cercles, fait compléter un tableau récapitulatif.
+}{%
+  \begin{minipage}[c]{0.68\linewidth}\raggedright
+  \propriete[Propriétés 5 et 6]{Par une translation :
+  \begin{itemize}
+    \item un angle a pour image un angle de même mesure ;
+    \item le cercle de centre $O$ et de rayon $r$ a pour image le cercle de centre $O'$ et de même rayon $r$, où $O'$ est l'image de $O$.
+  \end{itemize}}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.3\linewidth}\centering
+  \begin{tikzpicture}[scale=0.42,font=\footnotesize]
+    \draw[onzeq] (0,0) grid (6,4);
+    \draw[marine,thick] (1,2) circle (1); \node[onzep,marine] at (1,2){}; \node[below] at (1,2){$O$};
+    \draw[rouge,thick] (5,3) circle (1); \node[onzep,rouge] at (5,3){}; \node[below] at (5,3){$O'$};
+    \draw[onzev,grisclair,line width=0.5pt] (1,2)--(5,3);
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque[Remarque importante]{Une translation conserve les distances, les mesures d'angles, l'alignement, le parallélisme et le milieu.}
+}{%
+  Recopient, complètent le tableau avec la figure.
+}{%
+  Quelle est l'image d'un rectangle ?
+}
+\phase{application}{25}{%
+  Donne l'exercice et demande de justifier chaque image.
+}{%
+  \consigne{Exercice d'application.} $ABC$ est un triangle, $t$ la translation de vecteur $\vect{BC}$, $D=t(A)$ et $E=t(C)$. Donner l'image de $B$, de $\seg{AB}$, de la droite $\dte{AB}$, de l'angle $\ang{ABC}$ et du cercle de centre $B$ passant par $A$.\\
+  Réponses : $t(B)=C$ ; $\seg{DC}$ ; la droite $\dte{DC}$, parallèle à $\dte{AB}$ ; $\ang{DCE}=\ang{ABC}$ ; le cercle de centre $C$ et de rayon $CD=BA$ (il passe par $D$).
+}{%
+  Construisent, justifient avec $\vect{AD}=\vect{BC}$ et $\vect{CE}=\vect{BC}$.
+}{%
+  Erreur fréquente : oublier que $C$ est le milieu de $\seg{BE}$.
+}
+\phase{evaluation}{20}{%
+  Propose une question flash, corrige collectivement.
+}{%
+  $ABCD$ est un parallélogramme, $t$ la translation de vecteur $\vect{AD}$. Quelle est l'image de $\seg{AB}$ ? Que peut-on dire des longueurs ?\\
+  Réponse : $t(A)=D$ et $t(B)=C$ (car $\vect{BC}=\vect{AD}$) : l'image est $\seg{DC}$, et $DC=AB$.
+}{%
+  Répondent sur l'ardoise, justifient.
+}{%
+  Pourquoi $t(B)=C$ ?
+}
+
+\partie{VII}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale du chapitre.
+}{%
+  Vecteur : direction, sens, longueur ; $\vect{AB}=\vect{CD}$ équivaut à $ABDC$ parallélogramme ; Chasles : $\vect{AB}+\vect{BC}=\vect{AC}$ ; $k\vec u$ ; milieu : $\vect{IA}+\vect{IB}=\vec0$ ; translation : $\vect{MM'}=\vec u$, conserve distances, angles, parallélisme.
+}{%
+  Complètent la carte mentale dans leur cahier.
+}{%
+  Questions orales rapides sur chaque notion.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 20 points).}
+  \begin{enumerate}
+    \item (4 pts) Simplifier $\vec u=\vect{AB}+\vect{BC}+\vect{CD}$ et $\vec v=\vect{MN}-\vect{MP}+\vect{NP}$. \hfill $\vec u=\vect{AD}$ ; \ $\vec v=\vec0$
+    \item (6 pts) $ABC$ est un triangle. Construire $D$ tel que $\vect{AD}=\vect{AB}+\vect{AC}$ et $E$ tel que $\vect{AE}=2\vect{AB}$. Nature de $ABDC$ ? \hfill parallélogramme
+    \item (5 pts) $I$ est le milieu de $\seg{AB}$ et $M$ un point. Montrer que $\vect{MA}+\vect{MB}=2\vect{MI}$. \hfill $\vect{MI}+\vect{IA}+\vect{MI}+\vect{IB}$
+    \item (5 pts) $t$ : translation de vecteur $\vect{AB}$, $C'=t(C)$. Nature de $ABC'C$ ? Image du cercle de centre $A$, de rayon $3\U{cm}$ ? \hfill parallélogramme ; centre $B$, rayon $3\U{cm}$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Sur quadrillage, construire $\vect{AB}+\vect{BC}$ et $-2\vect{AB}$ ; simplifier $\vect{AB}-\vect{CB}$ ($=\vect{AC}$).\\
+  \consigne{Approfondissement.} $ABCD$ est un parallélogramme. Montrer que $\vect{AB}+\vect{AD}=\vect{AC}$ et que $\vect{AC}+\vect{BD}=2\vect{AD}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

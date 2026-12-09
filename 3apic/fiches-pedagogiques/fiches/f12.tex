@@ -1,0 +1,329 @@
+% Fiche S2, chapitre 3 : Le repère dans le plan (6 h)
+% Vérification des calculs et des figures : verif/f12.py
+\begin{fiche}{2}{3}{Le repère dans le plan}{6}
+% styles locaux à cette fiche : quadrillage, axes, points, flèches
+\tikzset{
+  douzeq/.style={filet,line width=0.3pt},
+  douzeax/.style={-{Stealth[length=1.6mm]},line width=0.6pt},
+  douzep/.style={circle,fill,inner sep=0.9pt},
+  douzev/.style={-{Stealth[length=1.8mm]},line width=0.8pt},
+}
+
+\cadre{%
+  \item Droites graduées, nombres relatifs.
+  \item Vecteurs : égalité, Chasles, $k\vec u$ (chapitre précédent).
+  \item Parallélogramme et milieu.
+  \item Théorème de Pythagore et sa réciproque.
+  \item Racines carrées.
+}{%
+  \item Lire et placer un point dans un repère orthonormé.
+  \item Calculer les coordonnées du milieu d'un segment et d'un vecteur.
+  \item Utiliser les coordonnées pour reconnaître des vecteurs égaux et un parallélogramme.
+  \item Calculer la distance entre deux points.
+}{%
+  \item Définir un repère orthonormé et les coordonnées d'un point.
+  \item Calculer les coordonnées du milieu, d'un vecteur, d'une somme, de $k\vec u$.
+  \item Calculer une distance et reconnaître la nature d'un triangle.
+}{%
+  \item Tableau quadrillé, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Papier millimétré.
+  \item Calculatrice scientifique.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,54 à 57.
+}
+
+\ouverture{%
+  \rh{I}{Les coordonnées d'un point, le milieu}{1,5}
+  \rh{II}{Coordonnées d'un vecteur, égalité}{1}
+  \rh{III}{Somme et produit par un réel}{1}
+  \rh{IV}{La distance entre deux points}{1}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Sur le plan quadrillé d'un quartier (un carreau pour $100\U{m}$), on prend le collège comme origine. La maison de Salma est en $S$ (1 carreau à gauche, 2 en haut), la pharmacie en $P$ (5 à droite, 6 en bas).
+  \begin{enumerate}
+    \item Comment décrire la position de $S$ et de $P$ avec deux nombres ?
+    \item Salma et son amie veulent se retrouver à mi-chemin : où est ce point ?
+    \item Quelle est la distance à vol d'oiseau entre $S$ et $P$ ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : introduire les coordonnées $S\coord{-1}{2}$, $P\coord{5}{-6}$, le milieu $\coord{2}{-2}$ et la distance $SP=10$ unités, soit $1\,000\U{m}$.}
+}
+
+\difficultes{%
+    \item Inverser abscisse et ordonnée : lire toujours « d'abord l'axe horizontal ».
+    \item Calculer $\vect{AB}$ par $x_A-x_B$ : rappeler « extrémité moins origine ».
+    \item Oublier les parenthèses avec un négatif : $(-3)^2=9$, pas $-9$.
+    \item Écrire $\sqrt{a^2+b^2}=a+b$ : contre-exemple $\sqrt{3^2+4^2}=5\neq7$.
+}
+
+\begin{deroulement}
+\partie{I}{Les coordonnées d'un point, le milieu (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème sur le tableau quadrillé, fait placer $S$ et $P$, laisse chercher le point de rendez-vous.
+}{%
+  On choisit deux axes gradués perpendiculaires de même unité, d'origine le collège.\\
+  $S$ : 1 carreau à gauche, 2 en haut, noté $S\coord{-1}{2}$ ; $P\coord{5}{-6}$. Le point de rendez-vous est au milieu de $\seg{SP}$.
+}{%
+  Placent les points, proposent un codage par deux nombres, cherchent le milieu sur le quadrillage.
+}{%
+  Le milieu de $\seg{SP}$ est-il sur un nœud du quadrillage ?
+}
+\phase{institution}{25}{%
+  Définit le repère orthonormé et les coordonnées, fait lire les coordonnées de quatre points.
+}{%
+  \begin{minipage}[c]{0.6\linewidth}\raggedright
+  \definition[Repère orthonormé]{Soient $\dte{OI}$ et $\dte{OJ}$ deux droites perpendiculaires en $O$ avec $OI=OJ=1$. Le triplet $(O,I,J)$ est un \textbf{repère orthonormé} du plan.\\
+  À chaque point $M$ correspond un couple $\coord{x}{y}$ : $x$ est l'\textbf{abscisse}, $y$ l'\textbf{ordonnée} de $M$. On écrit $M\coord{x}{y}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\linewidth}\centering
+  \begin{tikzpicture}[scale=0.32,font=\footnotesize]
+    \draw[douzeq] (-4,-3) grid (5,4);
+    \draw[douzeax] (-4,0)--(5.4,0); \draw[douzeax] (0,-3)--(0,4.4);
+    \node[below left,inner sep=1pt] at (0,0){$O$}; \node[below] at (1,0){$I$}; \node[left] at (0,1){$J$};
+    \foreach \x/\y/\n/\p in {2/3/A/above right,-3/1/B/above left,0/-2/C/right,4/0/D/below}
+      {\node[douzep,marine] at (\x,\y){}; \node[\p,inner sep=1.5pt] at (\x,\y){$\n$};}
+  \end{tikzpicture}
+  \end{minipage}
+  \exemple{$A\coord{2}{3}$ ; \ $B\coord{-3}{1}$ ; \ $C\coord{0}{-2}$ ; \ $D\coord{4}{0}$.}
+  \remarque[Remarques importantes]{Un point de l'axe des abscisses a une ordonnée nulle ; un point de l'axe des ordonnées a une abscisse nulle. $O\coord{0}{0}$, $I\coord{1}{0}$, $J\coord{0}{1}$.}
+}{%
+  Recopient, lisent puis placent des points.
+}{%
+  Placer $E\coord{-2}{-3}$ et $F\coord{3}{-1}$.
+}
+\phase{institution}{15}{%
+  Fait conjecturer la formule du milieu sur l'exemple de la situation, puis l'énonce.
+}{%
+  \propriete[Coordonnées du milieu d'un segment]{Soient $A\coord{x_A}{y_A}$ et $B\coord{x_B}{y_B}$. Le milieu $M$ de $\seg{AB}$ a pour coordonnées :
+  \[x_M=\frac{x_A+x_B}{2} \qquad y_M=\frac{y_A+y_B}{2}.\]}
+  \exemple[Exemples]{$A\coord{2}{5}$, $B\coord{-4}{1}$ : $M\coord{\frac{2-4}{2}}{\frac{5+1}{2}}$, soit $M\coord{-1}{3}$.\\
+  Situation : milieu de $\seg{SP}$ : $\coord{\frac{-1+5}{2}}{\frac{2-6}{2}}=\coord{2}{-2}$.}
+}{%
+  Recopient, vérifient le milieu sur le quadrillage.
+}{%
+  Milieu de $\seg{OA}$ avec $A\coord{6}{-4}$ ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item $A\coord{3}{-1}$ et $B\coord{-5}{7}$. Calculer les coordonnées du milieu $K$ de $\seg{AB}$.
+    \item $K\coord{3}{1}$ est le milieu de $\seg{EF}$ avec $E\coord{1}{4}$. Calculer les coordonnées de $F$.
+  \end{enumerate}
+  Réponses : 1) $K\coord{-1}{3}$. \ 2) $\frac{1+x_F}{2}=3$ et $\frac{4+y_F}{2}=1$, donc $F\coord{5}{-2}$.
+}{%
+  Appliquent la formule, résolvent deux équations simples.
+}{%
+  Erreur fréquente : $\frac{x_A-x_B}{2}$.
+}
+\phase{evaluation}{15}{%
+  Question flash : lecture et calcul.
+}{%
+  $M\coord{-2}{4}$ et $N\coord{6}{0}$. Abscisse de $M$ ? Ordonnée de $N$ ? Milieu de $\seg{MN}$ ?\\
+  Réponses : $-2$ ; $0$ ; $\coord{2}{2}$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les inversions abscisse et ordonnée.
+}
+
+\partie{II}{Coordonnées d'un vecteur, égalité de deux vecteurs (1 h)}
+\phase{decouverte}{10}{%
+  Fait décrire sur quadrillage le déplacement de $A\coord{1}{2}$ à $B\coord{4}{-3}$.
+}{%
+  On va de $A$ à $B$ par 3 carreaux à droite et 5 vers le bas : $3=4-1$ et $-5=-3-2$.
+}{%
+  Comptent les carreaux, comparent avec les différences des coordonnées.
+}{%
+  Et de $B$ à $A$ ?
+}
+\phase{institution}{20}{%
+  Énonce la définition et la propriété 1.
+}{%
+  \begin{minipage}[c]{0.64\linewidth}\raggedright
+  \definition{Soient $A\coord{x_A}{y_A}$ et $B\coord{x_B}{y_B}$. Le vecteur $\vect{AB}$ a pour coordonnées $\vect{AB}\coord{x_B-x_A}{y_B-y_A}$.}
+  \exemple[Exemples]{$A\coord{1}{2}$, $B\coord{4}{-3}$ : $\vect{AB}\coord{3}{-5}$ et $\vect{BA}\coord{-3}{5}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.34\linewidth}\centering
+  \begin{tikzpicture}[scale=0.3,font=\footnotesize]
+    \draw[douzeq] (0,-4) grid (5,3);
+    \draw[dashed,grisclair] (1,2)--(4,2)--(4,-3);
+    \draw[douzev,marine] (1,2)--(4,-3);
+    \node[left] at (1,2){$A$}; \node[below] at (4,-3){$B$};
+    \node[above] at (2.5,2){$3$}; \node[right] at (4,-0.5){$-5$};
+  \end{tikzpicture}
+  \end{minipage}
+  \propriete[Propriété 1]{Deux vecteurs sont égaux si et seulement s'ils ont les mêmes coordonnées.}
+}{%
+  Recopient, calculent les coordonnées de $\vect{BA}$.
+}{%
+  Coordonnées de $\vect{OM}$ si $M\coord{x}{y}$ ?
+}
+\phase{application}{20}{%
+  Donne l'exercice du parallélogramme, fait vérifier avec les milieux.
+}{%
+  \consigne{Exercice d'application.} $A\coord{-1}{2}$, $B\coord{3}{4}$, $C\coord{5}{1}$. Déterminer $D$ pour que $ABCD$ soit un parallélogramme.\\
+  Réponse : $\vect{AB}=\vect{DC}$ ; $\vect{AB}\coord{4}{2}$ et $\vect{DC}\coord{5-x}{1-y}$, donc $D\coord{1}{-1}$.\\
+  Contrôle : $\seg{AC}$ et $\seg{BD}$ ont le même milieu $\coord{2}{1{,}5}$.
+}{%
+  Écrivent l'égalité de vecteurs, résolvent, contrôlent.
+}{%
+  Erreur fréquente : écrire $\vect{AB}=\vect{CD}$.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison.
+}{%
+  $E\coord{2}{-3}$ et $F\coord{-1}{5}$. Calculer les coordonnées de $\vect{EF}$, puis celles de $G$ tel que $\vect{EG}\coord{4}{1}$.\\
+  Réponses : $\vect{EF}\coord{-3}{8}$ ; $G\coord{6}{-2}$.
+}{%
+  Notent le travail.
+}{%
+  Correction en début de séance.
+}
+
+\partie{III}{Coordonnées d'une somme et d'un produit par un réel (1 h)}
+\phase{decouverte}{10}{%
+  Fait calculer $\vect{AB}$, $\vect{BC}$ et $\vect{AC}$ pour $A\coord{1}{2}$, $B\coord{4}{3}$, $C\coord{6}{-1}$.
+}{%
+  $\vect{AB}\coord{3}{1}$, $\vect{BC}\coord{2}{-4}$, $\vect{AC}\coord{5}{-3}$ : les coordonnées de $\vect{AC}=\vect{AB}+\vect{BC}$ s'ajoutent.
+}{%
+  Calculent, comparent avec la relation de Chasles.
+}{%
+  Que deviennent les coordonnées de $2\vect{AB}$ ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété 2 et l'illustre.
+}{%
+  \propriete[Propriété 2]{Si $\vec u\coord{x}{y}$ et $\vec v\coord{x'}{y'}$, alors $\vec u+\vec v\coord{x+x'}{y+y'}$ et $\vec u-\vec v\coord{x-x'}{y-y'}$.}
+  \exemple[Exemples]{$\vec u\coord{2}{-3}$, $\vec v\coord{-1}{5}$ : \ $\vec u+\vec v\coord{1}{2}$ ; \ $\vec u-\vec v\coord{3}{-8}$.}
+}{%
+  Recopient, calculent $\vec v-\vec u$.
+}{%
+  $\vec v-\vec u$ a pour coordonnées $\coord{-3}{8}$ : pourquoi ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété 3 et fait combiner les deux propriétés.
+}{%
+  \propriete[Propriété 3]{Si $\vec u\coord{x}{y}$ et $k$ est un réel, alors $k\vec u\coord{kx}{ky}$.}
+  \exemple[Exemples]{$3\vec u\coord{6}{-9}$ ; \ $-2\vec v\coord{2}{-10}$ ; \ $2\vec u-3\vec v\coord{4+3}{-6-15}$, soit $\coord{7}{-21}$.}
+}{%
+  Recopient, calculent étape par étape.
+}{%
+  Coordonnées de $-\vec u$ ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait passer trois élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} $A\coord{1}{1}$, $B\coord{3}{-2}$, $C\coord{-1}{4}$.
+  \begin{enumerate}
+    \item Calculer les coordonnées de $\vect{AB}$, $\vect{AC}$, $\vect{AB}+\vect{AC}$ et $2\vect{AB}-\vect{AC}$.
+    \item Déterminer $M$ tel que $\vect{AM}=2\vect{AB}$.
+  \end{enumerate}
+  Réponses : 1) $\vect{AB}\coord{2}{-3}$ ; $\vect{AC}\coord{-2}{3}$ ; $\vect{AB}+\vect{AC}\coord{0}{0}$ ($A$ est le milieu de $\seg{BC}$) ; $2\vect{AB}-\vect{AC}\coord{6}{-9}$. \ 2) $M\coord{5}{-5}$.
+}{%
+  Calculent, interprètent le vecteur nul.
+}{%
+  Erreur fréquente : $-\coord{-2}{3}=\coord{-2}{-3}$.
+}
+
+\partie{IV}{La distance entre deux points (1 h)}
+\phase{decouverte}{10}{%
+  Fait calculer $AB$ pour $A\coord{1}{2}$ et $B\coord{4}{6}$ à l'aide d'un triangle rectangle tracé sur le quadrillage.
+}{%
+  Avec $H\coord{4}{2}$ : $AH=3$, $HB=4$, triangle rectangle en $H$. Pythagore : $AB^2=3^2+4^2=25$, $AB=5$.
+}{%
+  Tracent le triangle, appliquent le théorème de Pythagore.
+}{%
+  D'où viennent 3 et 4 ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété 4, la remarque sur le repère orthonormé et les deux méthodes.
+}{%
+  \begin{minipage}[c]{0.7\linewidth}\raggedright
+  \propriete[Propriété 4]{Dans un repère \textbf{orthonormé}, si $A\coord{x_A}{y_A}$ et $B\coord{x_B}{y_B}$ :
+  \[AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}.\]}
+  \remarque[Remarque importante]{Cette formule n'est valable que dans un repère orthonormé.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.28\linewidth}\centering
+  \begin{tikzpicture}[scale=0.32,font=\footnotesize]
+    \draw[douzeq] (0,0) grid (5,7);
+    \draw[thick,marine] (1,2)--(4,6); \draw[dashed,grisclair] (1,2)--(4,2)--(4,6);
+    \coordinate (A) at (1,2); \coordinate (H) at (4,2); \coordinate (B) at (4,6);
+    \angledroit{A}{H}{B}
+    \node[left] at (A){$A$}; \node[above] at (B){$B$}; \node[below right,inner sep=1pt] at (H){$H$};
+    \node[below] at (2.5,2){$3$}; \node[right] at (4,4){$4$};
+  \end{tikzpicture}
+  \end{minipage}
+  \methode[Deux méthodes]{1) Formule : $E\coord{-2}{3}$, $F\coord{2}{-1}$ : $EF=\sqrt{4^2+(-4)^2}=\sqrt{32}=4\sqrt2$.\\
+  2) Par le vecteur : $\vect{EF}\coord{4}{-4}$, donc $EF=\sqrt{4^2+(-4)^2}=4\sqrt2$.}
+}{%
+  Recopient, refont le calcul de l'exemple.
+}{%
+  Calculer $OA$ avec $A\coord{3}{-4}$.
+}
+\phase{application}{20}{%
+  Donne l'exercice de reconnaissance de la nature d'un triangle.
+}{%
+  \consigne{Exercice d'application.} $A\coord{1}{1}$, $B\coord{5}{3}$, $C\coord{-1}{5}$. Calculer $AB$, $AC$, $BC$, puis donner la nature du triangle $ABC$.\\
+  Réponses : $AB=\sqrt{20}=2\sqrt5$ ; $AC=\sqrt{20}=2\sqrt5$ ; $BC=\sqrt{40}=2\sqrt{10}$.\\
+  $AB=AC$ et $AB^2+AC^2=40=BC^2$ : $ABC$ est rectangle et isocèle en $A$ (réciproque de Pythagore).
+}{%
+  Calculent les trois distances, comparent les carrés.
+}{%
+  Erreur fréquente : $(-6)^2=-36$.
+}
+\phase{evaluation}{10}{%
+  Question flash, corrigée aussitôt.
+}{%
+  $M\coord{2}{-1}$, $N\coord{-1}{3}$. Calculer $MN$. \ Réponse : $MN=\sqrt{(-3)^2+4^2}=5$.\\
+  Situation : $SP=\sqrt{6^2+(-8)^2}=10$ unités, soit $1\,000\U{m}$.
+}{%
+  Calculent seuls.
+}{%
+  Relever les erreurs de signe.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe le tableau des formules du chapitre.
+}{%
+  Milieu : $\coord{\frac{x_A+x_B}{2}}{\frac{y_A+y_B}{2}}$ ; \ $\vect{AB}\coord{x_B-x_A}{y_B-y_A}$ ; \ vecteurs égaux : mêmes coordonnées ; \ $\vec u+\vec v\coord{x+x'}{y+y'}$ ; \ $k\vec u\coord{kx}{ky}$ ; \ $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$ (repère orthonormé).
+}{%
+  Complètent le tableau dans leur cahier.
+}{%
+  Questions orales rapides sur chaque formule.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 20 points).} Repère orthonormé, $A\coord{-2}{1}$, $B\coord{4}{3}$, $C\coord{2}{-3}$.
+  \begin{enumerate}
+    \item (4 pts) Coordonnées du milieu $I$ de $\seg{AB}$, de $\vect{AB}$ et de $\vect{AC}$.
+    \item (5 pts) Déterminer $D$ pour que $ABCD$ soit un parallélogramme.
+    \item (6 pts) Calculer $AB$, $AC$, $BC$. Nature du triangle $ABC$ ?
+    \item (5 pts) $\vec u\coord{2}{-1}$, $\vec v\coord{-3}{4}$ : coordonnées de $\vec u+\vec v$ et $2\vec u-\vec v$.
+  \end{enumerate}
+  Réponses : 1) $I\coord{1}{2}$, $\vect{AB}\coord{6}{2}$, $\vect{AC}\coord{4}{-4}$. \ 2) $D\coord{-4}{-5}$. \ 3) $2\sqrt{10}$ ; $4\sqrt2$ ; $2\sqrt{10}$ : isocèle en $B$. \ 4) $\coord{-1}{3}$ ; $\coord{7}{-6}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Placer $A\coord{-3}{2}$ et $B\coord{1}{-4}$ ; calculer le milieu $\coord{-1}{-1}$ et $\vect{AB}\coord{4}{-6}$.\\
+  \consigne{Approfondissement.} $A\coord{1}{1}$, $B\coord{5}{3}$, $C\coord{3}{7}$, $D\coord{-1}{5}$. Montrer que $ABCD$ est un carré ($\vect{AB}=\vect{DC}$, $AB=AD=2\sqrt5$, $BD^2=AB^2+AD^2=40$).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

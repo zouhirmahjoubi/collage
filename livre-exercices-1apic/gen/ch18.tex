@@ -1,0 +1,655 @@
+% Fichier généré par generer.py depuis sources/ch18.tex : ne pas modifier
+\debutchapitre{18}{Prisme droit et cylindre}{2}{sarcelle}{Géométrie}
+\begin{objectifs}
+\begin{itemize}
+\item Reconnaître un prisme droit, un cube, un pavé droit et un cylindre de révolution, et utiliser leur vocabulaire.
+\item Reconnaître et construire le patron d'un cube, d'un pavé droit, d'un prisme droit et d'un cylindre.
+\item Calculer l'aire latérale et l'aire totale d'un prisme droit et d'un cylindre.
+\item Calculer le volume d'un prisme droit et d'un cylindre de révolution.
+\item Convertir des volumes et des contenances : $\mathrm{m^3}$, $\mathrm{dm^3}$, $\mathrm{cm^3}$, litre.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Prisme droit}
+Un prisme droit a deux \textbf{bases} : deux polygones superposables situés dans des plans parallèles. Ses \textbf{faces latérales} sont des rectangles. Ses \textbf{arêtes latérales} sont parallèles et de même longueur : c'est la \textbf{hauteur} $h$ du prisme. Le \textbf{pavé droit} a six faces rectangulaires ; le \textbf{cube} a six faces carrées.
+\regle{Aires d'un prisme droit}
+Aire latérale $=$ périmètre de la base $\times$ hauteur. \qquad Aire totale $=$ aire latérale $+\,2\times$ aire d'une base.
+\regle{Volume d'un prisme droit}
+Volume $=$ aire de la base $\times$ hauteur. \quad Pavé droit : $V=L\times\ell\times h$. \quad Cube d'arête $a$ : $V=a\times a\times a$.
+\regle{Cylindre de révolution}
+Ses deux bases sont des disques de même rayon $r$, dans des plans parallèles ; la hauteur $h$ est la distance entre les centres. Son patron est formé d'un rectangle de longueur $2\times\pi\times r$ (le périmètre de la base) et de largeur $h$, et de deux disques de rayon $r$.\\
+Aire latérale $=2\times\pi\times r\times h$ \qquad Volume $=\pi\times r\times r\times h$ \qquad (on prend $\pi\approx3,14$).
+\regle{Unités de volume et de contenance}
+$1\U{m^3}=1\,000\U{dm^3}$ ; \quad $1\U{dm^3}=1\,000\U{cm^3}$ ; \quad $1\U{L}=1\U{dm^3}$ ; \quad $1\U{mL}=1\U{cm^3}$ ; \quad $1\U{L}=100\U{cL}$.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{18}{1}{1}{Reconnaître des prismes droits}
+Voici cinq solides dessinés en perspective cavalière.
+\begin{center}
+\begin{tabular}{ccccc}
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.55]
+\coordinate (A) at (0,0,0); \coordinate (B) at (3.4,0,0); \coordinate (C) at (3.4,2,0); \coordinate (D) at (0,2,0);
+\coordinate (E) at (0,0,2); \coordinate (F) at (3.4,0,2); \coordinate (G) at (3.4,2,2); \coordinate (H) at (0,2,2);
+\draw[trait] (A)--(B)--(C)--(G)--(H)--(E)--cycle (E)--(F)--(G) (B)--(F);
+\draw[trait,dashed] (A)--(D)--(C) (D)--(H);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.55]
+\coordinate (A) at (0,0,0); \coordinate (B) at (3,0,0); \coordinate (C) at (1.4,2.4,0); \coordinate (S) at (1.5,0.9,3.2);
+\draw[trait] (A)--(B)--(S)--cycle;
+\draw[trait,dashed] (A)--(C)--(B) (C)--(S);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.55]
+\coordinate (A) at (0,0,0); \coordinate (B) at (3,0,0); \coordinate (C) at (1,3,0);
+\coordinate (D) at (0,0,3); \coordinate (E) at (3,0,3); \coordinate (F) at (1,3,3);
+\draw[trait] (A)--(B)--(E)--(F)--(D)--cycle (D)--(E);
+\draw[trait,dashed] (A)--(C)--(B) (C)--(F);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,scale=0.55]
+\draw[trait,dashed] (1.4,0) arc[start angle=0,end angle=180,x radius=1.4,y radius=0.45];
+\draw[trait] (-1.4,0) arc[start angle=180,end angle=360,x radius=1.4,y radius=0.45];
+\draw[trait] (0,3.2) ellipse[x radius=1.4,y radius=0.45];
+\draw[trait] (-1.4,0)--(-1.4,3.2) (1.4,0)--(1.4,3.2);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.55]
+\coordinate (A) at (0,0,0); \coordinate (B) at (2.6,0,0); \coordinate (C) at (2.6,2.6,0); \coordinate (D) at (0,2.6,0);
+\coordinate (E) at (0,0,2.6); \coordinate (F) at (2.6,0,2.6); \coordinate (G) at (2.6,2.6,2.6); \coordinate (H) at (0,2.6,2.6);
+\draw[trait] (A)--(B)--(C)--(G)--(H)--(E)--cycle (E)--(F)--(G) (B)--(F);
+\draw[trait,dashed] (A)--(D)--(C) (D)--(H);
+\end{tikzpicture}
+\\
+\textsf{solide 1} & \textsf{solide 2} & \textsf{solide 3} & \textsf{solide 4} & \textsf{solide 5}
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Quels solides sont des prismes droits ? Pour chacun, donne la nature de ses bases.
+\item Donne le nom de chacun des autres solides.
+\item Que représentent les traits en pointillés sur ces dessins ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{2}{1}{Le vocabulaire du prisme}
+On a dessiné en perspective cavalière le prisme droit $ABCDEF$.
+
+\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}
+\begin{questions}
+\item Nomme les deux bases de ce prisme. Quelle est leur nature ?
+\item Nomme les faces latérales. Quelle est leur nature ?
+\item Combien ce prisme a-t-il de faces, de sommets et d'arêtes ?
+\item Nomme les arêtes latérales. Que peut-on dire de leurs longueurs ?
+\item On donne $AD=3\U{cm}$. Quelle est la hauteur du prisme ? Quelle est la longueur $CF$ ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.75]
+\coordinate (A) at (0,0,0); \coordinate (B) at (4,0,0); \coordinate (C) at (1.2,4,0);
+\coordinate (D) at (0,0,3); \coordinate (E) at (4,0,3); \coordinate (F) at (1.2,4,3);
+\draw[trait,fill=chap!12] (D)--(E)--(F)--cycle;
+\draw[trait] (A)--(B)--(E)--(D)--cycle;
+\draw[trait,dashed] (A)--(C)--(B) (C)--(F);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C}
+\point[left]{D}{D} \point[right]{E}{E} \point[above]{F}{F}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{18}{3}{1}{Patrons du cube}
+Parmi les six figures suivantes, formées de six carrés identiques, lesquelles sont des patrons d'un cube ?
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}[fig,scale=0.5]
+\foreach \x/\y in {1/0,0/1,1/1,2/1,3/1,1/2} \draw[trait,fill=chap!12] (\x,\y) rectangle ++(1,1);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,scale=0.5]
+\foreach \x/\y in {0/0,1/0,2/0,0/1,1/1,2/1} \draw[trait,fill=chap!12] (\x,\y) rectangle ++(1,1);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,scale=0.5]
+\foreach \x/\y in {0/0,1/0,1/1,2/1,2/2,3/2} \draw[trait,fill=chap!12] (\x,\y) rectangle ++(1,1);
+\end{tikzpicture}
+\\
+\textsf{figure 1} & \textsf{figure 2} & \textsf{figure 3}\\[6pt]
+\begin{tikzpicture}[fig,scale=0.5]
+\foreach \x/\y in {0/0,1/0,2/0,3/0,0/1,1/1} \draw[trait,fill=chap!12] (\x,\y) rectangle ++(1,1);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,scale=0.5]
+\foreach \x/\y in {0/0,0/1,1/1,2/1,3/1,3/2} \draw[trait,fill=chap!12] (\x,\y) rectangle ++(1,1);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[fig,scale=0.5]
+\foreach \x/\y in {0/0,1/0,2/0,1/1,2/1,3/1} \draw[trait,fill=chap!12] (\x,\y) rectangle ++(1,1);
+\end{tikzpicture}
+\\
+\textsf{figure 4} & \textsf{figure 5} & \textsf{figure 6}
+\end{tabular}
+\end{center}
+\aide{tu peux reproduire les figures sur du papier quadrillé, les découper et essayer de les plier.}
+\end{exercice}
+\begin{exercice}{18}{4}{1}{Patron d'un pavé droit}
+Construis, en vraie grandeur, un patron d'un pavé droit de longueur $4\U{cm}$, de largeur $3\U{cm}$ et de hauteur $2\U{cm}$.
+\begin{questions}
+\item Combien de rectangles faut-il dessiner ? Donne les dimensions de chacun.
+\item Construis le patron.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{5}{1}{Aire latérale et aire totale}
+Calcule l'aire latérale, puis l'aire totale, de chaque prisme droit.
+\begin{questions}
+\item Un prisme droit de hauteur $7\U{cm}$ dont la base est un triangle rectangle de côtés $3\U{cm}$, $4\U{cm}$ et $5\U{cm}$ (l'angle droit est entre les côtés de $3\U{cm}$ et $4\U{cm}$).
+\item Un prisme droit de hauteur $6\U{cm}$ dont la base est un carré de côté $2,5\U{cm}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{6}{1}{Calculer des volumes}
+Calcule le volume de chaque solide.
+\begin{questions}
+\item Un pavé droit de dimensions $6\U{cm}$, $4\U{cm}$ et $2,5\U{cm}$.
+\item Un cube d'arête $3\U{cm}$.
+\item Un prisme droit de hauteur $10\U{cm}$ dont la base est un triangle rectangle de côtés de l'angle droit $6\U{cm}$ et $4\U{cm}$.
+\item Un prisme droit de hauteur $8\U{cm}$ dont la base a une aire de $15,5\U{cm^2}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{7}{1}{Le cylindre de révolution}
+Le cylindre de révolution ci-contre a pour rayon $r=3\U{cm}$ et pour hauteur $h=10\U{cm}$. On prend $\pi\approx3,14$.
+
+\begin{minipage}[t]{0.66\linewidth}\vspace{0pt}
+\begin{questions}
+\item Quelle est la nature des bases de ce cylindre ? Que représente la droite $\dte{OO'}$ ? Que vaut $OO'$ ?
+\item Calcule le périmètre d'une base.
+\item Calcule l'aire latérale du cylindre.
+\item Calcule le volume du cylindre.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[fig,scale=0.6]
+\draw[trait,fill=chap!12] (0,5) ellipse[x radius=1.5,y radius=0.45];
+\draw[trait,dashed] (1.5,0) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.45];
+\draw[trait] (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.45];
+\draw[trait] (-1.5,0)--(-1.5,5) (1.5,0)--(1.5,5);
+\draw[constr,dashed] (0,0)--(0,5);
+\draw[trait] (0,5)--(1.5,5);
+\point[right]{0,0}{O} \point[left]{0,5}{O'}
+\node[above,font=\footnotesize] at (0.85,5) {$r$};
+\draw[cote] (2.1,0)--(2.1,5) node[midway,right] {$h$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{18}{8}{1}{Convertir des volumes}
+Recopie et complète.
+\begin{questions}
+\item \makebox[5cm][l]{$2,5\U{dm^3}=\dots\U{cm^3}$} $750\U{cm^3}=\dots\U{L}$
+\item \makebox[5cm][l]{$3,2\U{m^3}=\dots\U{L}$} $45\U{L}=\dots\U{dm^3}=\dots\U{m^3}$
+\item \makebox[5cm][l]{$1,5\U{L}=\dots\U{cm^3}$} $33\U{cL}=\dots\U{mL}$
+\item \makebox[5cm][l]{$0,08\U{m^3}=\dots\U{dm^3}$} $12\,000\U{cm^3}=\dots\U{L}$
+\end{questions}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{18}{9}{2}{Compter faces, sommets et arêtes}
+\begin{questions}
+\item Recopie et complète le tableau pour des prismes droits.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Base du prisme & triangle & quadrilatère & pentagone & hexagone\\\hline
+Nombre de côtés de la base & $3$ & $4$ & $5$ & $6$\\\hline
+Nombre de faces & & & & \\\hline
+Nombre de sommets & & & & \\\hline
+Nombre d'arêtes & & & & \\\hline
+\end{tabular}
+\end{center}
+\item Si la base a $n$ côtés, exprime le nombre de faces, de sommets et d'arêtes en fonction de $n$.
+\item Un prisme droit a $24$ arêtes. Quelle est la nature de sa base ? Combien a-t-il de faces et de sommets ?
+\item Un prisme droit peut-il avoir $20$ arêtes ? Justifie.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{10}{2}{Le patron d'un prisme triangulaire}
+La figure ci-dessous (réduite) est le patron d'un solide. Les longueurs sont en centimètres.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.42]
+\coordinate (P) at (3,6); \coordinate (Q) at (7,6); \coordinate (R) at (3,9);
+\coordinate (P2) at (3,0); \coordinate (Q2) at (7,0); \coordinate (R2) at (3,-3);
+\draw[trait,fill=chap!12] (0,0) rectangle (12,6);
+\draw[trait] (3,0)--(3,6) (7,0)--(7,6);
+\draw[trait,fill=chap!12] (P)--(Q)--(R)--cycle (P2)--(Q2)--(R2)--cycle;
+\draw[line width=0.5pt] (3.5,6)--(3.5,6.5)--(3,6.5) (3.5,0)--(3.5,-0.5)--(3,-0.5);
+\node[above,font=\footnotesize] at (1.5,0) {$3$}; \node[above,font=\footnotesize] at (5,0) {$4$}; \node[above,font=\footnotesize] at (9.5,0) {$5$};
+\node[right,font=\footnotesize] at (12,3) {$6$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Quel est ce solide ? Quelles sont la nature et les dimensions de ses bases ?
+\item Quelle est la hauteur du solide ? Quelles sont les dimensions du grand rectangle ?
+\item Calcule l'aire latérale, puis l'aire totale de ce solide.
+\item Calcule son volume.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{11}{2}{Le patron d'un cylindre}
+On veut fabriquer un cylindre de révolution de rayon $2\U{cm}$ et de hauteur $5\U{cm}$. On prend $\pi\approx3,14$.
+\begin{questions}
+\item Le patron comprend un rectangle. Calcule ses dimensions.
+\item Dessine un patron de ce cylindre à main levée en indiquant les mesures.
+\item Calcule l'aire latérale, puis l'aire totale du cylindre.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{12}{2}{Retrouver une dimension}
+Trouve la dimension manquante. On prend $\pi\approx3,14$.
+\begin{questions}
+\item Un pavé droit de volume $120\U{cm^3}$ a une longueur de $6\U{cm}$ et une largeur de $4\U{cm}$. Quelle est sa hauteur ?
+\item Un cube a un volume de $64\U{cm^3}$. Quelle est la longueur de son arête ?
+\item Un prisme droit a une aire latérale de $96\U{cm^2}$ et le périmètre de sa base est $16\U{cm}$. Quelle est sa hauteur ?
+\item Un cylindre de rayon $3\U{cm}$ a une aire latérale de $94,2\U{cm^2}$. Quelle est sa hauteur ?
+\item Un cylindre de rayon $5\U{cm}$ a un volume de $471\U{cm^3}$. Quelle est sa hauteur ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{13}{2}{L'aquarium de Nour}
+L'aquarium de Nour est un pavé droit en verre, sans couvercle, de dimensions $60\U{cm}$, $30\U{cm}$ et $40\U{cm}$ (hauteur). L'eau monte jusqu'à $35\U{cm}$ de hauteur.
+\begin{center}
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.6]
+\fill[chap!12] (0,0,0)--(6,0,0)--(6,0,3.5)--(0,0,3.5)--cycle;
+\fill[chap!12] (6,0,0)--(6,3,0)--(6,3,3.5)--(6,0,3.5)--cycle;
+\draw[constr] (0,0,3.5)--(6,0,3.5)--(6,3,3.5);
+\draw[trait] (0,0,0)--(6,0,0)--(6,3,0)--(6,3,4)--(0,3,4)--(0,0,4)--cycle (0,0,4)--(6,0,4)--(6,3,4) (6,0,0)--(6,0,4);
+\draw[trait,dashed] (0,0,0)--(0,3,0)--(6,3,0) (0,3,0)--(0,3,4);
+\node[below] at (3,0,0) {$60\U{cm}$};
+\node[left] at (0,0,2) {$40\U{cm}$};
+\node[below right] at (6,1.5,0) {$30\U{cm}$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule le volume de l'aquarium en $\mathrm{cm^3}$, puis sa contenance en litres.
+\item Quel volume d'eau contient-il ? Donne la réponse en litres.
+\item Calcule l'aire de verre utilisée pour fabriquer l'aquarium. Donne-la en $\mathrm{cm^2}$ puis en $\mathrm{m^2}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{14}{2}{La boîte de conserve}
+Une boîte de conserve de tomates a la forme d'un cylindre de révolution de rayon $4\U{cm}$ et de hauteur $11\U{cm}$. On prend $\pi\approx3,14$.
+\begin{questions}
+\item Calcule le volume de la boîte en $\mathrm{cm^3}$, puis en litres.
+\item Le fabricant écrit « $0,5\U{L}$ » sur la boîte. Est-ce possible ?
+\item L'étiquette recouvre toute la surface latérale. Quelles sont ses dimensions ? Calcule son aire.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{15}{2}{Le hangar de Berrechid}
+Un hangar a la forme d'un prisme droit couché. Sa base (le pignon $ABCDE$) est formée d'un rectangle de $6\U{m}$ sur $3\U{m}$ surmonté d'un triangle. Les pans du toit mesurent $5\U{m}$, le faîte est à $7\U{m}$ du sol et le hangar mesure $10\U{m}$ de long.
+\begin{center}
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.4]
+\coordinate (A) at (0,0,0); \coordinate (B) at (6,0,0); \coordinate (C) at (6,0,3); \coordinate (D) at (3,0,7); \coordinate (E) at (0,0,3);
+\coordinate (A1) at (0,10,0); \coordinate (B1) at (6,10,0); \coordinate (C1) at (6,10,3); \coordinate (D1) at (3,10,7); \coordinate (E1) at (0,10,3);
+\draw[trait,fill=chap!12] (A)--(B)--(C)--(D)--(E)--cycle;
+\draw[trait] (B)--(B1)--(C1)--(D1) (C)--(C1) (D)--(D1);
+\draw[trait,dashed] (A)--(A1)--(B1) (A1)--(E1)--(D1) (E)--(E1);
+\draw[constr] (E)--(C);
+\node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above left] at (D) {$D$}; \node[left] at (E) {$E$};
+\node[below,font=\footnotesize] at (3,0,0) {$6\U{m}$};
+\node[left,font=\footnotesize] at (0,0,1.5) {$3\U{m}$};
+\node[below right,font=\footnotesize] at (6,5,0) {$10\U{m}$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule l'aire du pignon $ABCDE$.
+\item Calcule le volume du hangar.
+\item Calcule le périmètre du pignon, puis l'aire latérale du hangar.
+\item On veut peindre le toit seulement. Un litre de peinture couvre $8\U{m^2}$. Combien de litres faut-il ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{16}{2}{La piscine de l'hôtel}
+La piscine d'un hôtel d'Agadir est un pavé droit de $12\U{m}$ de long, $6\U{m}$ de large et $1,5\U{m}$ de profondeur.
+\begin{questions}
+\item Calcule son volume en $\mathrm{m^3}$, puis en litres.
+\item Une pompe débite $9\U{m^3}$ d'eau par heure. Combien d'heures faut-il pour remplir la piscine ?
+\item On carrelle le fond et les quatre parois. Calcule l'aire à carreler.
+\item Le carrelage coûte $85$ DH le mètre carré. Calcule le prix du carrelage.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{17}{2}{Quel récipient contient le plus ?}
+Yassine a une boîte cylindrique de rayon $5\U{cm}$ et de hauteur $8\U{cm}$. Imane a une boîte en forme de pavé droit de $10\U{cm}$ sur $8\U{cm}$ et de hauteur $8\U{cm}$. On prend $\pi\approx3,14$.
+\begin{questions}
+\item Calcule le volume de chaque boîte.
+\item Quelle boîte contient le plus ? De combien ?
+\item Imane dit : « La base de ma boîte est plus grande, c'est pour cela qu'elle contient plus. » Explique son raisonnement.
+\end{questions}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{18}{18}{3}{La citerne de la ferme}
+Dans une ferme près de Taroudant, une citerne a la forme d'un cylindre de révolution de rayon $1,5\U{m}$ et de hauteur $2\U{m}$. On prend $\pi\approx3,14$.
+\begin{questions}
+\item Calcule le volume de la citerne en $\mathrm{m^3}$, puis en litres.
+\item La famille utilise $150\U{L}$ d'eau par jour. La citerne est pleine. Pendant combien de jours complets la famille aura-t-elle de l'eau ?
+\item On peint la surface latérale et le couvercle de la citerne. Calcule l'aire à peindre.
+\item Quelle hauteur d'eau reste-t-il dans la citerne après avoir utilisé $4\,710\U{L}$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{19}{3}{Le grand cube peint}
+Mehdi peint en rouge toutes les faces d'un cube en bois de $4\U{cm}$ d'arête. Il le découpe ensuite en petits cubes de $1\U{cm}$ d'arête.
+\begin{center}
+\begin{tikzpicture}[fig,x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)},scale=0.5]
+\fill[chap!12] (0,0,0)--(4,0,0)--(4,4,0)--(4,4,4)--(0,4,4)--(0,0,4)--cycle;
+\foreach \i in {1,2,3} {
+  \draw[constr] (\i,0,0)--(\i,0,4)--(\i,4,4) (0,0,\i)--(4,0,\i)--(4,4,\i);
+  \draw[constr] (0,\i,4)--(4,\i,4)--(4,\i,0);
+}
+\draw[trait] (0,0,0)--(4,0,0)--(4,4,0)--(4,4,4)--(0,4,4)--(0,0,4)--cycle (0,0,4)--(4,0,4)--(4,4,4) (4,0,0)--(4,0,4);
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Combien obtient-il de petits cubes ?
+\item Combien de petits cubes ont trois faces peintes ? deux faces peintes ? une seule face peinte ? aucune face peinte ?
+\item Vérifie que le total est juste.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{20}{3}{Doubler les dimensions}
+\begin{questions}
+\item Un pavé droit mesure $3\U{cm}$, $2\U{cm}$ et $1,5\U{cm}$. Calcule son volume et son aire totale.
+\item On double ses trois dimensions. Calcule le nouveau volume et la nouvelle aire totale. Par combien le volume a-t-il été multiplié ? et l'aire ?
+\item Un cylindre a pour rayon $2\U{cm}$ et pour hauteur $5\U{cm}$. Calcule son volume ($\pi\approx3,14$). Par combien est multiplié le volume si on double seulement le rayon ? seulement la hauteur ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{21}{3}{La bouteille et les verres}
+Une bouteille de jus d'orange a la forme d'un cylindre de rayon $4\U{cm}$, remplie sur une hauteur de $25\U{cm}$. Aya verse ce jus dans des verres cylindriques de rayon $3\U{cm}$ et de hauteur $10\U{cm}$. On prend $\pi\approx3,14$.
+\begin{questions}
+\item Calcule le volume de jus dans la bouteille et le volume d'un verre.
+\item Combien de verres Aya peut-elle remplir complètement ? Quel volume de jus reste-t-il ?
+\item Elle verse le reste dans un dernier verre identique. Quelle hauteur de jus y aura-t-il ? Arrondis au millimètre.
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{22}{3}{La boîte sans couvercle}
+Hamza a un carton rectangulaire de $30\U{cm}$ sur $20\U{cm}$. Il découpe un carré de côté $x\U{cm}$ à chaque coin, puis il plie suivant les pointillés pour obtenir une boîte sans couvercle.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.16]
+\fill[chap!12] (0,0) rectangle (5,5) (25,0) rectangle (30,5) (0,15) rectangle (5,20) (25,15) rectangle (30,20);
+\draw[trait] (0,0) rectangle (30,20);
+\draw[trait] (5,0)--(5,5)--(0,5) (25,0)--(25,5)--(30,5) (0,15)--(5,15)--(5,20) (30,15)--(25,15)--(25,20);
+\draw[constr,dashed] (5,5)--(25,5)--(25,15)--(5,15)--cycle;
+\node[font=\footnotesize] at (2.5,2.5) {$x$};
+\node[below,font=\footnotesize] at (15,0) {$30\U{cm}$};
+\node[right,font=\footnotesize] at (30,10) {$20\U{cm}$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Pour $x=5$, quelles sont les dimensions de la boîte ? Calcule son volume.
+\item Recopie et complète le tableau des volumes (en $\mathrm{cm^3}$).
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ (en cm) & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+Volume (en $\mathrm{cm^3}$) & & & & & \\\hline
+\end{tabular}
+\end{center}
+\item Parmi ces valeurs, laquelle donne la boîte la plus grande ? Peut-elle contenir $1\U{L}$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{18}{23}{3}{Mesurer le volume d'un caillou}
+\begin{questions}
+\item Salma plonge un caillou dans un aquarium en forme de pavé droit dont le fond mesure $40\U{cm}$ sur $25\U{cm}$. Le caillou est entièrement sous l'eau et le niveau monte de $0,8\U{cm}$. Quel est le volume du caillou ?
+\item Karim plonge $3$ billes identiques dans un verre cylindrique de rayon $3\U{cm}$. L'eau monte de $1\U{cm}$. Quel est le volume d'une bille ? ($\pi\approx3,14$)
+\end{questions}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{18}{1}{1}{Reconnaître des prismes droits}
+\begin{questions}
+\item Un prisme droit a deux bases polygonales superposables et parallèles, et des faces latérales rectangulaires.
+\begin{itemize}
+\item Le solide 1 est un \rep{prisme droit} : c'est un pavé droit, ses bases sont des rectangles.
+\item Le solide 3 est un \rep{prisme droit} à bases triangulaires.
+\item Le solide 5 est un \rep{prisme droit} : c'est un cube, ses bases sont des carrés.
+\end{itemize}
+\item Le solide 2 est une \rep{pyramide} (ses faces latérales sont des triangles qui se rejoignent en un sommet). Le solide 4 est un \rep{cylindre de révolution} : ses bases sont des disques, ce n'est pas un prisme.
+\item Les pointillés représentent les \textbf{arêtes cachées}, que l'on ne verrait pas en regardant le solide.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{2}{1}{Le vocabulaire du prisme}
+\begin{questions}
+\item Les bases sont \rep{$ABC$ et $DEF$} : ce sont deux \textbf{triangles} superposables.
+\item Les faces latérales sont \rep{$ABED$, $BCFE$ et $ACFD$} : ce sont des \textbf{rectangles}.
+\item Il a $2+3=\rep{$5$ faces}$, $3\times2=\rep{$6$ sommets}$ et $3+3+3=\rep{$9$ arêtes}$ (trois pour chaque base et trois arêtes latérales).
+\item Les arêtes latérales sont $\seg{AD}$, $\seg{BE}$ et $\seg{CF}$ : elles sont parallèles et \textbf{de même longueur}.
+\item La hauteur du prisme est la longueur d'une arête latérale : $h=AD=\rep{$3\U{cm}$}$, et $CF=AD=\rep{$3\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{3}{1}{Patrons du cube}
+On imagine le pliage : chaque carré doit devenir une face différente du cube.
+\begin{itemize}
+\item Figure 1 : une bande de quatre carrés (les faces latérales) et un carré de chaque côté de la bande (le dessus et le dessous). C'est \rep{un patron}.
+\item Figure 2 : en pliant, deux carrés viennent se placer sur la même face. Ce \rep{n'est pas un patron}.
+\item Figure 3 : la figure « en escalier » se plie sans recouvrement. C'est \rep{un patron}.
+\item Figure 4 : les deux carrés du haut se replient tous les deux sur le dessus du cube. Ce \rep{n'est pas un patron}.
+\item Figure 5 : une bande de quatre carrés, un carré en dessous à gauche et un au-dessus à droite. C'est \rep{un patron}.
+\item Figure 6 : elle contient un bloc de $2\times2$ carrés, or quatre faces d'un cube ne peuvent pas se rejoindre en un même sommet. Ce \rep{n'est pas un patron}.
+\end{itemize}
+\conclusion{les figures 1, 3 et 5 sont des patrons du cube.}
+\end{corrige}
+\begin{corrige}{18}{4}{1}{Patron d'un pavé droit}
+\begin{questions}
+\item Un pavé droit a $\rep{$6$}$ faces rectangulaires, égales deux à deux (faces opposées) :
+\begin{itemize}
+\item deux rectangles de $4\U{cm}$ sur $3\U{cm}$ (le dessus et le dessous) ;
+\item deux rectangles de $4\U{cm}$ sur $2\U{cm}$ (l'avant et l'arrière) ;
+\item deux rectangles de $3\U{cm}$ sur $2\U{cm}$ (les côtés).
+\end{itemize}
+\item On dessine une colonne de quatre rectangles de largeur $4\U{cm}$ (hauteurs $2$, $3$, $2$ et $3\U{cm}$), puis on accroche un rectangle de $2\U{cm}$ sur $3\U{cm}$ de chaque côté du dessous (figure réduite) :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[trait,fill=chap!12] (2,0) rectangle (6,2) (2,2) rectangle (6,5) (2,5) rectangle (6,7) (2,7) rectangle (6,10) (0,2) rectangle (2,5) (6,2) rectangle (8,5);
+\node at (4,1) {avant}; \node at (4,3.5) {dessous}; \node at (4,6) {arrière}; \node at (4,8.5) {dessus};
+\node[font=\scriptsize] at (1,3.5) {côté}; \node[font=\scriptsize] at (7,3.5) {côté};
+\node[below] at (4,0) {$4\U{cm}$}; \node[right] at (6,1) {$2\U{cm}$}; \node[right] at (6,8.5) {$3\U{cm}$};
+\node[above] at (1,5) {$2\U{cm}$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\remarque{il existe d'autres patrons du même pavé ; on vérifie toujours que deux côtés qui se rejoignent au pliage ont la même longueur.}
+\end{corrige}
+\begin{corrige}{18}{5}{1}{Aire latérale et aire totale}
+On utilise : aire latérale $=$ périmètre de la base $\times$ hauteur, et aire totale $=$ aire latérale $+\,2\times$ aire de la base.
+\begin{questions}
+\item Périmètre de la base : $3+4+5=12\U{cm}$. Aire latérale : $12\times7=\rep{$84\U{cm^2}$}$.\\
+Aire d'une base (triangle rectangle) : $\dfrac{3\times4}{2}=6\U{cm^2}$. Aire totale : $84+2\times6=\rep{$96\U{cm^2}$}$.
+\item Périmètre de la base : $4\times2,5=10\U{cm}$. Aire latérale : $10\times6=\rep{$60\U{cm^2}$}$.\\
+Aire d'une base : $2,5\times2,5=6,25\U{cm^2}$. Aire totale : $60+2\times6,25=\rep{$72,5\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{6}{1}{Calculer des volumes}
+Pour tout prisme droit : volume $=$ aire de la base $\times$ hauteur.
+\begin{questions}
+\item $V=6\times4\times2,5=24\times2,5=\rep{$60\U{cm^3}$}$.
+\item $V=3\times3\times3=\rep{$27\U{cm^3}$}$.
+\item Aire de la base : $\dfrac{6\times4}{2}=12\U{cm^2}$, donc $V=12\times10=\rep{$120\U{cm^3}$}$.
+\item $V=15,5\times8=\rep{$124\U{cm^3}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{7}{1}{Le cylindre de révolution}
+\begin{questions}
+\item Les bases sont deux \textbf{disques} de même rayon $3\U{cm}$, de centres $O$ et $O'$. La droite $\dte{OO'}$ est l'\textbf{axe} du cylindre et $OO'=h=\rep{$10\U{cm}$}$.
+\item Périmètre d'une base : $2\times\pi\times r\approx2\times3,14\times3=\rep{$18,84\U{cm}$}$.
+\item Aire latérale : $2\times\pi\times r\times h\approx18,84\times10=\rep{$188,4\U{cm^2}$}$.
+\item Aire d'une base : $\pi\times r\times r\approx3,14\times3\times3=28,26\U{cm^2}$.\\
+Volume : $28,26\times10=\rep{$282,6\U{cm^3}$}$ (valeur approchée).
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{8}{1}{Convertir des volumes}
+On utilise $1\U{m^3}=1\,000\U{dm^3}=1\,000\U{L}$, $1\U{dm^3}=1\U{L}=1\,000\U{cm^3}$ et $1\U{cm^3}=1\U{mL}$.
+\begin{center}
+\begin{tabular}{ll}
+$2,5\U{dm^3}=\rep{$2\,500$}\U{cm^3}$ & $750\U{cm^3}=0,75\U{dm^3}=\rep{$0,75$}\U{L}$\\[3pt]
+$3,2\U{m^3}=3\,200\U{dm^3}=\rep{$3\,200$}\U{L}$ & $45\U{L}=\rep{$45$}\U{dm^3}=\rep{$0,045$}\U{m^3}$\\[3pt]
+$1,5\U{L}=1,5\U{dm^3}=\rep{$1\,500$}\U{cm^3}$ & $33\U{cL}=0,33\U{L}=\rep{$330$}\U{mL}$\\[3pt]
+$0,08\U{m^3}=\rep{$80$}\U{dm^3}$ & $12\,000\U{cm^3}=12\U{dm^3}=\rep{$12$}\U{L}$
+\end{tabular}
+\end{center}
+\end{corrige}
+\begin{corrige}{18}{9}{2}{Compter faces, sommets et arêtes}
+\begin{questions}
+\item Chaque côté de la base donne une face latérale ; il y a aussi les deux bases.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Nombre de côtés de la base & $3$ & $4$ & $5$ & $6$\\\hline
+Nombre de faces & $5$ & $6$ & $7$ & $8$\\\hline
+Nombre de sommets & $6$ & $8$ & $10$ & $12$\\\hline
+Nombre d'arêtes & $9$ & $12$ & $15$ & $18$\\\hline
+\end{tabular}
+\end{center}
+\item Faces : \rep{$n+2$} ; sommets : \rep{$2\times n$} (ceux des deux bases) ; arêtes : \rep{$3\times n$} ($n$ pour chaque base et $n$ arêtes latérales).
+\item $3\times n=24$ donc $n=24\div3=8$ : la base est un \rep{octogone} (polygone à $8$ côtés). Il a $8+2=\rep{$10$ faces}$ et $2\times8=\rep{$16$ sommets}$.
+\item Le nombre d'arêtes est $3\times n$, c'est un multiple de $3$. Or $20$ n'est pas un multiple de $3$ ($20=3\times6+2$) : \rep{c'est impossible}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{10}{2}{Le patron d'un prisme triangulaire}
+\begin{questions}
+\item C'est un \rep{prisme droit à base triangulaire}. Ses bases sont des triangles rectangles dont les côtés mesurent $3\U{cm}$, $4\U{cm}$ et $5\U{cm}$ (l'angle droit est entre les côtés de $3\U{cm}$ et $4\U{cm}$).
+\item La hauteur est la largeur du grand rectangle : $h=\rep{$6\U{cm}$}$. Sa longueur est le périmètre de la base : $3+4+5=\rep{$12\U{cm}$}$. Le grand rectangle mesure donc $12\U{cm}$ sur $6\U{cm}$.
+\item Aire latérale $=12\times6=\rep{$72\U{cm^2}$}$. Aire d'une base : $\dfrac{3\times4}{2}=6\U{cm^2}$.\\
+Aire totale $=72+2\times6=\rep{$84\U{cm^2}$}$ : c'est l'aire du patron.
+\item Volume $=$ aire de la base $\times$ hauteur $=6\times6=\rep{$36\U{cm^3}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{11}{2}{Le patron d'un cylindre}
+\begin{questions}
+\item Le rectangle s'enroule autour des disques : sa longueur est le périmètre d'une base,\\
+$2\times\pi\times r\approx2\times3,14\times2=\rep{$12,56\U{cm}$}$, et sa largeur est la hauteur \rep{$5\U{cm}$}.
+\item Le patron : un rectangle de $12,56\U{cm}$ sur $5\U{cm}$ et deux disques de rayon $2\U{cm}$ qui touchent ses deux grands côtés (figure réduite).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.4]
+\draw[trait,fill=chap!12] (0,0) rectangle (12.56,5);
+\draw[trait,fill=chap!12] (3,7) circle (2) (3,-2) circle (2);
+\draw[trait] (3,7)--(5,7); \fill (3,7) circle (2pt) (3,-2) circle (2pt);
+\node[below,font=\scriptsize] at (4,7) {$2\U{cm}$};
+\node[above,font=\footnotesize] at (8.5,0) {$12,56\U{cm}$};
+\node[left,font=\footnotesize] at (12.56,2.5) {$5\U{cm}$};
+\end{tikzpicture}
+\end{center}
+\item Aire latérale $=$ aire du rectangle $\approx12,56\times5=\rep{$62,8\U{cm^2}$}$.\\
+Aire d'un disque : $3,14\times2\times2=12,56\U{cm^2}$. Aire totale $\approx62,8+2\times12,56=\rep{$87,92\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{12}{2}{Retrouver une dimension}
+\begin{questions}
+\item $V=L\times\ell\times h$, donc $6\times4\times h=120$, soit $24\times h=120$ et $h=120\div24=\rep{$5\U{cm}$}$.
+\item On cherche un nombre $a$ tel que $a\times a\times a=64$. Par essais : $3\times3\times3=27$ et $4\times4\times4=64$. L'arête mesure \rep{$4\U{cm}$}.
+\item $16\times h=96$, donc $h=96\div16=\rep{$6\U{cm}$}$.
+\item Périmètre de la base : $2\times3,14\times3=18,84\U{cm}$. Donc $18,84\times h=94,2$ et $h=94,2\div18,84=\rep{$5\U{cm}$}$.
+\item Aire de la base : $3,14\times5\times5=78,5\U{cm^2}$. Donc $78,5\times h=471$ et $h=471\div78,5=\rep{$6\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{13}{2}{L'aquarium de Nour}
+\begin{questions}
+\item $V=60\times30\times40=\rep{$72\,000\U{cm^3}$}$. Or $1\U{L}=1\U{dm^3}=1\,000\U{cm^3}$, donc la contenance est $\rep{$72\U{L}$}$.
+\item L'eau forme un pavé droit de hauteur $35\U{cm}$ : $60\times30\times35=63\,000\U{cm^3}=\rep{$63\U{L}$}$.
+\item Il n'y a pas de couvercle : on compte le fond et les quatre faces latérales.
+\begin{itemize}
+\item fond : $60\times30=1\,800\U{cm^2}$ ;
+\item faces avant et arrière : $2\times60\times40=4\,800\U{cm^2}$ ;
+\item faces de côté : $2\times30\times40=2\,400\U{cm^2}$.
+\end{itemize}
+Total : $1\,800+4\,800+2\,400=\rep{$9\,000\U{cm^2}$}$. Comme $1\U{m^2}=10\,000\U{cm^2}$, cela fait $\rep{$0,9\U{m^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{14}{2}{La boîte de conserve}
+\begin{questions}
+\item Aire de la base : $3,14\times4\times4=50,24\U{cm^2}$.\\
+Volume : $50,24\times11=\rep{$552,64\U{cm^3}$}$, soit environ $\rep{$0,55\U{L}$}$ (car $1\U{L}=1\,000\U{cm^3}$).
+\item $0,5\U{L}=500\U{cm^3}$ et $500<552,64$ : la boîte peut contenir $0,5\U{L}$ de tomates, \rep{c'est possible}.
+\item Déroulée, l'étiquette est un rectangle de longueur $2\times3,14\times4=\rep{$25,12\U{cm}$}$ et de largeur $\rep{$11\U{cm}$}$.\\
+Son aire est l'aire latérale : $25,12\times11=\rep{$276,32\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{15}{2}{Le hangar de Berrechid}
+\begin{questions}
+\item Le rectangle $ABCE$ a pour aire $6\times3=18\U{m^2}$. Le triangle $CDE$ a pour base $CE=6\U{m}$ et pour hauteur $7-3=4\U{m}$ : son aire est $\dfrac{6\times4}{2}=12\U{m^2}$.\\
+Aire du pignon : $18+12=\rep{$30\U{m^2}$}$.
+\item Le pignon est la base du prisme et la longueur est sa hauteur : $V=30\times10=\rep{$300\U{m^3}$}$.
+\item Périmètre : $AB+BC+CD+DE+EA=6+3+5+5+3=\rep{$22\U{m}$}$.\\
+Aire latérale : $22\times10=\rep{$220\U{m^2}$}$ (elle comprend le sol, les deux murs et le toit).
+\item Le toit est formé de deux rectangles de $5\U{m}$ sur $10\U{m}$ : $2\times5\times10=100\U{m^2}$.\\
+Il faut $100\div8=\rep{$12,5\U{L}$}$ de peinture.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{16}{2}{La piscine de l'hôtel}
+\begin{questions}
+\item $V=12\times6\times1,5=\rep{$108\U{m^3}$}$. Comme $1\U{m^3}=1\,000\U{L}$, $V=\rep{$108\,000\U{L}$}$.
+\item $108\div9=\rep{$12$ heures}$.
+\item Fond : $12\times6=72\U{m^2}$ ; grandes parois : $2\times12\times1,5=36\U{m^2}$ ; petites parois : $2\times6\times1,5=18\U{m^2}$.\\
+Total : $72+36+18=\rep{$126\U{m^2}$}$.
+\item $126\times85=\rep{$10\,710$ DH}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{17}{2}{Quel récipient contient le plus ?}
+\begin{questions}
+\item Boîte de Yassine : $3,14\times5\times5\times8=78,5\times8=\rep{$628\U{cm^3}$}$.\\
+Boîte d'Imane : $10\times8\times8=\rep{$640\U{cm^3}$}$.
+\item La boîte d'Imane contient le plus, de $640-628=\rep{$12\U{cm^3}$}$.
+\item Les deux boîtes ont la même hauteur $8\U{cm}$. Le volume est aire de la base $\times$ hauteur, donc la boîte qui a la plus grande base contient le plus : $80\U{cm^2}>78,5\U{cm^2}$. Son raisonnement est juste.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{18}{3}{La citerne de la ferme}
+\begin{questions}
+\item Aire de la base : $3,14\times1,5\times1,5=7,065\U{m^2}$. Volume : $7,065\times2=\rep{$14,13\U{m^3}$}$, soit $\rep{$14\,130\U{L}$}$.
+\item $14\,130\div150=94,2$. La famille aura de l'eau pendant \rep{$94$ jours complets} (le $95^\text{e}$ jour, il n'en reste que $30\U{L}$).
+\item Aire latérale : $2\times3,14\times1,5\times2=18,84\U{m^2}$ ; couvercle : $7,065\U{m^2}$.\\
+Aire à peindre : $18,84+7,065=\rep{$25,905\U{m^2}$}$.
+\item Il reste $14\,130-4\,710=9\,420\U{L}=9,42\U{m^3}$. Le volume d'eau est aire de la base $\times$ hauteur d'eau, donc la hauteur d'eau est $9,42\div7,065\approx1,333\U{m}$, soit environ $\rep{$1,33\U{m}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{19}{3}{Le grand cube peint}
+\begin{questions}
+\item Il y a $4$ rangées de $4$ cubes sur $4$ étages : $4\times4\times4=\rep{$64$}$ petits cubes.
+\item \begin{itemize}
+\item Trois faces peintes : ce sont les cubes des sommets, il y en a \rep{$8$}.
+\item Deux faces peintes : sur chacune des $12$ arêtes, $4$ cubes moins les $2$ des sommets, donc $12\times2=\rep{$24$}$.
+\item Une face peinte : au centre de chacune des $6$ faces, un carré de $2\times2$ cubes, donc $6\times4=\rep{$24$}$.
+\item Aucune face peinte : le cube intérieur de $2\times2\times2$, donc \rep{$8$}.
+\end{itemize}
+\item $8+24+24+8=64$ : on retrouve bien tous les petits cubes.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{20}{3}{Doubler les dimensions}
+\begin{questions}
+\item $V=3\times2\times1,5=\rep{$9\U{cm^3}$}$.\\
+Aire totale : $2\times(3\times2)+2\times(3\times1,5)+2\times(2\times1,5)=12+9+6=\rep{$27\U{cm^2}$}$.
+\item Nouvelles dimensions : $6\U{cm}$, $4\U{cm}$ et $3\U{cm}$.\\
+$V'=6\times4\times3=\rep{$72\U{cm^3}$}$ et $72\div9=8$ : le volume est multiplié par \rep{$8$} ($2\times2\times2$).\\
+Aire totale : $2\times24+2\times18+2\times12=48+36+24=\rep{$108\U{cm^2}$}$ et $108\div27=4$ : l'aire est multipliée par \rep{$4$} ($2\times2$).
+\item $V=3,14\times2\times2\times5=\rep{$62,8\U{cm^3}$}$.\\
+Rayon doublé : $3,14\times4\times4\times5=251,2\U{cm^3}$ et $251,2\div62,8=4$ : volume multiplié par \rep{$4$}.\\
+Hauteur doublée : $3,14\times2\times2\times10=125,6\U{cm^3}$ et $125,6\div62,8=2$ : volume multiplié par \rep{$2$}.
+\end{questions}
+\remarque{le rayon intervient deux fois dans $\pi\times r\times r\times h$, c'est pourquoi le doubler multiplie le volume par $4$.}
+\end{corrige}
+\begin{corrige}{18}{21}{3}{La bouteille et les verres}
+\begin{questions}
+\item Bouteille : $3,14\times4\times4\times25=50,24\times25=\rep{$1\,256\U{cm^3}$}$.\\
+Verre : $3,14\times3\times3\times10=28,26\times10=\rep{$282,6\U{cm^3}$}$.
+\item $1\,256\div282,6\approx4,4$ : Aya remplit \rep{$4$ verres}, qui contiennent $4\times282,6=1\,130,4\U{cm^3}$.\\
+Il reste $1\,256-1\,130,4=\rep{$125,6\U{cm^3}$}$.
+\item Dans le dernier verre, le jus forme un cylindre de base $28,26\U{cm^2}$. Sa hauteur est\\
+$125,6\div28,26\approx4,44\U{cm}$, soit environ \rep{$4,4\U{cm}$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{22}{3}{La boîte sans couvercle}
+\begin{questions}
+\item Pour $x=5$ : longueur $30-2\times5=20\U{cm}$, largeur $20-2\times5=10\U{cm}$, hauteur $5\U{cm}$.\\
+Volume : $20\times10\times5=\rep{$1\,000\U{cm^3}$}$.
+\item En général, la boîte mesure $(30-2x)$ sur $(20-2x)$ et sa hauteur est $x$.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ (en cm) & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+Dimensions & $26\times16\times2$ & $24\times14\times3$ & $22\times12\times4$ & $20\times10\times5$ & $18\times8\times6$\\\hline
+Volume & $832$ & $1\,008$ & $1\,056$ & $1\,000$ & $864$\\\hline
+\end{tabular}
+\end{center}
+\item La plus grande boîte est obtenue pour \rep{$x=4$} : $1\,056\U{cm^3}$. Comme $1\U{L}=1\,000\U{cm^3}$ et $1\,056>1\,000$, \rep{elle peut contenir $1\U{L}$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{18}{23}{3}{Mesurer le volume d'un caillou}
+Le volume de l'objet plongé est égal au volume de la « tranche » d'eau dont le niveau est monté.
+\begin{questions}
+\item La tranche d'eau est un pavé droit de $40\U{cm}$ sur $25\U{cm}$ et de hauteur $0,8\U{cm}$ :\\
+$40\times25\times0,8=1\,000\times0,8=\rep{$800\U{cm^3}$}$.
+\item La tranche d'eau est un cylindre de rayon $3\U{cm}$ et de hauteur $1\U{cm}$ : $3,14\times3\times3\times1=28,26\U{cm^3}$.\\
+Une bille a donc un volume de $28,26\div3=\rep{$9,42\U{cm^3}$}$.
+\end{questions}
+\end{corrige}

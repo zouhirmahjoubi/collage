@@ -1,0 +1,49 @@
+% En-tête officiel des fiches (bandeau 275 x 25 mm) : armoiries, ministère, académie,
+% direction provinciale, établissement ; français à gauche, arabe à droite.
+% Compilation : lualatex entete-officiel.tex  (dans images\), puis inclus par preambule.tex
+\documentclass{article}
+\usepackage[paperwidth=275mm,paperheight=25mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\usepackage[bidi=default,french]{babel}
+\babelprovide[import]{arabic}
+\babelfont[arabic]{rm}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\newfontfamily\FBook{FiraSans}[Extension=.otf,UprightFont=*-Regular,Numbers={Lining}]
+\newfontfamily\FMed{FiraSans}[Extension=.otf,UprightFont=*-Medium,Numbers={Lining}]
+\newfontfamily\FCaps{FiraSans}[Extension=.otf,UprightFont=*-SemiBold,Numbers={Lining},LetterSpace=8]
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\definecolor{marine}{HTML}{1C3A6B}
+\definecolor{gris}{HTML}{3B414B}
+\newcommand\ar[1]{\foreignlanguage{arabic}{#1}}
+\pagestyle{empty}
+\begin{document}%
+\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (275,25);
+  % armoiries au centre
+  \node at (137.5,13.6) {\includegraphics[height=19mm]{embleme-maroc.png}};
+  % français
+  \node[anchor=west,inner sep=0,text=gris] at (0.5,12.5)
+    {\FBook\fontsize{7.2}{9.1}\selectfont
+     \begin{tabular}{@{}l@{}}
+     \FCaps\color{marine}ROYAUME DU MAROC\\
+     Ministère de l'Éducation Nationale, du Préscolaire,\\
+     de la Formation Professionnelle et de la Qualification\\
+     Académie Régionale d'Éducation et de Formation de Marrakech-Safi\\
+     Direction Provinciale d'Essaouira\\
+     \FMed\fontsize{7.8}{9.1}\selectfont\color{marine}Lycée Collégial Ibno Sina
+     \end{tabular}};
+  % arabe
+  \node[anchor=east,inner sep=0,text=gris] at (274.5,12.5)
+    {\fontsize{8.4}{9}\selectfont\renewcommand{\arraystretch}{0.84}%
+     \begin{tabular}{@{}r@{}}
+     \color{marine}\ar{\bfseries المملكة المغربية}\\
+     \ar{وزارة التربية الوطنية والتعليم الأولي}\\
+     \ar{والتكوين المهني والتأهيل}\\
+     \ar{الأكاديمية الجهوية للتربية والتكوين لجهة مراكش آسفي}\\
+     \ar{المديرية الإقليمية بالصويرة}\\
+     \color{marine}\ar{\bfseries ملحقة ثانوية ابن سينا الإعدادية}
+     \end{tabular}};
+\end{tikzpicture}%
+\end{document}

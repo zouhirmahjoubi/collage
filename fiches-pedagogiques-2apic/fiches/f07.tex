@@ -1,0 +1,531 @@
+% Fiche S1, chapitre 7 : Droites remarquables dans un triangle (12 h)
+% Vérification des calculs et des figures : verif/f07.py
+\begin{fiche}{1}{7}{Droites remarquables dans un triangle}{12}
+
+\cadre{%
+  \item Médiatrice, hauteur, bissectrice ; cercles circonscrit et inscrit (1\textsuperscript{re} année).
+  \item Droite des milieux (chapitre 5).
+  \item Parallélogramme ; symétrie axiale (chapitre 2).
+  \item Somme des angles d'un triangle.
+}{%
+  \item Utiliser les médiatrices (cercle circonscrit), les hauteurs (orthocentre) et les bissectrices (cercle inscrit).
+  \item Définir et construire les médianes d'un triangle et son centre de gravité.
+  \item Utiliser $AG=\frac23AA'$.
+  \item Reconnaître les droites remarquables d'un triangle isocèle ou équilatéral.
+}{%
+  \item Nommer chaque droite remarquable et son point de concours.
+  \item Construire le centre de gravité avec deux médianes.
+  \item Calculer des longueurs sur une médiane.
+  \item Démontrer qu'une droite est une médiane ou une hauteur.
+}{%
+  \item Triangles en carton, crayon.
+  \item Règle, équerre, compas, rapporteur.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques de la 2\textsuperscript{e} année du collège.
+  \item Manuel EspritMATHS 2AC, chapitre 5.
+}
+
+\ouverture{%
+  \rh{I}{Médiatrices et cercle circonscrit (rappels)}{1,5}
+  \rh{II}{Hauteurs et orthocentre (rappels)}{1,5}
+  \rh{III}{Bissectrices et cercle inscrit (rappels)}{1,5}
+  \rh{IV}{Médianes et centre de gravité}{2}
+  \rh{V}{Position du centre de gravité sur une médiane}{2,5}
+  \rh{VI}{Triangle isocèle, triangle équilatéral}{1,5}
+  \rh{VII}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  À Fès, un dinandier découpe dans le cuivre un plateau triangulaire $ABC$ ($AB=13\U{cm}$, $BC=14\U{cm}$, $AC=15\U{cm}$).
+  \begin{enumerate}
+    \item Il veut le poser sur un seul pied, en équilibre. Où fixer le pied ? Le segment qui joint $A$ au milieu $A'$ de $[BC]$ mesure environ $12\U{cm}$ : à quelle distance de $A$ est le point d'équilibre ?
+    \item Il veut graver le plus grand cercle possible dans le plateau. Où placer la pointe du compas ?
+    \item Il veut le ranger dans la plus petite boîte ronde possible. Où est le centre de la boîte ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : réactiver les droites remarquables de 1\textsuperscript{re} année (questions 2 et 3), puis découvrir le centre de gravité et sa position sur une médiane (parties IV et V).}
+}
+
+\difficultes{%
+    \item Confondre médiane (sommet et milieu du côté opposé) et médiatrice (perpendiculaire au milieu) : tableau comparatif codé.
+    \item Croire que $G$ est au milieu de la médiane : faire mesurer $AG$ et $GA'$ sur plusieurs triangles.
+    \item Tracer une hauteur qui ne passe pas par le sommet, ou oublier de prolonger le côté (triangle obtus) : faire tracer à l'équerre à partir du sommet.
+    \item Calculer $AG=\frac23AA'$ quand on connaît $GA'$ : écrire d'abord $AG=2\,GA'$ et $AA'=3\,GA'$.
+}
+
+\begin{deroulement}
+\partie{I}{Médiatrices et cercle circonscrit (rappels) (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, distribue les triangles en carton ($13$, $14$, $15\U{cm}$), recueille les propositions.
+}{%
+  Propositions notées au tableau, à vérifier dans le chapitre.\\
+  Question 3 : la boîte doit passer par les trois sommets : on cherche un point à la même distance de $A$, $B$ et $C$.\\
+  Question 2 : le cercle doit toucher les trois côtés. Question 1 : on essaie de poser le carton sur la pointe d'un crayon.
+}{%
+  Manipulent le carton, proposent des points, justifient leur choix.
+}{%
+  Quel point est à la même distance des trois sommets ?
+}
+\phase{rappel}{20}{%
+  Fait rappeler la définition et la propriété de la médiatrice, puis les fait appliquer.
+}{%
+  \rappel[Rappel : médiatrice d'un segment]{La médiatrice de $[AB]$ est la droite perpendiculaire à $[AB]$ en son milieu.\\
+  Un point $M$ est sur la médiatrice de $[AB]$ si, et seulement si, $MA=MB$.}
+  \exemple{$M$ est sur la médiatrice de $[AB]$ et $MA=4{,}5\U{cm}$, donc $MB=4{,}5\U{cm}$. Si $EA=3$ et $EB=3{,}2$, $E$ n'est pas sur la médiatrice.}
+}{%
+  Rappellent oralement, construisent une médiatrice au compas.
+}{%
+  Comment construire une médiatrice avec le compas seul ?
+}
+\phase{institution}{20}{%
+  Fait construire les trois médiatrices du triangle en carton, énonce la propriété, répond à la question 3.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété : médiatrices]{Les trois médiatrices d'un triangle sont concourantes en un point $O$, \textbf{centre du cercle circonscrit} au triangle : $OA=OB=OC$.}
+  \remarque{Deux médiatrices suffisent pour trouver $O$ : la troisième passe aussi par $O$.}
+  Question 3 : le centre de la boîte est $O$ ; sur le carton, on mesure $OA\approx8{,}1\U{cm}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.3mm,y=2.3mm,line join=round]
+    \coordinate (A) at (5,12); \coordinate (B) at (0,0); \coordinate (C) at (14,0); \coordinate (O) at (7,4.125);
+    \draw[orangefonce,line width=0.6pt] (O) circle[radius=8.125];
+    \draw[grisclair,dashed,line width=0.45pt] (7,-1.5) -- (7,7) (0.7,6.75) -- (9.1,3.25) (5.9,3.3) -- (10.7,6.9);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \fill (O) circle (1.2pt);
+    \node[above,font=\small] at (A) {$A$}; \node[below left,font=\small,inner sep=1pt] at (B) {$B$}; \node[below right,font=\small,inner sep=1pt] at (C) {$C$};
+    \node[below right,font=\small,inner sep=1pt] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent au compas, vérifient $OA=OB=OC$, tracent le cercle.
+}{%
+  Pourquoi $O$ est-il sur la troisième médiatrice ?
+}
+\phase{application}{25}{%
+  Fait traiter le problème des trois douars, puis la recherche du centre d'un cercle.
+}{%
+  \consigne{Exercice 1.} Trois douars $A$, $B$, $C$ veulent un château d'eau $O$ à égale distance des trois. Comment le placer ? On trouve $OA=6{,}5\U{km}$ : donner $OB$ et $OC$.\\
+  Réponse : $O$ est le point de concours des médiatrices de $ABC$ ; $OB=OC=OA=6{,}5\U{km}$.\\[1mm]
+  \consigne{Exercice 2.} On a tracé un cercle en suivant le bord d'une assiette. Retrouver son centre.\\
+  Réponse : on place trois points $E$, $F$, $K$ du cercle ; le centre est sur les médiatrices de $[EF]$ et de $[FK]$ : c'est leur point d'intersection.
+}{%
+  Cherchent par binômes, construisent, comparent.
+}{%
+  Pourquoi le centre est-il sur la médiatrice de $[EF]$ ?
+}
+\phase{evaluation}{10}{%
+  Pose deux questions flash.
+}{%
+  1) $O$ est le centre du cercle circonscrit à $EFG$, $OE=5\U{cm}$ : $OF=\ ?$, $OG=\ ?$ \ 2) Combien de médiatrices faut-il tracer pour trouver $O$ ?\\
+  Réponses : 1) $5\U{cm}$ et $5\U{cm}$ ; 2) deux.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les confusions avec le cercle inscrit.
+}
+
+\partie{II}{Hauteurs et orthocentre (rappels) (1 h 30 min)}
+\phase{rappel}{15}{%
+  Fait rappeler la définition d'une hauteur, insiste sur le pied et le côté prolongé.
+}{%
+  \rappel[Rappel : hauteur]{La \textbf{hauteur} d'un triangle issue d'un sommet est la droite qui passe par ce sommet et qui est perpendiculaire au côté opposé (ou à son support). Son \textbf{pied} est le point d'intersection avec ce support.}
+}{%
+  Tracent à l'équerre les hauteurs d'un triangle aigu et d'un triangle obtus.
+}{%
+  Pour un angle obtus en $B$, où est le pied de la hauteur issue de $A$ ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété, fait tracer les trois hauteurs du triangle en carton, donne les deux remarques.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété : hauteurs]{Les trois hauteurs d'un triangle sont concourantes en un point $H$ appelé \textbf{orthocentre} du triangle.}
+  \remarque[Remarques]{Si le triangle a un angle obtus, $H$ est à l'extérieur du triangle. Si le triangle est rectangle, $H$ est le sommet de l'angle droit.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=2.45mm,y=2.45mm,line join=round]
+    \coordinate (A) at (5,12); \coordinate (B) at (0,0); \coordinate (C) at (14,0); \coordinate (H) at (5,3.75);
+    \coordinate (Ha) at (5,0); \coordinate (Hb) at (8.96,6.72); \coordinate (Hc) at (2.071,4.970);
+    \draw[sarcelle,line width=0.5pt] (A) -- (Ha) (B) -- (Hb) (C) -- (Hc);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \angledroit{C}{Ha}{A} \angledroit{C}{Hb}{B} \angledroit{B}{Hc}{C}
+    \fill (H) circle (1.2pt);
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \node[right,font=\small] at (5.1,3.5) {$H$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, tracent les hauteurs en couleur, contrôlent le point de concours.
+}{%
+  Quel est l'orthocentre d'un triangle rectangle en $E$ ?
+}
+\phase{application}{35}{%
+  Fait traiter les deux exercices, fait rédiger la justification au tableau.
+}{%
+  \consigne{Exercice 3.} Dans le triangle $ABC$, $(AE)\perp(BC)$ avec $E\in(BC)$ et $(BF)\perp(AC)$ avec $F\in(AC)$ ; $(AE)$ et $(BF)$ se coupent en $H$. Que représente $H$ ? Montrer que $(CH)\perp(AB)$.\\
+  Réponse : $(AE)$ et $(BF)$ sont deux hauteurs, donc $H$ est l'orthocentre ; la troisième hauteur, issue de $C$, passe par $H$ : c'est $(CH)$, donc $(CH)\perp(AB)$.\\[1mm]
+  \consigne{Exercice 4.} $\ang{ABC}=50\dg$ et $\ang{ACB}=60\dg$ ; $H$ est l'orthocentre et $(AH)$ coupe $[BC]$ en $E$. Calculer $\ang{BAE}$, $\ang{EAC}$ et $\ang{BAC}$.\\
+  Réponse : $ABE$ est rectangle en $E$ : $\ang{BAE}=90\dg-50\dg=40\dg$ ; de même $\ang{EAC}=90\dg-60\dg=30\dg$ ; $\ang{BAC}=40\dg+30\dg=70\dg$ (contrôle : $180\dg-50\dg-60\dg=70\dg$).
+}{%
+  Codent les angles droits, rédigent avec « donc ».
+}{%
+  Erreur fréquente : prendre $(AH)$ pour une médiane.
+}
+\phase{evaluation}{20}{%
+  Propose trois questions vrai ou faux et une construction courte.
+}{%
+  1) L'orthocentre est toujours à l'intérieur du triangle. 2) L'orthocentre de $EFG$ rectangle en $E$ est $E$. 3) Une hauteur passe toujours par le milieu d'un côté.\\
+  4) Construire $KLM$ avec $\ang{K}=110\dg$ et placer son orthocentre.\\
+  Réponses : 1) faux ; 2) vrai ; 3) faux ; 4) $H$ est à l'extérieur, du côté de $K$.
+}{%
+  Répondent sur l'ardoise, construisent à l'équerre en prolongeant les côtés.
+}{%
+  Relever ceux qui ne prolongent pas les côtés.
+}
+
+\partie{III}{Bissectrices et cercle inscrit (rappels) (1 h 30 min)}
+\phase{rappel}{15}{%
+  Fait rappeler la bissectrice et sa propriété d'équidistance.
+}{%
+  \rappel[Rappel : bissectrice d'un angle]{La bissectrice d'un angle est la droite qui le partage en deux angles de même mesure.\\
+  Un point de la bissectrice est à la même distance des deux côtés de l'angle.}
+}{%
+  Construisent la bissectrice d'un angle au compas, contrôlent au rapporteur.
+}{%
+  Comment mesurer la distance d'un point à une droite ?
+}
+\phase{institution}{20}{%
+  Fait tracer les bissectrices du triangle en carton, énonce la propriété, répond à la question 2.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété : bissectrices]{Les trois bissectrices d'un triangle sont concourantes en un point $I$, \textbf{centre du cercle inscrit} dans le triangle. Ce cercle touche les trois côtés ; son rayon est la distance de $I$ à un côté.}
+  Question 2 : la pointe du compas se place en $I$ ; sur le carton, la distance de $I$ à $[BC]$ mesure $4\U{cm}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=2.45mm,y=2.45mm,line join=round]
+    \coordinate (A) at (5,12); \coordinate (B) at (0,0); \coordinate (C) at (14,0); \coordinate (I) at (6,4); \coordinate (T) at (6,0);
+    \draw[orangefonce,line width=0.6pt] (I) circle[radius=4];
+    \draw[grisclair,dashed,line width=0.45pt] (A) -- (6.5,0) (B) -- (9.333,6.222) (C) -- (2.414,5.793);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \draw[line width=0.5pt] (I) -- (T); \angledroit{C}{T}{I}
+    \fill (I) circle (1.2pt);
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \node[above right,font=\small,inner sep=1pt] at (I) {$I$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, construisent le cercle inscrit avec deux bissectrices et une perpendiculaire.
+}{%
+  Combien de bissectrices faut-il tracer pour trouver $I$ ?
+}
+\phase{application}{35}{%
+  Fait calculer des angles avec les bissectrices, puis traiter l'exercice d'équidistance.
+}{%
+  \consigne{Exercice 5.} Dans $ABC$, $\ang{ABC}=64\dg$ et $\ang{ACB}=48\dg$ ; $I$ est le centre du cercle inscrit. Calculer $\ang{IBC}$, $\ang{ICB}$, $\ang{BIC}$, puis $\ang{BAI}$.\\
+  Réponse : $\ang{IBC}=64\dg\div2=32\dg$ ; $\ang{ICB}=48\dg\div2=24\dg$ ; $\ang{BIC}=180\dg-32\dg-24\dg=124\dg$ ; $\ang{BAC}=180\dg-64\dg-48\dg=68\dg$, donc $\ang{BAI}=34\dg$.\\[1mm]
+  \consigne{Exercice 6.} $I$ est le centre du cercle inscrit dans $RST$ et la distance de $I$ à $(ST)$ est $2\U{cm}$. Donner les distances de $I$ à $(RS)$ et à $(RT)$, puis le rayon du cercle inscrit.\\
+  Réponse : $I$ est sur les trois bissectrices, donc à la même distance des trois côtés : $2\U{cm}$ ; rayon : $2\U{cm}$.
+}{%
+  Écrivent chaque égalité d'angles avec sa justification.
+}{%
+  Erreur fréquente : diviser $\ang{BIC}$ par $2$.
+}
+\phase{evaluation}{10}{%
+  Pose deux questions orales et une question écrite.
+}{%
+  Quel point est à la même distance des trois \textbf{sommets} ? des trois \textbf{côtés} ? Quelle est la différence entre cercle inscrit et cercle circonscrit ?\\
+  Réponses : $O$ (médiatrices) ; $I$ (bissectrices) ; le cercle inscrit touche les côtés, le cercle circonscrit passe par les sommets.
+}{%
+  Répondent oralement puis sur le cahier.
+}{%
+  Relever les confusions $O$ et $I$.
+}
+\phase{devoir}{10}{%
+  Donne la construction à faire à la maison.
+}{%
+  \consigne{Devoir.} Construire un triangle $EFG$ tel que $EF=6\U{cm}$, $FG=7\U{cm}$, $EG=8\U{cm}$, puis son cercle circonscrit (en bleu) et son cercle inscrit (en rouge). Mesurer leurs rayons.\\
+  Réponses attendues : rayon du cercle circonscrit $\approx4{,}1\U{cm}$, rayon du cercle inscrit $\approx1{,}9\U{cm}$.
+}{%
+  Notent le devoir, commencent le triangle en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Médianes et centre de gravité (2 h)}
+\phase{decouverte}{30}{%
+  Fait chercher le point d'équilibre du triangle en carton sur la pointe d'un crayon, puis tracer les segments qui joignent chaque sommet au milieu du côté opposé.
+}{%
+  \consigne{Activité 1 (équilibre).} Chaque groupe pose son triangle en carton sur la pointe d'un crayon et marque le point d'équilibre $P$.\\
+  On trouve les milieux des côtés par pliage, puis on trace les trois droites qui joignent un sommet au milieu du côté opposé.\\
+  Constat : les trois droites passent par $P$ ; le carton tient en équilibre sur ce point (question 1).
+}{%
+  Manipulent, plient, tracent, comparent les points des groupes.
+}{%
+  Le point d'équilibre est-il le centre du cercle inscrit ?
+}
+\phase{institution}{20}{%
+  Dicte la définition et la propriété, fait coder la figure.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \definition{La \textbf{médiane} d'un triangle issue d'un sommet est la droite qui passe par ce sommet et par le milieu du côté opposé.}
+  \propriete[Propriété 1]{Les trois médianes d'un triangle sont concourantes en un point $G$ appelé \textbf{centre de gravité} du triangle.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6.4mm,y=6.4mm,line join=round]
+    \coordinate (A) at (1,4.5); \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+    \coordinate (Ap) at (2.5,0); \coordinate (Bp) at (3,2.25); \coordinate (Cp) at (0.5,2.25); \coordinate (G) at (2,1.5);
+    \draw[orangefonce,line width=0.5pt] (A) -- (Ap) (B) -- (Bp) (C) -- (Cp);
+    \draw[line width=0.7pt] (A) -- (Cp) node[midway,sloped,font=\tiny] {$\vert$} -- (B) node[midway,sloped,font=\tiny] {$\vert$} -- (Ap) node[midway,sloped,font=\tiny] {$\parallel$} -- (C) node[midway,sloped,font=\tiny] {$\parallel$} -- (Bp) node[midway,sloped,font=\tiny] {$\times$} -- (A) node[midway,sloped,font=\tiny] {$\times$};
+    \fill (G) circle (1.3pt);
+    \node[above,font=\small] at (A) {$A$}; \node[below left,font=\small,inner sep=1pt] at (B) {$B$}; \node[below right,font=\small,inner sep=1pt] at (C) {$C$};
+    \node[below,font=\small] at (Ap) {$A'$}; \node[right,font=\small] at (Bp) {$B'$}; \node[left,font=\small] at (Cp) {$C'$};
+    \node[below right,font=\small,inner sep=1pt] at (G) {$G$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{Deux médianes suffisent pour construire $G$. Ne pas confondre la médiane issue de $A$ avec la médiatrice de $[BC]$ : elles passent toutes deux par $A'$, mais la médiatrice est perpendiculaire à $(BC)$.}
+}{%
+  Recopient, codent les milieux, colorient les médianes.
+}{%
+  Quelle différence entre la médiane issue de $A$ et la médiatrice de $[BC]$ ?
+}
+\phase{application}{30}{%
+  Fait traiter l'exercice de vocabulaire, puis le partage du terrain entre deux frères.
+}{%
+  \consigne{Exercice 7.} Dans $RST$, $I$ est le milieu de $[ST]$. Nommer : la droite $(RI)$ ; la perpendiculaire à $(ST)$ en $I$ ; la perpendiculaire à $(ST)$ passant par $R$.\\
+  Réponse : médiane issue de $R$ ; médiatrice de $[ST]$ ; hauteur issue de $R$.\\[1mm]
+  \consigne{Exercice 8 (héritage).} Deux frères se partagent un terrain triangulaire $ABC$ : $BC=40\U{m}$ et la hauteur issue de $A$ mesure $25\U{m}$. On trace la médiane $[AA']$. Calculer l'aire de $ABC$, puis celles de $ABA'$ et $AA'C$. Le partage est-il juste ?\\
+  Réponse : aire de $ABC$ : $\frac{40\times25}{2}=500\U{m^2}$ ; $BA'=A'C=20\U{m}$ et les deux triangles ont la même hauteur : $\frac{20\times25}{2}=250\U{m^2}$ chacun. Le partage est juste.
+}{%
+  Codent la figure, calculent les aires, concluent.
+}{%
+  Pourquoi les deux triangles ont-ils la même hauteur ?
+}
+\phase{application}{25}{%
+  Pose le problème du parallélogramme, guide la recherche des médianes.
+}{%
+  \consigne{Exercice 9.} $ABCD$ est un parallélogramme de centre $O$ et $I$ est le milieu de $[AB]$ ; $(DI)$ coupe $(AC)$ en $G$. Montrer que $G$ est le centre de gravité du triangle $ABD$, puis que $(BG)$ passe par le milieu de $[AD]$.\\
+  Réponse : les diagonales se coupent en leur milieu, donc $O$ est le milieu de $[BD]$ et $(AO)=(AC)$ est la médiane issue de $A$ dans $ABD$ ; $(DI)$ est la médiane issue de $D$. Elles se coupent en $G$, centre de gravité de $ABD$ ; la troisième médiane $(BG)$ passe par le milieu de $[AD]$.
+}{%
+  Repèrent le triangle $ABD$, codent les milieux, rédigent.
+}{%
+  Erreur fréquente : chercher $G$ dans le triangle $ABC$.
+}
+\phase{evaluation}{15}{%
+  Fait construire le centre de gravité d'un triangle donné avec deux médianes, contrôle avec la troisième.
+}{%
+  Construire $EFG$ avec $EF=7\U{cm}$, $FG=6\U{cm}$, $EG=5\U{cm}$, puis son centre de gravité $K$ avec deux médianes. Vérifier avec la troisième.\\
+  Réponse : les trois médianes passent par $K$ ; le carton découpé tient en équilibre en $K$.
+}{%
+  Construisent, contrôlent à la règle, testent l'équilibre.
+}{%
+  Relever les médianes tracées vers un sommet au lieu d'un milieu.
+}
+
+\partie{V}{Position du centre de gravité sur une médiane (2 h 30 min)}
+\phase{decouverte}{25}{%
+  Fait mesurer sur les triangles de l'activité 1 les longueurs des médianes et les distances de $G$ aux sommets, puis calculer les rapports.
+}{%
+  \consigne{Activité 2.} Mesures d'un groupe : $AA'=6\U{cm}$ et $AG=4\U{cm}$ ; $BB'=7{,}5\U{cm}$ et $BG=5\U{cm}$ ; $CC'=4{,}5\U{cm}$ et $CG=3\U{cm}$.\\
+  Rapports : $\frac{AG}{AA'}=\frac46=\frac23$ ; $\frac{BG}{BB'}=\frac5{7{,}5}=\frac23$ ; $\frac{CG}{CC'}=\frac3{4{,}5}=\frac23$.\\
+  Conjecture : $G$ est aux deux tiers de chaque médiane à partir du sommet.
+}{%
+  Mesurent, calculent les rapports, comparent entre groupes.
+}{%
+  $G$ est-il au milieu de la médiane ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété et ses conséquences, montre sur la figure les trois parts égales.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 2]{Le centre de gravité d'un triangle est situé aux \textbf{deux tiers} de chaque médiane à partir du sommet :\\
+  $AG=\frac23AA'$, \ $BG=\frac23BB'$, \ $CG=\frac23CC'$.}
+  \remarque[Conséquences]{$GA'=\frac13AA'$ et $AG=2\,GA'$ : la médiane $[AA']$ est partagée en trois parts égales, deux du côté du sommet, une du côté du milieu.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.4mm,y=5.4mm,line join=round]
+    \coordinate (A) at (1,4.5); \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+    \coordinate (Ap) at (2.5,0); \coordinate (T) at (1.5,3); \coordinate (G) at (2,1.5);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=0.8pt] (A) -- (T) node[midway,sloped,font=\tiny] {$\vert$} -- (G) node[midway,sloped,font=\tiny] {$\vert$} -- (Ap) node[midway,sloped,font=\tiny] {$\vert$};
+    \fill (G) circle (1.3pt); \fill (T) circle (0.9pt);
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \node[below,font=\small] at (Ap) {$A'$}; \node[right,font=\small] at (G) {$G$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, partagent une médiane en trois au compas.
+}{%
+  Si $GA'=2\U{cm}$, combien mesure $AG$ ?
+}
+\phase{application}{30}{%
+  Fait traiter la série de calculs, puis la question 1 de la situation.
+}{%
+  \consigne{Exercice 10.} $G$ est le centre de gravité de $ABC$ ; $A'$, $B'$, $C'$ sont les milieux de $[BC]$, $[AC]$, $[AB]$.\\
+  1) $AA'=9\U{cm}$ : calculer $AG$ et $GA'$. \ 2) $BG=5\U{cm}$ : calculer $BB'$ et $GB'$. \ 3) $GC'=1{,}6\U{cm}$ : calculer $CC'$ et $CG$.\\
+  Réponses : 1) $AG=\frac23\times9=6\U{cm}$, $GA'=3\U{cm}$ ; 2) $BB'=\frac32\times5=7{,}5\U{cm}$, $GB'=2{,}5\U{cm}$ ; 3) $CC'=3\times1{,}6=4{,}8\U{cm}$, $CG=2\times1{,}6=3{,}2\U{cm}$.\\[1mm]
+  \consigne{Retour à la situation (question 1).} Le pied se fixe en $G$, sur la médiane $[AA']$ : $AG\approx\frac23\times12=8\U{cm}$.
+}{%
+  Écrivent la relation utile avant de calculer.
+}{%
+  Erreur fréquente : $BB'=\frac23\times5$.
+}
+\phase{decouverte}{30}{%
+  Conduit la démonstration de la propriété 2 avec la droite des milieux, étape par étape.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 3 (démonstration).} Les médianes $[BB']$ et $[CC']$ se coupent en $G$ ; $M$ et $N$ sont les milieux de $[GB]$ et $[GC]$.\\
+  1) Dans $ABC$ : $(C'B')\parallel(BC)$ et $C'B'=\frac12BC$. Dans $GBC$ : $(MN)\parallel(BC)$ et $MN=\frac12BC$.\\
+  2) $C'B'NM$ a deux côtés opposés parallèles et de même longueur : c'est un parallélogramme ; ses diagonales $[C'N]$ et $[B'M]$ se coupent en leur milieu $G$.\\
+  3) Donc $BM=MG=GB'$ et $BG=\frac23BB'$ ; de même $CG=\frac23CC'$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.6mm,y=5.6mm,line join=round]
+    \coordinate (A) at (1,4.5); \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+    \coordinate (Bp) at (3,2.25); \coordinate (Cp) at (0.5,2.25); \coordinate (G) at (2,1.5);
+    \coordinate (M) at (1,0.75); \coordinate (N) at (3.5,0.75);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \draw[grisclair,line width=0.5pt] (B) -- (Bp) (C) -- (Cp);
+    \draw[orangefonce,line width=0.8pt] (Cp) -- (Bp) -- (N) -- (M) -- cycle;
+    \foreach \p in {(3,2.25),(0.5,2.25),(2,1.5),(1,0.75),(3.5,0.75)} {\fill \p circle (1.1pt);}
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \node[right,font=\small] at (Bp) {$B'$}; \node[left,font=\small] at (Cp) {$C'$}; \node[above,font=\small] at (G) {$G$};
+    \node[below,font=\small] at (M) {$M$}; \node[below,font=\small] at (N) {$N$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Justifient chaque étape par la droite des milieux ou le parallélogramme.
+}{%
+  Pourquoi $G$ est-il le milieu de $[B'M]$ ?
+}
+\phase{application}{25}{%
+  Fait réaliser la construction inverse, puis le problème avec la symétrie centrale.
+}{%
+  \consigne{Exercice 11.} On connaît $[BC]$, son milieu $A'$ et le centre de gravité $G$ avec $A'G=1{,}5\U{cm}$. Placer le sommet $A$.\\
+  Réponse : $A$ est sur la demi-droite $[A'G)$ avec $A'A=3\times A'G=4{,}5\U{cm}$ (donc $AG=3\U{cm}$).\\[1mm]
+  \consigne{Exercice 12.} $A'$ est le milieu de $[BC]$, $AA'=6\U{cm}$ ; $E$ est le symétrique de $A$ par rapport à $A'$. $G$ et $G'$ sont les centres de gravité de $ABC$ et de $EBC$. Calculer $AG$, $EG'$ et $GG'$.\\
+  Réponse : $AE=12\U{cm}$ ; $AG=\frac23\times6=4\U{cm}$ ; $[EA']$ est la médiane de $EBC$ issue de $E$, $EA'=6\U{cm}$, donc $EG'=4\U{cm}$ ; $GG'=12-4-4=4\U{cm}$ : $G$ et $G'$ partagent $[AE]$ en trois parts égales.
+}{%
+  Construisent au compas, rédigent le calcul.
+}{%
+  Erreur fréquente : $A'A=2\times A'G$.
+}
+\phase{evaluation}{20}{%
+  Donne trois calculs écrits, ramasse quelques copies.
+}{%
+  $G$ est le centre de gravité de $ABC$. 1) $AA'=7{,}2\U{cm}$ : $AG=\ ?$ \ 2) $GB'=1{,}4\U{cm}$ : $BG=\ ?$, $BB'=\ ?$ \ 3) $CG=5\U{cm}$ : $GC'=\ ?$\\
+  Réponses : 1) $4{,}8\U{cm}$ ; 2) $2{,}8\U{cm}$ et $4{,}2\U{cm}$ ; 3) $2{,}5\U{cm}$.
+}{%
+  Répondent individuellement.
+}{%
+  Relever les élèves qui partagent la médiane en deux.
+}
+
+\partie{VI}{Triangle isocèle, triangle équilatéral (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait plier un triangle isocèle en carton le long de son axe de symétrie, puis tracer les quatre droites issues de $A$ ou relatives à $[BC]$.
+}{%
+  \consigne{Activité 4.} $ABC$ est isocèle en $A$. Le pli qui superpose $B$ et $C$ passe par $A$ et par le milieu $A'$ de $[BC]$, perpendiculairement à $(BC)$, et partage $\ang{BAC}$ en deux.\\
+  Constat : la médiatrice de $[BC]$, la hauteur issue de $A$, la médiane issue de $A$ et la bissectrice de $\ang{BAC}$ sont la même droite.
+}{%
+  Plient, tracent les quatre droites en couleurs différentes.
+}{%
+  Pourquoi le pli passe-t-il par $A$ ?
+}
+\phase{institution}{20}{%
+  Énonce les deux propriétés, justifie par l'axe de symétrie (chapitre 2).
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \propriete[Triangle isocèle]{Si $ABC$ est isocèle en $A$, la médiatrice de $[BC]$, la hauteur et la médiane issues de $A$ et la bissectrice de $\ang{BAC}$ sont confondues : c'est l'axe de symétrie du triangle.}
+  \propriete[Triangle équilatéral]{Pour chaque sommet, la hauteur, la médiane et la bissectrice issues de ce sommet et la médiatrice du côté opposé sont confondues ; $O$, $H$, $I$ et $G$ sont un même point.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=4.6mm,y=4.6mm,line join=round]
+    \coordinate (A) at (2,3.2); \coordinate (B) at (0,0); \coordinate (C) at (4,0); \coordinate (H) at (2,0);
+    \draw[orangefonce,line width=0.6pt] (A) -- (2,-0.4);
+    \draw[line width=0.7pt] (A) -- (B) node[midway,sloped,font=\tiny] {$\parallel$} -- (H) node[midway,sloped,font=\tiny] {$\vert$} -- (C) node[midway,sloped,font=\tiny] {$\vert$} -- (A) node[midway,sloped,font=\tiny] {$\parallel$};
+    \angledroit{C}{H}{A}
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+  \end{tikzpicture}\\[2mm]
+  \begin{tikzpicture}[x=4.6mm,y=4.6mm,line join=round]
+    \coordinate (A) at (2,3.464); \coordinate (B) at (0,0); \coordinate (C) at (4,0); \coordinate (G) at (2,1.155);
+    \draw[orangefonce,line width=0.5pt] (G) circle[radius=2.309];
+    \draw[sarcelle,line width=0.5pt] (G) circle[radius=1.155];
+    \draw[grisclair,line width=0.45pt] (A) -- (2,0) (B) -- (3,1.732) (C) -- (1,1.732);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \fill (G) circle (1.1pt);
+    \node[above,font=\small] at (2,3.5) {$A$}; \node[below left,font=\small,inner sep=1pt] at (B) {$B$}; \node[below right,font=\small,inner sep=1pt] at (C) {$C$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, colorient l'axe de symétrie.
+}{%
+  Combien de droites distinctes compte-t-on dans un triangle équilatéral ?
+}
+\phase{application}{35}{%
+  Fait traiter les deux exercices, fait passer deux élèves au tableau.
+}{%
+  \consigne{Exercice 13.} $ABC$ est équilatéral, $H$ est le pied de la hauteur issue de $A$ et $AH=6\U{cm}$. Calculer $AG$ et $GH$, puis les rayons des cercles circonscrit et inscrit.\\
+  Réponse : $(AH)$ est aussi la médiane issue de $A$ : $AG=\frac23\times6=4\U{cm}$, $GH=2\U{cm}$. $G$ est aussi le centre $O$ du cercle circonscrit (rayon $GA=4\U{cm}$) et le centre $I$ du cercle inscrit (rayon $GH=2\U{cm}$, car $(GH)\perp(BC)$).\\[1mm]
+  \consigne{Exercice 14.} $ABC$ est isocèle en $A$, $\ang{BAC}=40\dg$ et $A'$ est le milieu de $[BC]$. Calculer $\ang{BAA'}$, $\ang{AA'B}$ et $\ang{ABC}$.\\
+  Réponse : $(AA')$ est aussi la bissectrice et la hauteur : $\ang{BAA'}=20\dg$, $\ang{AA'B}=90\dg$ ; $\ang{ABC}=180\dg-90\dg-20\dg=70\dg$.
+}{%
+  Citent la propriété du triangle isocèle ou équilatéral avant de calculer.
+}{%
+  Pourquoi le rayon du cercle inscrit est-il $GH$ ?
+}
+\phase{evaluation}{15}{%
+  Propose un QCM de trois questions, corrige collectivement.
+}{%
+  1) Dans un triangle isocèle en $A$, la médiane issue de $A$ est aussi : (a) la hauteur issue de $A$ ; (b) la médiane issue de $B$.\\
+  2) Dans un triangle équilatéral, $G$ est aussi : (a) l'orthocentre seulement ; (b) $O$, $H$ et $I$.\\
+  3) Triangle équilatéral, hauteur $9\U{cm}$ : le rayon du cercle inscrit est (a) $3\U{cm}$ ; (b) $6\U{cm}$ ; (c) $4{,}5\U{cm}$.\\
+  Réponses : 1) a ; 2) b ; 3) a.
+}{%
+  Répondent sur l'ardoise, justifient.
+}{%
+  Relever les confusions entre rayons inscrit et circonscrit.
+}
+
+\partie{VII}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe le tableau des droites remarquables.
+}{%
+  Médiatrices $\to$ $O$, centre du cercle circonscrit ($OA=OB=OC$).\\
+  Hauteurs $\to$ $H$, orthocentre. Bissectrices $\to$ $I$, centre du cercle inscrit (même distance aux côtés).\\
+  Médianes $\to$ $G$, centre de gravité : $AG=\frac23AA'$, $GA'=\frac13AA'$.\\
+  Isocèle en $A$ : les quatre droites relatives à $A$ et $[BC]$ sont confondues ; équilatéral : $O=H=I=G$.
+}{%
+  Complètent le tableau, dessinent un exemple par ligne.
+}{%
+  Questions orales : « $AA'=9$ : $AG=$ ... »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Nommer le point de concours des médiatrices, des hauteurs, des bissectrices, des médianes.
+    \item (2 pts) $G$ est le centre de gravité de $ABC$, $AA'=7{,}5\U{cm}$. Calculer $AG$ et $GA'$.
+    \item (2 pts) $BG=6\U{cm}$. Calculer $BB'$ et $GB'$.
+    \item (2 pts) $\ang{ABC}=70\dg$, $\ang{ACB}=50\dg$, $I$ centre du cercle inscrit : calculer $\ang{IBC}$, $\ang{ICB}$, $\ang{BIC}$.
+    \item (2 pts) $ABC$ équilatéral, $GA=5\U{cm}$ : calculer la hauteur $AH$ et le rayon du cercle inscrit.
+  \end{enumerate}
+  Réponses : 1) $O$, $H$, $I$, $G$ ; 2) $5\U{cm}$ et $2{,}5\U{cm}$ ; 3) $9\U{cm}$ et $3\U{cm}$ ; 4) $35\dg$, $25\dg$, $120\dg$ ; 5) $AH=\frac32\times5=7{,}5\U{cm}$, rayon $GH=2{,}5\U{cm}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} La médiane $[AA']$ mesure $6\U{cm}$ : la partager en trois au compas, placer $G$ ($AG=4\U{cm}$, $GA'=2\U{cm}$). Refaire avec $AA'=4{,}5\U{cm}$ ($AG=3\U{cm}$).\\
+  \consigne{Approfondissement.} $A'$, $B'$, $C'$ sont les milieux de $[BC]$, $[AC]$, $[AB]$. Montrer que $AC'A'B'$ est un parallélogramme, puis que $ABC$ et $A'B'C'$ ont le même centre de gravité.\\
+  Réponse : $(C'A')\parallel(AC)$ et $C'A'=\frac12AC=AB'$. Les diagonales $[AA']$ et $[B'C']$ ont le même milieu, donc $(AA')$ est aussi une médiane de $A'B'C'$ ; de même $(BB')$ et $(CC')$ : même $G$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

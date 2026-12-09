@@ -1,0 +1,24 @@
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Compiler console dumps
+console.txt
+*.console.txt
+**/build/**/*.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# Local tooling
+.claude/
+.ds-receipts/
+**/graphify-out/cache/
+.graphify_python
+.graphify_root

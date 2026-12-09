@@ -1,0 +1,196 @@
+/* Puissance d'un nombre relatif (1 APIC) : s'ajoute a style.css, serie.css et cours.css.
+   Toutes les nouvelles classes commencent par pw- : les noms courts sont deja pris dans les autres feuilles. */
+
+/* Encadre Definition */
+.box.def { --c: var(--lilac-d); --t: var(--lilac); }
+
+/* Accolade sous un produit : <span class="pw-ub"><span>2 × 2</span><svg class="pw-br"></svg><small>2 facteurs</small></span>
+   Le trait est dessine par braces.js a la largeur reelle du texte. */
+.pw-ub { display: inline-flex; flex-direction: column; align-items: stretch; }
+.pw-ub > span { padding: 0 .3mm; text-align: center; white-space: nowrap; }
+/* width 0 + min-width 100% : le SVG ne doit pas elargir la boite (sinon il prend 300 px par defaut) */
+.pw-br { display: block; width: 0; min-width: 100%; height: 2.2mm; margin-top: .5mm; overflow: visible; }
+.pw-br path { fill: none; stroke: var(--soft); stroke-width: .3; stroke-linecap: round; stroke-linejoin: round; }
+.pw-ub > small { margin-top: .3mm; text-align: center; color: var(--soft); font: 700 8.2pt/1.15 var(--font-body); white-space: nowrap; }
+.pw-ub > small var { font-weight: 800; }
+
+/* Grandes parentheses autour d'une fraction, puis l'exposant en haut */
+.pw-pp { display: inline-flex; align-items: center; vertical-align: middle; }
+.pw-pp > .par { font-size: 19pt; }
+.pw-pp > sup { align-self: flex-start; margin: .9mm 0 0 -.2mm; line-height: 1; vertical-align: 0; }
+.pw-pp .f { margin: 0 .2mm; }
+
+/* Listes d'exemples avec des fractions : la puce au milieu de la ligne */
+.eqs.pw-mid > li::before { top: 50%; margin-top: -.95mm; }
+
+/* Petits blancs a remplir */
+.bl.pw-xs { width: 5mm; }
+.bl.pw-sm { width: 9mm; }
+.bl.pw-md { width: 26mm; }
+.bl.pw-lg { width: 46mm; }
+
+/* Grilles de calculs */
+.pw-a4, .pw-a3, .pw-a2 {
+  display: grid;
+  gap: 3.2mm 5mm;
+  margin-top: 2.2mm;
+  align-items: center;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pw-a4 { grid-template-columns: repeat(4, 1fr); }
+.pw-a3 { grid-template-columns: repeat(3, 1fr); }
+.pw-a2 { grid-template-columns: 1fr 1fr; }
+.pw-g6, .pw-g4, .pw-g3 {
+  display: grid;
+  justify-content: space-between;
+  align-items: center;
+  row-gap: 2mm;
+  column-gap: 4mm;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pw-g6 { grid-template-columns: repeat(6, auto); }
+.pw-g4 { grid-template-columns: repeat(4, auto); }
+.pw-g3 { grid-template-columns: repeat(3, auto); }
+.pw-g2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; row-gap: 2mm; align-items: center; font-weight: 800; white-space: nowrap; }
+
+/* Lignes de calcul alignees sur les signes = (activites sur les operations) */
+.pw-rows {
+  display: grid;
+  grid-template-columns: repeat(7, max-content);
+  column-gap: 2mm;
+  row-gap: 3.4mm;
+  align-items: baseline;
+  margin-top: 1.8mm;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pw-rows.center { align-items: center; }
+.pw-rows .pw-k { justify-self: end; }
+.pw-rows > .res { justify-self: start; }
+
+/* Activite 2 : le tableau des neuf cases */
+.pw-cells { border-collapse: collapse; table-layout: fixed; }
+.pw-cells td {
+  position: relative;
+  width: 27mm;
+  height: 19.8mm;
+  padding: 2.8mm 1mm 0;
+  border: .3mm solid var(--line);
+  text-align: center;
+  vertical-align: top;
+}
+.pw-cells tr:first-child > td { border-top: 0; }
+.pw-cells tr:last-child > td { border-bottom: 0; }
+.pw-cells td:first-child { border-left: 0; }
+.pw-cells td:last-child { border-right: 0; }
+.pw-cells td > b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5mm;
+  height: 5mm;
+  border-radius: 0 0 2.2mm 0;
+  background: var(--t);
+  font: 800 8.6pt/5mm var(--font-head);
+}
+.pw-cells .pw-v { display: block; height: 5.6mm; font-size: 11.6pt; font-weight: 800; line-height: 5.6mm; }
+.pw-cells .pw-v:empty::before { content: ""; display: inline-block; width: 12mm; border-bottom: .35mm dotted var(--dots); }
+.pw-cells td > i { display: block; width: 21mm; height: 4.4mm; margin: 0 auto; border-bottom: .35mm dotted var(--dots); }
+
+/* Tableaux des activites */
+.tbl.pw-t th, .tbl.pw-t td { height: 6.8mm; }
+.tbl.pw-t .ch { font-size: 10.6pt; }
+.tbl.pw-t tr.pw-tall > * { height: 11.6mm; }
+.tbl.pw-t th.pw-c { text-align: center; padding: 0 1mm; }
+
+/* Ecran de calculatrice */
+.pw-lcd {
+  display: inline-block;
+  margin: 0 .6mm;
+  padding: 0 2.4mm;
+  border: .45mm solid var(--ink);
+  border-radius: 1.6mm;
+  background: var(--mint);
+  font-weight: 800;
+  letter-spacing: .03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Phrase d'information dans une activite */
+.pw-say {
+  margin-top: 1.6mm;
+  padding: 1.2mm 3mm;
+  border-radius: 3mm;
+  background: color-mix(in srgb, var(--t) 70%, var(--paper));
+}
+
+/* Figures en SVG (1 unite = 1 mm) */
+.pw-fig { display: block; flex: none; overflow: visible; }
+.pw-fig text { font-family: var(--font-head); font-weight: 800; fill: var(--ink); }
+.pw-fig .pw-it { font-family: var(--font-body); font-style: italic; font-weight: 800; }
+.pw-fig .pw-soft { fill: var(--soft); font-weight: 700; }
+.pw-fig .pw-line { fill: none; stroke: var(--ink); stroke-width: .35; stroke-linecap: round; stroke-linejoin: round; }
+.pw-fig .pw-head { fill: var(--ink); }
+.pw-fig .pw-exp { fill: var(--rose-d); }
+.pw-fig .pw-base { fill: var(--sky-d); }
+.pw-fig .pw-exp-l { fill: none; stroke: var(--rose-d); stroke-width: .4; }
+.pw-fig .pw-base-l { fill: none; stroke: var(--sky-d); stroke-width: .4; }
+.pw-fig .pw-frame { fill: color-mix(in srgb, var(--sky) 45%, var(--paper)); stroke: var(--sky-d); stroke-width: .35; stroke-dasharray: 1.2 .9; }
+
+/* Arbre du signe d'une puissance */
+.pw-tree { margin: 0 auto; }
+.pw-tree .nd { stroke-width: .4; }
+.pw-tree .nd.root { fill: var(--lilac); stroke: var(--lilac-d); }
+.pw-tree .nd.base { fill: var(--sky); stroke: var(--sky-d); }
+.pw-tree .nd.expo { fill: var(--sun); stroke: var(--sun-d); }
+.pw-tree .nd.plus { fill: var(--mint); stroke: var(--mint-d); }
+.pw-tree .nd.minus { fill: var(--rose); stroke: var(--rose-d); }
+
+/* Carre EFGH */
+.pw-grid .cell { fill: var(--rose); stroke: var(--rose-d); stroke-width: .3; }
+.pw-grid .edge { fill: none; stroke: var(--ink); stroke-width: .45; }
+.pw-grid .dim { fill: none; stroke: var(--mint-d); stroke-width: .35; }
+.pw-grid .dimt { fill: var(--mint-d); }
+
+/* Questions numerotees en cercle (activite 8) */
+.pw-steps { display: grid; row-gap: 1.2mm; }
+.pw-steps .l { height: 6.2mm; }
+
+/* Lignes de reponse dans les activites */
+.l.pw-ans { margin-left: 6.4mm; }
+.pw-cells td > i + i { margin-top: .9mm; }
+
+/* Activite 2 : les deux tableaux cote a cote */
+.pw-tabs { display: flex; justify-content: center; column-gap: 12mm; }
+.pw-tabs figure { margin: 0; }
+.pw-tabs figcaption { font-weight: 700; }
+
+/* Tableau d'activite a cote de la question « Que remarques-tu ? » */
+.tw.pw-w124 { width: 124mm; margin-top: 0; }
+
+/* Texte des encadres a cote d'une formule : lignes equilibrees */
+.box .split > .side, .box .split > .side > p { text-wrap: balance; }
+
+/* Retours des relecteurs : blancs assez larges pour une ecriture d'eleve */
+.bl.pw-w20 { width: 20mm; }
+.bl.pw-w32 { width: 32mm; }
+.bl.pw-w42 { width: 42mm; }
+.bl.pw-w48 { width: 48mm; }
+.bl.pw-w84 { width: 84mm; }
+.pw-a4.pw-fit { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+.pw-rows.pw-3c { grid-template-columns: max-content max-content 1fr; }
+.pw-nw { white-space: nowrap; }
+.cours mark { white-space: nowrap; padding: 0 .3mm; }
+.pw-cap { margin: 0; }
+.pw-cap figcaption, .pw-capt { margin-bottom: .6mm; font: 800 10pt/1.4 var(--font-head); }
+.pw-vocab > .pw-cap { margin-right: 3mm; }
+
+/* Deux questions cote a cote : pas de decalage sur la seconde (style.css ajoute une marge a .q + *) */
+.cols2 > .q + .q { margin-top: 0; }
+
+/* Signe « inferieur ou egal », dessine car la police du texte ne l'a pas */
+.pw-le { display: inline-block; width: .58em; height: .74em; margin: 0 .05em; vertical-align: -.1em; overflow: visible; }
+.pw-le path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

@@ -1,0 +1,462 @@
+% Fiche S2, chapitre 8 : Calcul littéral (10 h)
+% Vérification des calculs : verif/f08.py
+\begin{fiche}{2}{8}{Calcul littéral}{10}
+
+\cadre{%
+  \item Opérations sur les nombres rationnels (chapitres 3 et 4).
+  \item Puissances : $x^2=x\times x$, $x^3$ (chapitre 6).
+  \item Distributivité $k(a+b)$ (1\textsuperscript{re} année).
+  \item Périmètre et aire du rectangle.
+}{%
+  \item Calculer la valeur d'une expression littérale.
+  \item Simplifier et réduire une expression littérale à une inconnue.
+  \item Supprimer des parenthèses.
+  \item Développer $k(a+b)$, $k(a-b)$ et $(a+b)(c+d)$.
+  \item Factoriser des expressions simples (facteur commun).
+}{%
+  \item Traduire une situation par une expression littérale.
+  \item Regrouper les termes semblables ($x^2$, $x$, nombres).
+  \item Appliquer la règle des signes devant une parenthèse.
+  \item Développer puis réduire ; factoriser par un nombre, par $x$ ou par une parenthèse.
+  \item Contrôler un calcul en remplaçant $x$ par une valeur.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Allumettes, rectangles en papier.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial (2\textsuperscript{e} année).
+  \item Manuel EspritMATHS 2AC, chapitre 8.
+}
+
+\ouverture{%
+  \rh{I}{Expression littérale et valeur numérique}{1,5}
+  \rh{II}{Réduire une expression littérale}{1,5}
+  \rh{III}{Supprimer des parenthèses}{1,5}
+  \rh{IV}{Développer : $k(a+b)$ et $(a+b)(c+d)$}{2,5}
+  \rh{V}{Factoriser : le facteur commun}{1,5}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour la fête du collège, la coopérative vend des verres de jus d'orange à $x$ dirhams le verre et des msemen qui coûtent $2$ DH de moins qu'un verre de jus. Samedi, elle vend $30$ verres et $30$ msemen ; dimanche, $20$ verres et $20$ msemen.
+  \begin{enumerate}
+    \item Écrire la recette du samedi de deux façons différentes.
+    \item Écrire la recette des deux jours par l'expression la plus simple possible.
+    \item Un verre de jus coûte $6$ DH. Calculer la recette des deux jours.
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : écrire et calculer une expression littérale (partie I), la réduire (partie II), puis passer d'un produit à une somme et inversement (parties IV et V).}
+}
+
+\difficultes{%
+    \item Réduire des termes non semblables ($3x+2=5x$, $x+x=x^2$) : tester avec $x=2$ ($3\times2+2=8$ et $5\times2=10$).
+    \item Écrire $7-(x-4)=7-x-4$ : devant $-(\ldots)$, changer le signe de \textbf{chaque} terme.
+    \item Distribuer à un seul terme ($-2(x+3)=-2x+3$) ou oublier un des quatre produits de $(a+b)(c+d)$ : tracer les flèches.
+    \item Factoriser $7x+7$ en $7x$ ou $7(x+0)$ : écrire $7=7\times1$, puis contrôler en développant.
+}
+
+\begin{deroulement}
+\partie{I}{Expression littérale et valeur numérique (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, laisse chercher par binômes la question 1, recueille les écritures au tableau.
+}{%
+  Prix d'un msemen : $x-2$ (DH).\\
+  Recette du samedi : $30\times x+30\times(x-2)$, \ ou bien $30\times(x+x-2)$ (prix d'un verre et d'un msemen).\\
+  Les deux écritures doivent donner le même résultat : on le vérifiera avec le calcul littéral.
+}{%
+  Écrivent des expressions avec la lettre $x$, comparent leurs écritures.
+}{%
+  Combien coûte un msemen si le verre coûte $5$ DH ? \ ($3$ DH)
+}
+\phase{rappel}{10}{%
+  Fait calculer mentalement des produits et des puissances de nombres rationnels.
+}{%
+  $-3\times(-4)=12$ \quad $(-2)^2=4$ \quad $-2^2=-4$ \quad $\frac23\times\frac34=\frac12$ \quad $\left(-\frac12\right)^3=-\frac18$
+}{%
+  Répondent sur l'ardoise, justifient le signe.
+}{%
+  Erreur fréquente : $(-2)^2=-4$.
+}
+\phase{decouverte}{15}{%
+  Fait construire des chaînes de carrés avec des allumettes, compter les allumettes, puis chercher une formule.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  $1$ carré : $4$ allumettes ; $2$ carrés : $7$ ; $3$ carrés : $10$.\\
+  Pour $n$ carrés : $4$ allumettes pour le premier, puis $3$ pour chacun des autres, ou bien $1+3\times n$ : il faut $3n+1$ allumettes.\\
+  Pour $50$ carrés : $3\times50+1=151$ allumettes.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm]
+    \foreach \i in {0,1,2}{\draw[orangefonce,line width=1.2pt] (\i,0) -- (\i+1,0) (\i,1) -- (\i+1,1);}
+    \foreach \i in {0,1,2,3}{\draw[orangefonce,line width=1.2pt] (\i,0) -- (\i,1);}
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Manipulent les allumettes, complètent un tableau, proposent une formule.
+}{%
+  Combien d'allumettes pour $10$ carrés ? \ ($31$)
+}
+\phase{institution}{20}{%
+  Dicte la définition et les conventions d'écriture, traite l'exemple en remplaçant $x$ entre parenthèses.
+}{%
+  \definition{Une \textbf{expression littérale} est une expression dans laquelle un ou plusieurs nombres sont désignés par des lettres.}
+  \regle[Conventions d'écriture]{On peut supprimer le signe $\times$ devant une lettre ou une parenthèse :\\
+  $3\times x=3x$ ; \ $x\times x=x^2$ ; \ $5\times(x-2)=5(x-2)$ ; \ $1\times x=x$ ; \ $-1\times x=-x$.\\
+  On ne le supprime pas entre deux nombres : $3\times5\neq35$.}
+  \methode[Calculer la valeur d'une expression]{On remplace la lettre par le nombre (entre parenthèses s'il est négatif), puis on calcule en respectant les priorités.\\
+  $A=2x^2-3x+1$ pour $x=-2$ : \ $A=2\times(-2)^2-3\times(-2)+1=8+6+1=15$.}
+}{%
+  Recopient, refont l'exemple pour $x=1$ ($A=0$).
+}{%
+  Valeur de $A$ pour $x=0$ ? \ ($1$)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, exige l'écriture de la ligne de substitution.
+}{%
+  \consigne{Exercice d'application.} Calculer pour $x=-1$, puis pour $x=\frac12$ :\\
+  $B=5x-7$ ; \ $C=-x^2+4x$ ; \ $D=(2x-1)(x+3)$.\\[1mm]
+  Réponses : pour $x=-1$ : $B=-12$ ; $C=-1-4=-5$ ; $D=(-3)\times2=-6$.\\
+  Pour $x=\frac12$ : $B=\frac52-7=-\frac92$ ; $C=-\frac14+2=\frac74$ ; $D=0\times\frac72=0$.
+}{%
+  Calculent seuls, comparent avec le voisin.
+}{%
+  Erreur fréquente : $-x^2=1$ pour $x=-1$.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison et vérifie que la consigne est comprise.
+}{%
+  1) Un petit taxi demande $7$ DH de prise en charge et $2{,}5$ DH par kilomètre. Écrire le prix d'une course de $x$ km, puis le calculer pour $8$ km.\\
+  2) Calculer $E=3x^2-x$ pour $x=-\frac13$.\\
+  Réponses : 1) $7+2{,}5x$ ; \ $27$ DH. \ 2) $E=\frac13+\frac13=\frac23$.
+}{%
+  Notent le travail dans le cahier de textes.
+}{%
+  Correction en début de séance.
+}
+
+\partie{II}{Réduire une expression littérale (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait écrire le périmètre d'un triangle de côtés $2x+1$, $3x$ et $x+4$ (en cm), puis le calculer pour $x=2$ de deux façons.
+}{%
+  $P=(2x+1)+3x+(x+4)=2x+3x+x+1+4=6x+5$.\\
+  Pour $x=2$ : côtés $5$, $6$ et $6$, \ $P=17$ ; \ et $6\times2+5=17$.
+}{%
+  Regroupent les « $x$ » d'un côté et les nombres de l'autre, contrôlent avec $x=2$.
+}{%
+  Peut-on écrire $6x+5=11x$ ? \ (non : pour $x=2$, $17\neq22$)
+}
+\phase{institution}{25}{%
+  Définit les termes semblables, énonce la règle de réduction et les produits de monômes.
+}{%
+  \definition[Termes semblables]{Des termes sont \textbf{semblables} s'ils ont la même partie littérale : $3x$ et $-5x$ ; \ $2x^2$ et $x^2$ ; \ les nombres $4$ et $-7$.}
+  \regle[Réduire une expression]{Réduire une expression, c'est regrouper les termes semblables : \quad $ax+bx=(a+b)x$ \quad et \quad $ax^2+bx^2=(a+b)x^2$.\\
+  On ne peut pas additionner $x$ et $x^2$, ni $x$ et un nombre.}
+  \exemple[Exemples]{$7x-2+3x-5=10x-7$ ; \ $4x^2-x+2x^2+3x=6x^2+2x$ ; \ $\frac12x+\frac13x=\frac56x$.\\
+  Produits : $3x\times2x=6x^2$ ; \ $-4\times5x=-20x$ ; \ $3x\times(-2x)=-6x^2$.}
+}{%
+  Recopient, soulignent de la même couleur les termes semblables.
+}{%
+  Réduire $5x+2x^2-x$ \ ($2x^2+4x$).
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait passer des élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Réduire :\\
+  $A=5x+3x-x$ ; \ $B=8-3x+2x-11$ ; \ $C=2x^2+5x-x^2-7x$ ;\\
+  $D=\frac34x-\frac12x+1$ ; \ $E=-4x\times3x$ ; \ $F=\frac23x\times6x$.\\[1mm]
+  Réponses : $A=7x$ ; $B=-x-3$ ; $C=x^2-2x$ ; $D=\frac14x+1$ ; $E=-12x^2$ ; $F=4x^2$.
+}{%
+  Soulignent les termes semblables, réduisent, contrôlent avec $x=1$.
+}{%
+  Erreur fréquente : $C=x^2+12x$ (signe de $-7x$ oublié).
+}
+\phase{evaluation}{20}{%
+  Propose un « vrai ou faux » à justifier par un calcul ou un contre-exemple.
+}{%
+  1) $4x+x=5x$ \ 2) $3x+2=5x$ \ 3) $x\times x=2x$ \ 4) $2x^2+3x^2=5x^4$ \ 5) $-x+7x=6x$\\
+  Réponses : 1) vrai ; 2) faux ; 3) faux, $x\times x=x^2$ ; 4) faux, $5x^2$ ; 5) vrai.\\
+  Contre-exemple pour 3) : $x=3$ donne $9\neq6$.
+}{%
+  Répondent sur l'ardoise, donnent un contre-exemple.
+}{%
+  Relever les erreurs pour le soutien.
+}
+
+\partie{III}{Supprimer des parenthèses (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Amine a $50$ DH. Fait calculer ce qui lui reste de deux façons dans deux cas : il achète un livre à $18$ DH et un stylo à $7$ DH ; puis il achète seulement le livre avec une réduction de $7$ DH.
+}{%
+  Cas 1 : $50-(18+7)=50-25=25$ \ et \ $50-18-7=25$.\\
+  Cas 2 : $50-(18-7)=50-11=39$ \ et \ $50-18+7=39$.\\
+  En supprimant la parenthèse précédée de $-$, les signes des termes changent.
+}{%
+  Calculent de deux façons, expliquent le $+7$ du cas 2.
+}{%
+  $50-(18-7)=50-18-7$ ? \ (non : $39\neq25$)
+}
+\phase{institution}{20}{%
+  Énonce les deux règles, insiste sur le changement de signe de chaque terme.
+}{%
+  \regle[Règle 1 : parenthèses précédées de $+$]{On supprime les parenthèses et le signe $+$ qui les précède, sans changer les signes des termes : \quad $a+(b-c)=a+b-c$.}
+  \regle[Règle 2 : parenthèses précédées de $-$]{On supprime les parenthèses et le signe $-$ qui les précède, et on change le signe de chaque terme : \quad $a-(b-c+d)=a-b+c-d$.}
+  \exemple[Exemples]{$x+(2x-5)=3x-5$ ; \ $7-(x+4)=7-x-4=3-x$ ;\\
+  $4x-(-3x+1)=4x+3x-1=7x-1$ ; \ $-(2x-3)+(x-1)=-2x+3+x-1=-x+2$.}
+}{%
+  Recopient, entourent le signe placé devant chaque parenthèse.
+}{%
+  $-(x-6)=\ldots$ \ ($-x+6$)
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait écrire l'étape sans parenthèses avant de réduire.
+}{%
+  \consigne{Exercice d'application.} Supprimer les parenthèses puis réduire :\\
+  $A=(3x+2)+(x-7)$ ; \ $B=(5x-1)-(2x+3)$ ; \ $C=8-(4-x)+(2x-6)$ ;\\
+  $D=-(x^2-2x)+(3x^2-x)$ ; \ $E=\frac12x-\left(\frac32x-2\right)$.\\[1mm]
+  Réponses : $A=4x-5$ ; $B=3x-4$ ; $C=8-4+x+2x-6=3x-2$ ; $D=2x^2+x$ ; $E=-x+2$.
+}{%
+  Travaillent individuellement, puis corrigent en binômes.
+}{%
+  Erreur fréquente : $B=5x-1-2x+3$.
+}
+\phase{evaluation}{10}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  $10-(x+3)=7-x$ ; \ $2x-(x-5)=x+5$ ; \ $-(4-3x)=-4+3x$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Qui oublie de changer le signe du second terme ?
+}
+\phase{devoir}{10}{%
+  Donne deux calculs à la maison, dont un résultat surprenant.
+}{%
+  1) Montrer que $(4x-3)-(x-8)+(2-3x)$ ne dépend pas de $x$.\\
+  2) Réduire $3-(2x-1)-(x+4)$.\\
+  Réponses : 1) $4x-3-x+8+2-3x=7$ ; \ 2) $-3x$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{IV}{Développer : $k(a+b)$ et $(a+b)(c+d)$ (2 h 30 min)}
+\phase{rappel}{10}{%
+  Fait calculer mentalement en décomposant un des facteurs.
+}{%
+  $32\times101=32\times100+32\times1=3\,232$ ; \ $25\times98=25\times100-25\times2=2\,450$.
+}{%
+  Expliquent leur méthode de calcul mental.
+}{%
+  $14\times 1\,001$ \ ($14\,014$)
+}
+\phase{decouverte}{15}{%
+  Dessine un rectangle de largeur $4$ et de longueur $x+6$, partagé en deux. Fait écrire son aire de deux façons.
+}{%
+  Aire du grand rectangle : $4(x+6)$.\\
+  Somme des aires des deux parties : $4\times x+4\times6=4x+24$.\\
+  Donc $4(x+6)=4x+24$ : on a \textbf{développé} le produit.
+}{%
+  Écrivent les deux aires, concluent à l'égalité.
+}{%
+  Aire pour $x=5$ ? \ ($44$ de deux façons)
+}
+\phase{institution}{20}{%
+  Dicte la définition et la propriété de distributivité, traite les exemples.
+}{%
+  \definition{\textbf{Développer} un produit, c'est l'écrire sous forme d'une somme (ou d'une différence).}
+  \propriete[Distributivité simple]{Pour tous nombres rationnels $k$, $a$ et $b$ : \quad $k(a+b)=ka+kb$ \quad et \quad $k(a-b)=ka-kb$.}
+  \exemple[Exemples]{$3(x+5)=3x+15$ ; \ $-2(x-4)=-2x+8$ ; \ $x(3x-1)=3x^2-x$ ; \ $-\frac12(4x-6)=-2x+3$.}
+}{%
+  Recopient, tracent les flèches du facteur vers chaque terme.
+}{%
+  Développer $-5(2-x)$ \ ($-10+5x$).
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait passer plusieurs élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Développer et réduire :\\
+  $A=5(2x-3)$ ; \ $B=-3(x+4)$ ; \ $C=2x(x-5)$ ; \ $D=4(x+1)-3(2x-5)$ ;\\
+  $E=\frac23(6x-9)$ ; \ $F=-x(2-x)$.\\[1mm]
+  Réponses : $A=10x-15$ ; $B=-3x-12$ ; $C=2x^2-10x$ ; $D=4x+4-6x+15=-2x+19$ ; $E=4x-6$ ; $F=x^2-2x$.
+}{%
+  Développent, réduisent, contrôlent avec $x=1$.
+}{%
+  Erreur fréquente : $D=4x+4-6x-15$.
+}
+\phase{decouverte}{20}{%
+  Un artisan de Fès agrandit un panneau carré de zellige de côté $x$ (en dm) : $4$ dm de plus en longueur et $3$ dm de plus en largeur. Fait écrire l'aire du nouveau panneau de deux façons.
+}{%
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}\raggedright
+  Un seul rectangle : aire $(x+4)(x+3)$.\\
+  Quatre morceaux : $x^2+3x+4x+12=x^2+7x+12$.\\
+  Donc $(x+4)(x+3)=x^2+7x+12$.\\
+  Contrôle pour $x=2$ : $6\times5=30$ et $4+14+12=30$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.6mm,y=3.6mm,font=\scriptsize]
+    \fill[fondsarcelle] (0,0) rectangle (5,5);
+    \fill[fondorange] (5,0) rectangle (9,5);
+    \fill[fondprune] (0,5) rectangle (5,8);
+    \fill[fond] (5,5) rectangle (9,8);
+    \draw[line width=0.6pt] (0,0) rectangle (9,8);
+    \draw[line width=0.4pt] (5,0) -- (5,8) (0,5) -- (9,5);
+    \node at (2.5,2.5) {$x^2$}; \node at (7,2.5) {$4x$}; \node at (2.5,6.5) {$3x$}; \node at (7,6.5) {$12$};
+    \node[below] at (2.5,0) {$x$}; \node[below] at (7,0) {$4$};
+    \node[left] at (0,2.5) {$x$}; \node[left] at (0,6.5) {$3$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Découpent le rectangle en quatre parties, calculent chaque aire.
+}{%
+  Combien de produits faut-il calculer ? \ ($4$)
+}
+\phase{institution}{20}{%
+  Énonce la double distributivité, montre les quatre flèches, puis les cas avec des signes $-$.
+}{%
+  \propriete[Double distributivité]{Pour $a$, $b$, $c$, $d$ rationnels : \quad $(a+b)(c+d)=ac+ad+bc+bd$.}
+  \remarque{Il faut tenir compte des signes : \ $(a-b)(c+d)=ac+ad-bc-bd$ ; \ $(a-b)(c-d)=ac-ad-bc+bd$.}
+  \exemple[Exemples]{$(x+5)(x+2)=x^2+2x+5x+10=x^2+7x+10$ ;\\
+  $(2x-3)(x+4)=2x^2+8x-3x-12=2x^2+5x-12$ ;\\
+  $(x-1)(3-x)=3x-x^2-3+x=-x^2+4x-3$.}
+}{%
+  Recopient, numérotent les quatre produits avant de réduire.
+}{%
+  Développer $(x+1)(x+2)$ \ ($x^2+3x+2$).
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait écrire les quatre produits avant de réduire.
+}{%
+  \consigne{Exercice d'application.} Développer et réduire :\\
+  $A=(x+2)(x+6)$ ; \ $B=(x-4)(x+3)$ ; \ $C=(3x-1)(2x-5)$ ;\\
+  $D=(2-x)(4x+1)$ ; \ $E=(x+3)(x-1)-x(x+5)$.\\[1mm]
+  Réponses : $A=x^2+8x+12$ ; $B=x^2-x-12$ ; $C=6x^2-17x+5$ ; $D=-4x^2+7x+2$ ;\\
+  $E=x^2+2x-3-x^2-5x=-3x-3$.
+}{%
+  Développent, puis contrôlent un résultat avec $x=1$.
+}{%
+  Pour $E$ : mettre des parenthèses avant d'enlever $x(x+5)$.
+}
+\phase{evaluation}{15}{%
+  Présente le travail d'un élève, fait chercher l'erreur à l'aide d'une valeur de $x$.
+}{%
+  Rachid a écrit : $(x-3)(2x+1)=2x^2-5x+3$.\\
+  Pour $x=0$ : $(0-3)(0+1)=-3$, mais $2\times0^2-5\times0+3=3$ : c'est faux.\\
+  Correction : $(x-3)(2x+1)=2x^2+x-6x-3=2x^2-5x-3$.
+}{%
+  Testent avec $x=0$, puis refont le développement.
+}{%
+  Une seule valeur qui « marche » prouve-t-elle que le calcul est juste ?
+}
+
+\partie{V}{Factoriser : le facteur commun (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait calculer astucieusement, puis revient à la question 2 de la situation-problème.
+}{%
+  $17\times23+17\times77=17\times(23+77)=1\,700$ ; \ $4{,}5\times13-4{,}5\times3=4{,}5\times10=45$.\\
+  Situation : samedi $30(2x-2)$, dimanche $20(2x-2)$ ; \ recette totale : $30(2x-2)+20(2x-2)=50(2x-2)=100x-100$.\\
+  Pour $x=6$ : $100\times6-100=500$ DH.
+}{%
+  Repèrent le nombre qui se répète, l'écrivent une seule fois.
+}{%
+  Recette pour $x=7$ ? \ ($600$ DH)
+}
+\phase{institution}{15}{%
+  Dicte la définition et la propriété, traite les premiers exemples.
+}{%
+  \definition{\textbf{Factoriser} une somme (ou une différence), c'est l'écrire sous forme d'un produit.}
+  \propriete[Facteur commun]{Pour tous nombres rationnels $k$, $a$ et $b$ : \quad $ka+kb=k(a+b)$ \quad et \quad $ka-kb=k(a-b)$.}
+  \exemple[Exemples]{$6x+18=6(x+3)$ ; \ $x^2-5x=x(x-5)$ ; \ $7x+7=7(x+1)$.}
+}{%
+  Recopient, entourent le facteur commun dans chaque terme.
+}{%
+  Factoriser $5x-15$ \ ($5(x-3)$).
+}
+\phase{institution}{10}{%
+  Présente la méthode en trois étapes, puis le cas d'un facteur commun entre parenthèses.
+}{%
+  \methode{Repérer le facteur commun (nombre, $x$ ou parenthèse), l'écrire devant, puis écrire entre parenthèses ce qui reste de chaque terme. Contrôler en développant.}
+  \exemple[Exemples]{$10x^2+4x=2x(5x+2)$ ; \ $3(x-2)-x(x-2)=(x-2)(3-x)$ ;\\
+  $(x+1)(x-3)+2(x+1)=(x+1)\left[(x-3)+2\right]=(x+1)(x-1)$.}
+}{%
+  Soulignent la parenthèse commune, écrivent les crochets.
+}{%
+  Factoriser $x(x+2)+3(x+2)$ \ ($(x+2)(x+3)$).
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait contrôler chaque réponse en développant.
+}{%
+  \consigne{Exercice d'application.} Factoriser :\\
+  $A=5x+20$ ; \ $B=12x-8$ ; \ $C=x^2+9x$ ; \ $D=6x^2-3x$ ;\\
+  $E=x(2x+1)+5(2x+1)$ ; \ $F=(x-4)(x+2)-(x-4)(3x-1)$.\\[1mm]
+  Réponses : $A=5(x+4)$ ; $B=4(3x-2)$ ; $C=x(x+9)$ ; $D=3x(2x-1)$ ;\\
+  $E=(2x+1)(x+5)$ ; \ $F=(x-4)\left[(x+2)-(3x-1)\right]=(x-4)(-2x+3)$.
+}{%
+  Cherchent le plus grand facteur commun, contrôlent en développant.
+}{%
+  Pour $F$ : penser aux crochets et au signe $-$.
+}
+\phase{evaluation}{10}{%
+  Question flash, correction immédiate.
+}{%
+  Factoriser : $9x-9=9(x-1)$ ; \ $x^2+x=x(x+1)$ ; \ $-4x-8=-4(x+2)$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Qui oublie le $1$ dans $9(x-1)$ ?
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  1) Calculer astucieusement : $37\times58+37\times42$ ; \ $2{,}5\times17-2{,}5\times7$.\\
+  2) Factoriser $G=(x+3)^2+4(x+3)$ \ (penser à $(x+3)^2=(x+3)(x+3)$).\\
+  Réponses : 1) $3\,700$ ; $25$. \ 2) $G=(x+3)(x+7)$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale du chapitre, avec un exemple pour chaque règle.
+}{%
+  Réduire : $ax+bx=(a+b)x$. \ Devant $-(\ldots)$, on change tous les signes.\\
+  Développer : $k(a+b)=ka+kb$ ; \ $(a+b)(c+d)=ac+ad+bc+bd$. \ Factoriser : $ka+kb=k(a+b)$.\\
+  Contrôler : remplacer $x$ par une valeur dans les deux écritures.
+}{%
+  Complètent la carte mentale dans leur cahier.
+}{%
+  Un exemple oral pour chaque règle.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Réduire : $A=3x-7+5x+2$ ; \ $B=2x^2-x+3x^2+4x$.
+    \item (2 pts) Supprimer les parenthèses et réduire : $C=(4x-1)-(x-6)$.
+    \item (4 pts) Développer et réduire $D=-3(2x-5)$ et $E=(x+4)(2x-3)$ ; calculer $E$ pour $x=-\frac12$.
+    \item (2 pts) Factoriser : $F=8x-12$ ; \ $G=(x-1)(x+5)+3(x-1)$.
+  \end{enumerate}
+  Réponses : $A=8x-5$ ; $B=5x^2+3x$ ; $C=3x+5$ ; $D=-6x+15$ ; $E=2x^2+5x-12$ ;\\
+  pour $x=-\frac12$ : $E=\frac72\times(-4)=-14$ ; \ $F=4(2x-3)$ ; $G=(x-1)(x+8)$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Réduire $2x+6x-3$ ; développer $5(x-2)$ ; factoriser $3x+12$.\\
+  Réponses : $8x-3$ ; \ $5x-10$ ; \ $3(x+4)$.\\
+  \consigne{Approfondissement.} Montrer que $(x+2)(x+5)-(x+1)(x+6)=4$ pour tout $x$, puis en déduire sans calculatrice $1\,002\times1\,005-1\,001\times1\,006$.\\
+  Réponses : $x^2+7x+10-(x^2+7x+6)=4$ ; \ avec $x=1\,000$ : $4$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

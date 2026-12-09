@@ -1,0 +1,454 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+%
+% Série d’exercices nº 2 : Théorème de Pythagore (3 APIC)
+% Lycée Collégial Ibno Sina, année scolaire 2026/2027
+%
+% Version élève : compiler ce fichier avec pdfLaTeX.
+% Corrigé       : remplacer \corrigefalse par \corrigetrue (section Version ci-dessous), ou bien
+%   pdflatex -jobname=serie-2-pythagore-3apic-corrige "\def\corrigemode{}\input{serie-2-pythagore-3apic}"
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- Version
+\newif\ifcorrige
+\corrigefalse
+\ifdefined\corrigemode \corrigetrue \fi
+
+% ---------------------------------------------------------------- Page
+\usepackage[a4paper, top=15mm, bottom=22mm, left=19mm, right=19mm, footskip=11mm]{geometry}
+
+% ---------------------------------------------------------------- Langue et polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage{amsmath}
+\usepackage{XCharter}
+\usepackage[xcharter,vvarbb]{newtxmath}
+\usepackage[scale=0.9,lining]{FiraSans}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- Outils
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, angles, decorations.markings, babel}
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle   = {Série d’exercices nº 2 : Théorème de Pythagore (3 APIC)},
+  pdfauthor  = {Zouhir Mahjoubi},
+  pdfsubject = {Mathématiques, 3 APIC, Lycée Collégial Ibno Sina},
+}
+\ifcorrige
+  \hypersetup{pdftitle = {Corrigé de la série d’exercices nº 2 : Théorème de Pythagore (3 APIC)}}
+\fi
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{ink}{HTML}{18243A}     % titres et figures
+\definecolor{accent}{HTML}{1F4F99}  % bleu d'accent
+\definecolor{tint}{HTML}{EBF1FA}    % fond léger
+\definecolor{muted}{HTML}{5E6A7B}   % texte secondaire
+\definecolor{hair}{HTML}{AFBCD1}    % filets
+
+% ---------------------------------------------------------------- Réglages
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\relpenalty=10000   % pas de coupure de ligne dans une égalité
+\binoppenalty=10000
+\linespread{1.06}
+\AtBeginDocument{\raggedright}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}%
+  3 APIC\quad\textperiodcentered\quad Série n\textsuperscript{o}\,2\quad\textperiodcentered\quad Théorème de Pythagore%
+  \ifcorrige\quad\textperiodcentered\quad Corrigé\fi}
+\fancyfoot[R]{\sffamily\scriptsize\color{muted}\thepage\,/\,\pageref{LastPage}}
+
+% ---------------------------------------------------------------- Étiquettes
+\newtcbox{\chipbox}[1][]{on line, enhanced, arc=5.5pt, boxrule=0.6pt,
+  colframe=hair, colback=white, coltext=muted,
+  left=5.5pt, right=5.5pt, top=1.6pt, bottom=1.6pt, boxsep=0pt,
+  fontupper=\sffamily\scriptsize, before upper={\rule[-2pt]{0pt}{8.4pt}}, #1}
+\newcommand{\chip}[1]{\chipbox{#1}}
+\newcommand{\chiphot}[1]{\chipbox[colback=accent, colframe=accent, coltext=white]{#1}}
+
+% ---------------------------------------------------------------- En-tête
+\newcommand{\entete}{%
+  {\sffamily
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textcolor{ink}{\bfseries Lycée Collégial Ibno Sina} &
+    \textcolor{ink}{Niveau : \textbf{3 APIC}}\\[0.8mm]
+    \textcolor{muted}{\small Année scolaire : 2026/2027} &
+    \textcolor{muted}{\small Prof : Zouhir Mahjoubi}
+  \end{tabular*}}\par
+  \vspace{3.4mm}{\color{hair}\hrule height 0.6pt}\vspace{8.5mm}
+  {\sffamily\footnotesize\bfseries\color{accent}%
+    \textls[160]{SÉRIE D’EXERCICES N\textsuperscript{o}\,2}%
+    \ifcorrige\hspace{2.4mm}\textperiodcentered\hspace{2.4mm}\textls[160]{CORRIGÉ}\fi}\par
+  \vspace{2.4mm}
+  {\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Théorème de Pythagore}\par
+  \vspace{4.2mm}
+  \chiphot{Chapitre 5}\hspace{1.2mm}\chip{Mathématiques}\hspace{1.2mm}\chip{Semestre 01}\par
+}
+
+% ---------------------------------------------------------------- Exercices
+\newcounter{exo}
+\NewDocumentCommand{\exonum}{m}{%
+  \tikz[baseline=(n.base)]\node[fill=accent, rounded corners=1.5pt, text=white,
+    font=\sffamily\bfseries\footnotesize, minimum width=5.4mm, minimum height=5.4mm,
+    inner sep=0pt] (n) {#1};}
+\newlength{\exoskip}
+\ifcorrige \setlength{\exoskip}{7.5mm} \else \setlength{\exoskip}{9.5mm} \fi
+\newtcolorbox{exobox}{blanker, before skip=\exoskip, after skip=0pt, before upper=\raggedright}
+\newenvironment{exo}{%
+  \refstepcounter{exo}%
+  \begin{exobox}%
+  {\sffamily\bfseries\color{accent}Exercice}\hspace{2mm}\exonum{\theexo}%
+  \hspace{3mm}{\color{hair}\leaders\hrule height 0.62ex depth -0.5ex\hfill}\null\par
+  \vspace{3.2mm}%
+}{\end{exobox}}
+
+% Numéros des questions
+\NewDocumentCommand{\qnum}{m}{%
+  \tikz[baseline=(q.base)]\node[circle, draw=accent, line width=0.55pt, text=accent,
+    font=\sffamily\bfseries\scriptsize, inner sep=0pt, minimum size=4.4mm] (q) {#1};}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\qnum{\arabic*}, ref=\arabic*, align=left, labelindent=0pt,
+  labelwidth=5.4mm, leftmargin=7.8mm, labelsep=2.4mm,
+  itemsep=2.2mm, topsep=2.6mm, parsep=0pt, partopsep=0pt}
+
+% Pointillés à compléter
+\newcommand{\blank}[1][18mm]{\makebox[#1]{\color{muted}\dotfill}}
+
+% Solutions (corrigé seulement)
+\newtcolorbox{solbox}{enhanced, breakable, colback=tint, frame hidden, boxrule=0pt, arc=2mm,
+  left=4.5mm, right=4.5mm, top=3.2mm, bottom=3.2mm, before skip=3.5mm, after skip=0pt,
+  fontupper=\small,
+  before upper={\raggedright{\sffamily\bfseries\scriptsize\color{accent}\textls[140]{SOLUTION}}\par\vspace{1.6mm}}}
+\ifcorrige
+  \newenvironment{sol}{\begin{solbox}}{\end{solbox}}
+\else
+  \newenvironment{sol}{\setbox0=\vbox\bgroup}{\egroup}
+\fi
+\newlist{solsteps}{enumerate}{1}
+\setlist[solsteps]{label=\textbf{\color{accent}\arabic*.}, leftmargin=5mm, labelsep=1.6mm,
+  itemsep=1.2mm, topsep=0.5mm, parsep=0pt}
+
+% ---------------------------------------------------------------- Figures
+\tikzset{
+  seg/.style  = {draw=ink, line width=0.75pt, line join=round, line cap=round},
+  ra/.style   = {draw=accent, fill=tint, line width=0.55pt, angle radius=2.3mm},
+  ang/.style  = {draw=accent, fill=tint, line width=0.55pt},
+  pt/.style   = {font=\small, text=ink, inner sep=2pt},
+  len/.style  = {font=\small, text=ink, inner sep=2.5pt},
+  unk/.style  = {font=\small\bfseries, text=accent, inner sep=2.5pt},
+  tick/.style = {postaction={decorate, decoration={markings,
+                  mark=at position 0.5 with {\draw[ink, line width=0.7pt] (0,-1.25mm) -- (0,1.25mm);}}}},
+}
+
+% =================================================================
+\begin{document}
+
+\entete
+
+% ------------------------------------------------------------ Exercice 1
+\begin{exo}
+On considère un triangle $ABC$. Compléter les phrases suivantes.
+\begin{questions}
+  \item Si les droites $(AB)$ et $(AC)$ sont perpendiculaires, alors
+        $BC^2 = \text{\blank} + \text{\blank}$\,.
+  \item Si $[AC]$ est l'hypoténuse du triangle rectangle $ABC$, alors
+        $AC^2 = \text{\blank} + \text{\blank}$\,.
+  \item Si $AB^2 = CA^2 + CB^2$, alors le triangle $ABC$ est rectangle en \blank[12mm]\,.
+\end{questions}
+\begin{sol}
+\begin{solsteps}
+  \item $ABC$ est rectangle en $A$ ; d'après le théorème de Pythagore, $BC^2 = AB^2 + AC^2$.
+  \item L'hypoténuse $[AC]$ est opposée à l'angle droit : $ABC$ est rectangle en $B$, donc
+        $AC^2 = AB^2 + BC^2$.
+  \item D'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $C$
+        (son hypoténuse est $[AB]$).
+\end{solsteps}
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 2
+\begin{exo}
+Dans chacun des cas suivants, dire si le triangle $ABC$ est rectangle. Justifier.\par
+\vspace{2.6mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+  \makebox[5.4mm][l]{\qnum{1}}\hspace{2.4mm}$BC = 6$, $AC = 5$ et $AB = 4$ &
+  \makebox[5.4mm][l]{\qnum{3}}\hspace{2.4mm}$BC = 2\sqrt{3}$, $AC = 3\sqrt{2}$ et $AB = \sqrt{5}$ \\[2.4mm]
+  \makebox[5.4mm][l]{\qnum{2}}\hspace{2.4mm}$BC = 2\sqrt{3}$, $AC = 4$ et $AB = 2$ &
+  \makebox[5.4mm][l]{\qnum{4}}\hspace{2.4mm}$BC = 4\sqrt{3}$, $AC = 8$ et $AB = 4$
+\end{tabularx}
+\begin{sol}
+On compare le carré du plus grand côté à la somme des carrés des deux autres.
+\begin{solsteps}
+  \item Le plus grand côté est $[BC]$ : $BC^2 = 36$ et $AB^2 + AC^2 = 16 + 25 = 41$.
+        Comme $36 \neq 41$, d'après la contraposée du théorème de Pythagore, le triangle
+        $ABC$ n'est pas rectangle.
+  \item $AC = 4 = \sqrt{16}$ et $BC = 2\sqrt{3} = \sqrt{12}$ : le plus grand côté est $[AC]$.
+        $AC^2 = 16$ et $AB^2 + BC^2 = 4 + 12 = 16$, donc $AC^2 = AB^2 + BC^2$ : d'après la
+        réciproque du théorème de Pythagore, $ABC$ est rectangle en $B$.
+  \item $AB^2 = 5$, $BC^2 = 12$ et $AC^2 = 18$ : le plus grand côté est $[AC]$.
+        $AB^2 + BC^2 = 17 \neq 18$ : d'après la contraposée du théorème de Pythagore, $ABC$
+        n'est pas rectangle.
+  \item $AB^2 = 16$, $BC^2 = 48$ et $AC^2 = 64$ : le plus grand côté est $[AC]$.
+        $AB^2 + BC^2 = 64 = AC^2$ : d'après la réciproque du théorème de Pythagore, $ABC$
+        est rectangle en $B$.
+\end{solsteps}
+Le triangle $ABC$ est rectangle dans les cas 2 et 4.
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 3
+\begin{exo}
+$ABC$ est un triangle tel que $BC = 3\sqrt{3}$, $AC = 3\sqrt{2}$ et $AB = 3$.\par
+Montrer que les droites $(AB)$ et $(AC)$ sont perpendiculaires.
+\begin{sol}
+$BC^2 = (3\sqrt{3})^2 = 27$ et $AB^2 + AC^2 = 3^2 + (3\sqrt{2})^2 = 9 + 18 = 27$.
+Donc $BC^2 = AB^2 + AC^2$. D'après la réciproque du théorème de Pythagore, le triangle $ABC$
+est rectangle en $A$ : les droites $(AB)$ et $(AC)$ sont perpendiculaires.
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 4
+\begin{exo}
+$ABCD$ est un carré tel que $AB = 10$~cm, et $I$ est le milieu de $[BC]$.\par
+Montrer que $AI = 5\sqrt{5}$~cm.
+\begin{sol}
+$ABCD$ est un carré, donc le triangle $ABI$ est rectangle en $B$ et $BC = AB = 10$~cm.
+Comme $I$ est le milieu de $[BC]$, $BI = 10 \div 2 = 5$~cm. D'après le théorème de Pythagore :
+$AI^2 = AB^2 + BI^2 = 100 + 25 = 125$, donc $AI = \sqrt{125} = \sqrt{25 \times 5} = 5\sqrt{5}$~cm.
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 5
+\begin{exo}
+\begin{minipage}[t]{0.53\linewidth}\raggedright
+Sur la figure ci-contre, $H$ est le point de $[BC]$ tel que $(AH) \perp (BC)$.\par
+On donne : $BH = 2$, $AC = 4\sqrt{5}$ et $AB = 2\sqrt{5}$.
+\begin{questions}
+  \item Calculer $AH$ et $HC$.
+  \item Montrer que le triangle $ABC$ est rectangle.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.6, baseline={([yshift=-2.2ex]current bounding box.north)}]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,4.4721);
+  \coordinate (C) at (8.9443,0);
+  \coordinate (H) at (1.7889,3.5777);
+  \pic[ra] {right angle = B--H--A};
+  \draw[seg] (A) -- (B) -- (C) -- cycle;
+  \draw[seg] (A) -- (H);
+  \node[pt, below left]  at (A) {$A$};
+  \node[pt, above left]  at (B) {$B$};
+  \node[pt, below right] at (C) {$C$};
+  \node[pt, above right] at (H) {$H$};
+\end{tikzpicture}
+\end{minipage}
+\begin{sol}
+\begin{solsteps}
+  \item Le triangle $ABH$ est rectangle en $H$ : $AB^2 = AH^2 + BH^2$, donc
+        $AH^2 = 20 - 4 = 16$ et $AH = 4$.\par
+        Le triangle $AHC$ est rectangle en $H$ : $AC^2 = AH^2 + HC^2$, donc
+        $HC^2 = 80 - 16 = 64$ et $HC = 8$.
+  \item $H \in [BC]$, donc $BC = BH + HC = 2 + 8 = 10$ et $BC^2 = 100$.
+        Or $AB^2 + AC^2 = 20 + 80 = 100$. Donc $BC^2 = AB^2 + AC^2$ : d'après la réciproque
+        du théorème de Pythagore, $ABC$ est rectangle en $A$.
+\end{solsteps}
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 6
+\begin{exo}
+$ABC$ est un triangle rectangle en $A$ tel que $AB = 2$ et $AC = 3$.
+\begin{questions}
+  \item Calculer $BC$.
+  \item Si l'on suppose que $ABC$ n'est pas rectangle, peut-on appliquer le théorème de
+        Pythagore pour calculer $BC$ ?
+\end{questions}
+\begin{sol}
+\begin{solsteps}
+  \item $ABC$ est rectangle en $A$ ; d'après le théorème de Pythagore,
+        $BC^2 = AB^2 + AC^2 = 4 + 9 = 13$, donc $BC = \sqrt{13}$.
+  \item Non : le théorème de Pythagore ne s'applique qu'à un triangle rectangle.
+\end{solsteps}
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 7
+\begin{exo}
+Dans chaque cas, dire si l'on peut appliquer le théorème de Pythagore. Expliquer.\par
+\vspace{3mm}
+\begin{minipage}[b]{0.5\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.86, baseline=0pt]
+  \coordinate (L) at (0,0);
+  \coordinate (O) at (5,0);
+  \coordinate (U) at (1.1020,2.0726);
+  \pic[ang, angle radius=6.5mm] {angle = O--L--U};
+  \pic[ang, angle radius=10mm]  {angle = U--O--L};
+  \draw[seg] (L) -- (O) -- (U) -- cycle;
+  \node[font=\footnotesize, text=accent] at ($(L)+(31:12.6mm)$)  {$62^\circ$};
+  \node[font=\footnotesize, text=accent] at ($(O)+(166:17.5mm)$) {$28^\circ$};
+  \node[pt, below left]  at (L) {$L$};
+  \node[pt, below right] at (O) {$O$};
+  \node[pt, above]       at (U) {$U$};
+\end{tikzpicture}\par\vspace{2mm}
+\qnum{a}
+\end{minipage}%
+\begin{minipage}[b]{0.5\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.78, baseline=0pt]
+  \coordinate (T) at (0,0);
+  \coordinate (I) at (4,0);
+  \coordinate (R) at (2,3.4641);
+  \draw[seg, tick] (T) -- (I);
+  \draw[seg, tick] (I) -- (R);
+  \draw[seg, tick] (R) -- (T);
+  \node[pt, below left]  at (T) {$T$};
+  \node[pt, below right] at (I) {$I$};
+  \node[pt, above]       at (R) {$R$};
+\end{tikzpicture}\par\vspace{2mm}
+\qnum{b}
+\end{minipage}
+\begin{sol}
+\begin{solsteps}[label=\qnum{\alph*}, ref=\alph*, align=left, labelwidth=5mm, labelsep=1.6mm,
+  leftmargin=6.6mm]
+  \item $\widehat{LUO} = 180^\circ - (62^\circ + 28^\circ) = 90^\circ$ :
+        le triangle $LUO$ est rectangle en $U$. On peut appliquer le théorème de Pythagore :
+        $LO^2 = UL^2 + UO^2$.
+  \item Le triangle $RTI$ est équilatéral : ses trois angles mesurent $60^\circ$.
+        Il n'est pas rectangle, donc on ne peut pas appliquer le théorème de Pythagore.
+\end{solsteps}
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 8
+\begin{exo}
+Dans chaque triangle rectangle, calculer la longueur manquante :
+{\color{accent}$\boldsymbol{a}$}, {\color{accent}$\boldsymbol{b}$},
+{\color{accent}$\boldsymbol{c}$} et {\color{accent}$\boldsymbol{d}$}.\par
+\vspace{3.5mm}
+\begin{minipage}[b]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.3, baseline=0pt]
+  \coordinate (P) at (0,0); \coordinate (Q) at (0,8); \coordinate (R) at (6,0);
+  \pic[ra] {right angle = R--P--Q};
+  \draw[seg] (P) -- node[len, left]{$8$} (Q) -- node[len, above right]{$10$} (R)
+             -- node[unk, below]{$\boldsymbol{a}$} cycle;
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}[b]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.15, baseline=0pt]
+  \coordinate (P) at (0,0); \coordinate (Q) at (2,0); \coordinate (R) at (2,1);
+  \pic[ra] {right angle = P--Q--R};
+  \draw[seg] (P) -- node[len, below]{$2$} (Q) -- node[len, right]{$1$} (R)
+             -- node[unk, above left]{$\boldsymbol{b}$} cycle;
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}[b]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.46, baseline=0pt]
+  \coordinate (P) at (0,0); \coordinate (Q) at (0,5); \coordinate (R) at (5,5);
+  \pic[ra] {right angle = P--Q--R};
+  \draw[seg] (P) -- node[len, left]{$5$} (Q) -- node[unk, above]{$\boldsymbol{c}$} (R)
+             -- node[len, below right]{$5\sqrt{2}$} cycle;
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}[b]{0.25\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.44, baseline=0pt]
+  \coordinate (P) at (0,0); \coordinate (Q) at (2.6667,2.9814); \coordinate (R) at (6,0);
+  \pic[ra] {right angle = P--Q--R};
+  \draw[seg] (P) -- node[unk, above left]{$\boldsymbol{d}$} (Q) -- node[len, above right]{$2\sqrt{5}$} (R)
+             -- node[len, below]{$6$} cycle;
+\end{tikzpicture}
+\end{minipage}
+\begin{sol}
+On applique le théorème de Pythagore ; l'hypoténuse est le côté opposé à l'angle droit.\par
+\vspace{1mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+  $10^2 = 8^2 + a^2$, donc $a^2 = 36$ et $a = 6$. &
+  $b^2 = 2^2 + 1^2 = 5$, donc $b = \sqrt{5}$. \\[1mm]
+  $(5\sqrt{2})^2 = 5^2 + c^2$, donc $c^2 = 25$ et $c = 5$. &
+  $6^2 = d^2 + (2\sqrt{5})^2$, donc $d^2 = 16$ et $d = 4$.
+\end{tabularx}
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 9
+\begin{exo}
+$ABC$ est un triangle tel que $AB = 3 + \sqrt{2}$, $AC = 3 - \sqrt{2}$ et $BC = \sqrt{22}$.
+\begin{questions}
+  \item Calculer $AB^2$, $AC^2$ et $BC^2$.
+  \item En déduire que le triangle $ABC$ est rectangle.
+\end{questions}
+\begin{sol}
+\begin{solsteps}
+  \item $AB^2 = (3 + \sqrt{2})^2 = 9 + 6\sqrt{2} + 2 = 11 + 6\sqrt{2}$ ;\quad
+        $AC^2 = (3 - \sqrt{2})^2 = 9 - 6\sqrt{2} + 2 = 11 - 6\sqrt{2}$ ;\quad
+        $BC^2 = 22$.
+  \item $AB^2 + AC^2 = 11 + 6\sqrt{2} + 11 - 6\sqrt{2} = 22 = BC^2$. D'après la réciproque du
+        théorème de Pythagore, $ABC$ est rectangle en $A$.
+\end{solsteps}
+\end{sol}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 10
+\begin{exo}
+\begin{minipage}[t]{0.6\linewidth}\raggedright
+$ABC$ est un triangle rectangle en $A$ tel que $AB = 3\sqrt{2}$ et $AC = 3$.
+$H$ est le point de $[BC]$ tel que $(AH) \perp (BC)$.
+\begin{questions}
+  \item Montrer que $BC = 3\sqrt{3}$.
+  \item Calculer $AH$ et $BH$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.7, baseline={([yshift=-2.2ex]current bounding box.north)}]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,4.2426);
+  \coordinate (C) at (3,0);
+  \coordinate (H) at (2,1.4142);
+  \pic[ra] {right angle = C--A--B};
+  \pic[ra] {right angle = B--H--A};
+  \draw[seg] (A) -- (B) -- (C) -- cycle;
+  \draw[seg] (A) -- (H);
+  \node[pt, below left]  at (A) {$A$};
+  \node[pt, above left]  at (B) {$B$};
+  \node[pt, below right] at (C) {$C$};
+  \node[pt, above right] at (H) {$H$};
+\end{tikzpicture}
+\end{minipage}
+\begin{sol}
+\begin{solsteps}
+  \item $ABC$ est rectangle en $A$ ; d'après le théorème de Pythagore,
+        $BC^2 = AB^2 + AC^2 = 18 + 9 = 27$, donc
+        $BC = \sqrt{27} = \sqrt{9 \times 3} = 3\sqrt{3}$.
+  \item On écrit l'aire du triangle $ABC$ de deux façons :
+        \[ \frac{AB \times AC}{2} = \frac{BC \times AH}{2}
+           \quad\text{donc}\quad
+           AH = \frac{AB \times AC}{BC} = \frac{3\sqrt{2} \times 3}{3\sqrt{3}}
+              = \frac{3\sqrt{2}}{\sqrt{3}} = \frac{3\sqrt{2} \times \sqrt{3}}{3} = \sqrt{6}. \]
+        Le triangle $ABH$ est rectangle en $H$ : $BH^2 = AB^2 - AH^2 = 18 - 6 = 12$, donc
+        $BH = \sqrt{12} = 2\sqrt{3}$.
+\end{solsteps}
+\end{sol}
+\end{exo}
+
+\end{document}

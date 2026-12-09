@@ -1,0 +1,474 @@
+% Fiche S1, chapitre 6 : Ordre et opérations (12 h)
+% Vérification des calculs : verif/f06.py
+\begin{fiche}{1}{6}{Ordre et opérations}{12}
+
+\cadre{%
+  \item Comparaison des nombres rationnels (2\textsuperscript{e} année).
+  \item Calcul fractionnaire, règles des signes.
+  \item Racines carrées : $(a\sqrt b)^2=a^2b$ (chapitre 1).
+  \item Développement et factorisation (chapitre 2).
+  \item Valeurs approchées à la calculatrice.
+}{%
+  \item Comparer deux nombres réels en étudiant le signe de leur différence.
+  \item Utiliser les propriétés de l'ordre avec l'addition, la multiplication, l'inverse, le carré et la racine carrée.
+  \item Encadrer une somme, une différence, un produit, un inverse et un quotient.
+}{%
+  \item Appliquer la règle : $a-b\ge0$ équivaut à $a\ge b$.
+  \item Savoir quand l'ordre est conservé et quand il change (opposé, multiplication par un négatif, inverse).
+  \item Comparer des nombres écrits avec des radicaux à l'aide des carrés.
+  \item Encadrer une expression par étapes, en passant par l'opposé et l'inverse.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Calculatrice scientifique.
+  \item Fiche d'exercices (série 1).
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,18 à 22.
+}
+
+\ouverture{%
+  \rh{I}{Comparaison de deux nombres réels}{1,5}
+  \rh{II}{Ordre et addition, ordre et multiplication}{2}
+  \rh{III}{Ordre et inverse, carré et racine carrée}{2}
+  \rh{IV}{Encadrement d'une somme, d'un opposé, d'une différence}{2}
+  \rh{V}{Encadrement d'un produit, d'un inverse, d'un quotient}{3}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  On veut clôturer le terrain de sport rectangulaire du collège. Mesurées au décimètre près, sa longueur $L$ et sa largeur $\ell$ vérifient : $24{,}3\le L\le24{,}4$ et $15{,}6\le\ell\le15{,}7$ (en mètres).
+  \begin{enumerate}
+    \item Entre quelles valeurs se trouve le périmètre du terrain ?
+    \item Le grillage est vendu en rouleaux de $10\U{m}$. Combien de rouleaux faut-il acheter pour être sûr d'en avoir assez ?
+    \item Entre quelles valeurs se trouve l'aire du terrain ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire sentir le besoin de propriétés qui permettent d'encadrer une somme et un produit (parties IV et V).}
+}
+
+\difficultes{%
+    \item Multiplier par un nombre négatif sans changer le sens : de $a\le b$, écrire $-3a\le-3b$. Tester avec $a=1$, $b=2$.
+    \item Encadrer $x-y$ en soustrayant les bornes : passer toujours par l'encadrement de $-y$.
+    \item Encadrer l'inverse sans changer l'ordre : $2\le x\le4$ donne $\frac14\le\frac1x\le\frac12$ et non $\frac12\le\frac1x\le\frac14$.
+    \item Multiplier des encadrements qui contiennent des négatifs : rendre d'abord les bornes positives ($-y$), puis revenir par l'opposé.
+}
+
+\begin{deroulement}
+\partie{I}{Comparaison de deux nombres réels (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait chercher une valeur possible du périmètre et de l'aire.
+}{%
+  Avec $L=24{,}3$ et $\ell=15{,}6$ : périmètre $79{,}8\U{m}$. \ Avec $L=24{,}4$ et $\ell=15{,}7$ : périmètre $80{,}2\U{m}$.\\
+  Question : le périmètre est-il toujours compris entre ces deux valeurs ? Il faut des règles sur l'ordre.
+}{%
+  Calculent quelques valeurs possibles, proposent un encadrement.
+}{%
+  Le terrain peut-il avoir un périmètre de $81\U{m}$ ?
+}
+\phase{decouverte}{15}{%
+  Propose l'activité 1 : comparer des fractions, fait expliciter la méthode utilisée.
+}{%
+  $\frac{12}{7}<\frac{15}{7}$ (même dénominateur) ; \ $-\frac{12}{7}<\frac{15}{14}$ (négatif et positif) ;\\
+  $\frac54=\frac{10}{8}<\frac{11}{8}$ ; \ $\frac65>\frac6{11}$ (même numérateur).
+}{%
+  Comparent en réduisant au même dénominateur ou en raisonnant sur les signes.
+}{%
+  Comparer $\frac{4}{35}$ et $\frac{2}{15}$ : quelle méthode ?
+}
+\phase{institution}{20}{%
+  Énonce la règle 1, traite au tableau les trois exemples du cahier de cours.
+}{%
+  \regle[Règle 1]{$a$ et $b$ sont deux nombres réels. Si $a-b\le0$, alors $a\le b$. \ Si $a-b\ge0$, alors $a\ge b$.\\
+  Pour comparer deux nombres réels, on étudie le signe de leur différence.}
+  \exemple[Exemples]{$\frac4{35}-\frac2{15}=\frac{12-14}{105}=\frac{-2}{105}<0$, donc $\frac4{35}<\frac2{15}$.\\
+  $(2\sqrt3-4)-(\sqrt3-5)=\sqrt3+1>0$, donc $2\sqrt3-4>\sqrt3-5$.\\
+  Si $x=y-3$ : $x-y=-3<0$, donc $x<y$.}
+}{%
+  Recopient, rédigent la conclusion « or ... donc ... alors ».
+}{%
+  Comparer $a$ et $a+2$.
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait rédiger la différence complète au tableau.
+}{%
+  \consigne{Exercice d'application.} Comparer :\\
+  $\frac{12}{7}$ et $\frac{15}{14}$ ; \ $7+\sqrt2$ et $-3\sqrt2-1$ ; \ $\sqrt3-1$ et $5\sqrt3+4$ ; \ $\frac23$ et $\frac57$.\\[1mm]
+  Réponses : $\frac{15}{14}-\frac{12}{7}=\frac{-9}{14}<0$, donc $\frac{15}{14}<\frac{12}{7}$ ;\\
+  $(7+\sqrt2)-(-3\sqrt2-1)=4\sqrt2+8>0$, donc $7+\sqrt2>-3\sqrt2-1$ ;\\
+  $(5\sqrt3+4)-(\sqrt3-1)=4\sqrt3+5>0$, donc $5\sqrt3+4>\sqrt3-1$ ;\\
+  $\frac23-\frac57=\frac{14-15}{21}=-\frac1{21}<0$, donc $\frac23<\frac57$.
+}{%
+  Calculent la différence, étudient son signe, concluent.
+}{%
+  Erreur fréquente : oublier les parenthèses dans $-(-3\sqrt2-1)$.
+}
+\phase{evaluation}{15}{%
+  Pose deux questions sur l'ardoise, corrige aussitôt.
+}{%
+  1) $\frac38-\frac5{12}=\frac{9-10}{24}=-\frac1{24}<0$, donc $\frac38<\frac5{12}$.\\
+  2) $(a+2)-a=2>0$, donc $a+2>a$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs de signe.
+}
+
+\partie{II}{Ordre et addition, ordre et multiplication (2 h)}
+\phase{decouverte}{15}{%
+  Part de $3<5$, fait ajouter, soustraire, multiplier par $2$ puis par $-2$.
+}{%
+  $3<5$ \ donne \ $3+2<5+2$ ; \ $3-10<5-10$ ; \ $3\times2<5\times2$ ;\\
+  mais $3\times(-2)=-6$ et $5\times(-2)=-10$ : $-6>-10$, l'ordre change.
+}{%
+  Calculent, constatent que seul le facteur négatif change l'ordre.
+}{%
+  Comparer $-3\times4$ et $-3\times7$.
+}
+\phase{institution}{25}{%
+  Énonce les propriétés 1 et 2, fait les exemples du cours.
+}{%
+  \propriete[Propriété 1 : ordre et addition]{$a$, $b$ et $c$ sont des nombres réels. Si $a\le b$, alors $a+c\le b+c$ (et réciproquement).}
+  \exemple{Si $a+4\le b$, alors $a+4-3\le b-3$, donc $a+1\le b-3$.}
+  \propriete[Propriété 2]{$a$, $b$, $c$ et $d$ sont des nombres réels. Si $a\le b$ et $c\le d$, alors $a+c\le b+d$.}
+  \exemple{Si $a+3\le3$ et $b+4\le\sqrt2$, alors $a+3+b+4\le3+\sqrt2$, donc $a+b+7\le3+\sqrt2$.}
+}{%
+  Recopient, justifient chaque étape par la propriété utilisée.
+}{%
+  Si $x-5\le2$, que dire de $x$ ?
+}
+\phase{institution}{25}{%
+  Démontre la propriété 3 avec $ac-bc=c(a-b)$, puis énonce la propriété 4.
+}{%
+  \propriete[Propriété 3 : ordre et multiplication]{$a$, $b$ et $c$ sont des nombres réels avec $a\le b$.\\
+  Si $c>0$, alors $ac\le bc$. \quad Si $c<0$, alors $ac\ge bc$.}
+  \remarque{Si $a\le b$, alors $-a\ge-b$ : l'opposé change l'ordre.}
+  \exemple{Si $a\ge\frac43$, alors $3a\ge4$. \ Si $b\ge\sqrt3$, alors $-2b\le-2\sqrt3$.}
+  \propriete[Propriété 4]{$a$, $b$, $c$ et $d$ sont des nombres réels \textbf{positifs}. Si $a\le b$ et $c\le d$, alors $ac\le bd$.}
+  \exemple{$x$, $y$ positifs, $x<\sqrt3$ et $y<2\sqrt6$ : $xy<2\sqrt{18}=6\sqrt2$.}
+}{%
+  Suivent la démonstration, recopient les propriétés.
+}{%
+  De $x\le4$, déduire un ordre pour $-5x$.
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait passer trois élèves au tableau.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) $x\ge1$ et $y\ge2$. Montrer que $(x-1)(y-2)\ge0$.\\
+  2) $a\le b$. Comparer $2a-3$ et $2b-3$, puis $-5a+1$ et $-5b+1$.\\
+  3) $x\ge2$ et $y\ge3$. Montrer que $3x+2y\ge12$.\\[1mm]
+  Réponses : 1) $x-1\ge0$ et $y-2\ge0$, le produit de deux positifs est positif.\\
+  2) $2a-3\le2b-3$ ; \ $-5a+1\ge-5b+1$. \ 3) $3x\ge6$ et $2y\ge6$, donc $3x+2y\ge12$.
+}{%
+  Appliquent les propriétés, citent celle qui est utilisée à chaque ligne.
+}{%
+  Erreur fréquente : $-5a+1\le-5b+1$.
+}
+\phase{evaluation}{15}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  $x\le4$. Comparer $-3x+1$ et $-11$.\\
+  Réponse : $-3x\ge-12$, donc $-3x+1\ge-11$.
+}{%
+  Répondent seuls, justifient le changement de sens.
+}{%
+  Relever les élèves qui ne changent pas le sens.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison.
+}{%
+  $a\le b$ : comparer $\frac a2+1$ et $\frac b2+1$, puis $4-a$ et $4-b$.\\
+  Réponses : $\frac a2+1\le\frac b2+1$ ; \ $4-a\ge4-b$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{III}{Ordre et inverse, carré et racine carrée (2 h)}
+\phase{decouverte}{15}{%
+  Fait comparer $2$ et $4$ puis leurs inverses ; $-3$ et $-2$ puis leurs carrés.
+}{%
+  $2<4$ et $\frac12>\frac14$. \quad $-3<-2$ et $(-3)^2=9>(-2)^2=4$.\\
+  $2<3$ et $2^2<3^2$ ; \ $\sqrt4<\sqrt9$.
+}{%
+  Calculent, repèrent les cas où l'ordre change.
+}{%
+  Comparer $\frac15$ et $\frac17$.
+}
+\phase{institution}{20}{%
+  Énonce la propriété 5, fait les exemples du cours.
+}{%
+  \propriete[Propriété 5 : ordre et inverse]{$a$ et $b$ sont deux nombres réels strictement positifs. Si $a\le b$, alors $\frac1a\ge\frac1b$ (la réciproque est vraie). L'inverse change l'ordre.}
+  \exemple[Exemples]{$2\le4$, donc $\frac12\ge\frac14$. \ $11>5$, donc $\frac1{11}<\frac15$.}
+}{%
+  Recopient, vérifient avec des valeurs décimales.
+}{%
+  Comparer $\frac1{\sqrt5}$ et $\frac1{\sqrt7}$.
+}
+\phase{application}{20}{%
+  Propose l'exercice du cours, fait détailler les trois étapes.
+}{%
+  \consigne{Exercice d'application.} $x\ge1$. Montrer que $\dfrac{-5}{x+2\sqrt3}\ge\dfrac{-5}{1+2\sqrt3}$.\\[1mm]
+  Réponse : $x+2\sqrt3\ge1+2\sqrt3>0$, donc $\frac1{x+2\sqrt3}\le\frac1{1+2\sqrt3}$ ; on multiplie par $-5<0$ : l'ordre change, d'où le résultat.\\
+  Comparaison : $\sqrt5<\sqrt7$, donc $\frac1{\sqrt5}>\frac1{\sqrt7}$.
+}{%
+  Ajoutent, passent à l'inverse, multiplient par $-5$.
+}{%
+  À chaque étape : l'ordre change-t-il ?
+}
+\phase{institution}{25}{%
+  Énonce les propriétés 6 et 7, fait comparer des nombres avec radicaux à l'aide des carrés.
+}{%
+  \propriete[Propriété 6 : carré]{$a$ et $b$ sont deux nombres réels positifs : $a\le b$ équivaut à $a^2\le b^2$.}
+  \remarque[Remarques]{Si $a$ et $b$ sont négatifs, $a\le b$ équivaut à $a^2\ge b^2$. L'ordre change : multiplication par un négatif (opposé), inverse, carré de deux négatifs.}
+  \exemple[Exemples]{$(2\sqrt2)^2=8<3^2=9$, donc $2\sqrt2<3$. \ $(3\sqrt2)^2=18<(2\sqrt5)^2=20$, donc $3\sqrt2<2\sqrt5$, d'où $-3\sqrt2>-2\sqrt5$.}
+  \propriete[Propriété 7 : racine carrée]{$a$ et $b$ sont deux nombres réels positifs : $a\le b$ équivaut à $\sqrt a\le\sqrt b$.}
+}{%
+  Recopient, élèvent au carré chaque nombre avant de comparer.
+}{%
+  Comparer $5$ et $2\sqrt6$.
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait passer trois élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Comparer $3\sqrt3$ et $4\sqrt2$ ; \ $-\sqrt{91}$ et $-6\sqrt3$ ; \ $\sqrt5+4$ et $\sqrt3+4$.\\[1mm]
+  Réponses : $27<32$, donc $3\sqrt3<4\sqrt2$ ; \ $91<108$, donc $\sqrt{91}<6\sqrt3$ et $-\sqrt{91}>-6\sqrt3$ ;\\
+  $3<5$, donc $\sqrt3<\sqrt5$ et $\sqrt3+4<\sqrt5+4$.
+}{%
+  Calculent les carrés, concluent, changent le sens pour les opposés.
+}{%
+  Erreur fréquente : oublier de changer le sens pour $-\sqrt{91}$.
+}
+\phase{evaluation}{15}{%
+  Petit test de deux questions, corrigé aussitôt.
+}{%
+  1) $(2\sqrt7)^2=28>5^2=25$, donc $2\sqrt7>5$.\\
+  2) On en déduit $\frac1{2\sqrt7}<\frac15$.
+}{%
+  Répondent seuls puis s'autocorrigent.
+}{%
+  Relever les erreurs pour le soutien.
+}
+
+\partie{IV}{Encadrement d'une somme, d'un opposé, d'une différence (2 h)}
+\phase{decouverte}{20}{%
+  Revient à la situation-problème : fait additionner les inégalités membre à membre.
+}{%
+  $24{,}3\le L\le24{,}4$ et $15{,}6\le\ell\le15{,}7$, donc $39{,}9\le L+\ell\le40{,}1$.\\
+  Périmètre $P=2(L+\ell)$ : $79{,}8\le P\le80{,}2$.\\
+  $8$ rouleaux donnent $80\U{m}$ : peut-être pas assez. Il faut acheter $9$ rouleaux.
+}{%
+  Additionnent les bornes, multiplient par $2$, interprètent le résultat.
+}{%
+  Pourquoi 8 rouleaux ne suffisent-ils pas toujours ?
+}
+\phase{institution}{20}{%
+  Énonce les propriétés 8 et 9 avec un exemple chacune.
+}{%
+  \propriete[Propriété 8 : encadrement d'une somme]{Si $a\le x\le b$ et $c\le y\le d$, alors $a+c\le x+y\le b+d$.}
+  \exemple{$2\le x\le5$ et $-3\le y\le-1$, donc $-1\le x+y\le4$.}
+  \propriete[Propriété 9 : encadrement d'un opposé]{Si $a\le x\le b$, alors $-b\le-x\le-a$.}
+  \exemple{$-4\le x\le3$, donc $-3\le-x\le4$.}
+}{%
+  Recopient, vérifient avec une valeur de $x$ et de $y$.
+}{%
+  Encadrer $-x$ si $1\le x\le6$.
+}
+\phase{application}{20}{%
+  Distribue l'exercice, circule, aide les élèves en difficulté.
+}{%
+  \consigne{Exercice d'application.} $1\le x\le3$ et $-2\le y\le5$. Encadrer $x+y$, $-x$, $2x+1$ et $-3y$.\\[1mm]
+  Réponses : $-1\le x+y\le8$ ; \ $-3\le-x\le-1$ ; \ $3\le2x+1\le7$ ; \ $-15\le-3y\le6$.
+}{%
+  Encadrent étape par étape.
+}{%
+  Erreur fréquente : $-6\le-3y\le15$.
+}
+\phase{institution}{20}{%
+  Énonce la propriété 10 et la remarque importante : on passe par l'opposé.
+}{%
+  \propriete[Propriété 10 : encadrement d'une différence]{Si $a\le x\le b$ et $c\le y\le d$, alors $a-d\le x-y\le b-c$.}
+  \remarque[Remarque importante]{$x-y=x+(-y)$ : on encadre d'abord $-y$, puis on applique la propriété 8.}
+  \exemple{$3\le x\le8$ et $-4\le y\le2$ : $-2\le-y\le4$, donc $3+(-2)\le x+(-y)\le8+4$, soit $1\le x-y\le12$.}
+}{%
+  Recopient, refont l'exemple en passant par $-y$.
+}{%
+  Pourquoi ne pas écrire $3-(-4)\le x-y\le8-2$ ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice ; la dernière question utilise des valeurs approchées de racines.
+}{%
+  \consigne{Exercice d'application.} $1\le x\le3$ et $-2\le y\le5$. Encadrer $x-y$ et $2x-3y$.\\
+  Sachant que $1{,}41\le\sqrt2\le1{,}42$ et $1{,}73\le\sqrt3\le1{,}74$, encadrer $\sqrt2+\sqrt3$ et $\sqrt3-\sqrt2$.\\[1mm]
+  Réponses : $-5\le-y\le2$, donc $-4\le x-y\le5$ ; \ $2\le2x\le6$ et $-15\le-3y\le6$, donc $-13\le2x-3y\le12$ ;\\
+  $3{,}14\le\sqrt2+\sqrt3\le3{,}16$ ; \ $0{,}31\le\sqrt3-\sqrt2\le0{,}33$.
+}{%
+  Encadrent l'opposé puis additionnent.
+}{%
+  Erreur fréquente : $1{,}73-1{,}41\le\sqrt3-\sqrt2\le1{,}74-1{,}42$.
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison et explique la consigne.
+}{%
+  $2\le a\le5$ et $-1\le b\le4$. Encadrer $a+b$, $a-b$ et $3a-2b$.\\
+  Réponses : $1\le a+b\le9$ ; \ $-2\le a-b\le6$ ; \ $-2\le3a-2b\le17$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{V}{Encadrement d'un produit, d'un inverse, d'un quotient (3 h)}
+\phase{decouverte}{10}{%
+  Revient à la question 3 de la situation-problème : aire du terrain.
+}{%
+  Toutes les mesures sont positives : $24{,}3\times15{,}6\le L\times\ell\le24{,}4\times15{,}7$,\\
+  soit $379{,}08\le\mathcal A\le383{,}08$ (en $\mathrm{m^2}$).
+}{%
+  Multiplient les bornes, vérifient à la calculatrice.
+}{%
+  Peut-on multiplier les bornes si elles sont négatives ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété 11, traite le cas où un facteur est négatif en passant par l'opposé.
+}{%
+  \propriete[Propriété 11 : encadrement d'un produit]{$a$, $b$, $c$, $d$, $x$ et $y$ sont des nombres réels \textbf{positifs}. Si $a\le x\le b$ et $c\le y\le d$, alors $ac\le xy\le bd$.}
+  \exemple[Exemple, cas 1]{$3\le x\le7$ et $1\le y\le4$ : \ $3\le xy\le28$.}
+  \exemple[Exemple, cas 2]{$4\le x\le8$ et $-5\le y\le-2$. On a $2\le-y\le5$, donc $4\times2\le x\times(-y)\le8\times5$, soit $8\le-xy\le40$ ; on prend l'opposé : $-40\le xy\le-8$.}
+}{%
+  Recopient, refont le cas 2 en écrivant chaque étape.
+}{%
+  Pourquoi passe-t-on par $-y$ ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait vérifier que toutes les bornes sont positives avant de multiplier.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) $2\le x\le3$ et $4\le y\le6$ : encadrer $xy$ et $x^2$.\\
+  2) $1\le x\le2$ et $-3\le y\le-1$ : encadrer $xy$.\\[1mm]
+  Réponses : 1) $8\le xy\le18$ ; \ $4\le x^2\le9$. \ 2) $1\le-y\le3$, $1\le-xy\le6$, donc $-6\le xy\le-1$.
+}{%
+  Appliquent la propriété 11, passent par l'opposé si besoin.
+}{%
+  Erreur fréquente : $-3\le xy\le-2$ (bornes multipliées directement).
+}
+\phase{institution}{15}{%
+  Énonce la propriété 12 et en donne un exemple avec des nombres négatifs.
+}{%
+  \propriete[Propriété 12 : encadrement d'un inverse]{$x$, $a$ et $b$ sont des nombres réels non nuls et de même signe tels que $a\le x\le b$. Alors $\frac1b\le\frac1x\le\frac1a$.}
+  \exemple[Exemples]{$2\le x\le4$, donc $\frac14\le\frac1x\le\frac12$. \ $-5\le z\le-2$, donc $-\frac12\le\frac1z\le-\frac15$.}
+}{%
+  Recopient, vérifient l'exemple négatif avec $z=-4$.
+}{%
+  Encadrer $\frac1x$ si $5\le x\le10$.
+}
+\phase{institution}{25}{%
+  Énonce la propriété 13 et la remarque : on encadre l'inverse puis on multiplie.
+}{%
+  \propriete[Propriété 13 : encadrement d'un quotient]{$a$, $b$, $c$, $d$, $x$, $y$ sont des nombres réels \textbf{positifs}, $c\neq0$. Si $a\le x\le b$ et $c\le y\le d$, alors $\frac ad\le\frac xy\le\frac bc$.}
+  \remarque[Remarque importante]{$\frac xy=x\times\frac1y$ : on encadre d'abord $\frac1y$, puis on applique la propriété 11.}
+  \exemple[Exemple, cas 1]{$6\le x\le10$ et $2\le y\le3$ : $\frac13\le\frac1y\le\frac12$, donc $2\le\frac xy\le5$.}
+  \exemple[Exemple, cas 2]{$2\le x\le5$ et $-4\le y\le-2$ : $2\le-y\le4$, $\frac14\le-\frac1y\le\frac12$, $\frac12\le-\frac xy\le\frac52$, donc $-\frac52\le\frac xy\le-\frac12$.}
+}{%
+  Recopient, détaillent le cas 2 en quatre étapes.
+}{%
+  Encadrer $\frac xy$ si $4\le x\le6$ et $2\le y\le3$.
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.} $2\le x\le4$ et $1\le y\le5$. Encadrer $\frac1y$ et $\frac xy$.\\
+  $-5\le z\le-2$ : encadrer $\frac xz$.\\[1mm]
+  Réponses : $\frac15\le\frac1y\le1$ ; \ $\frac25\le\frac xy\le4$.\\
+  $2\le-z\le5$, $\frac15\le-\frac1z\le\frac12$, $\frac25\le-\frac xz\le2$, donc $-2\le\frac xz\le-\frac25$.
+}{%
+  Encadrent l'inverse puis multiplient.
+}{%
+  Erreur fréquente : diviser les bornes entre elles ($\frac21\le\frac xy\le\frac45$).
+}
+\phase{application}{25}{%
+  Propose l'exercice 1 du cahier de cours, fait travailler en binômes.
+}{%
+  \consigne{Exercice 1.} $2\le a\le3$ et $-4\le b\le-3$. Encadrer $a+b$, $a-b$, $ab$ et $\frac ab$.\\[1mm]
+  Réponses : $-2\le a+b\le0$ ; \ $3\le-b\le4$, donc $5\le a-b\le7$ ;\\
+  $6\le-ab\le12$, donc $-12\le ab\le-6$ ; \ $\frac14\le-\frac1b\le\frac13$, $\frac12\le-\frac ab\le1$, donc $-1\le\frac ab\le-\frac12$.
+}{%
+  Travaillent en binômes, comparent leurs étapes.
+}{%
+  Vérifier avec $a=2$ et $b=-4$.
+}
+\phase{application}{25}{%
+  Propose l'exercice 2 du cahier de cours, fait passer quatre élèves au tableau.
+}{%
+  \consigne{Exercice 2.} $6\le a\le8$, $-4\le b\le-2$ et $-3\le c\le5$. Encadrer $a^2$, $b^2$, $a+2b-4c$ et $\frac{a+b}{b^2}$.\\[1mm]
+  Réponses : $36\le a^2\le64$ ; \ $b$ négatif : $4\le b^2\le16$ ;\\
+  $-8\le2b\le-4$ et $-20\le-4c\le12$, donc $-22\le a+2b-4c\le16$ ;\\
+  $2\le a+b\le6$ et $\frac1{16}\le\frac1{b^2}\le\frac14$, donc $\frac18\le\frac{a+b}{b^2}\le\frac32$.
+}{%
+  Rédigent au tableau, les autres contrôlent chaque étape.
+}{%
+  Erreur fréquente : $16\le b^2\le4$.
+}
+\phase{evaluation}{10}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  $1\le x\le2$ et $3\le y\le4$. Encadrer $\frac xy$.\\
+  Réponse : $\frac14\le\frac1y\le\frac13$, donc $\frac14\le\frac xy\le\frac23$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs pour le soutien.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  $3\le x\le5$ et $-2\le y\le-1$. Encadrer $xy$ et $\frac xy$.\\
+  Réponses : $-10\le xy\le-3$ ; \ $-5\le\frac xy\le-\frac32$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau : opérations qui conservent l'ordre, opérations qui le changent.
+}{%
+  Conservent l'ordre : ajouter un nombre ; multiplier par un positif ; carré et racine de positifs.\\
+  Changent l'ordre : opposé ; multiplier par un négatif ; inverse (même signe) ; carré de négatifs.\\
+  Encadrer : $x-y=x+(-y)$ ; \ $\frac xy=x\times\frac1y$ ; produit et quotient avec des bornes positives.
+}{%
+  Complètent le tableau dans leur cahier.
+}{%
+  Questions orales rapides sur chaque propriété.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Comparer $\frac56$ et $\frac79$, puis $4\sqrt3$ et $7$. \hfill $\frac56>\frac79$ ; \ $4\sqrt3<7$
+    \item (2 pts) $a\le b$. Comparer $-4a+3$ et $-4b+3$. \hfill $-4a+3\ge-4b+3$
+    \item (6 pts) $1\le x\le2$ et $-3\le y\le-2$. Encadrer $x+y$, $x-y$, $xy$ et $\frac xy$.\\
+    \hspace*{\fill}$-2\le x+y\le0$ ; \ $3\le x-y\le5$ ; \ $-6\le xy\le-2$ ; \ $-1\le\frac xy\le-\frac13$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} $3\le x\le4$ : encadrer $2x-1$ ($5\le2x-1\le7$) et $-x$ ($-4\le-x\le-3$).\\
+  \consigne{Approfondissement.} $1{,}41\le\sqrt2\le1{,}42$ : encadrer $\frac1{\sqrt2}$ à $10^{-2}$ près. \ Réponse : $\frac1{1{,}42}\le\frac1{\sqrt2}\le\frac1{1{,}41}$, donc $0{,}70\le\frac1{\sqrt2}\le0{,}71$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

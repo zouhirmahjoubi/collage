@@ -1,0 +1,513 @@
+% Fiche S1, chapitre 2 : Symétrie axiale (10 h)
+% Vérification des calculs et des figures : verif/f02.py
+\begin{fiche}{1}{2}{Symétrie axiale}{10}
+
+\cadre{%
+  \item Médiatrice d'un segment, droites perpendiculaires et parallèles (1\textsuperscript{re} année).
+  \item Symétrie centrale et ses propriétés (1\textsuperscript{re} année).
+  \item Parallélogramme, rectangle, losange, carré.
+  \item Cercle, angles, rapporteur ; inégalité triangulaire.
+}{%
+  \item Construire le symétrique d'un point, d'un segment, d'une droite, d'une demi-droite, d'un angle et d'un cercle par rapport à une droite.
+  \item Utiliser la conservation des distances, des angles et de l'alignement.
+  \item Reconnaître un axe de symétrie d'une figure.
+  \item Utiliser la symétrie axiale, la symétrie centrale et les propriétés du parallélogramme pour résoudre des problèmes.
+}{%
+  \item Définir le symétrique d'un point à l'aide de la médiatrice.
+  \item Construire un symétrique à l'équerre, au compas et sur quadrillage.
+  \item Justifier une égalité de longueurs ou d'angles par la symétrie.
+  \item Trouver les axes de symétrie des figures usuelles.
+  \item Rédiger la solution d'un problème de construction.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas, rapporteur.
+  \item Papier calque, papier quadrillé.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques de la 2\textsuperscript{e} année du collège.
+  \item Manuel EspritMATHS 2AC, chapitre 3.
+}
+
+\ouverture{%
+  \rh{I}{Le symétrique d'un point}{2}
+  \rh{II}{Conservation des distances, de l'alignement et des angles}{2}
+  \rh{III}{Symétrique d'une droite, d'une demi-droite, d'un cercle}{1,5}
+  \rh{IV}{Axes de symétrie d'une figure}{1,5}
+  \rh{V}{Symétries et parallélogramme : problèmes}{1,5}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Deux douars $A$ et $B$ sont du même côté d'un oued rectiligne, à $2\U{km}$ et à $4\U{km}$ de la rive ; leurs pieds $H$ et $K$ sur la rive sont distants de $6\U{km}$. La commune veut installer une station de pompage $P$ au bord de l'oued et poser deux canalisations droites $[PA]$ et $[PB]$.
+  \begin{enumerate}
+    \item Sur un plan à l'échelle ($1\U{cm}$ pour $1\U{km}$), mesurer $PA+PB$ pour $P$ en $H$, en $K$, puis à $4\U{km}$ de $H$.
+    \item On plie le plan le long de la rive : le douar $A$ vient sur un point $A'$. Comparer $PA$ et $PA'$.
+    \item Où placer $P$ pour que la longueur totale $PA+PB$ soit la plus petite possible ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire émerger le symétrique d'un point par pliage (partie I), la conservation des distances (partie II), puis réinvestir la symétrie dans un vrai problème (partie V).}
+}
+
+\difficultes{%
+    \item Placer $A'$ à la bonne distance de $(d)$ mais pas sur la perpendiculaire : rappeler que $(d)$ est la \textbf{médiatrice} de $[AA']$.
+    \item Confondre symétrie axiale (pliage, le calque est retourné) et symétrie centrale (demi-tour) : faire manipuler le calque dans les deux cas.
+    \item Sur quadrillage avec un axe oblique, déplacer les points horizontalement : faire suivre la perpendiculaire à l'axe (diagonale des carreaux).
+    \item Croire que le symétrique d'une droite lui est toujours parallèle (vrai en symétrie centrale seulement) : étudier les trois positions de la droite par rapport à l'axe.
+}
+
+\begin{deroulement}
+\partie{I}{Le symétrique d'un point (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait construire le plan à l'échelle et mesurer $PA+PB$ pour les trois positions proposées.
+}{%
+  Plan : $AH=2\U{cm}$, $BK=4\U{cm}$, $HK=6\U{cm}$, $(AH)$ et $(BK)$ perpendiculaires à la rive.\\
+  $PA+PB$ : $P$ en $H$ : $\approx9{,}2\U{km}$ ; $P$ à $4\U{km}$ de $H$ : $\approx8{,}9\U{km}$ ; $P$ en $K$ : $\approx10{,}3\U{km}$. La question 3 reste ouverte (partie V).
+}{%
+  Construisent le plan, mesurent au millimètre, proposent d'autres positions de $P$.
+}{%
+  La longueur $PA+PB$ change-t-elle quand $P$ se déplace ?
+}
+\phase{decouverte}{20}{%
+  Fait plier une feuille le long d'une droite $(d)$ tracée, percer un point $M$ avec la pointe du compas, puis étudier le segment $[MM']$.
+}{%
+  \consigne{Activité 1 (pliage).} On plie la feuille le long de $(d)$ et on perce $M$ : l'empreinte est le point $M'$. On trace $[MM']$, qui coupe $(d)$ en $I$.\\
+  À l'équerre : $(MM')\perp(d)$. Au compas : $IM=IM'$.\\
+  Donc $(d)$ est perpendiculaire à $[MM']$ en son milieu : $(d)$ est la \textbf{médiatrice} de $[MM']$.
+}{%
+  Plient, percent, contrôlent l'angle droit à l'équerre et les longueurs au compas.
+}{%
+  Que représente la droite $(d)$ pour le segment $[MM']$ ?
+}
+\phase{institution}{20}{%
+  Dicte la définition et le vocabulaire, code la figure au tableau.
+}{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  \definition{$(d)$ est une droite et $A$ un point.\\
+  Si $A\notin(d)$, le \textbf{symétrique de $A$ par rapport à $(d)$} est le point $A'$ tel que $(d)$ soit la médiatrice du segment $[AA']$.\\
+  Si $A\in(d)$, son symétrique est $A$ lui-même.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6.8mm,y=6.8mm,line join=round]
+    \coordinate (A) at (3,1); \coordinate (Ap) at (-1,3); \coordinate (I) at (1,2); \coordinate (D) at (1.8,3.6);
+    \draw[line width=0.7pt] (-0.3,-0.6) -- (D) node[right,font=\small] {$(d)$};
+    \draw[grisclair,line width=0.5pt] (A) -- (I) node[midway,sloped,font=\tiny] {$\vert$} -- (Ap) node[midway,sloped,font=\tiny] {$\vert$};
+    \angledroit{A}{I}{D}
+    \fill (A) circle (1.3pt); \fill[orangefonce] (Ap) circle (1.3pt);
+    \node[right,font=\small] at (A) {$A$}; \node[left,font=\small] at (Ap) {$A'$}; \node[below right,font=\small] at (I) {$I$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque[Vocabulaire]{$A'$ est l'\textbf{image} de $A$ par la \textbf{symétrie axiale} d'axe $(d)$ ; $A$ est le symétrique de $A'$. Un point de $(d)$ est \textbf{invariant}.}
+}{%
+  Recopient, codent l'angle droit et les longueurs égales.
+}{%
+  Si $AA'=6\U{cm}$, à quelle distance de $(d)$ est le point $A$ ?
+}
+\phase{institution}{20}{%
+  Montre les trois méthodes de construction, fait construire un exemple de chaque.
+}{%
+  \methode[Construire le symétrique $A'$ d'un point $A$]{%
+  \textbf{À l'équerre :} on trace la perpendiculaire à $(d)$ passant par $A$, elle coupe $(d)$ en $I$ ; on place $A'$ sur cette droite, de l'autre côté, avec $IA'=IA$ (compas).\\
+  \textbf{Au compas seul :} on choisit deux points $E$ et $F$ de $(d)$ ; l'arc de centre $E$ passant par $A$ et l'arc de centre $F$ passant par $A$ se recoupent en $A'$ (car $EA'=EA$ et $FA'=FA$).\\
+  \textbf{Sur quadrillage :} on suit la perpendiculaire à l'axe en comptant les carreaux jusqu'à l'axe, puis autant au-delà.}
+}{%
+  Construisent le symétrique d'un même point par les trois méthodes et comparent.
+}{%
+  Pourquoi la méthode au compas donne-t-elle bien la médiatrice ?
+}
+\phase{application}{30}{%
+  Distribue les exercices, circule, fait corriger au tableau.
+}{%
+  \begin{minipage}[t]{0.65\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice 1.} Construire le symétrique du triangle $ABC$ par rapport à la droite $(d)$, diagonale des carreaux.\\
+  Réponse : $A'$ est à $3$ carreaux à droite et $3$ vers le bas de $A$ ; $B'$ à $4$ à droite et $4$ vers le bas de $B$ ; $C'$ à $2$ à droite et $2$ vers le bas de $C$ (figure).\\[1mm]
+  \consigne{Exercice 2.} Vrai ou faux ? 1) Si $AA'=7\U{cm}$, alors $A$ est à $3{,}5\U{cm}$ de $(d)$. 2) Si $(AA')\perp(d)$, alors $A'$ est le symétrique de $A$. 3) Si $A'$ est le symétrique de $A$ et $MA=MA'$, alors $M\in(d)$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round]
+    \draw[filet,line width=0.25pt] (0,0) grid[step=1] (5,5);
+    \draw[line width=0.7pt] (0,0) -- (5,5) node[above,font=\scriptsize] {$(d)$};
+    \draw[line width=0.7pt] (0,3) -- (1,5) -- (2,4) -- cycle;
+    \draw[orangefonce,line width=0.7pt] (3,0) -- (5,1) -- (4,2) -- cycle;
+    \node[left,font=\scriptsize] at (0,3) {$A$}; \node[above,font=\scriptsize] at (1,5) {$B$}; \node[right,font=\scriptsize] at (2,4) {$C$};
+    \node[below,font=\scriptsize] at (3,0) {$A'$}; \node[right,font=\scriptsize] at (5,1) {$B'$}; \node[below right,font=\scriptsize,inner sep=1pt] at (4,2) {$C'$};
+  \end{tikzpicture}
+  \end{minipage}\par
+  Réponses : 1) vrai ($7\div2=3{,}5$) ; 2) faux : $(d)$ doit aussi passer par le milieu de $[AA']$ ; 3) vrai : $M$ est sur la médiatrice de $[AA']$.
+}{%
+  Suivent la diagonale des carreaux, vérifient en pliant la feuille le long de $(d)$.
+}{%
+  Erreur fréquente : déplacer les points horizontalement au lieu de suivre la perpendiculaire à l'axe.
+}
+\phase{evaluation}{15}{%
+  Pose la question flash, corrige aussitôt au tableau.
+}{%
+  $A$ est à $2{,}5\U{cm}$ d'une droite $(d)$ et $B$ est un point de $(d)$. Construire au compas seul le symétrique $A'$ de $A$, calculer $AA'$ et donner le symétrique de $B$.\\
+  Réponses : $AA'=2\times2{,}5=5\U{cm}$ ; le symétrique de $B$ est $B$ lui-même.
+}{%
+  Construisent sur le cahier de brouillon, échangent pour corriger.
+}{%
+  Relever ceux qui placent $A'$ hors de la perpendiculaire.
+}
+
+\partie{II}{Conservation des distances, de l'alignement et des angles (2 h)}
+\phase{decouverte}{20}{%
+  Fait construire les symétriques de trois points alignés, puis comparer longueurs et alignement à la règle.
+}{%
+  \consigne{Activité 2.} $M$ est le milieu de $[AB]$, $AB=4\U{cm}$. On construit $A'$, $M'$, $B'$, symétriques par rapport à $(d)$.\\
+  On constate : $A'$, $M'$, $B'$ sont alignés ; $A'B'=4\U{cm}$ ; $A'M'=M'B'=2\U{cm}$. Le calque retourné le long de $(d)$ confirme : $[AB]$ vient sur $[A'B']$.
+}{%
+  Construisent, mesurent, contrôlent à la règle et au calque.
+}{%
+  Que peut-on dire de $AB$ et de $A'B'$ ?
+}
+\phase{institution}{20}{%
+  Énonce les propriétés et la conséquence sur le milieu, code la figure.
+}{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 1 : distances]{Le symétrique d'un segment $[AB]$ par rapport à une droite est le segment $[A'B']$, et $A'B'=AB$ : la symétrie axiale \textbf{conserve les distances}.}
+  \propriete[Propriété 2 : alignement]{Les symétriques de points alignés sont alignés : la symétrie axiale \textbf{conserve l'alignement}. Le symétrique du milieu $M$ de $[AB]$ est le milieu $M'$ de $[A'B']$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=7mm,y=7mm,line join=round]
+    \draw[line width=0.7pt] (2,0) -- (2,3.4) node[above,font=\small] {$(d)$};
+    \draw[grisclair,dashed,line width=0.45pt] (0.2,0.5) -- (3.8,0.5) (0.8,1.7) -- (3.2,1.7) (1.4,2.9) -- (2.6,2.9);
+    \draw[line width=0.8pt] (0.2,0.5) -- (0.8,1.7) node[midway,sloped,font=\tiny] {$\vert$} -- (1.4,2.9) node[midway,sloped,font=\tiny] {$\vert$};
+    \draw[orangefonce,line width=0.8pt] (3.8,0.5) -- (3.2,1.7) node[midway,sloped,font=\tiny] {$\vert$} -- (2.6,2.9) node[midway,sloped,font=\tiny] {$\vert$};
+    \foreach \p in {(0.2,0.5),(0.8,1.7),(1.4,2.9),(3.8,0.5),(3.2,1.7),(2.6,2.9)} {\fill \p circle (1.2pt);}
+    \node[left,font=\small] at (0.2,0.5) {$A$}; \node[left,font=\small] at (0.8,1.7) {$M$}; \node[left,font=\small] at (1.4,2.9) {$B$};
+    \node[right,font=\small] at (3.8,0.5) {$A'$}; \node[right,font=\small] at (3.2,1.7) {$M'$}; \node[right,font=\small] at (2.6,2.9) {$B'$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, citent la propriété utilisée pour chaque égalité de longueurs.
+}{%
+  Comment justifier que $M'$ est le milieu de $[A'B']$ ?
+}
+\phase{application}{25}{%
+  Fait traiter les deux exercices, exige la propriété citée dans chaque réponse.
+}{%
+  \consigne{Exercice 3.} Le pentagone $ABCDE$ a pour symétrique $FGHIJ$ par rapport à $(d)$ ($A\to F$, $B\to G$, $C\to H$, $D\to I$, $E\to J$). On donne $AB=3$, $BC=2{,}5$, $CD=4$, $DE=3{,}2$ et $EA=2{,}8$ (en cm). Calculer $GH$, $IJ$ et le périmètre de $FGHIJ$.\\
+  Réponses : $GH=BC=2{,}5\U{cm}$ ; $IJ=DE=3{,}2\U{cm}$ ; périmètre : $3+2{,}5+4+3{,}2+2{,}8=15{,}5\U{cm}$.\\[1mm]
+  \consigne{Exercice 4.} $M$ est le milieu de $[AB]$, $AB=7\U{cm}$ ; $A'$, $M'$, $B'$ sont leurs symétriques par rapport à $(d)$. Montrer que $M'$ est le milieu de $[A'B']$ et calculer $A'M'$.\\
+  Réponse : $A'$, $M'$, $B'$ sont alignés (alignement conservé) ; $A'M'=AM=MB=M'B'$ (distances conservées) : $M'$ est le milieu de $[A'B']$ et $A'M'=7\div2=3{,}5\U{cm}$.
+}{%
+  Associent chaque segment à son symétrique avant de calculer.
+}{%
+  Erreur fréquente : écrire $GH=AB$ (mauvais couple de points).
+}
+\phase{institution}{15}{%
+  Fait construire le symétrique d'un angle, mesurer au rapporteur, puis énonce la propriété.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 3 : angles]{Le symétrique d'un angle par rapport à une droite est un angle \textbf{de même mesure} : $\ang{A'B'C'}=\ang{ABC}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=7.2mm,y=7.2mm,line join=round]
+    \coordinate (B) at (0.3,1.2); \coordinate (A) at (1.6,2.4); \coordinate (C) at (1.5,0.2);
+    \coordinate (Bp) at (4.1,1.2); \coordinate (Ap) at (2.8,2.4); \coordinate (Cp) at (2.9,0.2);
+    \draw[line width=0.7pt] (2.2,-0.1) -- (2.2,2.7) node[above,font=\small] {$(d)$};
+    \draw[line width=0.7pt] (A) -- (B) -- (C); \draw[orangefonce,line width=0.7pt] (Ap) -- (Bp) -- (Cp);
+    \pic[draw,angle radius=3mm] {angle=C--B--A}; \pic[draw,orangefonce,angle radius=3mm] {angle=Ap--Bp--Cp};
+    \node[left,font=\small] at (B) {$B$}; \node[above,font=\small] at (A) {$A$}; \node[below,font=\small] at (C) {$C$};
+    \node[right,font=\small] at (Bp) {$B'$}; \node[above,font=\small] at (Ap) {$A'$}; \node[below,font=\small] at (Cp) {$C'$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque[Conséquence]{Deux figures symétriques par rapport à une droite sont superposables (par pliage) : elles ont les mêmes longueurs, les mêmes angles, le même périmètre et la même aire.}
+}{%
+  Mesurent les deux angles au rapporteur, recopient la propriété.
+}{%
+  Le symétrique d'un triangle rectangle est-il rectangle ?
+}
+\phase{application}{25}{%
+  Fait traiter les deux exercices, fait passer deux élèves au tableau.
+}{%
+  \consigne{Exercice 5.} Dans le triangle $RST$, $RS=6\U{cm}$, $\ang{SRT}=75\dg$ et $\ang{RST}=45\dg$. $R'S'T'$ est son symétrique par rapport à une droite $(d)$. Donner $R'S'$ et les angles de $R'S'T'$.\\
+  Réponse : $R'S'=RS=6\U{cm}$ ; $\ang{RTS}=180\dg-75\dg-45\dg=60\dg$, donc les angles de $R'S'T'$ mesurent $75\dg$, $45\dg$ et $60\dg$.\\[1mm]
+  \consigne{Exercice 6.} $ABC$ est rectangle en $A$, $AB=6\U{cm}$ et $AC=8\U{cm}$. $A'B'C'$ est son symétrique par rapport à $(d)$. Quelle est la nature de $A'B'C'$ ? Calculer son aire.\\
+  Réponse : $\ang{B'A'C'}=\ang{BAC}=90\dg$ : $A'B'C'$ est rectangle en $A'$ ; aire : $\dfrac{6\times8}{2}=24\U{cm^2}$, la même que celle de $ABC$.
+}{%
+  Nomment l'angle symétrique avant de donner sa mesure.
+}{%
+  Le symétrique d'un triangle isocèle est-il isocèle ? Pourquoi ?
+}
+\phase{evaluation}{15}{%
+  Propose un QCM de trois questions, corrige collectivement.
+}{%
+  1) Deux figures symétriques ont : (a) la même aire, des périmètres différents ; (b) la même aire et le même périmètre.\\
+  2) Le symétrique d'un angle de $58\dg$ mesure : (a) $58\dg$ ; (b) $122\dg$ ; (c) $116\dg$.\\
+  3) Le symétrique d'un segment de $5\U{cm}$ mesure : (a) $10\U{cm}$ ; (b) $5\U{cm}$ ; (c) $2{,}5\U{cm}$.\\
+  Réponses : 1) b ; 2) a ; 3) b.
+}{%
+  Répondent sur l'ardoise, justifient par une propriété.
+}{%
+  Relever les confusions entre « symétrique » et « double ».
+}
+
+\partie{III}{Symétrique d'une droite, d'une demi-droite, d'un cercle (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait construire le symétrique d'une droite $(\Delta)$ en prenant deux de ses points, dans trois positions par rapport à l'axe $(d)$.
+}{%
+  \consigne{Activité 3.} Cas 1 : $(\Delta)\parallel(d)$ ; cas 2 : $(\Delta)$ coupe $(d)$ en $I$ ; cas 3 : $(\Delta)\perp(d)$.\\
+  On construit les symétriques de deux points de $(\Delta)$ et on trace la droite $(\Delta')$ qui les joint.\\
+  Constats : cas 1 : $(\Delta')\parallel(d)$ ; cas 2 : $(\Delta')$ passe aussi par $I$ ; cas 3 : $(\Delta')$ est confondue avec $(\Delta)$.
+}{%
+  Travaillent par groupes, chaque groupe présente un cas.
+}{%
+  Dans le cas 2, pourquoi $(\Delta')$ passe-t-elle par $I$ ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété de la droite et de la demi-droite, insiste sur le point invariant $I$.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 4 : droite, demi-droite]{Le symétrique d'une droite $(\Delta)$ par rapport à $(d)$ est une droite $(\Delta')$.
+  \begin{itemize}
+    \item Si $(\Delta)\parallel(d)$, alors $(\Delta')\parallel(d)$.
+    \item Si $(\Delta)$ coupe $(d)$ en $I$, alors $(\Delta')$ passe par $I$.
+    \item Si $(\Delta)\perp(d)$, alors $(\Delta')$ est $(\Delta)$ elle-même.
+  \end{itemize}
+  Le symétrique d'une demi-droite $[Ox)$ est une demi-droite d'origine $O'$, symétrique de $O$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{3mm}\centering
+  \begin{tikzpicture}[x=7.4mm,y=7.4mm,line join=round]
+    \draw[line width=0.7pt] (2,-0.2) -- (2,2.6) node[above,font=\small] {$(d)$};
+    \draw[line width=0.7pt] (0,0.2) -- (3.2,1.8) node[right,font=\small] {$(\Delta)$};
+    \draw[orangefonce,line width=0.7pt] (0.8,1.8) node[left,font=\small] {$(\Delta')$} -- (4,0.2);
+    \draw[grisclair,dashed,line width=0.45pt] (0.4,0.4) -- (3.6,0.4);
+    \fill (0.4,0.4) circle (1.2pt); \fill[orangefonce] (3.6,0.4) circle (1.2pt); \fill (2,1.2) circle (1.2pt);
+    \node[below,font=\small] at (0.4,0.4) {$P$}; \node[below,font=\small] at (3.6,0.4) {$P'$}; \node[above left,font=\small,inner sep=1pt] at (2,1.3) {$I$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, construisent $(\Delta')$ avec le point $I$ et un seul autre point.
+}{%
+  Combien de points faut-il construire pour obtenir $(\Delta')$ quand on connaît $I$ ?
+}
+\phase{institution}{15}{%
+  Fait construire le symétrique d'un cercle point par point, puis énonce la propriété.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 5 : cercle]{Le symétrique d'un cercle de centre $O$ et de rayon $r$ par rapport à $(d)$ est le cercle de centre $O'$, symétrique de $O$, et \textbf{de même rayon} $r$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=8mm,y=8mm,line join=round]
+    \draw[line width=0.7pt] (2,0) -- (2,2.1) node[above,font=\small] {$(d)$};
+    \draw[line width=0.7pt] (0.9,1) circle[radius=0.75]; \draw[orangefonce,line width=0.7pt] (3.1,1) circle[radius=0.75];
+    \draw[grisclair,dashed,line width=0.45pt] (0.9,1) -- (3.1,1);
+    \draw[line width=0.5pt] (0.9,1) -- (0.9,1.75); \draw[line width=0.5pt] (3.1,1) -- (3.1,1.75);
+    \fill (0.9,1) circle (1.2pt); \fill[orangefonce] (3.1,1) circle (1.2pt);
+    \node[below,font=\small] at (0.9,1) {$O$}; \node[below,font=\small] at (3.1,1) {$O'$};
+    \node[left,font=\scriptsize] at (0.9,1.4) {$r$}; \node[right,font=\scriptsize] at (3.1,1.4) {$r$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{Pour construire ce symétrique, il suffit de construire $O'$ puis de tracer le cercle de centre $O'$ avec le même écartement de compas.}
+}{%
+  Construisent d'abord le centre $O'$, puis le cercle.
+}{%
+  Erreur fréquente : doubler le rayon du cercle symétrique.
+}
+\phase{application}{25}{%
+  Fait traiter les deux exercices, fait rédiger les justifications.
+}{%
+  \consigne{Exercice 7.} $\ang{xOy}=70\dg$ et $[Oz)$ est sa bissectrice. Quel est le symétrique de la demi-droite $[Ox)$ par rapport à la droite $(Oz)$ ?\\
+  Réponse : $O$ est invariant ; l'image de $[Ox)$ est une demi-droite d'origine $O$ qui fait avec $[Oz)$ un angle de $\ang{xOz}=70\dg\div2=35\dg$, de l'autre côté : c'est $[Oy)$.\\[1mm]
+  \consigne{Exercice 8.} Le cercle $(\mathcal C)$ a pour centre $O$ et pour rayon $4\U{cm}$, $O$ est à $3\U{cm}$ de la droite $(d)$ ; $(\mathcal C)$ coupe $(d)$ en $E$ et $F$. Construire $(\mathcal C')$, symétrique de $(\mathcal C)$ par rapport à $(d)$, calculer $OO'$ et montrer que $(\mathcal C')$ passe par $E$ et $F$.\\
+  Réponses : $OO'=2\times3=6\U{cm}$ ; $E\in(\mathcal C)$, donc son symétrique est sur $(\mathcal C')$ ; or $E\in(d)$ est invariant : $E\in(\mathcal C')$, de même pour $F$.
+}{%
+  Construisent au compas et au rapporteur, rédigent en citant les propriétés.
+}{%
+  Pourquoi les deux cercles se coupent-ils sur l'axe ?
+}
+\phase{evaluation}{15}{%
+  Pose trois affirmations vrai ou faux, fait justifier oralement.
+}{%
+  1) Le symétrique d'une droite parallèle à l'axe est parallèle à l'axe.\\
+  2) Le symétrique d'un cercle de rayon $3\U{cm}$ a pour rayon $6\U{cm}$.\\
+  3) Une droite perpendiculaire à l'axe est sa propre symétrique.\\
+  Réponses : 1) vrai ; 2) faux ($3\U{cm}$) ; 3) vrai.
+}{%
+  Répondent sur l'ardoise, justifient par une propriété.
+}{%
+  Relever ceux qui confondent avec la symétrie centrale.
+}
+
+\partie{IV}{Axes de symétrie d'une figure (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait décalquer des lettres écrites en capitales « bâton » et l'étoile du drapeau marocain, et chercher les plis qui les superposent à elles-mêmes.
+}{%
+  \consigne{Activité 4.} Lettres : {\sans\bfseries A \ H \ M \ N \ T \ X \ Z}.\\
+  {\sans\bfseries A}, {\sans\bfseries M}, {\sans\bfseries T} : un pli vertical ; {\sans\bfseries H} et {\sans\bfseries X} : deux plis ; {\sans\bfseries N} et {\sans\bfseries Z} : aucun pli.\\
+  L'étoile à cinq branches du drapeau : cinq plis (de chaque pointe vers le creux opposé).
+}{%
+  Plient le calque, tracent les plis trouvés en couleur.
+}{%
+  Combien de plis pour la lettre {\sans\bfseries H} ?
+}
+\phase{institution}{20}{%
+  Dicte la définition, construit avec la classe le tableau des figures usuelles.
+}{%
+  \begin{minipage}[t]{0.69\linewidth}\vspace{0pt}\raggedright
+  \definition{Une droite $(d)$ est un \textbf{axe de symétrie} d'une figure si le symétrique de cette figure par rapport à $(d)$ est la figure elle-même.}
+  \exemple[Figures usuelles]{segment : $2$ axes (sa médiatrice et sa droite support) ; angle : $1$ (sa bissectrice) ; cercle : une infinité (les droites passant par le centre) ; triangle isocèle : $1$ (médiatrice de la base) ; triangle équilatéral : $3$ ; rectangle : $2$ (médiatrices des côtés) ; losange : $2$ (ses diagonales) ; carré : $4$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.29\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=7.2mm,y=7.2mm,line join=round]
+    \coordinate (A) at (1.5,2.6); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (H) at (1.5,0);
+    \draw[orangefonce,line width=0.7pt] (1.5,-0.35) -- (1.5,3.05) node[above,font=\small] {$(d)$};
+    \draw[line width=0.7pt] (A) -- (B) node[midway,sloped,font=\tiny] {$\parallel$} -- (C) -- (A) node[midway,sloped,font=\tiny] {$\parallel$};
+    \angledroit{C}{H}{A}
+    \node[above left,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient le tableau, vérifient chaque cas par pliage d'une figure découpée.
+}{%
+  Un parallélogramme quelconque a-t-il un axe de symétrie ?
+}
+\phase{application}{25}{%
+  Présente le cerf-volant, fait chercher l'axe puis rédiger la justification.
+}{%
+  \consigne{Exercice 9 (cerf-volant).} Un cerf-volant $ABCD$ a pour côtés $AB=AD=30\U{cm}$ et $CB=CD=50\U{cm}$. Montrer que $(AC)$ est la médiatrice de $[BD]$, puis que $(AC)$ est un axe de symétrie du cerf-volant et que $\ang{ABC}=\ang{ADC}$.\\
+  Réponse : $AB=AD$ et $CB=CD$, donc $A$ et $C$ sont sur la médiatrice de $[BD]$ : c'est $(AC)$. Ainsi $B\leftrightarrow D$, $A$ et $C$ sont invariants : le cerf-volant est sa propre image et $\ang{ABC}$ a pour image $\ang{ADC}$, de même mesure.\\[1mm]
+  \consigne{Exercice 10.} Nombre d'axes de symétrie : carré ; rectangle non carré ; losange non carré ; triangle équilatéral ; cercle ; parallélogramme quelconque.\\
+  Réponses : $4$ ; $2$ ; $2$ ; $3$ ; une infinité ; aucun.
+}{%
+  Codent les longueurs égales, cherchent les points équidistants de $B$ et $D$.
+}{%
+  Pourquoi deux points suffisent-ils pour obtenir la médiatrice ?
+}
+\phase{evaluation}{15}{%
+  Fait tracer et compter les axes de quelques figures découpées, corrige au tableau.
+}{%
+  Tracer les axes de symétrie d'un carré de $4\U{cm}$ de côté et d'un segment $[EF]$ de $6\U{cm}$.\\
+  Réponses : carré : ses deux diagonales et les deux médiatrices de ses côtés ; segment : sa médiatrice et la droite $(EF)$.
+}{%
+  Tracent à la règle et à l'équerre, contrôlent par pliage.
+}{%
+  Erreur fréquente : oublier les diagonales du carré.
+}
+\phase{devoir}{15}{%
+  Donne l'exercice à faire à la maison, explique la consigne.
+}{%
+  \consigne{Devoir.} $ABC$ est isocèle en $A$ avec $BC=5\U{cm}$ et $\ang{ABC}=50\dg$. Construire le triangle et son axe de symétrie, puis calculer $\ang{ACB}$ et $\ang{BAC}$.\\
+  Réponses : la médiatrice de $[BC]$ passe par $A$ et échange $B$ et $C$, donc $\ang{ACB}=\ang{ABC}=50\dg$ ; $\ang{BAC}=180\dg-2\times50\dg=80\dg$.
+}{%
+  Notent le devoir, commencent la construction en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{V}{Symétries et parallélogramme : problèmes (1 h 30 min)}
+\phase{rappel}{15}{%
+  Fait rappeler oralement la symétrie centrale et les propriétés du parallélogramme, puis les écrit.
+}{%
+  \rappel[Rappels de 1\textsuperscript{re} année]{%
+  $A'$ est le symétrique de $A$ par rapport au point $O$ si $O$ est le milieu de $[AA']$ ; la symétrie centrale conserve les distances, les angles et l'alignement.\\
+  Un quadrilatère dont les diagonales ont le même milieu est un parallélogramme (côtés opposés parallèles et de même longueur) ; s'il a deux côtés consécutifs de même longueur, c'est un losange.}
+}{%
+  Rappellent les propriétés, donnent un exemple de chaque.
+}{%
+  Comment montrer qu'un quadrilatère est un parallélogramme ?
+}
+\phase{application}{25}{%
+  Pose le problème, fait chercher par binômes, fait rédiger la démonstration au tableau.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \consigne{Problème 1.} $ABC$ est isocèle en $A$, $AB=5\U{cm}$, $BC=6\U{cm}$ ; $I$ est le milieu de $[BC]$ et $AI=4\U{cm}$. $D$ est le symétrique de $A$ par rapport à $(BC)$.\\
+  1) Montrer que $I$ est le milieu de $[AD]$. 2) Montrer que $ABDC$ est un losange. 3) Calculer son périmètre et son aire.\\
+  Réponses : 1) $(BC)$ est la médiatrice de $[AD]$ : $(AD)\perp(BC)$ et le milieu de $[AD]$ est sur $(BC)$. Or $AB=AC$, donc $(AI)$ est la médiatrice de $[BC]$ : $(AI)\perp(BC)$. Ainsi $(AD)=(AI)$ coupe $(BC)$ en $I$, milieu de $[AD]$ ($AD=8\U{cm}$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=4.2mm,y=4.2mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (6,0); \coordinate (A) at (3,4); \coordinate (D) at (3,-4); \coordinate (I) at (3,0);
+    \draw[orangefonce,line width=0.5pt] (-0.6,0) -- (6.6,0);
+    \draw[grisclair,dashed,line width=0.45pt] (A) -- (D);
+    \draw[line width=0.7pt] (A) -- (B) -- (D) -- (C) -- cycle;
+    \angledroit{C}{I}{A}
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \node[below,font=\small] at (D) {$D$}; \node[below right,font=\scriptsize,inner sep=1pt] at (I) {$I$};
+  \end{tikzpicture}
+  \end{minipage}\par
+  2) $I$ est le milieu de $[BC]$ et de $[AD]$ : $ABDC$ est un parallélogramme (symétrie de centre $I$) ; de plus $AB=AC$ : c'est un losange.\\
+  3) Périmètre : $4\times5=20\U{cm}$ ; aire : $2\times\dfrac{6\times4}{2}=24\U{cm^2}$.
+}{%
+  Cherchent par binômes, présentent les étapes, corrigent la rédaction.
+}{%
+  Quelles propriétés de la symétrie et du losange a-t-on utilisées ?
+}
+\phase{application}{30}{%
+  Revient à la situation-problème, guide la recherche avec le point $A'$, fait construire et justifier.
+}{%
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}\raggedright
+  \consigne{Retour à la situation.} $A'$ est le symétrique de $A$ par rapport à la rive $(d)$. Pour tout point $P$ de $(d)$ : $(d)$ est la médiatrice de $[AA']$, donc $PA=PA'$ et $PA+PB=PA'+PB$.\\
+  D'après l'inégalité triangulaire, $PA'+PB\geqslant A'B$, avec égalité quand $P$ est sur le segment $[A'B]$.\\
+  Donc $P$ est le point d'intersection de $(A'B)$ et de la rive : sur le plan, $HP=2\U{cm}$, la station est à $2\U{km}$ de $H$ ($PA+PB\approx8{,}5\U{km}$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=4.8mm,y=4.8mm,line join=round]
+    \fill[fondsarcelle] (-0.6,-2.3) rectangle (7,0);
+    \draw[sarcelle,line width=0.8pt] (-0.6,0) -- (7,0) node[above left,font=\scriptsize] {$(d)$};
+    \draw[grisclair,dashed,line width=0.45pt] (0,2) -- (0,-2) (6,4) -- (6,0) (0,-2) -- (2,0);
+    \draw[line width=0.8pt] (0,2) -- (2,0) -- (6,4);
+    \fill (0,2) circle (1.3pt); \fill (6,4) circle (1.3pt); \fill[orangefonce] (0,-2) circle (1.3pt); \fill (2,0) circle (1.3pt);
+    \node[left,font=\small] at (0,2) {$A$}; \node[right,font=\small] at (6,4) {$B$}; \node[left,font=\small] at (0,-2) {$A'$};
+    \node[below,font=\small] at (2,0) {$P$}; \node[above left,font=\scriptsize] at (0,0) {$H$}; \node[below right,font=\scriptsize] at (6,0) {$K$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent $A'$, tracent $[A'B]$, mesurent $HP$ et comparent avec les essais de la partie I.
+}{%
+  Pourquoi le chemin $A'PB$ le plus court est-il en ligne droite ?
+}
+\phase{evaluation}{20}{%
+  Donne le problème court, ramasse quelques copies pour repérer les erreurs de rédaction.
+}{%
+  $ABC$ est rectangle en $A$, $BC=5\U{cm}$. $D$ est le symétrique de $B$ par rapport à $(AC)$ et $E$ le symétrique de $C$ par rapport au point $A$. Montrer que $BCDE$ est un losange et calculer son périmètre.\\
+  Réponse : $(AC)$ est la médiatrice de $[BD]$ et $(AB)\perp(AC)$ en $A$ : $D$ est sur $(AB)$ et $A$ est le milieu de $[BD]$ ; $A$ est aussi le milieu de $[CE]$. Les diagonales $[BD]$ et $[CE]$ ont le même milieu : $BCDE$ est un parallélogramme ; $CD=CB$ (symétrie d'axe $(AC)$) : c'est un losange, de périmètre $4\times5=20\U{cm}$.
+}{%
+  Rédigent individuellement, en citant chaque propriété.
+}{%
+  Relever les élèves qui confondent les deux symétries.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe la carte mentale du chapitre.
+}{%
+  $A'$ symétrique de $A$ : $(d)$ médiatrice de $[AA']$ ; un point de $(d)$ est invariant.\\
+  Conservation : distances, alignement, milieux, angles, périmètres, aires.\\
+  Droite $\to$ droite (parallèle à l'axe, sécante au même point, ou elle-même) ; cercle $\to$ cercle de même rayon. Axe de symétrie : la figure est sa propre image.
+}{%
+  Complètent la carte mentale, donnent un exemple pour chaque propriété.
+}{%
+  Questions orales : « le symétrique d'un cercle de rayon $2\U{cm}$ ... »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $A$ est à $3{,}2\U{cm}$ de $(d)$ : construire son symétrique $A'$, calculer $AA'$.
+    \item (2 pts) $AB=4{,}5$, $BC=6$, $AC=5$ (en cm), $\ang{BAC}=80\dg$, $\ang{ABC}=55\dg$ : périmètre et angles du symétrique $A'B'C'$ de $ABC$ par rapport à $(d)$ ?
+    \item (2 pts) Symétrique d'une droite perpendiculaire à $(d)$ ? d'un cercle de rayon $2{,}5\U{cm}$ de centre sur $(d)$ ?
+    \item (2 pts) Nombre d'axes de symétrie d'un carré, d'un losange, d'un triangle équilatéral, d'un segment.
+    \item (2 pts) $ABC$ est isocèle en $A$, $\ang{BAC}=40\dg$, $D$ est le symétrique de $A$ par rapport à $(BC)$ : calculer $\ang{ABC}$, $\ang{DBC}$ et $\ang{ABD}$.
+  \end{enumerate}
+  Réponses : 1) $6{,}4\U{cm}$ ; 2) $15{,}5\U{cm}$ ; $80\dg$, $55\dg$, $45\dg$ ; 3) elle-même ; lui-même ; 4) $4$, $2$, $3$, $2$ ; 5) $\ang{ABC}=(180\dg-40\dg)\div2=70\dg$, $\ang{DBC}=70\dg$, $\ang{ABD}=140\dg$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Sur quadrillage, $(d)$ est verticale ; $A$ est à $3$ carreaux à gauche de $(d)$, $B$ à $1$ carreau à droite. Placer $A'$ et $B'$. (Réponse : $A'$ à $3$ carreaux à droite de $(d)$, $B'$ à $1$ carreau à gauche, sur les mêmes lignes.)\\
+  \consigne{Approfondissement.} $(d_1)$ verticale et $(d_2)$ horizontale se coupent en $O$ ; $A$ est à $1$ carreau à droite et $3$ au-dessus de $O$ ; $A_1$ est son symétrique par rapport à $(d_1)$, $A_2$ celui de $A_1$ par rapport à $(d_2)$. Montrer que $O$ est le milieu de $[AA_2]$.\\
+  Réponse : $A_1$ est à $1$ à gauche et $3$ au-dessus de $O$, $A_2$ à $1$ à gauche et $3$ au-dessous : le trajet de $A$ à $O$ se refait de $O$ à $A_2$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

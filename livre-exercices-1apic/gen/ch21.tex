@@ -1,0 +1,698 @@
+% Fichier généré par generer.py depuis sources/ch21.tex : ne pas modifier
+\debutchapitre{21}{Statistiques}{2}{prune}{Graphiques et statistiques}
+\begin{objectifs}
+\begin{itemize}
+\item Utiliser le vocabulaire : population, individu, caractère qualitatif ou quantitatif, valeur, modalité.
+\item Dépouiller une série statistique et dresser un tableau des effectifs.
+\item Calculer une fréquence sous forme de fraction, de décimal et de pourcentage.
+\item Lire et tracer un diagramme en barres et un diagramme en bâtons.
+\item Calculer les angles d'un diagramme circulaire ou semi-circulaire, puis le tracer.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Vocabulaire}
+La \textbf{population} est l'ensemble étudié ; chacun de ses éléments est un \textbf{individu}. Le \textbf{caractère} est ce que l'on étudie : il est \textbf{quantitatif} si ses valeurs sont des nombres (âge, note, pointure), \textbf{qualitatif} sinon (sport, couleur) ; ses valeurs sont alors appelées des \textbf{modalités}.
+\regle{Effectif et fréquence}
+L'\textbf{effectif} d'une valeur est le nombre d'individus qui ont cette valeur. L'\textbf{effectif total} $N$ est la somme de tous les effectifs.\\
+$\text{fréquence}=\dfrac{\text{effectif}}{\text{effectif total}}$, écrite en fraction, en décimal ou en pourcentage : $\dfrac{6}{30}=0,2=20\,\%$.\\
+La somme des fréquences est égale à $1$, c'est-à-dire $100\,\%$.
+\regle{Diagrammes en barres et en bâtons}
+Pour un caractère qualitatif, on trace des barres (verticales ou horizontales) ; pour un caractère quantitatif, des bâtons. La hauteur de chaque barre ou bâton est proportionnelle à l'effectif.
+\regle{Diagrammes circulaire et semi-circulaire}
+Les angles sont proportionnels aux effectifs : $\text{angle}=\dfrac{\text{effectif}}{N}\times360\dg$ (disque entier) ou $\dfrac{\text{effectif}}{N}\times180\dg$ (demi-disque). On vérifie que la somme des angles fait $360\dg$ (ou $180\dg$).
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{21}{1}{1}{Le vocabulaire de la statistique}
+On a demandé à chacun des $30$ élèves de la classe de Salma quel est son sport préféré.
+\begin{questions}
+\item Quelle est la population étudiée ? Qu'est-ce qu'un individu ?
+\item Quel est le caractère étudié ? Est-il qualitatif ou quantitatif ? Donne deux modalités possibles.
+\item Pour chacun des caractères suivants, dis s'il est qualitatif ou quantitatif :
+\begin{souspoints}
+\item la pointure ;
+\item la couleur des yeux ;
+\item le nombre de frères et sœurs ;
+\item le moyen de transport pour venir au collège ;
+\item la taille en cm ;
+\item la ville de naissance.
+\end{souspoints}
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{2}{1}{Dépouiller une série}
+Voici le nombre de frères et sœurs de $20$ élèves d'une classe de 1APIC à Fès.
+\begin{center}
+$2\quad1\quad3\quad0\quad2\quad2\quad1\quad4\quad2\quad3\quad1\quad2\quad0\quad3\quad2\quad1\quad2\quad5\quad1\quad3$
+\end{center}
+\begin{questions}
+\item Quel est le caractère étudié ? Est-il qualitatif ou quantitatif ?
+\item Recopie et complète le tableau des effectifs.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|}
+\hline
+Frères et sœurs & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & Total\\ \hline
+Effectif & & & & & & & \\ \hline
+\end{tabular}
+\end{center}
+\item Combien d'élèves ont au moins $3$ frères et sœurs ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{3}{1}{Calculer des fréquences}
+On a demandé à $30$ élèves leur fruit préféré.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{14mm}|C{14mm}|C{14mm}|C{14mm}|C{14mm}|}
+\hline
+Fruit & Pomme & Orange & Banane & Fraise & Total\\ \hline
+Effectif & $6$ & $9$ & $12$ & $3$ & $30$\\ \hline
+Fréquence (fraction) & & & & & \\ \hline
+Fréquence (décimal) & & & & & \\ \hline
+Fréquence (\%) & & & & & \\ \hline
+\end{tabular}
+\end{center}
+Recopie et complète le tableau.
+\end{exercice}
+\begin{exercice}{21}{4}{1}{Lire un diagramme en bâtons}
+Le diagramme donne le nombre de buts marqués par une équipe de football d'Agadir lors de chaque match de la saison.
+\par\smallskip\noindent\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[fig, scale=0.62]
+\draw[grille] (0,0) grid[xstep=1,ystep=0.5] (6.5,4.5);
+\draw[axe] (0,0) -- (7,0) node[right] {buts};
+\draw[axe] (0,0) -- (0,5) node[above] {nombre de matchs};
+\foreach \v/\e in {0/3,1/6,2/8,3/5,4/2,5/1} \draw[chap, line width=3pt] ({\v+0.6},0) -- ({\v+0.6},{\e/2});
+\foreach \v in {0,...,5} \node[below,font=\scriptsize] at ({\v+0.6},0) {$\v$};
+\foreach \e in {1,...,8} \node[left,font=\scriptsize] at (0,{\e/2}) {$\e$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Combien de matchs l'équipe a-t-elle joués ?
+\item Combien de matchs se sont terminés avec exactement $2$ buts marqués ? Quelle est la fréquence correspondante, en pourcentage ?
+\item Dans combien de matchs l'équipe a-t-elle marqué au moins $3$ buts ?
+\item Combien de buts l'équipe a-t-elle marqués en tout ?
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{21}{5}{1}{Lire un diagramme en barres}
+Le diagramme indique comment les élèves d'une classe viennent au collège.
+\par\smallskip\noindent\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[fig, scale=0.7]
+\draw[grille] (0,0) grid[xstep=0.7,ystep=4] (5.6,4);
+\foreach \m/\e/\y in {À pied/14/3.4,Vélo/5/2.5,Bus/8/1.6,Voiture/3/0.7}
+  {\filldraw[fill=chap!25, draw=chap] (0,{\y-0.3}) rectangle ({0.35*\e},{\y+0.3});
+   \node[left,font=\small] at (0,\y) {\m};}
+\draw[axe] (0,0) -- (6.1,0) node[right] {élèves};
+\draw[axe] (0,0) -- (0,4.1);
+\foreach \e in {0,2,...,16} \node[below,font=\scriptsize] at ({0.35*\e},0) {$\e$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Le caractère étudié est-il qualitatif ou quantitatif ?
+\item Dresse le tableau des effectifs. Combien d'élèves compte la classe ?
+\item Quel pourcentage des élèves vient à pied ?
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{21}{6}{1}{Tracer un diagramme en bâtons}
+Voici les pointures des $24$ élèves d'une classe.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|}
+\hline
+Pointure & $36$ & $37$ & $38$ & $39$ & $40$\\ \hline
+Effectif & $3$ & $5$ & $8$ & $6$ & $2$\\ \hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Vérifie l'effectif total.
+\item Trace le diagramme en bâtons de cette série ($1\U{cm}$ entre deux pointures, $0,5\U{cm}$ pour un élève).
+\item Quelle pointure est la plus fréquente ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{7}{1}{Calculer les angles}
+Au club sportif du collège, les $40$ inscrits se répartissent ainsi : football $16$, basket $10$, handball $6$, athlétisme $8$.\\
+Calcule l'angle de chaque secteur d'un diagramme circulaire, puis vérifie la somme.
+\end{exercice}
+\begin{exercice}{21}{8}{1}{Lire un diagramme circulaire}
+On a demandé aux $72$ élèves de 1APIC d'un collège de Marrakech leur boisson du petit déjeuner. Les angles sont indiqués sur le diagramme.
+\par\smallskip\noindent\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[fig, scale=0.85]
+\filldraw[fill=chap!12, draw=gris] (0,0) -- (0:2.6) arc[start angle=0, end angle=150, radius=2.6] -- cycle;
+\filldraw[fill=chap!35, draw=gris] (0,0) -- (150:2.6) arc[start angle=150, end angle=240, radius=2.6] -- cycle;
+\filldraw[fill=fond, draw=gris] (0,0) -- (240:2.6) arc[start angle=240, end angle=300, radius=2.6] -- cycle;
+\filldraw[fill=white, draw=gris] (0,0) -- (300:2.6) arc[start angle=300, end angle=360, radius=2.6] -- cycle;
+\node at (75:1.8) {Thé};
+\node[font=\scriptsize] at (75:1.05) {$150\dg$};
+\node at (195:1.8) {Lait};
+\node[font=\scriptsize] at (195:1.05) {$90\dg$};
+\node at (270:1.8) {Jus};
+\node[font=\scriptsize] at (270:1.1) {$60\dg$};
+\node at (330:1.8) {Café};
+\node[font=\scriptsize] at (330:1.1) {$60\dg$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Vérifie que la somme des angles fait $360\dg$.
+\item Calcule le nombre d'élèves qui boivent chaque boisson.
+\item Quelle fraction des élèves boit du lait ?
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{21}{9}{1}{Compléter un tableau}
+Recopie et complète le tableau suivant, qui concerne $50$ familles d'un quartier de Rabat.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{14mm}|C{14mm}|C{14mm}|C{14mm}|C{14mm}|}
+\hline
+Nombre d'enfants & $1$ & $2$ & $3$ & $4$ & Total\\ \hline
+Effectif & $12$ & \dots & $18$ & \dots & $50$\\ \hline
+Fréquence (\%) & \dots & $30\,\%$ & \dots & \dots & \dots\\ \hline
+\end{tabular}
+\end{center}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{21}{10}{2}{Un diagramme en pourcentages}
+Le diagramme circulaire donne la répartition des $600$ habitants actifs d'un village près d'Ifrane selon leur activité.
+\par\smallskip\noindent\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[fig, scale=0.85]
+\filldraw[fill=chap!12, draw=gris] (0,0) -- (0:2.8) arc[start angle=0, end angle=144, radius=2.8] -- cycle;
+\filldraw[fill=chap!35, draw=gris] (0,0) -- (144:2.8) arc[start angle=144, end angle=234, radius=2.8] -- cycle;
+\filldraw[fill=fond, draw=gris] (0,0) -- (234:2.8) arc[start angle=234, end angle=306, radius=2.8] -- cycle;
+\filldraw[fill=white, draw=gris] (0,0) -- (306:2.8) arc[start angle=306, end angle=360, radius=2.8] -- cycle;
+\node[align=center,font=\small] at (72:1.65) {Agriculture\\$40\,\%$};
+\node[align=center,font=\small] at (189:1.75) {Élevage\\$25\,\%$};
+\node[align=center,font=\small] at (270:1.8) {Commerce\\$20\,\%$};
+\node[align=center,font=\small] at (333:1.95) {Autres\\$15\,\%$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Calcule le nombre d'habitants pour chaque activité.
+\item Calcule l'angle de chaque secteur.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{21}{11}{2}{Des barres au disque}
+Le diagramme donne la couleur préférée des élèves d'une classe.
+\par\smallskip\noindent\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[fig, scale=0.8]
+\draw[grille] (0,0) grid[xstep=8,ystep=0.5] (6.3,6.5);
+\foreach \i/\m/\e in {1/Bleu/12,2.5/Vert/9,4/Rouge/6,5.5/Noir/9}
+  {\filldraw[fill=chap!25, draw=chap] ({\i-0.4},0) rectangle ({\i+0.4},{\e/2});
+   \node[below,font=\small] at (\i,0) {\m};}
+\draw[axe] (0,0) -- (6.6,0);
+\draw[axe] (0,0) -- (0,7) node[above] {élèves};
+\foreach \e in {2,4,...,12} \node[left,font=\scriptsize] at (0,{\e/2}) {$\e$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Lis l'effectif de chaque couleur et calcule l'effectif total.
+\item Calcule les angles du diagramme circulaire qui représente la même série, puis trace-le.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{21}{12}{2}{Les notes du contrôle}
+Voici les notes (sur $10$) obtenues par les $25$ élèves d'une classe à un contrôle.
+\begin{center}
+$6\quad7\quad5\quad8\quad6\quad9\quad4\quad7\quad6\quad5\quad7\quad8\quad6\quad10\quad7\quad5\quad6\quad8\quad7\quad6\quad9\quad7\quad4\quad6\quad8$
+\end{center}
+\begin{questions}
+\item Dresse le tableau des effectifs et des fréquences en pourcentage.
+\item Quelle note a le plus grand effectif ?
+\item Quel pourcentage des élèves a obtenu au moins $7$ ?
+\item Trace le diagramme en bâtons de la série.
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{13}{2}{Destinations de vacances}
+On a demandé à $36$ élèves où ils ont passé leurs vacances d'été : mer $15$, montagne $9$, campagne $8$, ville $4$.
+\begin{questions}
+\item Calcule la fréquence de chaque destination, en fraction simplifiée.
+\item Calcule les angles d'un diagramme circulaire.
+\item Trace le diagramme circulaire (rayon $2,5\U{cm}$).
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{14}{2}{L'élection du délégué}
+Pour élire le délégué de la classe, les $30$ élèves ont voté : Aya $12$ voix, Karim $9$ voix, Nour $6$ voix, et $3$ bulletins blancs.
+\begin{questions}
+\item Calcule la fréquence en pourcentage de chaque résultat.
+\item Calcule les angles d'un diagramme semi-circulaire, puis vérifie leur somme.
+\item Trace ce diagramme (rayon $3\U{cm}$).
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{15}{2}{La coopérative scolaire}
+La coopérative du collège a vendu $125$ bouteilles de jus en une semaine : orange $45$, citron $20$, pomme $35$, mangue $25$.
+\begin{questions}
+\item Calcule la fréquence de chaque parfum en pourcentage.
+\item Trace un diagramme en barres verticales ($1\U{cm}$ pour $10$ bouteilles).
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{16}{2}{Les tailles regroupées}
+On a mesuré la taille des $40$ élèves de 1APIC d'un collège. Les résultats sont regroupés par classes.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{19mm}|C{19mm}|C{19mm}|C{19mm}|C{19mm}|}
+\hline
+Taille (cm) & $[140\,;145[$ & $[145\,;150[$ & $[150\,;155[$ & $[155\,;160[$ & $[160\,;165[$\\ \hline
+Effectif & $4$ & $8$ & $14$ & $10$ & $4$\\ \hline
+\end{tabular}
+\end{center}
+\aide{$[145\,;150[$ désigne les tailles supérieures ou égales à $145\U{cm}$ et strictement inférieures à $150\U{cm}$.}
+\begin{questions}
+\item Combien d'élèves mesurent moins de $150\U{cm}$ ? au moins $155\U{cm}$ ?
+\item Calcule la fréquence en pourcentage de chaque classe.
+\item Représente la série par des rectangles accolés ($1\U{cm}$ pour $5\U{cm}$ de taille, $0,25\U{cm}$ pour un élève).
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{17}{2}{Retrouver l'effectif total}
+\begin{questions}
+\item Dans un club de Casablanca, $18$ membres pratiquent le judo, ce qui représente $30\,\%$ des membres. Combien le club a-t-il de membres ?
+\item Les autres membres pratiquent le karaté ($25\,\%$ des membres) ou le taekwondo. Combien y a-t-il de membres pour chacun de ces sports ?
+\item Dans une enquête, la modalité « vélo » a un effectif de $7$ et une fréquence de $0,14$. Quel est l'effectif total ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{18}{2}{Comparer deux classes}
+En 1APIC-1 ($32$ élèves), $12$ élèves ont réussi le test de natation. En 1APIC-2 ($28$ élèves), $14$ élèves l'ont réussi.
+\begin{questions}
+\item Quelle classe a le plus grand nombre de réussites ?
+\item Calcule la fréquence de réussite de chaque classe en pourcentage.
+\item Quelle classe a le mieux réussi ? Explique pourquoi on compare les fréquences et non les effectifs.
+\end{questions}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{21}{19}{3}{Un graphique trompeur}
+Une coopérative d'arganiers d'Essaouira publie ce diagramme de ses ventes (en litres d'huile) et affirme : « nos ventes ont triplé ».
+\par\smallskip\noindent\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[fig, scale=0.8]
+\draw[grille] (0,0) grid[xstep=8,ystep=1] (4.5,7);
+\foreach \i/\m/\e in {1.2/2025/980,3.2/2026/1020}
+  {\filldraw[fill=chap!25, draw=chap] ({\i-0.5},0) rectangle ({\i+0.5},{(\e-960)/10});
+   \node[below,font=\small] at (\i,0) {\m};}
+\draw[axe] (0,0) -- (4.8,0);
+\draw[axe] (0,0) -- (0,7.5) node[above] {litres};
+\foreach \e in {960,970,...,1030} \node[left,font=\scriptsize] at (0,{(\e-960)/10}) {$\e$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Lis les ventes de 2025 et de 2026.
+\item Les ventes ont-elles vraiment triplé ? Calcule l'augmentation en litres, puis en pourcentage (au dixième près).
+\item Pourquoi le diagramme donne-t-il une fausse impression ? Comment faudrait-il le tracer ?
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{21}{20}{3}{Le diagramme incomplet}
+Dans un diagramme circulaire, le secteur A mesure $90\dg$, le secteur B $120\dg$ et le secteur D $60\dg$ ; il manque l'angle du secteur C. On sait que l'effectif de B est $16$.
+\begin{questions}
+\item Calcule l'angle du secteur C.
+\item Calcule l'effectif total de la série.
+\item Calcule les effectifs de A, C et D, puis la fréquence de chaque secteur en pourcentage (arrondie à l'unité si besoin).
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{21}{3}{La moyenne de la classe}
+Voici les notes (sur $20$) d'un devoir dans une classe de 1APIC.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|}
+\hline
+Note & $8$ & $10$ & $12$ & $14$ & $16$ & $18$\\ \hline
+Effectif & $2$ & $5$ & $8$ & $6$ & $3$ & $1$\\ \hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Calcule l'effectif total.
+\item Calcule la somme de toutes les notes de la classe.
+\item La \textbf{moyenne} de la classe est égale à la somme des notes divisée par l'effectif total. Calcule-la.
+\item Quel pourcentage des élèves a une note supérieure à la moyenne ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{22}{3}{Deux classes réunies}
+En 1APIC-3 ($30$ élèves), $40\,\%$ des élèves sont des filles. En 1APIC-4 ($20$ élèves), $55\,\%$ des élèves sont des filles. Pour une sortie à Chefchaouen, on réunit les deux classes.
+\begin{questions}
+\item Calcule le nombre de filles dans chaque classe.
+\item Calcule le pourcentage de filles dans le groupe réuni.
+\item Imane dit : « le pourcentage est la moyenne de $40\,\%$ et $55\,\%$ ». A-t-elle raison ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{23}{3}{Les livres lus}
+Dans une enquête auprès de $40$ élèves sur le nombre de livres lus pendant les vacances, on ne connaît que les fréquences.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{12mm}|C{12mm}|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+Nombre de livres & $0$ & $1$ & $2$ & $3$ & $4$\\ \hline
+Fréquence & $10\,\%$ & $25\,\%$ & $35\,\%$ & $20\,\%$ & \dots\\ \hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Calcule la fréquence manquante.
+\item Calcule l'effectif de chaque valeur.
+\item Quel pourcentage des élèves a lu au moins $2$ livres ?
+\item Calcule les angles d'un diagramme semi-circulaire, puis trace-le (rayon $3\U{cm}$).
+\end{questions}
+\end{exercice}
+\begin{exercice}{21}{24}{3}{Les animaux de compagnie}
+Dans une classe de $25$ élèves, on a relevé le nombre d'animaux de compagnie de chacun. Certaines informations ont été effacées.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{12mm}|C{12mm}|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+Nombre d'animaux & $0$ & $1$ & $2$ & $3$ & $4$\\ \hline
+Effectif & $7$ & \dots & $6$ & $2$ & \dots\\ \hline
+Fréquence & \dots & $32\,\%$ & \dots & \dots & \dots\\ \hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Retrouve les effectifs manquants.
+\item Complète la ligne des fréquences.
+\item Quel pourcentage des élèves a au moins $2$ animaux ? Trace le diagramme en bâtons de la série.
+\end{questions}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{21}{1}{1}{Le vocabulaire de la statistique}
+\begin{questions}
+\item La population est l'ensemble des \rep{$30$ élèves de la classe} ; un individu est \rep{un élève} de la classe.
+\item Le caractère est \rep{le sport préféré}. Ses valeurs ne sont pas des nombres : il est \rep{qualitatif}. Modalités possibles : football, natation.
+\item Quantitatifs (les valeurs sont des nombres) : a) la pointure, c) le nombre de frères et sœurs, e) la taille.\\
+Qualitatifs : b) la couleur des yeux, d) le moyen de transport, f) la ville de naissance.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{2}{1}{Dépouiller une série}
+\begin{questions}
+\item Le caractère est le nombre de frères et sœurs : il est \rep{quantitatif}.
+\item On compte chaque valeur en la barrant dans la liste au fur et à mesure.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|C{10mm}|}
+\hline
+Frères et sœurs & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & Total\\ \hline
+Effectif & \rep{$2$} & \rep{$5$} & \rep{$7$} & \rep{$4$} & \rep{$1$} & \rep{$1$} & \rep{$20$}\\ \hline
+\end{tabular}
+\end{center}
+On vérifie que l'effectif total est bien $2+5+7+4+1+1=20$.
+\item $4+1+1=\rep{$6$ élèves}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{3}{1}{Calculer des fréquences}
+Fréquence $=\dfrac{\text{effectif}}{30}$ ; pour le pourcentage, on multiplie la fréquence décimale par $100$.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|C{14mm}|C{14mm}|C{14mm}|C{14mm}|C{14mm}|}
+\hline
+Fruit & Pomme & Orange & Banane & Fraise & Total\\ \hline
+Effectif & $6$ & $9$ & $12$ & $3$ & $30$\\ \hline
+Fréquence (fraction) & $\dfrac{6}{30}$ & $\dfrac{9}{30}$ & $\dfrac{12}{30}$ & $\dfrac{3}{30}$ & $\dfrac{30}{30}$\\ \hline
+Fréquence (décimal) & \rep{$0,2$} & \rep{$0,3$} & \rep{$0,4$} & \rep{$0,1$} & $1$\\ \hline
+Fréquence (\%) & \rep{$20\,\%$} & \rep{$30\,\%$} & \rep{$40\,\%$} & \rep{$10\,\%$} & $100\,\%$\\ \hline
+\end{tabular}
+\end{center}
+La somme des fréquences est bien égale à $1$, soit $100\,\%$.
+\end{corrige}
+\begin{corrige}{21}{4}{1}{Lire un diagramme en bâtons}
+On lit les effectifs sur le diagramme : $0$ but : $3$ ; $1$ but : $6$ ; $2$ buts : $8$ ; $3$ buts : $5$ ; $4$ buts : $2$ ; $5$ buts : $1$.
+\begin{questions}
+\item $3+6+8+5+2+1=\rep{$25$ matchs}$.
+\item \rep{$8$ matchs} ; fréquence $\dfrac{8}{25}=0,32=\rep{$32\,\%$}$.
+\item $5+2+1=\rep{$8$ matchs}$.
+\item $0\times3+1\times6+2\times8+3\times5+4\times2+5\times1=0+6+16+15+8+5=\rep{$50$ buts}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{5}{1}{Lire un diagramme en barres}
+\begin{questions}
+\item Le moyen de transport n'est pas un nombre : le caractère est \rep{qualitatif}.
+\item À pied : $14$ ; vélo : $5$ ; bus : $8$ ; voiture : $3$. Effectif total : $14+5+8+3=\rep{$30$ élèves}$.
+\item $\dfrac{14}{30}\times100\approx\rep{$46,7\,\%$}$ (au dixième près).
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{6}{1}{Tracer un diagramme en bâtons}
+\begin{questions}
+\item $3+5+8+6+2=\rep{$24$}$ : c'est bien l'effectif total.
+\item Chaque bâton a une hauteur de $0,5\U{cm}$ par élève : $1,5\U{cm}$ ; $2,5\U{cm}$ ; $4\U{cm}$ ; $3\U{cm}$ ; $1\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\draw[grille] (0,0) grid[xstep=1,ystep=0.5] (5.5,4.5);
+\draw[axe] (0,0) -- (6,0) node[right] {pointure};
+\draw[axe] (0,0) -- (0,5) node[above] {effectif};
+\foreach \i/\v/\e in {1/36/3,2/37/5,3/38/8,4/39/6,5/40/2}
+  {\draw[chap, line width=3pt] (\i,0) -- (\i,{\e/2}); \node[below,font=\scriptsize] at (\i,0) {$\v$};}
+\foreach \e in {1,...,8} \node[left,font=\scriptsize] at (0,{\e/2}) {$\e$};
+\end{tikzpicture}
+\end{center}
+\item La pointure la plus fréquente est \rep{$38$} (effectif $8$).
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{7}{1}{Calculer les angles}
+Angle $=\dfrac{\text{effectif}}{40}\times360\dg$ ; on peut aussi remarquer qu'un inscrit correspond à $360\dg\div40=9\dg$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{16mm}|C{16mm}|C{16mm}|C{16mm}|C{12mm}|}
+\hline
+Sport & Football & Basket & Handball & Athlétisme & Total\\ \hline
+Effectif & $16$ & $10$ & $6$ & $8$ & $40$\\ \hline
+Angle & \rep{$144\dg$} & \rep{$90\dg$} & \rep{$54\dg$} & \rep{$72\dg$} & $360\dg$\\ \hline
+\end{tabular}
+\end{center}
+Vérification : $144+90+54+72=360$.
+\end{corrige}
+\begin{corrige}{21}{8}{1}{Lire un diagramme circulaire}
+\begin{questions}
+\item $150\dg+90\dg+60\dg+60\dg=\rep{$360\dg$}$.
+\item L'effectif est proportionnel à l'angle : effectif $=\dfrac{\text{angle}}{360}\times72$.\\
+Thé : $\dfrac{150}{360}\times72=\rep{$30$}$ ; lait : $\dfrac{90}{360}\times72=\rep{$18$}$ ; jus : $\dfrac{60}{360}\times72=\rep{$12$}$ ; café : \rep{$12$}.\\
+Vérification : $30+18+12+12=72$.
+\item $\dfrac{18}{72}=\rep{$\dfrac{1}{4}$}$ des élèves (le secteur « Lait » est un quart de disque : $90\dg$).
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{9}{1}{Compléter un tableau}
+\begin{itemize}
+\item Fréquence de $1$ : $\dfrac{12}{50}\times100=\rep{$24\,\%$}$ ; fréquence de $3$ : $\dfrac{18}{50}\times100=\rep{$36\,\%$}$.
+\item Effectif de $2$ : $30\,\%$ de $50$, soit $50\times\dfrac{30}{100}=\rep{$15$}$.
+\item Effectif de $4$ : $50-(12+15+18)=50-45=\rep{$5$}$ ; fréquence $\dfrac{5}{50}\times100=\rep{$10\,\%$}$.
+\item Total des fréquences : $24+30+36+10=\rep{$100\,\%$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{21}{10}{2}{Un diagramme en pourcentages}
+\begin{questions}
+\item Agriculture : $600\times\dfrac{40}{100}=\rep{$240$}$ ; élevage : $600\times\dfrac{25}{100}=\rep{$150$}$ ; commerce : $600\times\dfrac{20}{100}=\rep{$120$}$ ; autres : $600\times\dfrac{15}{100}=\rep{$90$}$. Total : $600$.
+\item $1\,\%$ correspond à $360\dg\div100=3,6\dg$. Agriculture : $40\times3,6=\rep{$144\dg$}$ ; élevage : \rep{$90\dg$} ; commerce : \rep{$72\dg$} ; autres : \rep{$54\dg$}. Somme : $360\dg$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{11}{2}{Des barres au disque}
+\begin{questions}
+\item Bleu : $12$ ; vert : $9$ ; rouge : $6$ ; noir : $9$. Effectif total : $12+9+6+9=\rep{$36$}$.
+\item Un élève correspond à $360\dg\div36=10\dg$ : bleu \rep{$120\dg$}, vert \rep{$90\dg$}, rouge \rep{$60\dg$}, noir \rep{$90\dg$}. Somme : $360\dg$.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\filldraw[fill=chap!12, draw=gris] (0,0) -- (0:2.2) arc[start angle=0, end angle=120, radius=2.2] -- cycle;
+\filldraw[fill=chap!35, draw=gris] (0,0) -- (120:2.2) arc[start angle=120, end angle=210, radius=2.2] -- cycle;
+\filldraw[fill=fond, draw=gris] (0,0) -- (210:2.2) arc[start angle=210, end angle=270, radius=2.2] -- cycle;
+\filldraw[fill=white, draw=gris] (0,0) -- (270:2.2) arc[start angle=270, end angle=360, radius=2.2] -- cycle;
+\node at (60:1.35) {Bleu};
+\node at (165:1.35) {Vert};
+\node at (240:1.35) {Rouge};
+\node at (315:1.35) {Noir};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{12}{2}{Les notes du contrôle}
+\begin{questions}
+\item Fréquence en \% $=\dfrac{\text{effectif}}{25}\times100=\text{effectif}\times4$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|*{7}{C{9mm}|}C{10mm}|}
+\hline
+Note & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & Total\\ \hline
+Effectif & \rep{$2$} & \rep{$3$} & \rep{$7$} & \rep{$6$} & \rep{$4$} & \rep{$2$} & \rep{$1$} & $25$\\ \hline
+Fréquence & $8\,\%$ & $12\,\%$ & $28\,\%$ & $24\,\%$ & $16\,\%$ & $8\,\%$ & $4\,\%$ & $100\,\%$\\ \hline
+\end{tabular}
+\end{center}
+\item La note \rep{$6$} (effectif $7$).
+\item $6+4+2+1=13$ élèves, soit $24+16+8+4=\rep{$52\,\%$}$.
+\item Échelle : $1\U{cm}$ entre deux notes, $0,5\U{cm}$ pour un élève.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\draw[grille] (0,0) grid[xstep=1,ystep=0.5] (7.5,4);
+\draw[axe] (0,0) -- (8,0) node[right] {note};
+\draw[axe] (0,0) -- (0,4.5) node[above] {effectif};
+\foreach \i/\v/\e in {1/4/2,2/5/3,3/6/7,4/7/6,5/8/4,6/9/2,7/10/1}
+  {\draw[chap, line width=3pt] (\i,0) -- (\i,{\e/2}); \node[below,font=\scriptsize] at (\i,0) {$\v$};}
+\foreach \e in {1,...,7} \node[left,font=\scriptsize] at (0,{\e/2}) {$\e$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{13}{2}{Destinations de vacances}
+\begin{questions}
+\item Mer : $\dfrac{15}{36}=\rep{$\dfrac{5}{12}$}$ ; montagne : $\dfrac{9}{36}=\rep{$\dfrac{1}{4}$}$ ; campagne : $\dfrac{8}{36}=\rep{$\dfrac{2}{9}$}$ ; ville : $\dfrac{4}{36}=\rep{$\dfrac{1}{9}$}$.
+\item Un élève correspond à $360\dg\div36=10\dg$. Mer : \rep{$150\dg$} ; montagne : \rep{$90\dg$} ; campagne : \rep{$80\dg$} ; ville : \rep{$40\dg$}. Somme : $150+90+80+40=360$.
+\item On trace les secteurs les uns à la suite des autres avec le rapporteur.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\filldraw[fill=chap!12, draw=gris] (0,0) -- (0:2.5) arc[start angle=0, end angle=150, radius=2.5] -- cycle;
+\filldraw[fill=chap!35, draw=gris] (0,0) -- (150:2.5) arc[start angle=150, end angle=240, radius=2.5] -- cycle;
+\filldraw[fill=fond, draw=gris] (0,0) -- (240:2.5) arc[start angle=240, end angle=320, radius=2.5] -- cycle;
+\filldraw[fill=white, draw=gris] (0,0) -- (320:2.5) arc[start angle=320, end angle=360, radius=2.5] -- cycle;
+\node at (75:1.85) {Mer};
+\node[font=\scriptsize] at (75:1.2) {$150\dg$};
+\node[font=\small] at (190:1.45) {Montagne};
+\node[font=\scriptsize] at (220:2.0) {$90\dg$};
+\node at (280:1.85) {Campagne};
+\node[font=\scriptsize] at (280:1.2) {$80\dg$};
+\node[font=\small] at (340:2.0) {Ville};
+\node[font=\scriptsize] at (340:1.0) {$40\dg$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{14}{2}{L'élection du délégué}
+\begin{questions}
+\item Aya : $\dfrac{12}{30}\times100=\rep{$40\,\%$}$ ; Karim : \rep{$30\,\%$} ; Nour : \rep{$20\,\%$} ; blancs : \rep{$10\,\%$}.
+\item Dans un demi-disque, angle $=\dfrac{\text{effectif}}{30}\times180\dg$, soit $6\dg$ par voix.\\
+Aya : \rep{$72\dg$} ; Karim : \rep{$54\dg$} ; Nour : \rep{$36\dg$} ; blancs : \rep{$18\dg$}. Somme : $72+54+36+18=\rep{$180\dg$}$.
+\item On trace les secteurs les uns à la suite des autres, dans un demi-disque de rayon $3\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\filldraw[fill=chap!12, draw=gris] (0,0) -- (180:3) arc[start angle=180, end angle=108, radius=3] -- cycle;
+\filldraw[fill=chap!35, draw=gris] (0,0) -- (108:3) arc[start angle=108, end angle=54, radius=3] -- cycle;
+\filldraw[fill=fond, draw=gris] (0,0) -- (54:3) arc[start angle=54, end angle=18, radius=3] -- cycle;
+\filldraw[fill=white, draw=gris] (0,0) -- (18:3) arc[start angle=18, end angle=0, radius=3] -- cycle;
+\node at (144:1.9) {Aya};
+\node at (81:1.9) {Karim};
+\node at (36:2.0) {Nour};
+\node[font=\scriptsize,anchor=west] at (9:3.05) {Blancs};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{15}{2}{La coopérative scolaire}
+\begin{questions}
+\item Orange : $\dfrac{45}{125}\times100=\rep{$36\,\%$}$ ; citron : $\dfrac{20}{125}\times100=\rep{$16\,\%$}$ ; pomme : $\dfrac{35}{125}\times100=\rep{$28\,\%$}$ ; mangue : $\dfrac{25}{125}\times100=\rep{$20\,\%$}$. Somme : $100\,\%$.
+\item Hauteurs des barres : $4,5\U{cm}$ ; $2\U{cm}$ ; $3,5\U{cm}$ ; $2,5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\draw[grille] (0,0) grid[xstep=8,ystep=1] (7.4,5);
+\foreach \i/\m/\e in {1/Orange/45,2.8/Citron/20,4.6/Pomme/35,6.4/Mangue/25}
+  {\filldraw[fill=chap!25, draw=chap] ({\i-0.4},0) rectangle ({\i+0.4},{\e/10});
+   \node[below,font=\small] at (\i,0) {\m};}
+\draw[axe] (0,0) -- (7.6,0);
+\draw[axe] (0,0) -- (0,5.5) node[above] {bouteilles};
+\foreach \e in {10,20,...,50} \node[left,font=\scriptsize] at (0,{\e/10}) {$\e$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{16}{2}{Les tailles regroupées}
+\begin{questions}
+\item Moins de $150\U{cm}$ : $4+8=\rep{$12$ élèves}$. Au moins $155\U{cm}$ : $10+4=\rep{$14$ élèves}$.
+\item $\dfrac{4}{40}=\rep{$10\,\%$}$ ; $\dfrac{8}{40}=\rep{$20\,\%$}$ ; $\dfrac{14}{40}=\rep{$35\,\%$}$ ; $\dfrac{10}{40}=\rep{$25\,\%$}$ ; $\dfrac{4}{40}=\rep{$10\,\%$}$. Somme : $100\,\%$.
+\item Chaque classe a la même largeur ($5\U{cm}$), donc les rectangles ont la même largeur et une hauteur proportionnelle à l'effectif.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.9]
+\draw[grille] (0,0) grid[xstep=1,ystep=0.5] (5.5,4);
+\foreach \i/\e in {0/4,1/8,2/14,3/10,4/4} \filldraw[fill=chap!25, draw=chap] (\i,0) rectangle ({\i+1},{\e/4});
+\draw[axe] (0,0) -- (6,0) node[right] {taille (cm)};
+\draw[axe] (0,0) -- (0,4.3) node[above] {effectif};
+\foreach \i/\v in {0/140,1/145,2/150,3/155,4/160,5/165} \node[below,font=\scriptsize] at (\i,0) {$\v$};
+\foreach \e in {2,4,...,14} \node[left,font=\scriptsize] at (0,{\e/4}) {$\e$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{17}{2}{Retrouver l'effectif total}
+\begin{questions}
+\item $30\,\%$ des membres font $18$, donc $10\,\%$ font $6$ et $100\,\%$ font $\rep{$60$ membres}$.
+\item Karaté : $60\times\dfrac{25}{100}=\rep{$15$}$ ; taekwondo : $60-18-15=\rep{$27$}$ (soit $45\,\%$).
+\item $\dfrac{7}{N}=0,14$, donc $N=7\div0,14=\rep{$50$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{18}{2}{Comparer deux classes}
+\begin{questions}
+\item C'est \rep{1APIC-2}, avec $14$ réussites contre $12$.
+\item 1APIC-1 : $\dfrac{12}{32}\times100=\rep{$37,5\,\%$}$ ; \quad 1APIC-2 : $\dfrac{14}{28}\times100=\rep{$50\,\%$}$.
+\item La classe \rep{1APIC-2} a le mieux réussi. Les deux classes n'ont pas le même effectif total : la fréquence permet de comparer des proportions, c'est-à-dire la part des élèves qui ont réussi dans chaque classe.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{19}{3}{Un graphique trompeur}
+\begin{questions}
+\item 2025 : \rep{$980$ litres} ; 2026 : \rep{$1\,020$ litres}.
+\item \vf{Non} : le triple de $980$ serait $2\,940$. L'augmentation est $1\,020-980=\rep{$40$ litres}$, soit $\dfrac{40}{980}\times100\approx\rep{$4,1\,\%$}$.
+\item L'axe vertical commence à $960$ et non à $0$ : les hauteurs des barres ($2$ et $6$ graduations) ne sont pas proportionnelles aux ventes. Il faut commencer l'axe à $0$ ; les deux barres ont alors presque la même hauteur.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\foreach \i/\m/\e in {1.2/2025/980,3.2/2026/1020}
+  {\filldraw[fill=chap!25, draw=chap] ({\i-0.5},0) rectangle ({\i+0.5},{\e/250});
+   \node[below,font=\small] at (\i,0) {\m};}
+\draw[axe] (0,0) -- (4.8,0);
+\draw[axe] (0,0) -- (0,4.8) node[above] {litres};
+\foreach \e in {0,250,500,750,1000} \draw (-0.08,{\e/250}) -- (0,{\e/250}) node[left,font=\scriptsize] {$\e$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{20}{3}{Le diagramme incomplet}
+\begin{questions}
+\item $360-(90+120+60)=360-270=\rep{$90\dg$}$.
+\item Les effectifs sont proportionnels aux angles : $120\dg$ correspondent à $16$ individus, donc $30\dg$ correspondent à $4$ individus et $360\dg$ à $12\times4=\rep{$48$}$ individus.
+\item A : $90\dg$, effectif $3\times4=\rep{$12$}$ ; C : $90\dg$, effectif \rep{$12$} ; D : $60\dg$, effectif \rep{$8$}. Vérification : $12+16+12+8=48$.\\
+Fréquences : A et C : $\dfrac{12}{48}=\rep{$25\,\%$}$ chacun ; B : $\dfrac{16}{48}=\dfrac{1}{3}\approx\rep{$33\,\%$}$ ; D : $\dfrac{8}{48}=\dfrac{1}{6}\approx\rep{$17\,\%$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{21}{3}{La moyenne de la classe}
+\begin{questions}
+\item $2+5+8+6+3+1=\rep{$25$}$ élèves.
+\item Chaque note est comptée autant de fois que son effectif :\\
+$8\times2+10\times5+12\times8+14\times6+16\times3+18\times1=16+50+96+84+48+18=\rep{$312$}$.
+\item Moyenne $=\dfrac{312}{25}=\rep{$12,48$}$.
+\item Les notes $14$, $16$ et $18$ sont supérieures à $12,48$ : $6+3+1=10$ élèves, soit $\dfrac{10}{25}\times100=\rep{$40\,\%$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{22}{3}{Deux classes réunies}
+\begin{questions}
+\item 1APIC-3 : $30\times\dfrac{40}{100}=\rep{$12$ filles}$ ; \quad 1APIC-4 : $20\times\dfrac{55}{100}=\rep{$11$ filles}$.
+\item Le groupe compte $30+20=50$ élèves, dont $12+11=23$ filles : $\dfrac{23}{50}\times100=\rep{$46\,\%$}$.
+\item \vf{Non} : $\dfrac{40+55}{2}=47,5\,\%$, ce qui est différent de $46\,\%$. Les deux classes n'ont pas le même effectif : la classe de $30$ élèves pèse plus dans le résultat.
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{23}{3}{Les livres lus}
+\begin{questions}
+\item $100-(10+25+35+20)=\rep{$10\,\%$}$.
+\item Effectif $=40\times$ fréquence : $0$ livre : \rep{$4$} ; $1$ livre : \rep{$10$} ; $2$ livres : \rep{$14$} ; $3$ livres : \rep{$8$} ; $4$ livres : \rep{$4$}. Total : $40$.
+\item $35+20+10=\rep{$65\,\%$}$.
+\item Angle $=$ fréquence $\times180\dg$, soit $1,8\dg$ pour $1\,\%$ : \rep{$18\dg$} ; \rep{$45\dg$} ; \rep{$63\dg$} ; \rep{$36\dg$} ; \rep{$18\dg$}. Somme : $180\dg$.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\filldraw[fill=white, draw=gris] (0,0) -- (180:3) arc[start angle=180, end angle=162, radius=3] -- cycle;
+\filldraw[fill=chap!12, draw=gris] (0,0) -- (162:3) arc[start angle=162, end angle=117, radius=3] -- cycle;
+\filldraw[fill=chap!35, draw=gris] (0,0) -- (117:3) arc[start angle=117, end angle=54, radius=3] -- cycle;
+\filldraw[fill=fond, draw=gris] (0,0) -- (54:3) arc[start angle=54, end angle=18, radius=3] -- cycle;
+\filldraw[fill=white, draw=gris] (0,0) -- (18:3) arc[start angle=18, end angle=0, radius=3] -- cycle;
+\node[font=\small,anchor=east] at (171:3.05) {$0$ livre};
+\node at (139.5:2) {$1$ livre};
+\node at (85.5:2) {$2$ livres};
+\node at (36:2.05) {$3$ livres};
+\node[font=\small,anchor=west] at (9:3.05) {$4$ livres};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{21}{24}{3}{Les animaux de compagnie}
+\begin{questions}
+\item Effectif de $1$ : $25\times\dfrac{32}{100}=\rep{$8$}$. Effectif de $4$ : $25-(7+8+6+2)=25-23=\rep{$2$}$.
+\item Fréquence $=\dfrac{\text{effectif}}{25}\times100=\text{effectif}\times4$ : $0$ : \rep{$28\,\%$} ; $2$ : \rep{$24\,\%$} ; $3$ : \rep{$8\,\%$} ; $4$ : \rep{$8\,\%$}. Somme : $28+32+24+8+8=100$.
+\item Au moins $2$ animaux : $6+2+2=10$ élèves, soit $24+8+8=\rep{$40\,\%$}$.
+\begin{center}
+\begin{tikzpicture}[fig, scale=0.8]
+\draw[grille] (0,0) grid[xstep=1,ystep=0.5] (5.5,4.5);
+\draw[axe] (0,0) -- (6,0) node[right] {animaux};
+\draw[axe] (0,0) -- (0,5) node[above] {effectif};
+\foreach \i/\v/\e in {0.6/0/7,1.6/1/8,2.6/2/6,3.6/3/2,4.6/4/2}
+  {\draw[chap, line width=3pt] (\i,0) -- (\i,{\e/2}); \node[below,font=\scriptsize] at (\i,0) {$\v$};}
+\foreach \e in {1,...,8} \node[left,font=\scriptsize] at (0,{\e/2}) {$\e$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}

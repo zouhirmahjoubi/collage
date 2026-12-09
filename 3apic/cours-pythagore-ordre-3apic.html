@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>3 APIC : théorème de Pythagore, ordre et opérations, exercices sur le théorème de Thalès</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Gochi+Hand&family=Nunito:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=swap" rel="stylesheet">
+<!-- Les signes ≤ ≥ ≠ ne sont pas dans le fichier Nunito par defaut : on les demande a part. -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&text=%E2%89%A4%E2%89%A5%E2%89%A0&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cours.css">
+</head>
+<body class="cours">
+
+<!-- Dessins reutilises : feston, crayon, icones des cartes -->
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <pattern id="sc" width="8" height="4" patternUnits="userSpaceOnUse"><circle cx="4" cy="0" r="4" fill="var(--sky)"/></pattern>
+  </defs>
+  <symbol id="mascot" viewBox="0 0 52 100">
+    <g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+      <path d="M12 16a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v8H12z" fill="var(--eraser)"/>
+      <rect x="12" y="24" width="28" height="7" fill="var(--paper)"/>
+      <rect x="12" y="31" width="28" height="42" fill="var(--pencil)"/>
+      <path d="M12 73h28L26 96z" fill="var(--wood)"/>
+      <path d="M21.6 88.8h8.8L26 96z" fill="var(--ink)"/>
+    </g>
+    <circle cx="20" cy="46" r="2.4" fill="var(--ink)"/>
+    <circle cx="32" cy="46" r="2.4" fill="var(--ink)"/>
+    <path d="M22.5 51.5q3.5 4 7 0" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="16.5" cy="52" rx="2.6" ry="1.7" fill="var(--blush)"/>
+    <ellipse cx="35.5" cy="52" rx="2.6" ry="1.7" fill="var(--blush)"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--pencil)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="10" cy="11.4" r=".9" fill="var(--ink)"/><circle cx="14" cy="11.4" r=".9" fill="var(--ink)"/>
+    <path d="M10.6 13.4q1.4 1.5 2.8 0" fill="none" stroke="var(--ink)" stroke-width=".8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24">
+    <path d="M12 2.8a6.6 6.6 0 0 0-4 11.9c.7.6 1 1.2 1 2v.6h6v-.6c0-.8.3-1.4 1-2a6.6 6.6 0 0 0-4-11.9z" fill="var(--pencil)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M9.6 20h4.8M10.6 22.2h2.8" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24">
+    <path d="M3.6 20.4l1.3-5L16.2 4.1a2 2 0 0 1 2.8 0l.9.9a2 2 0 0 1 0 2.8L8.6 19.1z" fill="var(--pencil)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M14.4 5.9l3.7 3.7" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M3.6 20.4l2.3-.6-1.7-1.7z" fill="var(--ink)"/>
+  </symbol>
+  <symbol id="i-loupe" viewBox="0 0 24 24">
+    <circle cx="10.4" cy="10.4" r="6.2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+    <path d="M15.2 15.2l5.3 5.3" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>
+    <path d="M7.8 12.4l2.9 2.9 5.6-6" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M12 6.6C10 5 7 4.6 3.4 5v13.2c3.6-.4 6.6 0 8.6 1.6 2-1.6 5-2 8.6-1.6V5C17 4.6 14 5 12 6.6z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M12 6.6v13.2" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+  </symbol>
+</svg>
+
+<!-- ===================== Chapitre 5 : théorème de Pythagore ===================== -->
+<article class="part c5">
+  <header>
+    <div class="band key">
+      <div class="school">
+        <strong>Lycée Collégial Ibno Sina</strong>
+        <span>Année scolaire : 2026/2027</span>
+        <span>Niveau : 3 APIC</span>
+        <span>Prof : Zouhir Mahjoubi</span>
+      </div>
+      <div class="title">
+        <svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>
+        <h1>Théorème de Pythagore</h1>
+        <p class="chips"><span class="chip hot">Chapitre 5</span><span class="chip">Mathématiques</span><span class="chip">Semestre 01</span></p>
+      </div>
+    </div>
+    <svg class="scallop" viewBox="0 0 192 4" preserveAspectRatio="none" aria-hidden="true"><rect width="192" height="4" fill="url(#sc)"/></svg>
+  </header>
+
+  <div class="flow">
+
+    <h2 class="sec s1"><span class="num">I</span>Théorème de Pythagore direct</h2>
+
+    <section class="card act">
+      <h3 class="tag">Activité 1</h3>
+      <p>$ABC$ est un triangle tel que $AB = 3$&nbsp;cm, $AC = 4$&nbsp;cm et $BC = 5$&nbsp;cm.</p>
+      <ol class="qs">
+        <li><b class="ab">a.</b> Construire le triangle $ABC$.<br><b class="ab">b.</b> Que remarquez-vous sur la nature du triangle $ABC$&nbsp;?</li>
+        <li>Vérifier que $BC^2 = AB^2 + AC^2$.</li>
+      </ol>
+      <div class="ans">
+        <h4>Réponse</h4>
+        <div class="fig-row">
+          <ol class="qs txt">
+            <li><b class="ab">a.</b> Voir la figure ci-contre.<br><b class="ab">b.</b> En utilisant l’équerre, on trouve que le triangle $ABC$ est rectangle en $A$.</li>
+          </ol>
+          <svg class="geo" data-fig="p-act1" role="img" aria-label="Triangle ABC rectangle en A, avec AB = 3 cm, AC = 4 cm et BC = 5 cm"></svg>
+        </div>
+        <ol class="qs from2">
+          <li>On a $AB^2 + AC^2 = 3^2 + 4^2 = 9 + 16 = 25$ et $BC^2 = 5^2 = 25$.<br>Donc $\b{AB^2 + AC^2 = BC^2}$.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 1 · Théorème direct</h3>
+      <p>Dans un triangle rectangle, le carré de la longueur de l’hypoténuse est égal à la somme des carrés des longueurs des côtés de l’angle droit.</p>
+      <p>Autrement dit&nbsp;: si $ABC$ est un triangle rectangle en $A$, alors&nbsp;:</p>
+      <p class="formula">$BC^2 = AB^2 + AC^2$</p>
+      <svg class="geo figc" data-fig="p-prop1" role="img" aria-label="Triangle ABC rectangle en A : [BC] est l’hypoténuse, [AB] et [AC] sont les côtés de l’angle droit"></svg>
+    </section>
+
+    <section class="card rem">
+      <h3 class="tag">Remarques</h3>
+      <ul class="pts">
+        <li>Si $ABC$ est un triangle rectangle en $A$, alors $BC^2 = AB^2 + AC^2$.<br>Donc&nbsp;: $\sys{AB^2 = BC^2 - AC^2}{AC^2 = BC^2 - AB^2}$</li>
+        <li>On utilise le théorème de Pythagore pour calculer des longueurs.</li>
+      </ul>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <div class="fig-row">
+        <p class="txt">$EFG$ est un triangle rectangle en $E$ tel que $EF = 5$ et $EG = 3$. Calculons $FG$.</p>
+        <svg class="geo" data-fig="p-ex1" role="img" aria-label="Triangle EFG rectangle en E, avec EF = 5 et EG = 3"></svg>
+      </div>
+      <p>Le triangle $EFG$ est rectangle en $E$, donc d’après le théorème de Pythagore direct&nbsp;:</p>
+      <pre class="calc">
+        FG^2 | = EF^2 + EG^2
+        FG^2 | = 5^2 + 3^2
+        FG^2 | = 25 + 9
+        FG^2 | = 34
+      </pre>
+      <p>D’où $\b{FG = \r{34}}$.</p>
+    </section>
+
+    <section class="card app">
+      <h3 class="tag">Exercice d’application</h3>
+      <div class="fig-row">
+        <div class="txt">
+          <p>$ABC$ est un triangle isocèle et rectangle en $A$ tel que $AB = 4$&nbsp;cm. Soit $M$ le milieu de $[BC]$.</p>
+          <ol class="qs">
+            <li>Construire la figure.</li>
+            <li>Calculer $BC$.</li>
+            <li>En déduire $AM$.</li>
+          </ol>
+        </div>
+        <svg class="geo" data-fig="p-app1" role="img" aria-label="Triangle ABC isocèle et rectangle en A, M milieu de [BC]"></svg>
+      </div>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · questions 1 et 2</h3>
+      <ol class="qs">
+        <li>Voir la figure ci-dessus.</li>
+        <li>Le triangle $ABC$ est rectangle en $A$, donc d’après le théorème de Pythagore direct&nbsp;:
+          <pre class="calc">
+            BC^2 | = AB^2 + AC^2
+            BC^2 | = 4^2 + 4^2
+            BC^2 | = 16 + 16
+            BC^2 | = 32
+          </pre>
+          D’où $BC = \r{32} = \r{16 \x 2}$, c’est-à-dire $\b{BC = 4\r{2}}$&nbsp;cm.
+        </li>
+      </ol>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · question 3</h3>
+      <ol class="qs from3">
+        <li>Le triangle $ABC$ est isocèle en $A$ et $M$ est le milieu de $[BC]$, donc $(AM)$ est la médiatrice de $[BC]$, c’est-à-dire $(AM) \perp (BC)$. Donc le triangle $AMB$ est rectangle en $M$.<br>
+          $M$ est le milieu de $[BC]$, donc $BM = \f{BC}{2} = \f{4\r{2}}{2} = 2\r{2}$.</li>
+      </ol>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · question 3 (suite)</h3>
+      <p>D’après le théorème de Pythagore direct dans le triangle $AMB$&nbsp;:</p>
+      <pre class="calc">
+        AB^2 | = AM^2 + BM^2
+        4^2 | = AM^2 + (2\r{2})^2
+        16 | = AM^2 + 8
+        AM^2 | = 16 - 8
+        AM^2 | = 8
+      </pre>
+      <p>Alors $AM = \r{8}$, c’est-à-dire $\b{AM = 2\r{2}}$&nbsp;cm.</p>
+    </section>
+
+    <h2 class="sec s2"><span class="num">II</span>Théorème réciproque de Pythagore</h2>
+
+    <section class="card act">
+      <h3 class="tag">Activité 2</h3>
+      <p>$ABC$ est un triangle tel que $AB = 4$&nbsp;cm, $AC = 3$&nbsp;cm et $BC = 5$&nbsp;cm.</p>
+      <ol class="qs">
+        <li>Comparer $BC^2$ et $AB^2 + AC^2$.</li>
+        <li>Construire le triangle $ABC$.</li>
+        <li>Quelle est la nature du triangle $ABC$&nbsp;?</li>
+        <li>Quelle propriété peut-on en tirer&nbsp;?</li>
+      </ol>
+      <div class="ans">
+        <h4>Réponse</h4>
+        <ol class="qs">
+          <li>On a $AB^2 + AC^2 = 4^2 + 3^2 = 16 + 9 = 25$ et $BC^2 = 5^2 = 25$.<br>Donc $\b{AB^2 + AC^2 = BC^2}$.</li>
+          <li>Voir la figure ci-dessous.
+            <svg class="geo figc" data-fig="p-act2" role="img" aria-label="Triangle ABC avec AB = 4 cm, AC = 3 cm et BC = 5 cm"></svg>
+          </li>
+          <li>En utilisant l’équerre, on trouve que le triangle $ABC$ est rectangle en $A$.</li>
+          <li>On a trouvé que si $ABC$ est un triangle tel que $BC^2 = AB^2 + AC^2$, alors $ABC$ est un triangle rectangle en $A$.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 2 · Théorème réciproque</h3>
+      <p>Dans un triangle, si le carré de la longueur du plus grand côté est égal à la somme des carrés des longueurs des deux autres côtés, alors ce triangle est rectangle.</p>
+      <div class="fig-row">
+        <div class="txt">
+          <p>Autrement dit&nbsp;: si dans un triangle $ABC$ on a</p>
+          <p class="formula">$BC^2 = AB^2 + AC^2$</p>
+          <p>alors ce triangle est rectangle en $A$.</p>
+        </div>
+        <svg class="geo" data-fig="p-prop2" role="img" aria-label="Triangle ABC rectangle en A"></svg>
+      </div>
+    </section>
+
+    <section class="card rem">
+      <h3 class="tag">Remarque</h3>
+      <p>On utilise la réciproque du théorème de Pythagore pour montrer qu’un triangle est rectangle, donc pour montrer que deux droites sont perpendiculaires.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>$EFG$ est un triangle tel que $EG = 6$, $FG = 8$ et $EF = 10$. Montrons que $EFG$ est un triangle rectangle en $G$.</p>
+      <p>On a $\sys{EG^2 = 6^2 = 36}{FG^2 = 8^2 = 64}{EF^2 = 10^2 = 100}$ donc $EG^2 + FG^2 = 36 + 64 = 100$.</p>
+      <p>Alors $\b{EG^2 + FG^2 = EF^2}$.</p>
+      <p>Donc d’après la réciproque du théorème de Pythagore, le triangle $EFG$ est rectangle en $G$.</p>
+    </section>
+
+    <section class="card app">
+      <h3 class="tag">Exercice d’application</h3>
+      <p>Soit $ABC$ un triangle tel que $AB = 2\r{2}$&nbsp;cm, $AC = \r{3}$&nbsp;cm et $BC = \r{5}$&nbsp;cm. Montrer que $ABC$ est un triangle rectangle.</p>
+      <div class="ans">
+        <h4>Solution</h4>
+        <p>On a $\sys{AB^2 = (2\r{2})^2 = 4 \x 2 = 8}{AC^2 = (\r{3})^2 = 3}{BC^2 = (\r{5})^2 = 5}$</p>
+        <p>On a $AC^2 + BC^2 = 3 + 5 = 8$, donc $\b{AC^2 + BC^2 = AB^2}$.</p>
+        <p>Donc d’après la réciproque du théorème de Pythagore, $ABC$ est un triangle rectangle en $C$.</p>
+      </div>
+    </section>
+
+    <h2 class="sec s3"><span class="num">+</span>Complément&nbsp;: les relations métriques</h2>
+
+    <section class="card prop">
+      <h3 class="tag">Relations métriques</h3>
+      <p>$ABC$ est un triangle rectangle en $A$ et $H$ est le projeté orthogonal du point $A$ sur la droite $(BC)$.</p>
+      <div class="fig-row">
+        <svg class="geo" data-fig="p-rel" role="img" aria-label="Triangle ABC rectangle en A, H pied de la hauteur issue de A"></svg>
+        <ol class="qs txt">
+          <li>$AB \x AC = AH \x BC$</li>
+          <li>$AB^2 = BH \x BC$</li>
+          <li>$AC^2 = CH \x BC$</li>
+          <li>$AH^2 = BH \x CH$</li>
+        </ol>
+      </div>
+      <p class="hint">La démonstration se trouve à la fin des exercices.</p>
+    </section>
+
+  </div>
+</article>
+
+<!-- ===================== Chapitre 6 : ordre et opérations ===================== -->
+<article class="part c6">
+  <header>
+    <div class="band key">
+      <div class="school">
+        <strong>Lycée Collégial Ibno Sina</strong>
+        <span>Année scolaire : 2026/2027</span>
+        <span>Niveau : 3 APIC</span>
+        <span>Prof : Zouhir Mahjoubi</span>
+      </div>
+      <div class="title">
+        <svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>
+        <h1>Ordre et opérations</h1>
+        <p class="chips"><span class="chip hot">Chapitre 6</span><span class="chip">Mathématiques</span><span class="chip">Semestre 01</span></p>
+      </div>
+    </div>
+    <svg class="scallop" viewBox="0 0 192 4" preserveAspectRatio="none" aria-hidden="true"><rect width="192" height="4" fill="url(#sc)"/></svg>
+  </header>
+
+  <div class="flow">
+
+    <h2 class="sec s1"><span class="num">I</span>Comparaison de deux nombres réels</h2>
+
+    <section class="card act">
+      <h3 class="tag">Activité 1</h3>
+      <p>Comparer $a$ et $b$ dans chacun des cas suivants&nbsp;:</p>
+      <ol class="qs two">
+        <li>$a = \f{12}{7}$ et $b = \f{15}{7}$</li>
+        <li>$a = \f{15}{14}$ et $b = -\f{12}{7}$</li>
+        <li>$a = \f{5}{4}$ et $b = \f{11}{8}$</li>
+        <li>$a = \f{6}{5}$ et $b = \f{6}{11}$</li>
+      </ol>
+      <div class="ans">
+        <h4>Réponse</h4>
+        <ol class="qs">
+          <li>On a $15 \gt 12$, donc $\b{\f{15}{7} \gt \f{12}{7}}$.</li>
+          <li>On a $-\f{12}{7} \lt 0$ et $\f{15}{14} \gt 0$, donc $\b{-\f{12}{7} \lt \f{15}{14}}$.</li>
+          <li>On a $a = \f{5}{4} = \f{10}{8}$ et $10 \lt 11$, donc $\f{10}{8} \lt \f{11}{8}$. Alors $\b{\f{5}{4} \lt \f{11}{8}}$.</li>
+          <li>On a $5 \lt 11$, donc $\b{\f{6}{5} \gt \f{6}{11}}$.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card prop">
+      <h3 class="tag">Règle 1</h3>
+      <p>$a$ et $b$ sont deux nombres réels.</p>
+      <ul class="pts">
+        <li>Si $a - b \le 0$, alors $a \le b$.</li>
+        <li>Si $a - b \ge 0$, alors $a \ge b$.</li>
+      </ul>
+      <p>Autrement dit&nbsp;: pour comparer deux nombres réels, on étudie le signe de leur différence.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple 1</h3>
+      <p>Comparons les nombres $a = \f{4}{35}$ et $b = \f{2}{15}$.</p>
+      <p>On a $a - b = \f{4}{35} - \f{2}{15} = \f{12 - 14}{105} = \f{-2}{105}$.</p>
+      <p>Or $\f{-2}{105} \lt 0$, donc $a - b \lt 0$. Alors $\b{a \lt b}$.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple 2</h3>
+      <p>Comparons les nombres $2\r{3} - 4$ et $\r{3} - 5$.</p>
+      <pre class="calc">
+        (2\r{3} - 4) - (\r{3} - 5) | = 2\r{3} - 4 - \r{3} + 5
+        | = \r{3} + 1
+      </pre>
+      <p>Or $\r{3} + 1 \gt 0$, donc $(2\r{3} - 4) - (\r{3} - 5) \gt 0$.</p>
+      <p>Alors $\b{2\r{3} - 4 \gt \r{3} - 5}$.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple 3</h3>
+      <p>Comparons $x$ et $y$ tels que $x = y - 3$.</p>
+      <p>On a $x - y = (y - 3) - y = y - 3 - y = -3$.</p>
+      <p>Or $-3 \lt 0$, donc $x - y \lt 0$. Alors $\b{x \lt y}$.</p>
+    </section>
+
+    <section class="card app">
+      <h3 class="tag">Exercice d’application</h3>
+      <p>Comparer les deux nombres dans chacun des cas suivants&nbsp;:</p>
+      <ol class="qs">
+        <li>$\f{12}{7}$ et $\f{15}{14}$</li>
+        <li>$7 + \r{2}$ et $-3\r{2} - 1$</li>
+        <li>$\r{3} - 1$ et $5\r{3} + 4$</li>
+      </ol>
+      <div class="ans">
+        <h4>Solution</h4>
+        <ol class="qs">
+          <li>On a $\f{15}{14} - \f{12}{7} = \f{15 - 24}{14} = \f{-9}{14}$.<br>Or $\f{-9}{14} \lt 0$, donc $\f{15}{14} - \f{12}{7} \lt 0$. Alors $\b{\f{15}{14} \lt \f{12}{7}}$.</li>
+          <li>On a&nbsp;:
+            <pre class="calc">
+              (7 + \r{2}) - (-3\r{2} - 1) | = 7 + \r{2} + 3\r{2} + 1
+              | = 4\r{2} + 8
+            </pre>
+            Or $4\r{2} + 8 \gt 0$, donc $(7 + \r{2}) - (-3\r{2} - 1) \gt 0$.<br>Alors $\b{7 + \r{2} \gt -3\r{2} - 1}$.
+          </li>
+          <li>On a&nbsp;:
+            <pre class="calc">
+              (5\r{3} + 4) - (\r{3} - 1) | = 5\r{3} + 4 - \r{3} + 1
+              | = 4\r{3} + 5
+            </pre>
+            Or $4\r{3} + 5 \gt 0$, donc $(5\r{3} + 4) - (\r{3} - 1) \gt 0$.<br>Alors $\b{5\r{3} + 4 \gt \r{3} - 1}$.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <h2 class="sec s2"><span class="num">II</span>Ordre et opérations</h2>
+
+    <h3 class="sub"><span>1</span>Ordre et addition</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 1</h3>
+      <p>$a$, $b$ et $c$ sont trois nombres réels.</p>
+      <ul class="pts">
+        <li>Si $a \le b$, alors $a + c \le b + c$.</li>
+        <li>Si $a + c \le b + c$, alors $a \le b$.</li>
+      </ul>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>$a$ et $b$ sont deux nombres réels tels que $a + 4 \le b$. Montrons que $a + 1 \le b - 3$.</p>
+      <p>On a $a + 4 \le b$, donc $a + 4 - 3 \le b - 3$.</p>
+      <p>Alors $\b{a + 1 \le b - 3}$.</p>
+    </section>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 2</h3>
+      <p>$a$, $b$, $c$ et $d$ sont des nombres réels.</p>
+      <p class="formula">Si $\sys{a \le b}{c \le d}$ alors $a + c \le b + d$</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>$a$ et $b$ sont deux nombres réels tels que $a + 3 \le 3$ et $b + 4 \le \r{2}$. Montrons que $a + b + 7 \le \r{2} + 3$.</p>
+      <p>On a $\sys{a + 3 \le 3}{b + 4 \le \r{2}}$ donc $a + 3 + b + 4 \le 3 + \r{2}$.</p>
+      <p>Alors $\b{a + b + 7 \le 3 + \r{2}}$.</p>
+    </section>
+
+    <h3 class="sub"><span>2</span>Ordre et multiplication</h3>
+
+    <section class="card act">
+      <h3 class="tag">Activité 2</h3>
+      <p>$a$, $b$ et $c$ sont des nombres réels tels que $a \le b$.</p>
+      <ol class="qs">
+        <li>Supposons que $c \gt 0$. Comparons $ac$ et $bc$.</li>
+        <li>Supposons que $c \lt 0$. Comparons $ac$ et $bc$.</li>
+      </ol>
+      <div class="ans">
+        <h4>Réponse</h4>
+        <ol class="qs">
+          <li>On a $ac - bc = c(a - b)$.<br>Or $a \le b$, donc $a - b \le 0$, et $c \gt 0$, donc $c(a - b) \le 0$,<br>c’est-à-dire $ac - bc \le 0$. Alors $\b{ac \le bc}$.</li>
+          <li>On a $ac - bc = c(a - b)$.<br>On a $a - b \le 0$ et $c \lt 0$, donc $c(a - b) \ge 0$,<br>c’est-à-dire $ac - bc \ge 0$. Alors $\b{ac \ge bc}$.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 3</h3>
+      <p>$a$, $b$ et $c$ sont des nombres réels.</p>
+      <ul class="pts">
+        <li>Si $a \le b$ et $c \gt 0$, alors $a \x c \le b \x c$.</li>
+        <li>Si $a \le b$ et $c \lt 0$, alors $a \x c \ge b \x c$.</li>
+      </ul>
+    </section>
+
+    <section class="card rem">
+      <h3 class="tag">Remarque</h3>
+      <p>Si $a \le b$, alors $-a \ge -b$&nbsp;: l’opposé change l’ordre.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>$a$ et $b$ sont deux nombres réels tels que $a \ge \f{4}{3}$ et $b \ge \r{3}$. Déduisons un ordre pour $3a$ et pour $-2b$.</p>
+      <p>On a $a \ge \f{4}{3}$, donc $3 \x a \ge 3 \x \f{4}{3}$, donc $\b{3a \ge 4}$.</p>
+      <p>On a $b \ge \r{3}$, donc $-2 \x b \le -2 \x \r{3}$, donc $\b{-2b \le -2\r{3}}$.</p>
+    </section>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 4</h3>
+      <p>$a$, $b$, $c$ et $d$ sont des nombres réels positifs.</p>
+      <p class="formula">Si $\sys{a \le b}{c \le d}$ alors $a \x c \le b \x d$</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>$x$ et $y$ sont deux nombres réels positifs tels que $x \lt \r{3}$ et $y \lt 2\r{6}$. Montrons que $xy \lt 6\r{2}$.</p>
+      <p>On a $\sys{x \lt \r{3}}{y \lt 2\r{6}}$ donc&nbsp;:</p>
+      <pre class="calc">
+        x \x y | \lt \r{3} \x 2\r{6}
+        x \x y | \lt \r{3} \x 2\r{2} \x \r{3}
+        x \x y | \lt 2 \x 3 \x \r{2}
+      </pre>
+      <p>Donc $\b{xy \lt 6\r{2}}$.</p>
+    </section>
+
+    <section class="card app">
+      <h3 class="tag">Exercice d’application</h3>
+      <p>$x$ et $y$ sont deux nombres réels tels que $x \ge 1$ et $y \ge 2$.</p>
+      <p>Montrer que $(x - 1)(y - 2) \ge 0$.</p>
+      <div class="ans">
+        <h4>Solution</h4>
+        <p>On a $x \ge 1$, donc $x - 1 \ge 0$, et $y \ge 2$, donc $y - 2 \ge 0$.</p>
+        <p>Le produit de deux nombres positifs est positif, c’est-à-dire $\b{(x - 1)(y - 2) \ge 0}$.</p>
+      </div>
+    </section>
+
+    <h3 class="sub"><span>3</span>Ordre et inverse</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 5</h3>
+      <p>$a$ et $b$ sont deux nombres réels strictement positifs.</p>
+      <p class="formula">Si $a \le b$ alors $\f{1}{a} \ge \f{1}{b}$</p>
+      <p>La réciproque est vraie. L’inverse change l’ordre.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemples</h3>
+      <ul class="pts">
+        <li>On a $2 \le 4$, donc $\f{1}{2} \ge \f{1}{4}$.</li>
+        <li>On a $11 \gt 5$, donc $\f{1}{11} \lt \f{1}{5}$.</li>
+      </ul>
+    </section>
+
+    <section class="card app">
+      <h3 class="tag">Exercice d’application</h3>
+      <p>$x$ est un nombre réel tel que $x \ge 1$.</p>
+      <p>Montrer que $\f{-5}{x + 2\r{3}} \ge \f{-5}{1 + 2\r{3}}$.</p>
+      <div class="ans">
+        <h4>Solution</h4>
+        <p>On a $x \ge 1$, donc $x + 2\r{3} \ge 1 + 2\r{3}$.</p>
+        <p>L’inverse change l’ordre, alors $\f{1}{x + 2\r{3}} \le \f{1}{1 + 2\r{3}}$.</p>
+        <p>On multiplie par $-5$, qui est négatif, alors $\b{\f{-5}{x + 2\r{3}} \ge \f{-5}{1 + 2\r{3}}}$.</p>
+      </div>
+    </section>
+
+    <h3 class="sub"><span>4</span>Autres propriétés&nbsp;: carré et racine carrée</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 6 · Carré</h3>
+      <p>$a$ et $b$ sont deux nombres réels positifs.</p>
+      <p class="formula">$a \le b$ est équivalent à $a^2 \le b^2$</p>
+    </section>
+
+    <section class="card rem">
+      <h3 class="tag">Remarques</h3>
+      <ul class="pts">
+        <li>Si $a$ et $b$ sont deux nombres réels négatifs, alors $a \le b$ est équivalent à $a^2 \ge b^2$.</li>
+        <li>L’ordre change dans les cas suivants&nbsp;:
+          <ul class="pts">
+            <li>on multiplie par un nombre négatif (ou on prend l’opposé)&nbsp;;</li>
+            <li>on prend l’inverse&nbsp;;</li>
+            <li>on prend le carré de deux nombres négatifs.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemples</h3>
+      <p class="lead">Comparons $3$ et $2\r{2}$.</p>
+      <p>On a $\sys{(2\r{2})^2 = 4 \x 2 = 8}{3^2 = 9}$ donc $(2\r{2})^2 \lt 3^2$.</p>
+      <p>Alors $\b{2\r{2} \lt 3}$.</p>
+      <p class="lead">Comparons $-2\r{5}$ et $-3\r{2}$.</p>
+      <p>On a $\sys{(2\r{5})^2 = 4 \x 5 = 20}{(3\r{2})^2 = 9 \x 2 = 18}$ donc $(3\r{2})^2 \lt (2\r{5})^2$.</p>
+      <p>Alors $3\r{2} \lt 2\r{5}$, c’est-à-dire $\b{-3\r{2} \gt -2\r{5}}$.</p>
+    </section>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 7 · Racine carrée</h3>
+      <p>$a$ et $b$ sont deux nombres réels positifs.</p>
+      <ul class="pts">
+        <li>Si $a \le b$, alors $\r{a} \le \r{b}$.</li>
+        <li>Si $\r{a} \le \r{b}$, alors $a \le b$.</li>
+      </ul>
+    </section>
+
+    <section class="card app">
+      <h3 class="tag">Exercice d’application</h3>
+      <ol class="qs">
+        <li>Comparer $3\r{3}$ et $4\r{2}$, puis $-\r{91}$ et $-6\r{3}$.</li>
+        <li>Comparer les nombres $\r{5} + 4$ et $\r{3} + 4$.</li>
+      </ol>
+      <div class="ans">
+        <h4>Solution</h4>
+        <ol class="qs">
+          <li>On a $\sys{(3\r{3})^2 = 9 \x 3 = 27}{(4\r{2})^2 = 16 \x 2 = 32}$ et $27 \lt 32$,<br>donc $(3\r{3})^2 \lt (4\r{2})^2$. Alors $\b{3\r{3} \lt 4\r{2}}$.<br>
+            On a $\sys{(\r{91})^2 = 91}{(6\r{3})^2 = 36 \x 3 = 108}$ et $91 \lt 108$,<br>donc $(\r{91})^2 \lt (6\r{3})^2$. Alors $\r{91} \lt 6\r{3}$,<br>c’est-à-dire $\b{-\r{91} \gt -6\r{3}}$.</li>
+          <li>On a $\sys{(\r{3})^2 = 3}{(\r{5})^2 = 5}$ donc $(\r{3})^2 \lt (\r{5})^2$, donc $\r{3} \lt \r{5}$.<br>Alors $\b{\r{3} + 4 \lt \r{5} + 4}$.</li>
+        </ol>
+      </div>
+    </section>
+
+    <h2 class="sec s3"><span class="num">III</span>Encadrement</h2>
+
+    <h3 class="sub"><span>1</span>Encadrement d’une somme</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 8</h3>
+      <p>$a$, $b$, $c$, $d$, $x$ et $y$ sont des nombres réels.</p>
+      <p class="formula">Si $\sys{a \le x \le b}{c \le y \le d}$ alors $a + c \le x + y \le b + d$</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>$x$ et $y$ sont deux nombres réels tels que $2 \le x \le 5$ et $-3 \le y \le -1$. Encadrons $x + y$.</p>
+      <p>On a $\sys{2 \le x \le 5}{-3 \le y \le -1}$ donc $2 + (-3) \le x + y \le 5 + (-1)$.</p>
+      <p>Alors $\b{-1 \le x + y \le 4}$.</p>
+    </section>
+
+    <h3 class="sub"><span>2</span>Encadrement d’un opposé</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 9</h3>
+      <p>$x$ est un nombre réel tel que $a \le x \le b$.</p>
+      <p class="formula">On a&nbsp;: $-b \le -x \le -a$</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>Soit $-4 \le x \le 3$. On a $\b{-3 \le -x \le 4}$.</p>
+    </section>
+
+    <h3 class="sub"><span>3</span>Encadrement d’une différence</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 10</h3>
+      <p>$a$, $b$, $c$, $d$, $x$ et $y$ sont des nombres réels.</p>
+      <p class="formula">Si $\sys{a \le x \le b}{c \le y \le d}$ alors $a - d \le x - y \le b - c$</p>
+    </section>
+
+    <section class="card rem">
+      <h3 class="tag">Remarque importante</h3>
+      <p>On a $a - b = a + (-b)$.</p>
+      <p>Donc pour encadrer $a - b$, on encadre d’abord $-b$, puis on applique la propriété 8 (encadrement d’une somme).</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>$x$ et $y$ sont deux nombres réels tels que $3 \le x \le 8$ et $-4 \le y \le 2$. Encadrons $x - y$.</p>
+      <p>On a $-4 \le y \le 2$, donc $-2 \le -y \le 4$.</p>
+      <p>On a $\sys{3 \le x \le 8}{-2 \le -y \le 4}$ donc $3 + (-2) \le x + (-y) \le 8 + 4$.</p>
+      <p>Alors $\b{1 \le x - y \le 12}$.</p>
+    </section>
+
+    <h3 class="sub"><span>4</span>Encadrement d’un produit</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 11</h3>
+      <p>$a$, $b$, $c$, $d$, $x$ et $y$ sont des nombres réels positifs.</p>
+      <p class="formula">Si $\sys{a \le x \le b}{c \le y \le d}$ alors $a \x c \le x \x y \le b \x d$</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple · Cas 1</h3>
+      <p class="lead">Tous les nombres sont positifs.</p>
+      <p>$3 \le x \le 7$ et $1 \le y \le 4$. Encadrons $xy$.</p>
+      <p>On a $\sys{3 \le x \le 7}{1 \le y \le 4}$ donc $3 \x 1 \le x \x y \le 7 \x 4$.</p>
+      <p>Alors $\b{3 \le xy \le 28}$.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple · Cas 2</h3>
+      <p class="lead">$x$ est positif et $y$ est négatif.</p>
+      <p>$4 \le x \le 8$ et $-5 \le y \le -2$. Encadrons $xy$.</p>
+      <p>D’abord, les nombres qui encadrent $y$ doivent être positifs.</p>
+      <p>On a $-5 \le y \le -2$, donc $2 \le -y \le 5$.</p>
+      <p>On a $\sys{4 \le x \le 8}{2 \le -y \le 5}$ et tous ces nombres sont positifs, donc&nbsp;:</p>
+      <pre class="calc">
+        4 \x 2 \le x \x (-y) \le 8 \x 5
+        8 \le -xy \le 40
+      </pre>
+      <p>Mais ce qui est demandé est $xy$ et non $-xy$, donc on se débarrasse du signe $-$ en prenant l’opposé.</p>
+      <p>On a $8 \le -xy \le 40$, donc $\b{-40 \le xy \le -8}$.</p>
+    </section>
+
+    <h3 class="sub"><span>5</span>Encadrement d’un inverse</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 12</h3>
+      <p>$x$, $a$ et $b$ sont des nombres réels non nuls et de même signe tels que $a \le x \le b$.</p>
+      <p class="formula">On a&nbsp;: $\f{1}{b} \le \f{1}{x} \le \f{1}{a}$</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple</h3>
+      <p>On a $2 \le x \le 4$, donc $\b{\f{1}{4} \le \f{1}{x} \le \f{1}{2}}$.</p>
+    </section>
+
+    <h3 class="sub"><span>6</span>Encadrement d’un quotient</h3>
+
+    <section class="card prop">
+      <h3 class="tag">Propriété 13</h3>
+      <p>$a$, $b$, $c$, $d$, $x$ et $y$ sont des nombres réels positifs, avec $c \ne 0$, $y \ne 0$ et $d \ne 0$.</p>
+      <p class="formula">Si $\sys{a \le x \le b}{c \le y \le d}$ alors $\f{a}{d} \le \f{x}{y} \le \f{b}{c}$</p>
+    </section>
+
+    <section class="card rem">
+      <h3 class="tag">Remarque importante</h3>
+      <p>On a $\f{a}{b} = a \x \f{1}{b}$.</p>
+      <p>Donc pour encadrer $\f{a}{b}$, on encadre d’abord $\f{1}{b}$, puis on applique la propriété 11 (encadrement d’un produit).</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple · Cas 1</h3>
+      <p class="lead">Tous les nombres sont positifs.</p>
+      <p>$x$ et $y$ sont des nombres réels tels que $6 \le x \le 10$ et $2 \le y \le 3$. Encadrons $\f{x}{y}$.</p>
+      <p>On a $\f{x}{y} = x \x \f{1}{y}$, donc encadrons d’abord $\f{1}{y}$.</p>
+      <p>On a $2 \le y \le 3$, donc $\f{1}{3} \le \f{1}{y} \le \f{1}{2}$.</p>
+      <p>On a $\sys{6 \le x \le 10}{\f{1}{3} \le \f{1}{y} \le \f{1}{2}}$ donc&nbsp;:</p>
+      <pre class="calc">
+        6 \x \f{1}{3} \le x \x \f{1}{y} \le 10 \x \f{1}{2}
+      </pre>
+      <p>Alors $\b{2 \le \f{x}{y} \le 5}$.</p>
+    </section>
+
+    <section class="card exe">
+      <h3 class="tag">Exemple · Cas 2</h3>
+      <p class="lead">$x$ est positif et $y$ est négatif.</p>
+      <p>$2 \le x \le 5$ et $-4 \le y \le -2$. Encadrons $\f{x}{y}$.</p>
+      <p>On doit d’abord transformer les nombres en nombres positifs.</p>
+      <p>On a $-4 \le y \le -2$, donc $2 \le -y \le 4$.</p>
+      <p>On prend l’inverse de $-y$&nbsp;: $\f{1}{4} \le -\f{1}{y} \le \f{1}{2}$.</p>
+      <p>On a $\sys{2 \le x \le 5}{\f{1}{4} \le -\f{1}{y} \le \f{1}{2}}$ donc&nbsp;:</p>
+      <pre class="calc">
+        2 \x \f{1}{4} \le x \x \P{-\f{1}{y}} \le 5 \x \f{1}{2}
+        \f{2}{4} \le -\f{x}{y} \le \f{5}{2}
+        -\f{5}{2} \le \f{x}{y} \le -\f{2}{4}
+      </pre>
+      <p>Alors $\b{-\f{5}{2} \le \f{x}{y} \le -\f{1}{2}}$.</p>
+    </section>
+
+    <h3 class="sub"><span>7</span>Exercices d’application</h3>
+
+    <section class="card app">
+      <h3 class="tag">Exercice 1</h3>
+      <p>$a$ et $b$ sont deux nombres réels tels que $2 \le a \le 3$ et $-4 \le b \le -3$.</p>
+      <p>Encadrer $a + b$, $a - b$, $ab$ et $\f{a}{b}$.</p>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · somme et différence</h3>
+      <p class="step">Encadrement de $a + b$</p>
+      <p>On a $\sys{2 \le a \le 3}{-4 \le b \le -3}$ donc $2 + (-4) \le a + b \le 3 + (-3)$.</p>
+      <p>Alors $\b{-2 \le a + b \le 0}$.</p>
+      <p class="step">Encadrement de $a - b$</p>
+      <p>On a $-4 \le b \le -3$, donc $3 \le -b \le 4$.</p>
+      <p>On a $\sys{2 \le a \le 3}{3 \le -b \le 4}$ donc $2 + 3 \le a + (-b) \le 3 + 4$.</p>
+      <p>Alors $\b{5 \le a - b \le 7}$.</p>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · produit et quotient</h3>
+      <p class="step">Encadrement de $ab$</p>
+      <p>On a $\sys{2 \le a \le 3}{3 \le -b \le 4}$ donc $2 \x 3 \le a \x (-b) \le 3 \x 4$,</p>
+      <p>c’est-à-dire $6 \le -ab \le 12$. Alors $\b{-12 \le ab \le -6}$.</p>
+      <p class="step">Encadrement de $\f{a}{b}$</p>
+      <p>On a $3 \le -b \le 4$, donc $\f{1}{4} \le -\f{1}{b} \le \f{1}{3}$.</p>
+      <p>On a $\sys{2 \le a \le 3}{\f{1}{4} \le -\f{1}{b} \le \f{1}{3}}$ donc&nbsp;:</p>
+      <pre class="calc">
+        2 \x \f{1}{4} \le a \x \P{-\f{1}{b}} \le 3 \x \f{1}{3}
+        \f{1}{2} \le -\f{a}{b} \le 1
+      </pre>
+      <p>Alors $\b{-1 \le \f{a}{b} \le -\f{1}{2}}$.</p>
+    </section>
+
+    <section class="card app">
+      <h3 class="tag">Exercice 2</h3>
+      <p>$a$, $b$ et $c$ sont trois nombres réels tels que $6 \le a \le 8$, $-4 \le b \le -2$ et $-3 \le c \le 5$.</p>
+      <p>Encadrer $a^2$, $b^2$, $a + 2b - 4c$ et $\f{a + b}{b^2}$.</p>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · les carrés</h3>
+      <p class="step">Encadrement de $a^2$</p>
+      <p>On a $6 \le a \le 8$, donc $6^2 \le a^2 \le 8^2$. Alors $\b{36 \le a^2 \le 64}$.</p>
+      <p class="step">Encadrement de $b^2$</p>
+      <p>On a $-4 \le b \le -2$ (nombres négatifs), donc $(-2)^2 \le b^2 \le (-4)^2$. Alors $\b{4 \le b^2 \le 16}$.</p>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · $a + 2b - 4c$</h3>
+      <p>On a $-4 \le b \le -2$, donc $-8 \le 2b \le -4$.</p>
+      <p>On a $-3 \le c \le 5$, donc $-20 \le -4c \le 12$.</p>
+      <p>On a $\sys{6 \le a \le 8}{-8 \le 2b \le -4}{-20 \le -4c \le 12}$ donc&nbsp;:</p>
+      <pre class="calc">
+        6 - 8 - 20 \le a + 2b - 4c \le 8 - 4 + 12
+      </pre>
+      <p>Alors $\b{-22 \le a + 2b - 4c \le 16}$.</p>
+    </section>
+
+    <section class="card app more">
+      <h3 class="tag">Solution · le quotient</h3>
+      <p>On a $\sys{6 \le a \le 8}{-4 \le b \le -2}$ donc $6 + (-4) \le a + b \le 8 + (-2)$,</p>
+      <p>c’est-à-dire $2 \le a + b \le 6$.</p>
+      <p>On a $4 \le b^2 \le 16$, donc $\f{1}{16} \le \f{1}{b^2} \le \f{1}{4}$.</p>
+      <p>On a $\sys{2 \le a + b \le 6}{\f{1}{16} \le \f{1}{b^2} \le \f{1}{4}}$ donc&nbsp;:</p>
+      <pre class="calc">
+        2 \x \f{1}{16} \le \f{a + b}{b^2} \le 6 \x \f{1}{4}
+      </pre>
+      <p>Alors $\b{\f{1}{8} \le \f{a + b}{b^2} \le \f{3}{2}}$.</p>
+    </section>
+
+  </div>
+</article>
+
+<!-- ===================== Exercices : théorème de Thalès ===================== -->
+<article class="part th">
+  <header>
+    <div class="band key">
+      <div class="school">
+        <strong>Lycée Collégial Ibno Sina</strong>
+        <span>Année scolaire : 2026/2027</span>
+        <span>Niveau : 3 APIC</span>
+        <span>Prof : Zouhir Mahjoubi</span>
+      </div>
+      <div class="title">
+        <svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>
+        <h1>Théorème de Thalès</h1>
+        <p class="chips"><span class="chip hot">Exercices</span><span class="chip">Mathématiques</span><span class="chip">Semestre 01</span></p>
+      </div>
+    </div>
+    <svg class="scallop" viewBox="0 0 192 4" preserveAspectRatio="none" aria-hidden="true"><rect width="192" height="4" fill="url(#sc)"/></svg>
+  </header>
+
+  <div class="exos">
+
+    <section class="card exo mint">
+      <h3 class="tag">Exercice 1</h3>
+      <div class="fig-row">
+        <div class="txt">
+          <p>Sur la figure ci-contre, les droites $(BC)$ et $(MN)$ sont parallèles.</p>
+          <p>$AB = 3$&nbsp;cm&nbsp;; $AN = 4$&nbsp;cm et $AM = 7$&nbsp;cm.</p>
+          <p class="todo">Calcule la longueur $AC$.</p>
+        </div>
+        <svg class="geo" data-fig="t1" role="img" aria-label="Deux droites sécantes en A, coupées par les parallèles (BC) et (MN)"></svg>
+      </div>
+    </section>
+
+    <section class="card exo sun">
+      <h3 class="tag">Exercice 2</h3>
+      <div class="fig-row">
+        <div class="txt">
+          <p>Sur la figure ci-contre, les droites $(CD)$ et $(HT)$ sont parallèles.</p>
+          <p>On donne $DG = 25$&nbsp;mm&nbsp;; $GH = 45$&nbsp;mm&nbsp;; $CG = 20$&nbsp;mm et $HT = 27$&nbsp;mm.</p>
+          <p class="todo">Calcule $GT$.</p>
+        </div>
+        <svg class="geo" data-fig="t2" role="img" aria-label="Les droites (DH) et (CT) se coupent en G, entre les parallèles (CD) et (HT)"></svg>
+      </div>
+    </section>
+
+    <section class="card exo rose wide">
+      <h3 class="tag">Exercice 3</h3>
+      <p>Dans chacun des cas suivants, calcule, si c’est possible, la valeur de $x$, $y$ et $z$ indiquée sur la figure.</p>
+      <div class="figs">
+        <figure>
+          <b class="k">a</b>
+          <svg class="geo" data-fig="t3a" role="img" aria-label="Triangle ASH, M sur [AS] et T sur [AH], AT = 3, TH = 7, MT = x, SH = 17,5"></svg>
+          <figcaption>$(MT) \t{ // } (SH)$</figcaption>
+        </figure>
+        <figure>
+          <b class="k">b</b>
+          <svg class="geo" data-fig="t3b" role="img" aria-label="Les droites (RK) et (OS) se coupent en C, CR = 3, CO = y, CS = 10,5, CK = 7"></svg>
+          <figcaption>$(RO) \t{ // } (SK)$</figcaption>
+        </figure>
+        <figure>
+          <b class="k">c</b>
+          <svg class="geo" data-fig="t3c" role="img" aria-label="Triangle CIK, H sur [CI] et O sur [CK], CO = 2, OK = z, HO = 3, IK = 9"></svg>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card exo sky">
+      <h3 class="tag">Exercice 4</h3>
+      <p>Sur la figure ci-dessous, $TR = 11$&nbsp;cm&nbsp;; $TS = 8$&nbsp;cm&nbsp;; $TM = 15$&nbsp;cm et $TE = 10$&nbsp;cm.</p>
+      <p class="todo">Montre que les droites $(RS)$ et $(ME)$ ne sont pas parallèles.</p>
+      <svg class="geo figc" data-fig="t4" role="img" aria-label="Triangle TEM, S sur [TE] et R sur [TM]"></svg>
+    </section>
+
+    <section class="card exo lilac">
+      <h3 class="tag">Exercice 5</h3>
+      <p class="todo">Les droites $(LA)$ et $(HT)$ sont-elles parallèles&nbsp;?</p>
+      <svg class="geo figc" data-fig="t5" role="img" aria-label="Les droites (HA) et (TL) se coupent en M, MH = 4, MT = 8, ML = 6, MA = 3"></svg>
+    </section>
+
+    <section class="card exo mint wide">
+      <h3 class="tag">Exercice 6</h3>
+      <p class="todo">Montre que les droites bleues sur les figures ci-dessous sont parallèles.</p>
+      <div class="figs">
+        <figure>
+          <b class="k">a</b>
+          <svg class="geo" data-fig="t6a" role="img" aria-label="Triangle AMN, B sur [AM] et C sur [AN], AB = 3, BM = 5, AC = 6,75, CN = 11,25"></svg>
+        </figure>
+        <figure>
+          <b class="k">b</b>
+          <svg class="geo" data-fig="t6b" role="img" aria-label="Les droites (LM) et (NT) se coupent en J, JL = 3,15, JN = 9, JT = 20, JM = 7"></svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card exo sun wide">
+      <h3 class="tag">Exercice 7</h3>
+      <div class="fig-row">
+        <div class="txt">
+          <p>$ABCD$ est un rectangle tel que $AB = 5$ et $BC = 2$. $E$ est un point du segment $[CD]$ tel que $CE = BC$. La droite $(AE)$ coupe $(BC)$ en $F$.</p>
+          <ol class="qs">
+            <li>Comparer $\f{AB}{CE}$ et $\f{FB}{FC}$.</li>
+            <li>En déduire la valeur de $FC$.</li>
+            <li>Soit $I$ un point de $[EF]$ tel que $EI = 1$ et $J$ un point de $[AE]$ tel que $EJ = 1,5$. Montrer que $(DJ) \t{ // } (CI)$.</li>
+          </ol>
+        </div>
+        <svg class="geo" data-fig="t7" role="img" aria-label="Rectangle ABCD, E sur [CD], la droite (AE) coupe (BC) en F, J sur [AE] et I sur [EF]"></svg>
+      </div>
+    </section>
+
+    <section class="card exo rose">
+      <h3 class="tag">Exercice 8</h3>
+      <p>$ABC$ est un triangle rectangle en $B$ tel que $AC = 5$ et $BC = 4$. La médiatrice de $[AB]$ coupe $[AB]$ en $M$ et $[AC]$ en $N$.</p>
+      <ol class="qs">
+        <li>Construire la figure.</li>
+        <li>Montrer que $\f{AN}{AC} = \f{AM}{AB} = \f{1}{2}$.</li>
+        <li>Calculer la valeur de $MN$.</li>
+        <li>Soit $E$ un point de $[AC]$ tel que $CE = 2$ et $F$ un point de $[BC]$ tel que $CF = 1,6$. Montrer que $(EF) \t{ // } (BA)$.</li>
+      </ol>
+    </section>
+
+    <section class="card exo sky">
+      <h3 class="tag">Exercice 9</h3>
+      <p>$MNCB$ est un trapèze tel que $(BC) \t{ // } (MN)$. Soit $A$ le point d’intersection de ses diagonales, avec $BC = 6$&nbsp;; $AC = 4$&nbsp;; $AB = 3$ et $AM = 2$.</p>
+      <svg class="geo figc" data-fig="t9" role="img" aria-label="Trapèze MNCB, les diagonales [MC] et [BN] se coupent en A, I sur [AB] et J sur [BC]"></svg>
+      <ol class="qs">
+        <li>Calculer $AN$ et $MN$.</li>
+        <li>Soit $I$ un point de $[AB]$ tel que $BI = 1,5$ et $J$ un point de $[BC]$ tel que $BJ = 2,5$. Les droites $(IJ)$ et $(AC)$ sont-elles parallèles&nbsp;? Justifie ta réponse.</li>
+      </ol>
+    </section>
+
+    <section class="card exo lilac wide">
+      <h3 class="tag">Exercice 10</h3>
+      <div class="fig-row">
+        <div class="txt">
+          <p>$ABCD$ est un parallélogramme tel que $AB = 8$ et $AD = 4,5$. Soit $E$ un point de $[CB)$ tel que $BE = 1,5$. La droite $(DE)$ coupe $[AB]$ en $M$.</p>
+          <ol class="qs">
+            <li>Calcule la valeur de $BM$.</li>
+            <li>Montrer que $\f{ME}{MD} = \f{1}{3}$.</li>
+            <li>Soit $N$ un point de $[CD]$ tel que $CN = 6$. Montrer que la droite $(BN)$ est parallèle à la droite $(DE)$.</li>
+          </ol>
+        </div>
+        <svg class="geo" data-fig="t10" role="img" aria-label="Parallélogramme ABCD, E sur la demi-droite [CB), la droite (DE) coupe [AB] en M, N sur [CD]"></svg>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="bye"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>Bon courage !</p>
+</article>
+
+<script src="figures.js"></script>
+<script src="geo.js"></script>
+<script src="maths.js"></script>
+</body>
+</html>

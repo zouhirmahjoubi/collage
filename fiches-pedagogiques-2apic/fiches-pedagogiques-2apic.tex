@@ -1,0 +1,98 @@
+% =====================================================================
+%  Fiches pédagogiques, Mathématiques, 2e année APIC, 2026/2027
+%  Recueil complet : couverture, progression annuelle, 17 fiches
+%  Compilation : .\outils\compiler-tout.ps1  (pdflatex, 3 passes)
+% =====================================================================
+\documentclass[10pt]{article}
+\input{preambule}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  Couverture
+% ---------------------------------------------------------------------
+\thispagestyle{empty}
+\noindent\includegraphics[width=\linewidth]{images/entete-officiel.pdf}\par\vspace{5mm}
+\noindent\begin{tikzpicture}
+  \path[use as bounding box] (0,0) rectangle (\linewidth,150mm);
+  \fill[marine,rounded corners=3mm] (0,0) rectangle (\linewidth,150mm);
+  \begin{scope}
+    \clip[rounded corners=3mm] (0,0) rectangle (\linewidth,150mm);
+    \foreach \k in {0,...,30} \draw[marineclair,line width=0.6pt] ($(\linewidth,0)+(-150mm+\k*5mm,0)$) -- ++(150mm,150mm);
+    \fill[marine] ($(\linewidth,0)+(-150mm,0)$) -- ++(150mm,150mm) -- (0,150mm) -- (0,0) -- cycle;
+  \end{scope}
+  \fill[orange] (0,24mm) rectangle (2.4mm,126mm);
+  \node[anchor=north west,inner sep=0,font=\sans\small\bfseries,text=white] at (14mm,132mm)
+    {\textls[200]{MATHÉMATIQUES}\enspace{\color{orange}\rule[0.35ex]{12mm}{0.8pt}}\enspace\textls[120]{ANNÉE SCOLAIRE 2026/2027}};
+  \node[anchor=north west,inner sep=0,font=\sans\fontsize{48}{52}\selectfont\bfseries,text=white] at (13mm,118mm)
+    {Fiches pédagogiques};
+  \node[anchor=north west,inner sep=0,font=\sans\Large,text=bandelabel] at (14mm,94mm)
+    {2\textsuperscript{e} année de l'enseignement secondaire collégial (2APIC)};
+  \node[anchor=north west,inner sep=0,font=\sans\large,text=white] at (14mm,79mm)
+    {Semestre 1 et semestre 2\enspace$\cdot$\enspace 17 chapitres\enspace$\cdot$\enspace 137 heures};
+  % pastilles
+  \foreach \t [count=\i from 0] in {Prérequis et capacités,Situation-problème,Déroulement détaillé,Évaluation et soutien}
+    \node[anchor=west,draw=bandelabel,line width=0.5pt,rounded corners=2.6mm,inner xsep=3mm,inner ysep=1.6mm,
+          font=\sans\small,text=white] at ($(14mm,56mm)+(\i*58mm,0)$) {\t};
+  \node[anchor=south west,inner sep=0,font=\sans\small,text=bandelabel] at (14mm,19mm)
+    {Professeur};
+  \node[anchor=north west,inner sep=0,font=\sans\large\bfseries,text=white] at (14mm,17.6mm)
+    {Zouhir Mahjoubi};
+  \node[anchor=south west,inner sep=0,font=\sans\small,text=bandelabel] at (84mm,19mm)
+    {Établissement};
+  \node[anchor=north west,inner sep=0,font=\sans\large\bfseries,text=white] at (84mm,17.6mm)
+    {Lycée Collégial Ibno Sina};
+  \node[anchor=south west,inner sep=0,font=\sans\small,text=bandelabel] at (164mm,19mm)
+    {Classes};
+  \node[anchor=north west,inner sep=0,font=\sans\large\bfseries,text=white] at (164mm,17.6mm)
+    {2APIC};
+\end{tikzpicture}
+\clearpage
+
+% ---------------------------------------------------------------------
+%  Progression annuelle et mode d'emploi
+% ---------------------------------------------------------------------
+\lirefiches
+\phantomsection\pdfbookmark[0]{Progression annuelle}{progression}
+{\sans\bfseries\Large\color{marine}Progression annuelle}\par\vspace{1mm}
+{\color{orange}\rule{18mm}{1.2pt}}\par\vspace{4mm}
+\noindent
+\begin{minipage}[t]{0.5\linewidth}
+  {\sans\bfseries\color{marine}Semestre 1}\par\vspace{2mm}
+  \tableausemestre{1}{65}
+\end{minipage}%
+\begin{minipage}[t]{0.5\linewidth}
+  {\sans\bfseries\color{marine}Semestre 2}\par\vspace{2mm}
+  \tableausemestre{2}{72}
+\end{minipage}
+\par\vspace{7mm}
+\noindent\begin{tcolorbox}[enhanced,arc=1.5mm,boxrule=0.6pt,colframe=filet,colback=white,
+    left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,fontupper=\small]
+  {\sans\bfseries\small\color{marine}\MakeUppercase{Comment lire une fiche}}\par\vspace{2mm}
+  \begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\raggedright
+    Chaque fiche commence par le cadre de la leçon : prérequis, capacités attendues, objectifs,
+    outils et références, puis la répartition horaire, la situation-problème de départ et les
+    difficultés prévues. Le déroulement suit les parties du cours ; chaque ligne est une étape
+    avec sa durée, ce que fait le professeur, la trace écrite, ce que font les élèves et
+    l'évaluation. La somme des durées est égale au volume horaire du chapitre.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.52\linewidth}\vspace{0pt}\raggedright
+    \renewcommand{\arraystretch}{1.5}%
+    \begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}
+      \etiquette{situation}{15} & \etiquette{rappel}{10}\\
+      \etiquette{decouverte}{20} & \etiquette{institution}{30}\\
+      \etiquette{application}{25} & \etiquette{evaluation}{20}\\
+      \etiquette{soutien}{25} & \etiquette{synthese}{20}\\
+      \etiquette{devoir}{15} & \etiquette{sommative}{45}\\
+    \end{tabular}
+  \end{minipage}
+\end{tcolorbox}
+\clearpage
+
+% ---------------------------------------------------------------------
+%  Fiches (celles qui existent déjà)
+% ---------------------------------------------------------------------
+\foreach \n in {01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17}{%
+  \IfFileExists{fiches/f\n.tex}{\input{fiches/f\n}}{}}
+
+\end{document}

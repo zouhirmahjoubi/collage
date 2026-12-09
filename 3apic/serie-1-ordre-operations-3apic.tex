@@ -1,0 +1,457 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+%
+% Série d’exercices nº 1 : Ordre et opérations (3 APIC), sans corrigé
+% Lycée Collégial Ibno Sina, année scolaire 2026/2027
+%
+% Compiler deux fois avec pdfLaTeX (le total des pages vient de la deuxième passe) :
+%   pdflatex -aux-directory=build serie-1-ordre-operations-3apic.tex
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- Page
+\usepackage[a4paper, top=12mm, bottom=18mm, left=17mm, right=17mm, footskip=9mm]{geometry}
+
+% ---------------------------------------------------------------- Langue et polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage{amsmath}
+\usepackage{XCharter}                    % lettres et chiffres des formules
+\usepackage[xcharter,vvarbb]{newtxmath}
+\usepackage[lining]{nunito}              % texte : Nunito, ronde et lisible
+\renewcommand*{\familydefault}{Nunito-TLF} % nom fixe : XCharter remet \rmdefault à la fin du préambule
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- Outils
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, babel}
+\usepackage[skins]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle   = {Série d’exercices nº 1 : Ordre et opérations (3 APIC)},
+  pdfauthor  = {Zouhir Mahjoubi},
+  pdfsubject = {Mathématiques, 3 APIC, Lycée Collégial Ibno Sina},
+}
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{ink}{HTML}{25263D}     % texte et titres
+\definecolor{muted}{HTML}{6B6F85}   % texte secondaire
+\definecolor{hair}{HTML}{DDE0EA}    % filets
+\definecolor{cream}{HTML}{FBF7F1}   % fond du bandeau de titre
+% Une couleur par partie : D foncée (texte), M moyenne (cadres), L claire (fonds)
+\definecolor{mintD}{HTML}{1B765D}  \definecolor{mintM}{HTML}{A3D9C5}  \definecolor{mintL}{HTML}{E2F4ED}
+\definecolor{lilaD}{HTML}{5644B0}  \definecolor{lilaM}{HTML}{C8BEF2}  \definecolor{lilaL}{HTML}{EEEAFF}
+\definecolor{peachD}{HTML}{A6471F} \definecolor{peachM}{HTML}{F4C2AA} \definecolor{peachL}{HTML}{FFEBE2}
+\newcommand{\theme}[1]{\colorlet{tD}{#1D}\colorlet{tM}{#1M}\colorlet{tL}{#1L}}
+\theme{mint}
+
+% ---------------------------------------------------------------- Réglages
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\relpenalty=10000   % pas de coupure de ligne dans une inégalité
+\binoppenalty=10000
+\linespread{1.05}
+\AtBeginDocument{\raggedright}
+
+% ---------------------------------------------------------------- Pied de page
+\newcommand{\pastille}[1][hair]{\tikz[baseline=-0.55ex]\fill[#1] (0,0) circle (0.55mm);}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize\color{muted}%
+  3 APIC\hspace{2.2mm}\pastille\hspace{2.2mm}Série n\textsuperscript{o}\,1\hspace{2.2mm}\pastille\hspace{2.2mm}Ordre et opérations}
+\fancyfoot[R]{\scriptsize\color{muted}\thepage\,/\,\pageref{LastPage}}
+
+% ---------------------------------------------------------------- Étiquettes
+\newtcbox{\chip}[1][]{on line, enhanced, arc=5.4pt, boxrule=0.6pt,
+  colframe=hair, colback=white, coltext=muted,
+  left=6pt, right=6pt, top=1.8pt, bottom=1.8pt, boxsep=0pt,
+  fontupper=\footnotesize, before upper={\rule[-2.4pt]{0pt}{9.2pt}}, #1}
+\newcommand{\chiphot}[1]{\chip[colback=ink, colframe=ink, coltext=white]{\bfseries #1}}
+
+% ---------------------------------------------------------------- Dessins
+\tikzset{
+  sparkle/.pic = {\fill (0,1) .. controls (0.16,0.16) .. (1,0) .. controls (0.16,-0.16) .. (0,-1)
+                   .. controls (-0.16,-0.16) .. (-1,0) .. controls (-0.16,0.16) .. (0,1) -- cycle;},
+}
+% Une balance : a est plus léger que b
+\newcommand{\balance}{%
+\begin{tikzpicture}[x=1mm, y=1mm, line cap=round, line join=round]
+  \fill[ink, rounded corners=0.8mm] (-8,0) rectangle (8,2);
+  \fill[ink] (-3,1.5) -- (3,1.5) -- (1.1,5) -- (-1.1,5) -- cycle;
+  \draw[ink, line width=1.5pt] (0,4) -- (0,24);
+  \begin{scope}[shift={(0,24)}, rotate=-8]
+    \draw[ink, line width=1.5pt] (-16,0) -- (16,0);
+    \coordinate (L) at (-16,0);
+    \coordinate (R) at (16,0);
+  \end{scope}
+  \fill[ink] (0,24) circle (1.7);
+  \fill[cream] (0,24) circle (0.65);
+  \foreach \P/\c/\v in {L/mint/a, R/peach/b} {
+    \draw[muted, line width=0.6pt] (\P) -- ++(-5.6,-11) (\P) -- ++(5.6,-11);
+    \fill[ink] (\P) circle (0.8);
+    \filldraw[fill=\c M, draw=\c D, line width=0.7pt]
+      ($(\P)+(-6.6,-11)$) arc[start angle=180, end angle=360, x radius=6.6, y radius=2.6] -- cycle;
+    \node[fill=\c L, draw=\c D, line width=0.7pt, rounded corners=1.4pt, minimum size=6.4mm,
+      inner sep=0pt, text=\c D] at ($(\P)+(0,-7.8)$) {$\boldsymbol{\v}$};
+  }
+  \pic[color=lilaM, scale=1.7] at (-21,27) {sparkle};
+  \pic[color=peachM, scale=1.2] at (20,29) {sparkle};
+  \pic[color=mintM, scale=1.0] at (-25,17) {sparkle};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- En-tête
+\newcommand{\entete}{%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textcolor{ink}{\bfseries Lycée Collégial Ibno Sina} &
+    \textcolor{ink}{Niveau : \textbf{3 APIC}}\\[0.6mm]
+    \textcolor{muted}{\small Année scolaire : 2026/2027} &
+    \textcolor{muted}{\small Prof : Zouhir Mahjoubi}
+  \end{tabular*}\par
+  \vspace{4.5mm}
+  \begin{tcolorbox}[enhanced, frame hidden, boxrule=0pt, arc=5mm, colback=cream,
+      left=8mm, right=62mm, top=5.5mm, bottom=5.5mm, boxsep=0pt, before skip=0pt, after skip=0pt,
+      overlay={%
+        \begin{tcbclipinterior}
+          \fill[lilaL] ([xshift=-12mm, yshift=5mm]frame.north east) circle (17mm);
+          \fill[peachL] ([xshift=-3mm, yshift=-4mm]frame.south east) circle (10mm);
+        \end{tcbclipinterior}
+        \node at ([xshift=-32mm, yshift=-1.5mm]frame.east) {\balance};}]
+    {\footnotesize\bfseries\color{lilaD}\textls[170]{SÉRIE D’EXERCICES N\textsuperscript{o}\,1}}\par
+    \vspace{2.4mm}
+    {\fontseries{eb}\fontsize{27}{31}\selectfont\color{ink}Ordre et opérations}\par
+    \vspace{4.4mm}
+    \chiphot{Chapitre 6}\hspace{1.4mm}\chip{Mathématiques}\hspace{1.4mm}\chip{Semestre 01}
+  \end{tcolorbox}
+}
+
+% ---------------------------------------------------------------- Parties
+% Le titre de partie reste collé à son premier exercice (\nopagebreak, et tcolorbox
+% n'ajoute pas de point de coupure avant la carte).
+\newcommand{\partie}[3]{% #1 numéro, #2 titre, #3 couleur
+  \theme{#3}%
+  \par\vspace{5.5mm}%
+  \tikz[baseline=(p.base)]\node[fill=tD, text=white, rounded corners=2pt, font=\bfseries\footnotesize,
+    minimum width=6.4mm, minimum height=6.4mm, inner sep=0pt] (p) {#1};%
+  \hspace{2.8mm}{\bfseries\color{tD}#2}%
+  \hspace{3mm}{\color{tM}\leaders\hrule height 0.6ex depth -0.48ex\hfill}\null\par
+  \nopagebreak\vspace{-1.4mm}%
+}
+
+% ---------------------------------------------------------------- Exercices
+\newcounter{exo}
+\NewDocumentCommand{\exonum}{m}{%
+  \tikz[baseline=(n.base)]\node[circle, fill=white, text=tD, font=\bfseries\footnotesize,
+    inner sep=0pt, minimum size=5.2mm] (n) {#1};}
+\newtcolorbox{exobox}[1]{enhanced,
+  colback=white, colframe=tM, boxrule=0.8pt, arc=3.5mm,
+  left=5mm, right=5mm, top=4.7mm, bottom=3.5mm, boxsep=0pt,
+  before skip=5.8mm, after skip=0pt,
+  shadow={1.2mm}{-1.2mm}{0mm}{fill=tL, opacity=1},
+  attach boxed title to top left={xshift=5mm, yshift*=-\tcboxedtitleheight/2},
+  boxed title style={enhanced, colback=tL, colframe=tM, boxrule=0.8pt, arc=3mm, boxsep=0pt,
+    left=3mm, right=0.9mm, top=0.9mm, bottom=0.9mm},
+  coltitle=tD, fonttitle=\bfseries\small,
+  title={Exercice\hspace{2.2mm}\exonum{#1}},
+  before upper=\raggedright,
+}
+\newenvironment{exo}{\refstepcounter{exo}\begin{exobox}{\theexo}}{\end{exobox}}
+
+% Numéros des questions et des sous-questions
+\NewDocumentCommand{\qnum}{m}{%
+  \tikz[baseline=(q.base)]\node[circle, draw=tD, line width=0.6pt, text=tD,
+    font=\bfseries\scriptsize, inner sep=0pt, minimum size=4.6mm] (q) {#1};}
+\NewDocumentCommand{\snum}{m}{%
+  \tikz[baseline=(s.base)]\node[rounded corners=1.3pt, fill=tL, text=tD,
+    font=\bfseries\scriptsize, inner sep=0pt, minimum size=4.4mm] (s) {#1};}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\qnum{\arabic*}, ref=\arabic*, align=left, labelindent=0pt,
+  labelwidth=4.6mm, leftmargin=7.4mm, labelsep=2.8mm,
+  itemsep=1.8mm, topsep=1.8mm, parsep=0pt, partopsep=0pt}
+\newlist{sous}{enumerate}{1}
+\setlist[sous]{label=\snum{\alph*}, ref=\alph*, align=left, labelindent=0pt,
+  labelwidth=4.4mm, leftmargin=7mm, labelsep=2.6mm,
+  itemsep=1.2mm, topsep=1.4mm, parsep=0pt, partopsep=0pt}
+
+% Grilles d'items : \cell{n}{...} (numéro rond), \scell{a}{...} (lettre)
+\newcommand{\cell}[2]{\makebox[4.6mm][l]{\qnum{#1}}\hspace{2.8mm}#2}
+\newcommand{\scell}[2]{\makebox[4.4mm][l]{\snum{#1}}\hspace{2.6mm}#2}
+\newenvironment{grille}[1]{\par\vspace{2mm}\tabularx{\linewidth}{@{}#1@{}}}{\endtabularx\par}
+
+% Cases à remplir
+\newcommand{\boite}{\mathrel{\tikz[baseline=-0.75ex]\node[draw=tD!55, line width=0.7pt, rounded corners=1.6pt,
+  minimum width=6.4mm, minimum height=5.2mm, inner sep=0pt] {};}}
+\newcommand{\blank}[1][11mm]{\makebox[#1]{\color{muted}\dotfill}}
+\newcommand{\vf}{\tikz[baseline=-0.75ex]{%
+  \foreach \t/\x in {V/0, F/7.4} \node[draw=tD!55, line width=0.6pt, rounded corners=2pt, text=tD,
+    font=\bfseries\scriptsize, minimum width=5.8mm, minimum height=4.6mm, inner sep=0pt] at (\x mm,0) {\t};}}
+\newcommand{\hint}[1]{{\small\color{muted}\itshape #1}}
+
+% =================================================================
+\begin{document}
+
+\entete
+
+% ================================================================= Partie I
+\partie{I}{Comparaison de deux nombres réels}{mint}
+
+% ------------------------------------------------------------ Exercice 1
+\begin{exo}
+\begin{questions}[topsep=0pt]
+  \item Comparer les nombres $a$ et $b$ dans chacun des cas suivants.
+        \begin{grille}{XXX}
+          \scell{a}{$a = \dfrac{4}{5}$ et $b = -\dfrac{3}{2}$} &
+          \scell{b}{$a = -\dfrac{5}{7}$ et $b = \dfrac{3}{7}$} &
+          \scell{c}{$a = \dfrac{8}{6}$ et $b = \dfrac{8}{3}$}
+        \end{grille}
+  \item $a$ et $b$ sont deux nombres réels tels que $a - b = -\sqrt{2}$. Comparer $a$ et $b$.
+  \item On pose $a = \dfrac{3}{7}$ et $b = \dfrac{4}{9}$. Comparer $a$ et $b$ de deux façons :
+        en calculant $a - b$, puis en réduisant $a$ et $b$ au même dénominateur.
+  \item On pose $a = 2\sqrt{3}$ et $b = \sqrt{11}$.
+        \begin{sous}
+          \item Calculer $a^2$ et $b^2$, puis en déduire la comparaison de $a$ et $b$.
+          \item Montrer que $a - b = \dfrac{1}{2\sqrt{3} + \sqrt{11}}$, puis retrouver ce résultat.
+        \end{sous}
+  \item On pose $c = \sqrt{45} + 2\sqrt{5}$ et $d = 3\sqrt{20}$.\par
+        Montrer que $c - d = -\sqrt{5}$, puis en déduire la comparaison de $c$ et $d$.
+\end{questions}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 2
+\begin{exo}
+\begin{questions}[topsep=0pt]
+  \item $x$ est un nombre réel positif. Comparer $a$ et $b$ dans chacun des cas suivants.
+        \begin{grille}{XXX}
+          \scell{a}{$a = x + 4$ et $b = x - 5$} &
+          \scell{b}{$a = 2x + \sqrt{3}$ et $b = 2x - \sqrt{7}$} &
+          \scell{c}{$a = 4x + 1$ et $b = 5x + 1$}
+        \end{grille}
+  \item $x$ est un nombre réel tel que $x < -2$. Comparer $13$ et $-5x + 3$.
+  \item $a$ et $m$ sont deux réels tels que $a > 0$ et $m < 0$. Comparer $a + m$ et $m$, puis $a + m$ et~$a - m$.
+\end{questions}
+\end{exo}
+
+% ================================================================= Partie II
+\partie{II}{Ordre et opérations}{lila}
+
+% ------------------------------------------------------------ Exercice 3
+\begin{exo}
+$a$ et $b$ sont deux nombres réels tels que $a \ge -12$ et $b \le 5$. Montrer que :
+\begin{grille}{XXX}
+  \cell{1}{$b - 7 \le -2$} &
+  \cell{2}{$b + \dfrac{3}{4} \le \dfrac{23}{4}$} &
+  \cell{3}{$a + \dfrac{1}{2} \ge -\dfrac{23}{2}$} \\[2.6mm]
+  \cell{4}{$b - a \le 17$} &
+  \cell{5}{$a - b \ge -17$} &
+  \cell{6}{$b - a + 3 \le 20$}
+\end{grille}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 4
+\begin{exo}
+$x$ et $y$ sont deux nombres réels strictement positifs tels que $x \le y$.\par
+Compléter par le symbole qui convient : $\le$ ou $\ge$.
+\begin{grille}{XXXX}
+  \cell{1}{$x - y \boite 0$} &
+  \cell{2}{$x + 3 \boite y + 3$} &
+  \cell{3}{$7x \boite 7y$} &
+  \cell{4}{$-7x \boite -7y$} \\[3.2mm]
+  \cell{5}{$x^2 \boite y^2$} &
+  \cell{6}{$\dfrac{1}{x} \boite \dfrac{1}{y}$} &
+  \cell{7}{$\sqrt{x} \boite \sqrt{y}$} &
+  \cell{8}{$2 - x \boite 2 - y$}
+\end{grille}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 5
+\begin{exo}
+$a$ et $b$ sont deux nombres réels tels que $a \ge \dfrac{4}{3}$ et $b \ge \sqrt{3}$. Montrer que :
+\begin{grille}{XXX}
+  \cell{1}{$\dfrac{1}{b} \le \dfrac{1}{\sqrt{3}}$} &
+  \cell{2}{$b^2 \ge 3$} &
+  \cell{3}{$\dfrac{1}{a} \le \dfrac{3}{4}$} \\[2.6mm]
+  \cell{4}{$\sqrt{a} \ge \dfrac{2}{\sqrt{3}}$} &
+  \cell{5}{$\dfrac{1}{\sqrt{a}} \le \dfrac{\sqrt{3}}{2}$} &
+  \cell{6}{$b\sqrt{a} \ge 2$}
+\end{grille}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 6
+\begin{exo}
+Comparer les nombres $a$ et $b$ dans chacun des cas suivants.
+\begin{grille}{XX}
+  \cell{1}{$a = 3\sqrt{5}$ et $b = \sqrt{37}$} &
+  \cell{6}{$a = -10\sqrt{2}$ et $b = -9\sqrt{3}$} \\[1.8mm]
+  \cell{2}{$a = 2\sqrt{3}$ et $b = 3\sqrt{2}$} &
+  \cell{7}{$a = 2 + 2\sqrt{2}$ et $b = 2 + \sqrt{10}$} \\[1.8mm]
+  \cell{3}{$a = 6 + \sqrt{3}$ et $b = 6 + \sqrt{5}$} &
+  \cell{8}{$a = \sqrt{17} - \sqrt{11}$ et $b = \sqrt{5} - \sqrt{40}$} \\[1.8mm]
+  \cell{4}{$a = 20\sqrt{2}$ et $b = -7\sqrt{14}$} &
+  \cell{9}{$a = \sqrt{5}$ et $b = \sqrt{2} + \sqrt{3}$} \\[1.8mm]
+  \cell{5}{$a = -\sqrt{3}$ et $b = -2\sqrt{10}$} &
+  \cell{10}{$a = 1 + \sqrt{6}$ et $b = \sqrt{2} + \sqrt{3}$}
+\end{grille}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 7
+\begin{exo}
+\begin{questions}[topsep=0pt]
+  \item Comparer $2\sqrt{3}$ et $\sqrt{13}$.
+  \item En déduire la comparaison des nombres suivants.
+        \begin{grille}{XXX}
+          \scell{a}{$-2\sqrt{3}$ et $-\sqrt{13}$} &
+          \scell{b}{$2\sqrt{3} - 5$ et $\sqrt{13} - 5$} &
+          \scell{c}{$1 - 6\sqrt{3}$ et $1 - 3\sqrt{13}$} \\[2.6mm]
+          \scell{d}{$\dfrac{5}{2\sqrt{3}}$ et $\dfrac{5}{\sqrt{13}}$} &
+          \scell{e}{$\dfrac{1}{2\sqrt{3} + 3}$ et $\dfrac{1}{\sqrt{13} + 3}$} &
+          \scell{f}{$\sqrt{3 + 2\sqrt{3}}$ et $\sqrt{5 + \sqrt{13}}$}
+        \end{grille}
+  \item Développer et réduire $\bigl(2\sqrt{3} - \sqrt{13}\bigr)^2$, puis en déduire une écriture
+        simplifiée de $\sqrt{25 - 4\sqrt{39}}$.
+\end{questions}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 8
+\begin{exo}
+\begin{questions}[topsep=0pt]
+  \item $x$ et $y$ sont deux nombres réels tels que $x \le y$. Comparer $x$ et $\dfrac{2x + y}{3}$.
+  \item $a$ est un nombre réel tel que $a \ge 3$. Montrer que $\dfrac{1 - a}{2} \le -1$.
+  \item $a$ et $b$ sont deux nombres réels. Montrer que $a^2 + b^2 \ge 2ab$.
+        \hint{On pourra développer $(a - b)^2$.}
+  \item $x$ est un nombre réel. Montrer que $(x + 5)^2 \ge 20x$.
+  \item $x$ est un nombre réel strictement positif. Montrer que $x + \dfrac{1}{x} \ge 2$.
+  \item $m$ et $n$ sont deux nombres réels strictement positifs.
+        Montrer que $\dfrac{m + 2n}{4n} \ge \dfrac{2m}{m + 2n}$.
+\end{questions}
+\end{exo}
+
+% ================================================================= Partie III
+\partie{III}{Encadrement}{peach}
+
+% ------------------------------------------------------------ Exercice 9
+\begin{exo}
+$x$, $y$ et $z$ sont des nombres réels tels que $3 \le x \le 5$, $1 \le y \le 2$ et $-4 \le z \le -2$.\par
+Entourer \textbf{V} (vrai) ou \textbf{F} (faux) pour chaque encadrement, puis corriger ceux qui sont faux.
+\begin{grille}{XX}
+  \cell{1}{$3 + 1 \le x + y \le 5 + 2$}\hfill\vf &
+  \cell{6}{$3^2 \le x^2 \le 5^2$}\hfill\vf \\[2.2mm]
+  \cell{2}{$3 - 1 \le x - y \le 5 - 2$}\hfill\vf &
+  \cell{7}{$(-4)^2 \le z^2 \le (-2)^2$}\hfill\vf \\[2.2mm]
+  \cell{3}{$-2 \times 3 \le -2x \le -2 \times 5$}\hfill\vf &
+  \cell{8}{$\dfrac{1}{5} \le \dfrac{1}{x} \le \dfrac{1}{3}$}\hfill\vf \\[2.2mm]
+  \cell{4}{$3 \times 1 \le xy \le 5 \times 2$}\hfill\vf &
+  \cell{9}{$\dfrac{1}{-2} \le \dfrac{1}{z} \le \dfrac{1}{-4}$}\hfill\vf \\[2.2mm]
+  \cell{5}{$1 \times (-4) \le yz \le 2 \times (-2)$}\hfill\vf &
+  \cell{10}{$3 \times \dfrac{1}{-2} \le \dfrac{x}{z} \le 5 \times \dfrac{1}{-4}$}\hfill\vf
+\end{grille}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 10
+\begin{exo}
+$a$, $b$ et $c$ sont des nombres réels tels que $2 \le a \le 5$, $1 \le b \le 4$ et $-5 \le c \le -3$.\par
+Compléter les encadrements suivants.
+\begin{grille}{XXX}
+  \cell{1}{$\text{\blank} \le a + b \le \text{\blank}$} &
+  \cell{5}{$\text{\blank} \le 3c \le \text{\blank}$} &
+  \cell{9}{$\text{\blank} \le \dfrac{1}{c} \le \text{\blank}$} \\[1.3mm]
+  \cell{2}{$\text{\blank} \le b + c \le \text{\blank}$} &
+  \cell{6}{$\text{\blank} \le -3a \le \text{\blank}$} &
+  \cell{10}{$\text{\blank} \le ab \le \text{\blank}$} \\[1.3mm]
+  \cell{3}{$\text{\blank} \le a - c \le \text{\blank}$} &
+  \cell{7}{$\text{\blank} \le -a \le \text{\blank}$} &
+  \cell{11}{$\text{\blank} \le a^2 \le \text{\blank}$} \\[1.3mm]
+  \cell{4}{$\text{\blank} \le 3a \le \text{\blank}$} &
+  \cell{8}{$\text{\blank} \le \dfrac{1}{a} \le \text{\blank}$} &
+  \cell{12}{$\text{\blank} \le c^2 \le \text{\blank}$}
+\end{grille}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 11
+\begin{exo}
+$x$ et $y$ sont deux nombres réels tels que $4 < x < 5$ et $-3 < y < -2$.
+\begin{questions}
+  \item Encadrer $2x$, $-3y$, $x + y$, $x - y$ et $3x - 5y$.
+  \item Encadrer $x^2$, $y^2$, $xy$, $\dfrac{1}{y}$ et $\dfrac{x}{y}$.
+  \item Montrer que $6 < (x + y)(x - y) < 24$.
+\end{questions}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 12
+\begin{exo}
+\begin{questions}[topsep=0pt]
+  \item $a$ est un nombre réel tel que $-5 \le 2a - 3 \le 1$. Encadrer $a$.
+  \item $b$ est un nombre réel tel que $-2 \le b + 1 \le -1$.
+        Encadrer $b$, puis $5b - 2$, $-b + \sqrt{2}$, $b^2$ et $\dfrac{1}{b + 1}$.
+  \item $x$ est un nombre réel positif tel que $\dfrac{1}{3} \le \dfrac{1}{\sqrt{x + 3}} \le \dfrac{1}{2}$.
+        Montrer que $1 \le x \le 6$.
+\end{questions}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 13
+\begin{exo}
+$a$ et $b$ sont deux nombres réels tels que $1 \le \dfrac{a - 4}{2} \le \dfrac{3}{2}$ et $-5 \le b \le -4$.
+\begin{questions}
+  \item Montrer que $6 \le a \le 7$.
+  \item Encadrer $a + b$, $ab$ et $3a - 2b$.
+  \item Montrer que $\sqrt{2} \le \sqrt{\dfrac{a}{a + b}} \le \sqrt{7}$.
+\end{questions}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 14
+\begin{exo}
+On donne $1 < \sqrt{3} < 2$ et $3 < \sqrt{15} < 4$.
+\begin{questions}
+  \item Encadrer $7 + 2\sqrt{3}$, puis $\sqrt{7 + 2\sqrt{3}}$.
+  \item Comparer $\sqrt{3} + \sqrt{15}$ et $2\sqrt{15}$, puis encadrer $\sqrt{3} + \sqrt{15}$ et $\sqrt{3} - \sqrt{15}$.
+  \item Vérifier que $\sqrt{3} \times \sqrt{15} = 3\sqrt{5}$, puis en déduire un encadrement de $\sqrt{5}$.
+\end{questions}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 15
+\begin{exo}
+\begin{minipage}[t]{0.67\linewidth}\raggedright
+$ABC$ est un triangle rectangle en $A$. On a mesuré, en centimètres, les côtés de l’angle droit :\par
+\vspace{1.6mm}\hspace{7.4mm}$2{,}999 < AB < 3{,}001$ \quad et \quad $1{,}999 < AC < 2{,}001$.
+\begin{questions}
+  \item Encadrer $AB^2$ et $AC^2$.
+  \item En déduire un encadrement de $BC^2$.
+  \item Montrer que $3{,}604 < BC < 3{,}607$.
+  \item Encadrer le périmètre du triangle $ABC$.
+\end{questions}
+\vspace{2mm}
+\hint{On pourra utiliser la calculatrice.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, scale=0.95, line cap=round, line join=round,
+    baseline={([yshift=-3ex]current bounding box.north)}]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (0,2);
+  \fill[tL] (A) -- (B) -- (C) -- cycle;
+  \draw[tD, line width=0.6pt] (0.3,0) -- (0.3,0.3) -- (0,0.3);
+  \draw[ink, line width=0.9pt] (A) -- (B) -- (C) -- cycle;
+  \node[below left, text=ink]  at (A) {$A$};
+  \node[below right, text=ink] at (B) {$B$};
+  \node[above left, text=ink]  at (C) {$C$};
+  \node[below, font=\footnotesize, text=muted] at (1.5,0) {$\approx 3$ cm};
+  \node[left, font=\footnotesize, text=muted]  at (0,1)   {$\approx 2$ cm};
+  \node[above right, text=tD, font=\bfseries] at (1.5,1) {?};
+\end{tikzpicture}
+\end{minipage}
+\end{exo}
+
+\par\vspace{9mm}
+\begin{center}
+  \pastille[mintM]\hspace{2.4mm}\pastille[lilaM]\hspace{2.4mm}\pastille[peachM]
+\end{center}
+
+\end{document}

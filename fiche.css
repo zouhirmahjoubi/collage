@@ -1,0 +1,180 @@
+/* Fiche de cours : s'ajoute a style.css et serie.css (meme charte que le devoir et la serie). */
+
+:root {
+  --font-body: "Nunito", sans-serif;
+  --grid: color-mix(in srgb, var(--sky-d) 32%, var(--paper));
+}
+
+@page {
+  size: A4;
+  margin: 11mm 9mm 12mm;
+  @top-left { content: "Les nombres décimaux relatifs · Fiche de cours"; font: 700 8.4pt var(--font-head); color: var(--soft); }
+  @top-right { content: "1 APIC · 2026/2027"; font: 700 8.4pt var(--font-head); color: var(--soft); }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 700 8.6pt var(--font-head); color: var(--soft); }
+}
+@page :first {
+  margin-top: 7mm;
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+body.fiche { font-size: 10.2pt; }
+
+/* Page 1 : vue d'ensemble */
+.overview { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; align-items: start; margin-top: 7.6mm; }
+.overview .col { display: flex; flex-direction: column; gap: 7.6mm; }
+.pts { margin: 0; padding: 0; list-style: none; }
+.pts li { position: relative; margin-top: 1.1mm; padding-left: 4.4mm; line-height: 1.32; }
+.pts li:first-child { margin-top: 0; }
+.pts li::before {
+  content: "";
+  position: absolute;
+  left: .6mm;
+  top: 1.5mm;
+  width: 1.7mm;
+  height: 1.7mm;
+  border-radius: 50%;
+  background: var(--c);
+}
+.contents { margin-top: 7.6mm; }
+.steps { margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 60mm 1fr 15mm; column-gap: 3mm; align-items: baseline; padding: 1.3mm 0; border-bottom: .3mm dotted var(--dots); }
+.steps li:first-child { padding-top: 0; }
+.steps b { font: 800 10pt/1.3 var(--font-head); }
+.steps span { color: var(--soft); }
+.steps em { text-align: right; font: 800 9.8pt/1.3 var(--font-head); }
+.steps .total { border-bottom: 0; }
+.steps .total b, .steps .total em { font-size: 10.8pt; }
+.keys { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm; margin: 2.2mm 0 .4mm; }
+.keys b { margin-right: .6mm; font: 800 9.8pt/1.5 var(--font-head); }
+.keys span { padding: 0 2.4mm; border-radius: 4mm; background: var(--t); font-size: 9.2pt; line-height: 1.55; }
+
+/* Deroulement du cours */
+.plan { width: 100%; table-layout: fixed; border-collapse: collapse; break-before: page; font-size: 9.9pt; line-height: 1.3; }
+.plan col.c-obj { width: 28mm; }
+.plan col.c-dur { width: 13mm; }
+.plan col.c-obs { width: 22mm; }
+.plan th, .plan td { padding: 1.8mm 2.4mm; border: .35mm solid var(--grid); vertical-align: top; }
+.plan thead th { padding: 1.4mm 1mm; background: var(--sky); text-align: center; font: 800 9.4pt/1.25 var(--font-head); }
+.plan tbody tr { break-inside: auto; }
+.plan .box, .plan .nl, .plan .thermo, .plan .tw, .plan .cmp3, .plan .fig-row, .plan .qs > li, .plan .nums { break-inside: avoid; }
+.plan h3, .plan .bh, .plan .exl { break-after: avoid; }
+.bl.s { width: 14mm; }
+.plan .keep { break-inside: avoid; }
+.plan .obj { color: var(--soft); font-size: 9.2pt; }
+.plan .obj.cont { border-top-style: hidden; }
+.plan .dur { text-align: center; white-space: nowrap; font: 800 9.2pt/1.3 var(--font-head); }
+.plan .obs { color: var(--soft); font-size: 8.6pt; line-height: 1.25; }
+
+.plan .sec td { padding: 1.5mm 3mm; background: var(--t); font: 800 11.4pt/1.3 var(--font-head); break-after: avoid; }
+.plan .sec .num {
+  display: inline-block;
+  width: 6mm;
+  height: 6mm;
+  margin-right: 2mm;
+  border: .45mm solid var(--c);
+  border-radius: 50%;
+  background: var(--paper);
+  text-align: center;
+  font-size: 9.4pt;
+  line-height: 5.3mm;
+  vertical-align: middle;
+}
+.plan .sec.s1 { --c: var(--mint-d); --t: var(--mint); }
+.plan .sec.s2 { --c: var(--sun-d); --t: var(--sun); }
+.plan .sec.s3 { --c: var(--rose-d); --t: var(--rose); }
+.plan .sec.s4 { --c: var(--lilac-d); --t: var(--lilac); }
+.plan .sec.s5 { --c: var(--sky-d); --t: var(--sky); }
+
+.plan td.act { --c: var(--sky-d); --t: var(--sky); --line: color-mix(in srgb, var(--sky-d) 38%, var(--paper)); }
+.plan td.act > :first-child { margin-top: 0; }
+.plan td.act p { margin: 1mm 0 0; }
+.plan h3 { margin: 2.2mm 0 0; font: 800 10.4pt/1.3 var(--font-head); }
+.plan h3:first-child { margin-top: 0; }
+
+/* Etiquettes d'activite et d'application */
+.bh { margin: 0; font: 800 10.2pt/1.45 var(--font-head); }
+.pill {
+  display: inline-block;
+  margin-right: 1.4mm;
+  padding: 0 2.4mm;
+  border: .45mm solid var(--pc);
+  border-radius: 4mm;
+  background: var(--pt);
+  font: 800 9.6pt/1.45 var(--font-head);
+}
+.pill.act { --pc: var(--mint-d); --pt: var(--mint); }
+.pill.app { --pc: var(--rose-d); --pt: var(--rose); }
+.pill.crs { --pc: var(--sky-d); --pt: var(--sky); }
+.pill.eval { --pc: var(--sun-d); --pt: var(--sun); }
+
+/* Encadres du cours */
+.box {
+  --bc: var(--sky-d);
+  --bt: var(--sky);
+  margin: 1.6mm 0 0;
+  padding: 1.4mm 2.6mm 1.6mm;
+  border-left: 1.1mm solid var(--bc);
+  border-radius: 0 2.4mm 2.4mm 0;
+  background: color-mix(in srgb, var(--bt) 75%, var(--paper));
+}
+.box.prop { --bc: var(--mint-d); --bt: var(--mint); }
+.box.rem { --bc: var(--sun-d); --bt: var(--sun); }
+.box.meth { --bc: var(--lilac-d); --bt: var(--lilac); }
+.box > .bt { margin: 0 0 .4mm; font: 800 9.6pt/1.3 var(--font-head); color: color-mix(in srgb, var(--bc) 55%, var(--ink)); }
+.box ul { margin: 0; padding-left: 4mm; }
+.box li { margin-top: .5mm; }
+.box li::marker { color: var(--bc); }
+.plan .box p { margin: .5mm 0 0; }
+.exl > b:first-child { margin-right: 1mm; color: var(--soft); font: 800 9.6pt var(--font-head); }
+
+/* Questions numerotees */
+.qs { margin: 1.2mm 0 0; padding: 0; list-style: none; counter-reset: q; }
+.qs > li { position: relative; margin-top: .9mm; padding-left: 6mm; counter-increment: q; }
+.qs > li::before {
+  content: counter(q);
+  position: absolute;
+  left: 0;
+  top: .2mm;
+  width: 4.4mm;
+  height: 4.4mm;
+  border-radius: 50%;
+  background: var(--qb, var(--mint));
+  text-align: center;
+  font: 800 8.4pt/4.7mm var(--font-head);
+}
+.qs.alpha > li::before { content: counter(q, lower-alpha); }
+.qs.app { --qb: var(--rose); }
+
+/* Figures */
+.fig-row { display: flex; align-items: flex-start; gap: 4mm; }
+.fig-row > .txt { flex: 1; min-width: 0; }
+.fig-row > svg { flex: none; }
+.nl, .thermo { display: block; margin: 1.6mm auto .4mm; overflow: visible; }
+.nl-axis, .nl-tick, .nl-span { fill: none; stroke: var(--ink); stroke-width: .38; }
+.nl-span { stroke: var(--rose-d); }
+.nl-arrow, .nl-dot { fill: var(--ink); }
+.nl-head, .nl .nl-spanlab { fill: var(--rose-d); }
+.nl text, .thermo text, .building text { font-family: var(--font-head); font-weight: 800; text-anchor: middle; fill: var(--ink); }
+.nl .nl-num, .thermo .nl-num { font-family: var(--font-body); font-weight: 700; }
+.th-tube { fill: var(--paper); stroke: var(--ink); stroke-width: .38; }
+.th-liquid { fill: var(--rose-d); }
+.th-bulb { fill: var(--rose-d); stroke: var(--ink); stroke-width: .38; }
+.thermo .th-unit { text-anchor: end; }
+.building { width: 40mm; height: 56mm; }
+.building .up { fill: var(--paper); stroke: var(--ink); stroke-width: .35; }
+.building .down { fill: color-mix(in srgb, var(--wood) 45%, var(--paper)); stroke: var(--ink); stroke-width: .35; }
+.building .soil { fill: var(--wood); }
+.building .ground { stroke: var(--mint-d); stroke-width: .9; }
+.building .gl { text-anchor: start; fill: var(--soft); font-weight: 700; }
+
+.qs.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm; }
+.center { text-align: center; }
+
+/* Tableaux de donnees dans le cours */
+.tbl.small { table-layout: auto; font-size: 9pt; }
+.tbl.small th, .tbl.small td { height: 6.4mm; }
+.tw.fit { display: inline-block; vertical-align: top; }
+.tw.fit .tbl { width: auto; }
+.tw.fit .tbl td { min-width: 13mm; }
+.cmp3.app { row-gap: 1mm; }

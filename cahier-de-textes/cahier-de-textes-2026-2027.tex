@@ -1,0 +1,1303 @@
+%% =====================================================================
+%% Cahier de textes · دفتر النصوص · Mathématiques · 2026/2027
+%% Zouhir Mahjoubi · 1APIC1, 1APIC2, 3APIC1, 3APIC2
+%%
+%% 1. python generer.py          (séances datées, calendrier, repères -> gen/)
+%% 2. lualatex cahier-de-textes-2026-2027.tex   (deux passes : sommaire et signets)
+%% Une seule classe :
+%%    lualatex -jobname=cahier-de-textes-1APIC1 "\def\seuleclasse{1APIC1}\input{cahier-de-textes-2026-2027}"
+%% Test rapide (2 semaines par classe) : "\def\semainesmax{2}\input{...}"
+%% =====================================================================
+\RequirePackage{fix-cm}% polices maths CM à toute taille (sinon « size <4.2> not available » dans le journal)
+\documentclass[10pt,twoside]{article}
+\pdfvariable minorversion=7% PDF 1.7 : le test diagnostique joint est en 1.7 (sinon avertissement à l'inclusion)
+\usepackage[a4paper,top=12mm,bottom=17mm,inner=17mm,outer=19mm,footskip=9mm]{geometry}
+
+% ------------------------------------------------------------- polices
+% bidi=default : l'arabe passe toujours par \ar{...} (Amiri, sens droite-gauche).
+% (bidi=basic et onchar ralentissent chaque boîte TikZ d'un facteur 4 environ.)
+\usepackage{fontspec}
+\usepackage[bidi=default,french]{babel}
+\babelprovide[import]{arabic}
+% babel-french signale « legacy list code » : les listes classiques sont voulues ici (mise en page fixe).
+\makeatletter\let\warning@FBlegacylists\relax\makeatother
+\babelfont{rm}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Numbers={Lining}]{FiraSans}
+\babelfont{sf}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Numbers={Lining}]{FiraSans}
+\babelfont[arabic]{rm}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\babelfont[arabic]{sf}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\renewcommand\familydefault{\sfdefault}
+% impression (2 décembre 2026) : les graisses fines pâlissaient sur papier ; chaque famille monte
+% d'un cran (\FLight = Book, \FBook = Regular, \FCaps = SemiBold). contenu.py mesure avec les mêmes.
+\newfontfamily\FLight{FiraSans}[Extension=.otf,UprightFont=*-Book,Numbers={Lining}]
+\newfontfamily\FBook{FiraSans}[Extension=.otf,UprightFont=*-Regular,Numbers={Lining}]
+\newfontfamily\FMed{FiraSans}[Extension=.otf,UprightFont=*-Medium,Numbers={Lining}]
+\newfontfamily\FSemi{FiraSans}[Extension=.otf,UprightFont=*-SemiBold,Numbers={Lining}]
+\newfontfamily\FCaps{FiraSans}[Extension=.otf,UprightFont=*-SemiBold,Numbers={Lining},LetterSpace=9]
+\newcommand\ar[1]{\foreignlanguage{arabic}{\sffamily #1}}
+% microtype (liste awesome-latex, rubrique Typography) : alignement optique des marges et légère
+% expansion des polices ; les débordements restent contrôlés par DEBORDEMENT et verifier_pdf.py.
+\usepackage{microtype}
+
+% ------------------------------------------------------------- couleurs
+\usepackage{xcolor}
+% Couleurs pour l'impression (2 décembre 2026 : « الوان باهتين ... والكحل ما كيبانش كحل ») :
+% noir pur en gris 0 (l'imprimante n'emploie que l'encre noire, sans trame), gris et traits plus
+% foncés, couleurs des classes et du stylo plus profondes ; toutes restent lisibles en noir et blanc
+% (clarté L* de 35 à 42 pour les couleurs, 27 et 40 pour les gris du texte).
+% 6 décembre 2026 (« ما كيبانوش فيه دوك الالوان مزيان ») : fonds et traits foncés à leur tour :
+% traits L* 42, filets 59, fond 88, vacances 78, teintes de classe 20 à 24 %, lignes d'écriture plus marquées.
+\definecolor{encre}{gray}{0}
+\definecolor{gris}{HTML}{3B414B}
+\definecolor{grisclair}{HTML}{59606C}
+\definecolor{trait}{HTML}{5A6371}
+\definecolor{filet}{HTML}{868F9B}
+\definecolor{fond}{HTML}{D9DEE5}
+\definecolor{vac}{HTML}{A7C2E2}
+\definecolor{rouge}{HTML}{B3261E}
+\definecolor{cA}{HTML}{0B6E6B}% 1APIC1
+\definecolor{cB}{HTML}{24569A}% 1APIC2
+\definecolor{cC}{HTML}{A8421F}% 3APIC1
+\definecolor{cD}{HTML}{743C87}% 3APIC2
+\definecolor{stylo}{gray}{0}% ce que le professeur écrit : stylo noir
+\definecolor{stylorouge}{HTML}{B71C1C}% grands titres (leçon, I., II.)
+\definecolor{stylovert}{HTML}{1B5E20}% petits titres (1), 2), a))
+\colorlet{cl}{encre}
+\usepackage{graphicx}
+
+\usepackage{tikz}
+\usetikzlibrary{babel,calc,patterns.meta}
+% pleine : image de la largeur du texte (174 mm). Les traits posés en x = 174 dépassaient de la moitié
+% de leur épaisseur (0,3 pt) et LaTeX signalait des « Overfull \hbox ».
+\tikzset{pleine/.style={trim left=0pt,trim right=174mm}}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksopen=true,bookmarksopenlevel=0,
+  pdftitle={Cahier de textes · Mathématiques · 2026/2027},
+  pdfauthor={Zouhir Mahjoubi}]{hyperref}
+
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\raggedbottom
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\makeatletter
+
+% ------------------------------------------------------------- données
+\newcommand\prof{Zouhir Mahjoubi}
+\newcommand\etablissement{Lycée Collégial Ibno Sina}
+\newcommand\etablissementar{ملحقة ثانوية ابن سينا الإعدادية}
+\newcommand\annee{2026/2027}
+% intitulé du ministère depuis le 16 octobre 2026 (men.gov.ma)
+\newcommand\ministere{Ministère de l'Éducation Nationale, du Préscolaire,\\ de la Formation Professionnelle et de la Qualification}
+\newcommand\ministerear{وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل}
+\input{gen/stats.tex}
+\newcommand\stat[2]{\csname #1-#2\endcsname}
+
+% une seule classe ? (\def\seuleclasse{1APIC1} avant \input)
+\newcommand\siclasse[2]{\ifdefined\seuleclasse
+    \edef\@tmpa{#1}\ifx\@tmpa\seuleclasse #2\fi
+  \else #2\fi}
+\newcommand\sitoutes[2]{\ifdefined\seuleclasse #2\else #1\fi}
+\newcommand\siniveau[2]{\ifdefined\seuleclasse
+    \edef\@tmpb{\expandafter\@niveaude\seuleclasse\@nil}\edef\@tmpa{#1}%
+    \ifx\@tmpa\@tmpb #2\fi
+  \else #2\fi}
+\def\@niveaude#1#2#3#4#5#6\@nil{#1#2#3#4#5}
+
+% ------------------------------------------------------------- pied de page, onglets
+\def\ongletclasse{}
+\def\ongletY{40}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0pt}
+\fancyfoot[LE,RO]{\FMed\fontsize{7.5}{9}\selectfont\color{gris}\thepage}
+\fancyfoot[RE,LO]{\FBook\fontsize{7}{9}\selectfont\color{grisclair}%
+  Cahier de textes · Mathématiques · \annee\ifx\ongletclasse\empty\else
+  \ · {\color{cl}\ongletclasse}\fi}
+\fancypagestyle{vide}{\fancyhf{}}
+
+\AddToHook{shipout/background}{%
+  \ifx\ongletclasse\empty\else
+    \put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=1mm]
+      \ifodd\value{page}
+        \fill[cl,rounded corners=2.2mm] (197,-\ongletY) rectangle (216,-\ongletY-30);
+        \node[rotate=-90,text=white,font=\FSemi\fontsize{7.5}{8}\selectfont]
+          at (203.6,-\ongletY-15) {\ongletclasse};
+      \else
+        \fill[cl,rounded corners=2.2mm] (-6,-\ongletY) rectangle (13,-\ongletY-30);
+        \node[rotate=90,text=white,font=\FSemi\fontsize{7.5}{8}\selectfont]
+          at (6.4,-\ongletY-15) {\ongletclasse};
+      \fi
+    \end{tikzpicture}}%
+  \fi}
+
+% ------------------------------------------------------------- styles communs
+\tikzset{
+  lab/.style={font=\FCaps\fontsize{5.8}{7}\selectfont,text=gris,inner sep=0,anchor=base west},
+  ligne/.style={trait,line width=0.7pt,dash pattern=on 1pt off 1.1pt},
+  chip/.style={fill=#1,text=white,rounded corners=1.6mm,inner xsep=2.2mm,inner ysep=0mm,
+    minimum height=5.4mm,font=\FSemi\fontsize{8}{9}\selectfont},
+}
+\newcommand\puce[2]{\tikz[baseline=-0.75ex]\node[chip=#2]{#1};}% texte, couleur
+
+% En-têtes aux couleurs de la couverture (6 décembre 2026) : numéro dans un carré marine,
+% titre marine, filet d'accent orange. L'orange ne sert qu'aux traits (en texte il sortirait pâle).
+\newcommand\titresection[3]{% numéro, titre, titre arabe
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-15);
+    \fill[marine,rounded corners=1.6mm] (0,-1.2) rectangle (10.6,-11.8);
+    \node[inner sep=0,font=\FSemi\fontsize{10}{11}\selectfont,text=white] at (5.3,-6.5) {#1};
+    \node[anchor=west,inner sep=0,font=\FSemi\fontsize{18}{20}\selectfont,text=marine] at (14.4,-6.6) {#2};
+    \node[anchor=east,inner sep=0,font=\fontsize{18}{24}\selectfont,text=marine] at (174,-6.2) {\ar{#3}};
+    \draw[filet,line width=0.5pt] (0,-14.6) -- (174,-14.6);
+    \draw[orangevif,line width=1.8pt] (0,-14.6) -- (24,-14.6);
+  \end{tikzpicture}\par\vspace{5mm}}
+\newcommand\soustitre[2]{% titre, arabe
+  \noindent\tikz[baseline=0]\fill[orangevif,rounded corners=0.35mm] (0,-0.1mm) rectangle (1.7mm,2.6mm);%
+  \hspace{2mm}{\FSemi\fontsize{11}{13}\selectfont\color{marine}#1}\hfill
+  {\fontsize{11.5}{14}\selectfont\color{marine}\ar{#2}}\par\vspace{2.5mm}}
+
+% ------------------------------------------------------------- rosace (couverture)
+\newcommand\rosace[3]{% x, y, rayon
+  \begin{scope}[shift={(#1,#2)},scale=#3/60]
+    \draw[filet,line width=0.5pt] (0,0) circle (66);
+    \draw[filet,line width=0.5pt] (0,0) circle (61);
+    \foreach \k in {0,...,15}
+      \draw[encre!16,line width=0.45pt] (\k*22.5:61) -- (\k*22.5+112.5:61);
+    \foreach \k/\c in {0/cA,1/cB,2/cC,3/cD,4/cA,5/cB,6/cC,7/cD}
+      \draw[\c,line width=0.75pt] (\k*45+22.5:44) -- (\k*45+157.5:44);
+    \draw[encre!22,line width=0.45pt] (0,0) circle (19);
+    \foreach \k in {0,...,7}
+      \draw[encre!30,line width=0.5pt] (\k*45:17) -- (\k*45+90:17);
+    \foreach \k/\c in {0/cA,1/cB,2/cC,3/cD,4/cA,5/cB,6/cC,7/cD}
+      \fill[\c] (\k*45+22.5:44) circle (1.1);
+  \end{scope}}
+
+% ------------------------------------------------------------- illustration (couverture)
+\newcommand\illustration{% instruments de géométrie, style plat, coordonnées de la page (mm)
+  \fill[cB!7] (163,-128) circle (57);
+  \draw[cB!25,line width=0.5pt] (163,-128) circle (61);
+  % équerre
+  \fill[cA!24] (121,-166) -- (190,-166) -- (121,-97) -- cycle;
+  \fill[white] (131,-157) -- (163,-157) -- (131,-125) -- cycle;
+  \draw[cA,line width=0.9pt,line join=round] (121,-166) -- (190,-166) -- (121,-97) -- cycle (131,-157) -- (163,-157) -- (131,-125) -- cycle;
+  \foreach \x in {125,129,...,185} \draw[cA,line width=0.45pt] (\x,-166) -- (\x,-163.5);
+  \draw[cA,line width=0.6pt] (121,-161) -- (126,-161) -- (126,-166);
+  % rapporteur
+  \fill[cB!22] (146,-197) arc (180:0:27) -- cycle;
+  \fill[white] (155,-197) arc (180:0:18) -- cycle;
+  \draw[cB,line width=0.9pt] (146,-197) arc (180:0:27) -- cycle (155,-197) arc (180:0:18);
+  \foreach \a in {10,20,...,170} \draw[cB,line width=0.45pt] ({173+27*cos(\a)},{-197+27*sin(\a)}) -- ({173+24.4*cos(\a)},{-197+24.4*sin(\a)});
+  \fill[cB] (173,-197) circle (0.9);
+  % règle
+  \begin{scope}[shift={(118,-215)},rotate=17]
+    \fill[cC!24,rounded corners=1mm] (0,0) rectangle (84,11);
+    \draw[cC,line width=0.9pt,rounded corners=1mm] (0,0) rectangle (84,11);
+    \foreach \x in {4,6,...,80} \draw[cC,line width=0.4pt] (\x,11) -- (\x,9.4);
+    \foreach \x/\n in {4/0,14/1,24/2,34/3,44/4,54/5,64/6,74/7} {\draw[cC,line width=0.6pt] (\x,11) -- (\x,7.8);
+      \node[font=\FMed\fontsize{5}{6}\selectfont,text=cC] at (\x,5.6) {\n};}
+  \end{scope}
+  % compas et son tracé
+  \draw[cD!70,line width=0.7pt,dash pattern=on 1.6pt off 1.4pt] (196,-112) arc (-8:-128:15);
+  \draw[encre!75,line width=1.5pt,line cap=round] (184,-78) -- (172,-114);
+  \draw[encre!75,line width=1.5pt,line cap=round] (184,-78) -- (196,-112);
+  \fill[cD] (196,-112) -- (194.6,-108.6) -- (197.4,-108.2) -- cycle;
+  \fill[encre!75] (184,-78) circle (2.1); \fill[white] (184,-78) circle (0.8);
+  \fill[encre!75,rounded corners=0.6mm] (182.6,-76) rectangle (185.4,-69);
+  % symboles
+  \foreach \x/\y/\s/\c/\t in {130/-74/\pi/cD/16,151/-60/\sqrt{x}/cC/12,203/-140/\Sigma/cA/14,
+      200/-178/\infty/cB/14,138/-112/\div/cC/11,113/-140/=/cA/12}
+    \node[text=\c!70,font=\FLight\fontsize{\t}{\t}\selectfont] at (\x,\y) {$\s$};}
+
+% ------------------------------------------------------------- couverture
+\newcommand\couverture{%
+  \thispagestyle{vide}%
+  \AddToHookNext{shipout/background}{\put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=1mm]
+    \illustration
+    \node[anchor=north west,align=left,inner sep=0,font=\FBook\fontsize{7.6}{10.4}\selectfont,text=gris]
+      at (17,-14.5) {ROYAUME DU MAROC\\ \ministere\\
+        Académie Régionale d'Éducation et de Formation de Marrakech-Safi\\
+        Direction Provinciale d'Essaouira};
+    \node[anchor=north east,align=right,inner sep=0,font=\fontsize{10.2}{13.4}\selectfont,text=gris]
+      at (193,-12.6) {\ar{المملكة المغربية}\\ \ar{\ministerear}\\
+        \ar{الأكاديمية الجهوية للتربية والتكوين لجهة مراكش آسفي}\\
+        \ar{المديرية الإقليمية بالصويرة}};
+    \draw[filet,line width=0.5pt] (17,-38) -- (193,-38);
+    \node[anchor=base west,inner sep=0,font=\FCaps\fontsize{9}{10}\selectfont,text=gris] at (17.4,-99)
+      {ANNÉE SCOLAIRE \annee};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{52}{52}\selectfont,text=encre] at (15.6,-122) {Cahier};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{52}{52}\selectfont,text=encre] at (15.6,-141) {de textes};
+    \node[anchor=base west,inner sep=0,font=\fontsize{40}{46}\selectfont,text=encre] at (17,-167) {\ar{\bfseries دفتر النصوص}};
+    \foreach \i/\c in {0/cA,1/cB,2/cC,3/cD} \fill[\c] (17.4+\i*9,-176) rectangle ++(8,-1.3);
+    \node[anchor=base west,inner sep=0,font=\FCaps\fontsize{12}{13}\selectfont,text=encre] at (17.4,-190)
+      {MATHÉMATIQUES};
+    \node[anchor=base west,inner sep=0,font=\fontsize{13}{16}\selectfont,text=gris] at (17.4,-199.5)
+      {\ar{مادة الرياضيات}};
+    \draw[filet,line width=0.5pt] (17,-232) -- (193,-232);
+    \node[lab] at (17,-240) {ÉTABLISSEMENT};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10.5}{12}\selectfont,text=encre] at (17,-247) {\etablissement};
+    \node[anchor=base west,inner sep=0,font=\fontsize{10.5}{13}\selectfont,text=gris] at (17,-255) {\ar{\etablissementar}};
+    \node[lab] at (86,-240) {PROFESSEUR};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10.5}{12}\selectfont,text=encre] at (86,-247) {\prof};
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.5}{10}\selectfont,text=gris] at (86,-254.5) {Mathématiques};
+    \node[lab] at (135,-240) {\sitoutes{CLASSES}{CLASSE}};
+    \sitoutes{%
+      \node[chip=cA,anchor=west] at (135,-247.5) {1APIC1};
+      \node[chip=cB,anchor=west] at (152,-247.5) {1APIC2};
+      \node[chip=cC,anchor=west] at (135,-255.5) {3APIC1};
+      \node[chip=cD,anchor=west] at (152,-255.5) {3APIC2};
+    }{\node[chip=\csname couleur-\seuleclasse\endcsname,anchor=west,minimum height=7mm,
+        font=\FSemi\fontsize{11}{12}\selectfont] at (135,-249) {\seuleclasse};}
+    \draw[filet,line width=0.5pt] (17,-264) -- (193,-264);
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{7.5}{9}\selectfont,text=grisclair] at (17,-271)
+      {Emploi du temps · Calendrier scolaire · Progression annuelle · Contrôle continu · Séances datées};
+  \end{tikzpicture}}}%
+  \null\clearpage}
+\expandafter\def\csname couleur-1APIC1\endcsname{cA}
+\expandafter\def\csname couleur-1APIC2\endcsname{cB}
+\expandafter\def\csname couleur-3APIC1\endcsname{cC}
+\expandafter\def\csname couleur-3APIC2\endcsname{cD}
+
+% ------------------------------------------------------------- couverture (Riemann)
+\newcommand\couvertureriemann{%
+  \thispagestyle{vide}%
+  \AddToHookNext{shipout/background}{\put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=1mm]
+    % fond : nombres et formules, très légers
+    \foreach \x/\y/\f/\t in {27/-70/{e^{i\pi}+1=0}/12, 78/-76/{a^2+b^2=c^2}/11, 47/-88/{\Delta=b^2-4ac}/9,
+        100/-88/{\pi\approx3{,}14159}/9, 30/-214/{\sqrt{2}\approx1{,}414}/10, 84/-216/{\int_0^1x^2\,dx=\frac{1}{3}}/10,
+        58/-226/{2,\ 3,\ 5,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ 29,\ \dots}/9, 104/-226/{\sin^2x+\cos^2x=1}/8,
+        18/-88/{\sum}/16, 112/-70/{\infty}/14}
+      \node[text=encre!11,font=\fontsize{\t}{\t}\selectfont] at (\x,\y) {$\f$};
+    % en-tête officiel : armoiries, ministère, académie, direction provinciale
+    \node at (105,-19) {\includegraphics[height=19mm]{assets/embleme-maroc.png}};
+    \node[font=\FCaps\fontsize{6.8}{8}\selectfont,text=gris] at (105,-33.6)
+      {ROYAUME DU MAROC\quad·\quad\ar{\fontsize{9.4}{8}\selectfont المملكة المغربية}};
+    \node[anchor=north west,align=left,inner sep=0,font=\FBook\fontsize{7.3}{10}\selectfont,text=gris] at (17,-39.5)
+      {\ministere\\ Académie Régionale d'Éducation et de Formation de Marrakech-Safi\\
+       {\FMed\color{encre}Direction Provinciale d'Essaouira}};
+    \node[anchor=north east,align=right,inner sep=0,font=\fontsize{9.4}{12.2}\selectfont,text=gris] at (193,-38.4)
+      {\ar{\ministerear}\\ \ar{الأكاديمية الجهوية للتربية والتكوين لجهة مراكش آسفي}\\
+       \ar{\color{encre}\bfseries المديرية الإقليمية بالصويرة}};
+    \draw[filet,line width=0.5pt] (17,-61) -- (193,-61);
+    % illustration : instruments de géométrie
+    \begin{scope}[shift={(0,-6)}]\illustration\end{scope}
+    % titre
+    \node[anchor=base west,inner sep=0,font=\FCaps\fontsize{9}{10}\selectfont,text=gris] at (17.4,-104) {ANNÉE SCOLAIRE \annee};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{52}{52}\selectfont,text=encre] at (15.6,-127) {Cahier};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{52}{52}\selectfont,text=encre] at (15.6,-146) {de textes};
+    \node[anchor=base west,inner sep=0,font=\fontsize{40}{46}\selectfont,text=encre] at (17,-171) {\ar{\bfseries دفتر النصوص}};
+    \foreach \i/\c in {0/cA,1/cB,2/cC,3/cD} \fill[\c] (17.4+\i*9,-179) rectangle ++(8,-1.3);
+    \node[anchor=base west,inner sep=0,font=\FCaps\fontsize{12}{13}\selectfont,text=encre] at (17.4,-192) {MATHÉMATIQUES};
+    \node[anchor=base west,inner sep=0,font=\fontsize{13}{16}\selectfont,text=gris] at (17.4,-201) {\ar{مادة الرياضيات}};
+    % bloc d'informations
+    \draw[filet,line width=0.5pt] (17,-236) -- (193,-236);
+    \node[lab] at (17,-244) {ÉTABLISSEMENT};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10.5}{12}\selectfont,text=encre] at (17,-251) {\etablissement};
+    \node[anchor=base west,inner sep=0,font=\fontsize{10.5}{13}\selectfont,text=gris] at (17,-259) {\ar{\etablissementar}};
+    \node[lab] at (86,-244) {PROFESSEUR};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10.5}{12}\selectfont,text=encre] at (86,-251) {\prof};
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.5}{10}\selectfont,text=gris] at (86,-258.5) {Mathématiques};
+    \node[lab] at (135,-244) {\sitoutes{CLASSES}{CLASSE}};
+    \sitoutes{%
+      \node[chip=cA,anchor=west] at (135,-251.5) {1APIC1};
+      \node[chip=cB,anchor=west] at (152,-251.5) {1APIC2};
+      \node[chip=cC,anchor=west] at (135,-259.5) {3APIC1};
+      \node[chip=cD,anchor=west] at (152,-259.5) {3APIC2};
+    }{\node[chip=\csname couleur-\seuleclasse\endcsname,anchor=west,minimum height=7mm,
+        font=\FSemi\fontsize{11}{12}\selectfont] at (135,-253) {\seuleclasse};}
+    \draw[filet,line width=0.5pt] (17,-267) -- (193,-267);
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{7.5}{9}\selectfont,text=grisclair] at (17,-274)
+      {Emploi du temps · Calendrier scolaire · Progression annuelle · Contrôle continu · Séances datées};
+  \end{tikzpicture}}}%
+  \null\clearpage}
+
+% ------------------------------------------------------------- couverture (marine et orange)
+% Mise en page sur le modèle de la couverture d'EPS envoyée le 2 décembre 2026 : coins en biais,
+% titre manuscrit, ville en bleu clair (Essaouira : minaret, remparts, palmiers, mouettes),
+% bandes en vague, illustration de mathématiques, cadre d'identification, pictogrammes, valeurs.
+\definecolor{marine}{HTML}{1C3A6B}
+\definecolor{orangevif}{HTML}{F5821F}
+\definecolor{orangeclair}{HTML}{F8C08A}
+\definecolor{ciel}{HTML}{C3D7EF}
+\definecolor{cielclair}{HTML}{DCE8F6}
+\definecolor{cielfonce}{HTML}{8EB2DD}
+\newfontfamily\FScript{SCRIPTBL.TTF}[Path=C:/Windows/Fonts/]
+\newfontfamily\FBrush{BRUSHSCI.TTF}[Path=C:/Windows/Fonts/]
+\newfontfamily\FArabeTitre{segoeuib.ttf}[Path=C:/Windows/Fonts/,Renderer=HarfBuzz,Script=Arabic]
+\newfontfamily\FTifinagh{ebrima.ttf}[Path=C:/Windows/Fonts/]
+
+\newcommand\cv@coins{%
+  \fill[marine] (0,0) -- (44,0) -- (0,-31) -- cycle;
+  \fill[orangevif] (49.5,0) -- (54,0) -- (0,-38.05) -- (0,-34.88) -- cycle;
+  \fill[marine] (210,0) -- (172,0) -- (210,-24) -- cycle;
+  \fill[orangevif] (167,0) -- (163,0) -- (210,-29.68) -- (210,-27.16) -- cycle;
+  \fill[orangevif] (210,-64) -- (210,-100) -- (201.5,-100) -- cycle;
+  \fill[marine] (210,-103) -- (210,-122) -- (204.5,-122) -- cycle;
+  \fill[marine] (0,-297) -- (0,-262) -- (40,-297) -- cycle;
+  \fill[orangevif] (0,-255) -- (0,-258.5) -- (44,-297) -- (48,-297) -- cycle;
+  \fill[marine] (210,-297) -- (210,-258) -- (160,-297) -- cycle;
+  \fill[orangevif] (210,-250) -- (210,-254) -- (154.87,-297) -- (149.74,-297) -- cycle;}
+
+\newcommand\cv@palmier[4]{% x et y du pied, x et y de la couronne
+  \draw[cielfonce,line width=1.1mm,line cap=round] (#1,#2) .. controls ($(#1,#2)!0.5!(#3,#4)+(0.8,0)$) .. (#3,#4);
+  \foreach \a/\l in {8/8.5,38/8,72/6.5,108/6.5,142/8,172/8.5,-22/6.5,202/6.5}{
+    \coordinate (cvT) at ($(#3,#4)+(\a:\l)$);
+    \fill[cielfonce] (#3,#4) .. controls ($(#3,#4)+(\a+17:0.45*\l)$) and ($(cvT)+(\a+165:0.32*\l)$) .. (cvT)
+      .. controls ($(cvT)+(\a-165:0.32*\l)$) and ($(#3,#4)+(\a-17:0.45*\l)$) .. (#3,#4);}}
+
+\newcommand\cv@minaret[3]{% x gauche, y du pied, y du haut du fût (largeur 9,5 mm)
+  \fill[ciel] (#1,#2) rectangle (#1+9.5,#3);
+  \fill[ciel] (#1-0.7,#3) rectangle (#1+10.2,#3+1.5);
+  \foreach \i in {0,3} \fill[ciel] (#1+0.15+\i*2.55,#3+1.5) -- ++(0,1.5) -- ++(0.85,1.05) -- ++(0.85,-1.05) -- ++(0,-1.5) -- cycle;
+  \fill[ciel] (#1+2.6,#3+1.5) rectangle (#1+6.9,#3+8.2);
+  \fill[ciel] (#1+2.2,#3+8.2) rectangle (#1+7.3,#3+9.1);
+  \fill[ciel] (#1+3.25,#3+9.1) arc[start angle=180,end angle=0,radius=1.5] -- cycle;
+  \draw[cielfonce,line width=0.3mm] (#1+4.75,#3+10.6) -- (#1+4.75,#3+14.2);
+  \foreach \h/\r in {11.6/0.62,12.7/0.5,13.6/0.38} \fill[cielfonce] (#1+4.75,#3+\h) circle (\r);
+  \fill[cielfonce] (#1+1.1,#3-4.4) rectangle (#1+8.4,#3-3.7);
+  \fill[cielfonce] (#1+3.6,#3+3.2) rectangle (#1+5.9,#3+6.4);
+  \foreach \h in {10,22} \fill[cielfonce] (#1+3.3,#3-\h-3.4) -- (#1+3.3,#3-\h) arc[start angle=180,end angle=0,radius=1.45] -- (#1+6.2,#3-\h-3.4) -- cycle;}
+
+\newcommand\cv@maison[5]{% x, y du sol, largeur, y du toit, couleur
+  \fill[#5] (#1,#2) rectangle (#1+#3,#4);}
+\newcommand\cv@fenetre[2]{% x, y du bas (fenêtre en arc)
+  \fill[cielfonce] (#1,#2) -- (#1,#2+1.6) arc[start angle=180,end angle=0,radius=0.7] -- (#1+1.4,#2) -- cycle;}
+\newcommand\cv@rempart[4]{% x0, x1, y bas, y haut
+  \fill[ciel] (#1,#3) rectangle (#2,#4);
+  \pgfmathtruncatemacro\cvn{(#2-#1-2.6)/4.4}
+  \foreach \i in {0,...,\cvn} \fill[ciel] (#1+\i*4.4,#4) rectangle ++(2.6,2.2);
+  \draw[cielfonce,line width=0.25mm] (#1,#4-1.3) -- (#2,#4-1.3);}
+\newcommand\cv@mouette[3]{% x, y, échelle
+  \draw[cielfonce,line width=0.32mm,line cap=round,line join=round,shift={(#1,#2)},scale=#3]
+    (-2,0.6) .. controls (-1.2,1.3) and (-0.5,1) .. (0,0) .. controls (0.5,1) and (1.2,1.3) .. (2,0.6);}
+
+\newcommand\cv@ville{%
+  % formules, très légères
+  \node[text=ciel!45!cielfonce,font=\fontsize{10}{10}\selectfont] at (29,-54) {$e^{i\pi}+1=0$};
+  \node[text=ciel!45!cielfonce,font=\fontsize{9}{9}\selectfont] at (29,-66) {$\zeta(s)=\sum\frac{1}{n^{s}}$};
+  \node[text=ciel!45!cielfonce,font=\fontsize{9}{9}\selectfont] at (182,-107) {$a^2+b^2=c^2$};
+  % gauche : maisons, minaret, palmiers, remparts de la Skala
+  \cv@maison{4}{-170}{12}{-145}{cielclair}\cv@maison{33}{-170}{11}{-142}{cielclair}\cv@maison{52}{-170}{11}{-147}{cielclair}
+  \cv@maison{0}{-170}{10}{-151}{ciel}\cv@maison{20}{-170}{9}{-156}{ciel}\cv@maison{29}{-170}{11}{-149}{ciel}
+  \cv@maison{40}{-170}{9}{-157}{ciel}\cv@maison{49}{-170}{12}{-152}{ciel}\cv@maison{61}{-170}{8}{-159}{ciel}
+  \cv@fenetre{3}{-157}\cv@fenetre{6}{-157}\cv@fenetre{31.5}{-155}\cv@fenetre{35.5}{-155}\cv@fenetre{52}{-158}\cv@fenetre{56}{-158}
+  \cv@palmier{26}{-160}{28.5}{-131}
+  \cv@palmier{57}{-161}{55}{-139}
+  \cv@minaret{9.5}{-170}{-121}
+  \cv@rempart{0}{70}{-185}{-166}
+  \foreach \x in {6,18,30,42,54} \cv@fenetre{\x}{-176}
+  % droite : maisons, tour de la Sqala, palmiers
+  \cv@maison{146}{-160}{11}{-141}{cielclair}\cv@maison{196}{-160}{12}{-131}{cielclair}
+  \cv@maison{151}{-160}{11}{-146}{ciel}\cv@maison{162}{-160}{14}{-140}{ciel}\cv@maison{195}{-160}{15}{-137}{ciel}
+  \cv@fenetre{154}{-151}\cv@fenetre{165}{-146}\cv@fenetre{169.5}{-146}\cv@fenetre{199}{-142}\cv@fenetre{203}{-142}
+  \cv@palmier{166}{-150}{168}{-126}
+  \cv@palmier{205}{-148}{203}{-128}
+  \fill[ciel] (176,-160) rectangle (195,-129);
+  \foreach \i in {0,...,3} \fill[ciel] (176+\i*5.2,-129) rectangle ++(3.4,2.6);
+  \draw[cielfonce,line width=0.25mm] (176,-130.4) -- (195,-130.4);
+  \fill[cielfonce] (181,-139) rectangle ++(1.1,3.8);\fill[cielfonce] (189,-139) rectangle ++(1.1,3.8);
+  % mouettes
+  \cv@mouette{152}{-120}{1}\cv@mouette{159}{-115.5}{0.8}\cv@mouette{38}{-110}{0.9}\cv@mouette{46}{-115}{0.7}\cv@mouette{193}{-117}{0.75}}
+
+\newcommand\cv@bande[9]{% couleur, bord bas (4 ordonnées), bord haut (4 ordonnées)
+  \fill[#1] (0,#2) .. controls (70,#3) and (140,#4) .. (210,#5) -- (210,#9) .. controls (140,#8) and (70,#7) .. (0,#6) -- cycle;}
+\newcommand\cv@bandes{%
+  \cv@bande{orangevif}{-197}{-197.5}{-184}{-164}{-192.6}{-193}{-179}{-157.5}
+  \cv@bande{ciel}{-191.6}{-192}{-178}{-156.3}{-182.5}{-182.8}{-167.5}{-143.5}
+  \cv@bande{marine}{-181.5}{-181.8}{-166.4}{-142.3}{-179}{-179.2}{-163.5}{-138.8}
+  \draw[white,line width=0.3mm] (0,-188.57) .. controls (70,-188.93) and (140,-174.5) .. (210,-152.03);
+  \draw[white,line width=0.3mm] (0,-185.53) .. controls (70,-185.87) and (140,-171) .. (210,-147.77);}
+
+\newcommand\cv@equerre{% marine, angle droit en (29,-197)
+  \fill[marine,even odd rule] (29,-197) -- (66,-197) -- (29,-150) -- cycle (34.5,-191.5) -- (54.7,-191.5) -- (34.5,-165.9) -- cycle;
+  \foreach \y in {-194,-192,...,-154} \draw[white,line width=0.18mm] (29.4,\y) -- (30.6,\y);
+  \foreach \y in {-187,-177,-167,-157} \draw[white,line width=0.22mm] (29.4,\y) -- (31.6,\y);}
+
+\newcommand\cv@rapporteur{% orange, centre (58,-197), rayon 23
+  \fill[orangevif,even odd rule] (35,-197) arc[start angle=180,end angle=0,radius=23] -- cycle
+    (45,-194.4) arc[start angle=180,end angle=0,radius=13] -- cycle;
+  \foreach \a in {5,10,...,175}{\pgfmathsetmacro\cvl{mod(\a,10)==0 ? 2.4 : 1.3}
+    \draw[white,line width=0.2mm] ($(58,-197)+(\a:22.6)$) -- ($(58,-197)+(\a:22.6-\cvl)$);}
+  \draw[white,line width=0.15mm] ($(58,-197)+(6:20.2)$) arc[start angle=6,end angle=174,radius=20.2];
+  \foreach \a in {30,60,90,120,150}
+    \node[text=white,font=\FSemi\fontsize{4.4}{5}\selectfont,rotate=\a-90,inner sep=0] at ($(58,-197)+(\a:17.4)$) {\a};
+  \draw[white,line width=0.25mm] (58,-197) -- (58,-195);}
+
+\newcommand\cv@livre{% livre ouvert, reliure en x = 106
+  \fill[marine] (106,-199.5) .. controls (94,-194.8) and (80,-194.6) .. (67.6,-196.6) -- (70.2,-172) -- (106,-176) -- cycle;
+  \fill[marine] (106,-199.5) .. controls (118,-194.8) and (132,-194.6) .. (144.4,-196.6) -- (141.8,-172) -- (106,-176) -- cycle;
+  \fill[cielfonce] (106,-198.2) .. controls (95,-193.6) and (82,-193.4) .. (69.4,-195.3) -- (71.4,-170.6) -- (106,-174.8) -- cycle;
+  \fill[cielfonce] (106,-198.2) .. controls (117,-193.6) and (130,-193.4) .. (142.6,-195.3) -- (140.6,-170.6) -- (106,-174.8) -- cycle;
+  \filldraw[fill=white,draw=marine,line width=0.5pt,line join=round]
+    (106,-174) .. controls (96,-168.5) and (82,-168) .. (72,-170) -- (70.6,-194) .. controls (82,-192) and (96,-192.5) .. (106,-197) -- cycle;
+  \filldraw[fill=white,draw=marine,line width=0.5pt,line join=round]
+    (106,-174) .. controls (116,-168.5) and (130,-168) .. (140,-170) -- (141.4,-194) .. controls (130,-192) and (116,-192.5) .. (106,-197) -- cycle;
+  \fill[ciel] (106,-174.6) -- (106,-196.4) -- (103.2,-195.4) -- (103.2,-173.4) -- cycle;
+  \fill[ciel] (106,-174.6) -- (106,-196.4) -- (108.8,-195.4) -- (108.8,-173.4) -- cycle;
+  % page de gauche : repère et parabole
+  \draw[marine,line width=0.3mm] (82.4,-189.6) -- (101.6,-191.1) (83.4,-190.6) -- (83.6,-174.6);
+  \fill[marine] (102.8,-191.2) -- (101.4,-190.4) -- (101.5,-191.8) -- cycle;
+  \fill[marine] (83.6,-173.4) -- (82.9,-174.8) -- (84.3,-174.8) -- cycle;
+  \draw[orangevif,line width=0.55mm,line cap=round] (86,-177) .. controls (90.67,-190.33) and (95.33,-190.33) .. (100,-177);
+  \foreach \x in {88,93,98} \draw[marine,line width=0.2mm] (\x,{-189.6-(\x-82.4)*0.078+0.6}) -- ++(0,-1.2);
+  % page de droite : le cercle que trace le compas
+  \draw[orangevif,line width=0.4mm,dash pattern=on 1.2mm off 0.8mm] (121,-186) ellipse [x radius=12.5,y radius=3.8];
+  \fill[marine] (121,-186) circle (0.45);}
+
+\newcommand\cv@compas{% charnière (126.5,-143), pointe (121,-186), mine (133.5,-186)
+  \coordinate (cvH) at (126.5,-143);\coordinate (cvN) at (121,-186);\coordinate (cvP) at (133.5,-186);
+  \coordinate (cvNb) at ($(cvH)!0.88!(cvN)$);\coordinate (cvPb) at ($(cvH)!0.78!(cvP)$);\coordinate (cvPc) at ($(cvP)!3.2mm!(cvPb)$);
+  \fill[marine] ($(cvH)!1.25mm!90:(cvN)$) -- ($(cvNb)!0.7mm!-90:(cvH)$) -- ($(cvNb)!0.7mm!90:(cvH)$) -- ($(cvH)!1.25mm!-90:(cvN)$) -- cycle;
+  \fill[marine] ($(cvH)!1.25mm!90:(cvP)$) -- ($(cvPb)!0.75mm!-90:(cvH)$) -- ($(cvPb)!0.75mm!90:(cvH)$) -- ($(cvH)!1.25mm!-90:(cvP)$) -- cycle;
+  \draw[marine!65,line width=0.35mm] (cvNb) -- (cvN);
+  \fill[marine] (cvNb) circle (0.75);
+  \fill[orangevif] ($(cvPb)!0.8mm!90:(cvPc)$) -- ($(cvPc)!0.8mm!-90:(cvPb)$) -- ($(cvPc)!0.8mm!90:(cvPb)$) -- ($(cvPb)!0.8mm!-90:(cvPc)$) -- cycle;
+  \fill[orangeclair] ($(cvPc)!0.8mm!-90:(cvPb)$) -- (cvP) -- ($(cvPc)!0.8mm!90:(cvPb)$) -- cycle;
+  \fill[marine] (cvP) -- ($($(cvP)!1.2mm!(cvPc)$)!0.3mm!90:(cvP)$) -- ($($(cvP)!1.2mm!(cvPc)$)!0.3mm!-90:(cvP)$) -- cycle;
+  \fill[marine,rounded corners=0.3mm] ($(cvPb)+(-1.3,1.1)$) rectangle ($(cvPb)+(1.3,-1.1)$);
+  \fill[marine,rounded corners=0.5mm] (125.3,-140.8) rectangle (127.7,-132.5);
+  \foreach \y in {-134.2,-135.6,-137,-138.4} \draw[white,line width=0.22mm] (125.6,\y) -- (127.4,\y);
+  \fill[orangevif] (cvH) circle (2.6);\fill[marine] (cvH) circle (1.05);\fill[white] (cvH) circle (0.4);}
+
+\newcommand\cv@symboles{%
+  \draw[cielfonce,line width=0.45mm,dash pattern=on 0mm off 1.3mm,line cap=round] (92,-171) .. controls (86,-163) and (83,-158) .. (79,-149);
+  \draw[cielfonce,line width=0.45mm,dash pattern=on 0mm off 1.3mm,line cap=round] (96,-171) .. controls (102,-163) and (104,-157) .. (106,-148);
+  \foreach \x/\y/\s/\c/\t/\r in {90/-150/π/orangevif/27/-8, 104/-137/√x/marine/17/6, 76/-139/Σ/marine/17/-10,
+      112/-157/x²/orangevif/15/8, 73/-154/∞/marine/16/0, 98/-163/÷/orangevif/13/0}
+    \node[text=\c,font=\FSemi\fontsize{\t}{\t}\selectfont,rotate=\r] at (\x,\y) {\s};
+  \foreach \x/\y/\c in {83/-151/orangevif, 97/-148/marine, 68/-148/marine, 109/-146/orangevif, 103/-158/marine, 85/-163/orangevif}
+    \fill[\c] (\x,\y) circle (0.55);}
+
+\newcommand\cv@slogan{%
+  \node[rotate=8,font=\FBrush\fontsize{20}{21}\selectfont,text=marine,align=center,inner sep=0] at (178.5,-183.5)
+    {Bien raisonner\\ pour mieux réussir};
+  \fill[orangevif] (156,-195.2) .. controls (170,-195.6) and (188,-191.6) .. (204,-186.4) .. controls (188,-193.2) and (170,-197.3) .. cycle;}
+
+\newcommand\cv@ligne[4]{% y, étiquette, valeur, arabe
+  \node[anchor=base west,inner sep=0,font=\FSemi\fontsize{9}{10}\selectfont,text=marine] at (21,#1) {#2};
+  \node[anchor=base west,inner sep=0,font=\FMed\fontsize{9.6}{11}\selectfont,text=encre] (cvv) at (61,#1) {#3};
+  \node[anchor=base east,inner sep=0,font=\fontsize{10.5}{12}\selectfont,text=marine] (cva) at (189,#1) {\ar{#4}};
+  \draw[marine!45,line width=0.55pt,dash pattern=on 0pt off 1.6pt,line cap=round]
+    ($(cvv.base east)+(2.4,0.25)$) -- ($(cva.base west)+(-2.4,0.25)$);}
+
+\newcommand\cv@icones{%
+  \foreach \x in {55,75,95,115,135,155} \draw[orangevif,line width=0.8pt] (\x,-263) -- (\x,-273);
+  \begin{scope}[shift={(45,-268)}]% compas
+    \draw[marine,line width=1.25mm,line cap=round] (0,3.2) -- (-3.1,-3.9);
+    \draw[marine,line width=1.25mm,line cap=round] (0,3.2) -- (3.1,-3.6);
+    \draw[marine,line width=0.3mm] (-3.1,-3.9) -- (-3.5,-5.6);
+    \fill[marine] (2.75,-3.9) -- (3.85,-3.6) -- (3.6,-5.6) -- cycle;
+    \fill[marine] (0,3.4) circle (1.35);\fill[white] (0,3.4) circle (0.45);
+    \fill[marine,rounded corners=0.3mm] (-0.55,4.4) rectangle (0.55,6.2);
+  \end{scope}
+  \begin{scope}[shift={(65,-268)}]% rapporteur
+    \fill[marine,even odd rule] (-6.2,-3.1) arc[start angle=180,end angle=0,radius=6.2] -- cycle
+      (-2.8,-2.1) arc[start angle=180,end angle=0,radius=2.8] -- cycle;
+    \foreach \a in {20,40,...,160} \draw[white,line width=0.22mm] ($(0,-3.1)+(\a:5.9)$) -- ($(0,-3.1)+(\a:4.8)$);
+  \end{scope}
+  \begin{scope}[shift={(85,-268)}]% équerre
+    \fill[marine,even odd rule] (-4.6,-5) -- (5,-5) -- (-4.6,5.2) -- cycle (-2.8,-3.2) -- (0.8,-3.2) -- (-2.8,0.7) -- cycle;
+  \end{scope}
+  \begin{scope}[shift={(105,-268)}]% balance
+    \fill[marine] (-2.4,-5.2) -- (2.4,-5.2) -- (0.9,-4) -- (-0.9,-4) -- cycle;
+    \draw[marine,line width=0.75mm] (0,-4.2) -- (0,4);
+    \draw[marine,line width=0.65mm,line cap=round] (-4.6,3) -- (4.6,3);
+    \fill[marine] (0,4.4) circle (0.85);
+    \foreach \s in {-1,1}{
+      \draw[marine,line width=0.22mm] (\s*4.4,3) -- (\s*4.4-1.9,-0.6) (\s*4.4,3) -- (\s*4.4+1.9,-0.6);
+      \fill[marine] (\s*4.4-2.2,-0.6) arc[start angle=180,end angle=360,radius=2.2] -- cycle;}
+  \end{scope}
+  \begin{scope}[shift={(125,-268)}]% graphe
+    \draw[marine,line width=0.4mm] (-5.2,-4.2) -- (5,-4.2) (-4.2,-5.2) -- (-4.2,5);
+    \fill[marine] (5.9,-4.2) -- (4.7,-3.6) -- (4.7,-4.8) -- cycle;
+    \fill[marine] (-4.2,5.9) -- (-4.8,4.7) -- (-3.6,4.7) -- cycle;
+    \draw[marine,line width=0.85mm,line cap=round] (-2.8,-1.2) .. controls (-0.5,-4.4) and (1.6,-1.6) .. (4.4,4.2);
+  \end{scope}
+  \begin{scope}[shift={(145,-268)}]% diagramme en bâtons
+    \fill[marine] (-5,-5) rectangle (5.4,-4.4);
+    \foreach \i/\h in {0/4.2,1/7.6,2/5.6,3/9.8} \fill[marine] (-4.6+\i*2.6,-4.4) rectangle ++(1.9,\h);
+  \end{scope}
+  \begin{scope}[shift={(165,-268)}]% cube
+    \fill[marine] (-4.8,-5) rectangle (2.4,2.2);
+    \fill[marine!78] (-4.8,2.2) -- (2.4,2.2) -- (5,4.8) -- (-2.2,4.8) -- cycle;
+    \fill[marine!60] (2.4,-5) -- (5,-2.4) -- (5,4.8) -- (2.4,2.2) -- cycle;
+  \end{scope}}
+
+\newcommand\couverturemarine{%
+  \thispagestyle{vide}%
+  \AddToHookNext{shipout/background}{\put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=1mm]
+    \cv@coins
+    \cv@ville
+    \cv@bandes
+    \cv@equerre
+    \cv@livre
+    \cv@rapporteur
+    \cv@compas
+    \cv@symboles
+    \cv@slogan
+    % en-tête : royaume, armoiries, ministère
+    \node[anchor=base,inner sep=0,font=\fontsize{12.5}{14}\selectfont,text=marine] at (61,-18) {\ar{\bfseries المملكة المغربية}};
+    \node[anchor=base,inner sep=0,font=\FTifinagh\fontsize{8}{9}\selectfont,text=marine] at (61,-24) {ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵍⵎⵖⵔⵉⴱ};
+    \node[anchor=base,inner sep=0,font=\FCaps\fontsize{6.3}{7}\selectfont,text=marine] at (61,-29.4) {ROYAUME DU MAROC};
+    \node at (105,-23.5) {\includegraphics[height=22mm]{assets/embleme-maroc.png}};
+    \node[anchor=base,inner sep=0,align=center,font=\fontsize{10.3}{12.6}\selectfont,text=marine] at (147,-16.4)
+      {\ar{\bfseries وزارة التربية الوطنية والتعليم الأولي}\\ \ar{\bfseries والتكوين المهني والتأهيل}};
+    \node[anchor=north,inner sep=0,align=center,font=\FCaps\fontsize{5.2}{6.9}\selectfont,text=marine] at (147,-24.6)
+      {MINISTÈRE DE L'ÉDUCATION NATIONALE,\\ DU PRÉSCOLAIRE, DE LA FORMATION\\ PROFESSIONNELLE ET DE LA QUALIFICATION};
+    % titre
+    \node[anchor=base,inner sep=0,font=\FScript\fontsize{112}{112}\selectfont,text=marine] at (101,-73) {Cahier};
+    \node[anchor=base east,inner sep=0,font=\FScript\fontsize{60}{60}\selectfont,text=orangevif] at (163,-92.5) {de textes};
+    \fill[orangevif] (62,-98.5) .. controls (95,-102) and (135,-98.8) .. (166,-94.2) .. controls (135,-101.4) and (95,-104.6) .. cycle;
+    \node[anchor=base,inner sep=0,font=\fontsize{33}{38}\selectfont,text=marine] at (105,-115.5) {\ar{\FArabeTitre دفتر النصوص}};
+    \node[anchor=base,inner sep=0,font=\FMed\fontsize{12.5}{14}\selectfont,text=marine] (cvmat) at (105,-125.5)
+      {Mathématiques\enspace{\color{orangevif}\textbullet}\enspace\ar{\fontsize{14}{16}\selectfont الرياضيات}};
+    \draw[orangevif,line width=0.9pt] ($(cvmat.base west)+(-3.5,1.5)$) -- ++(-24,0);
+    \draw[orangevif,line width=0.9pt] ($(cvmat.base east)+(3.5,1.5)$) -- ++(24,0);
+    % emblème de l'établissement, à droite du titre (assets/embleme : se compile à part avec lualatex)
+    \node[inner sep=0] at (180,-58) {\includegraphics[width=34mm]{assets/embleme/embleme-ibno-sina.pdf}};
+    % cadre d'identification
+    \draw[marine,line width=0.75pt,rounded corners=4mm] (14,-202.5) rectangle (196,-256);
+    \cv@ligne{-211}{Enseignant :}{\prof}{\bfseries الأستاذ :}
+    \cv@ligne{-219.2}{Établissement :}{\etablissement}{{\bfseries المؤسسة :} \etablissementar}
+    \cv@ligne{-227.4}{Direction provinciale :}{Essaouira}{{\bfseries المديرية الإقليمية :} الصويرة}
+    \cv@ligne{-235.6}{Académie :}{Marrakech-Safi}{{\bfseries الأكاديمية الجهوية :} مراكش آسفي}
+    \sitoutes{\cv@ligne{-243.8}{Niveaux enseignés :}{{\color{cA}1APIC1}\enspace{\color{cB}1APIC2}\enspace
+        {\color{cC}3APIC1}\enspace{\color{cD}3APIC2}}{\bfseries الأقسام :}}%
+      {\cv@ligne{-243.8}{Classe :}{{\color{\csname couleur-\seuleclasse\endcsname}\seuleclasse}}{\bfseries القسم :}}
+    \cv@ligne{-252}{Année scolaire :}{\annee}{\bfseries السنة الدراسية :}
+    % pictogrammes et valeurs
+    \cv@icones
+    \node[anchor=base,inner sep=0,font=\FCaps\fontsize{6.6}{8}\selectfont,text=marine] (cvval) at (105,-285)
+      {RIGUEUR\enspace{\color{orangevif}|}\enspace LOGIQUE\enspace{\color{orangevif}|}\enspace
+       PERSÉVÉRANCE\enspace{\color{orangevif}|}\enspace RÉUSSITE};
+    \draw[orangevif,line width=0.7pt] ($(cvval.base west)+(-3,0.9)$) -- ++(-20,0);
+    \draw[orangevif,line width=0.7pt] ($(cvval.base east)+(3,0.9)$) -- ++(20,0);
+  \end{tikzpicture}}}%
+  \null\clearpage}
+
+% ------------------------------------------------------------- quatrième de couverture
+% Dos du cahier : coins de la couverture en miroir, emblème, titre, devise, établissement.
+% Toujours sur une page paire (verso de la dernière feuille) : une page blanche s'ajoute au besoin.
+% Pas de texte orange ici (L* 66 : verifier_pdf.py le signalerait pâle) ; l'orange reste en traits.
+\newcommand\quatriemecouverture{%
+  \clearpage
+  \gdef\ongletclasse{}% plus d'onglet de classe sur la page blanche ni sur le dos
+  \ifodd\ReadonlyShipoutCounter\else\null\thispagestyle{vide}\clearpage\fi
+  \thispagestyle{vide}%
+  \pdfbookmark[0]{Quatrième de couverture}{dos}%
+  \AddToHookNext{shipout/background}{\put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=1mm]
+    \begin{scope}[shift={(210,0)},xscale=-1]\cv@coins\end{scope}
+    \node[inner sep=0] at (105,-88) {\includegraphics[width=72mm]{assets/embleme/embleme-ibno-sina.pdf}};
+    \node[anchor=base,inner sep=0,font=\FScript\fontsize{46}{46}\selectfont,text=marine] at (105,-151) {Cahier de textes};
+    \node[anchor=base,inner sep=0,font=\fontsize{22}{26}\selectfont,text=marine] at (105,-166) {\ar{\FArabeTitre دفتر النصوص}};
+    \node[anchor=base east,inner sep=0,font=\FMed\fontsize{12.5}{14}\selectfont,text=marine] (dsm) at (101.8,-178) {Mathématiques};
+    \node[anchor=base west,inner sep=0,font=\fontsize{14}{16}\selectfont,text=marine] (dsa) at (108.2,-178) {\ar{الرياضيات}};
+    \fill[orangevif] (105,-176.4) circle (0.85);
+    \draw[orangevif,line width=0.9pt] ($(dsm.base west)+(-3.5,1.5)$) -- ++(-24,0);
+    \draw[orangevif,line width=0.9pt] ($(dsa.base east)+(3.5,1.5)$) -- ++(24,0);
+    \node[font=\FBrush\fontsize{22}{25}\selectfont,text=marine,align=center,inner sep=0] at (105,-203)
+      {Bien raisonner\\ pour mieux réussir};
+    \fill[orangevif] (79,-217.2) .. controls (95,-219) and (116,-218.6) .. (131,-215.8)
+      .. controls (116,-220.2) and (95,-220.8) .. cycle;
+    \node[anchor=base,inner sep=0,font=\FSemi\fontsize{10}{12}\selectfont,text=marine] at (105,-238) {\etablissement\enspace·\enspace Essaouira};
+    \node[anchor=base,inner sep=0,font=\fontsize{11.5}{13}\selectfont,text=marine] at (105,-246.5) {\ar{\etablissementar\enspace·\enspace الصويرة}};
+    \node[anchor=base,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=gris] at (105,-254)
+      {Direction provinciale d'Essaouira\enspace·\enspace Académie régionale Marrakech-Safi\enspace·\enspace \annee};
+    \node[anchor=base,inner sep=0,font=\FCaps\fontsize{6.6}{8}\selectfont,text=marine] (dsv) at (105,-285)
+      {RIGUEUR\enspace·\enspace LOGIQUE\enspace·\enspace PERSÉVÉRANCE\enspace·\enspace RÉUSSITE};
+    \draw[orangevif,line width=0.7pt] ($(dsv.base west)+(-3,0.9)$) -- ++(-20,0);
+    \draw[orangevif,line width=0.7pt] ($(dsv.base east)+(3,0.9)$) -- ++(20,0);
+  \end{tikzpicture}}}%
+  \null\clearpage}
+
+% ------------------------------------------------------------- identification
+\newcommand\champ[4]{% x, y, étiquette, valeur
+  \node[lab] at (#1,#2) {#3};
+  \node[anchor=base west,inner sep=0,font=\FMed\fontsize{9.5}{11}\selectfont,text=encre] at (#1,#2-5.6) {#4};}
+\newcommand\champvide[3]{% x, y, étiquette
+  \node[lab] at (#1,#2) {#3};
+  \draw[ligne] (#1,#2-5.8) -- ++(48,0);}
+\newcommand\lignesommaire[3]{% titre, étiquette début, étiquette fin (vide = une page)
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-7);
+    \node[anchor=west,inner sep=0,font=\FBook\fontsize{9}{11}\selectfont,text=encre] at (0,-3.5) {#1};
+    \draw[filet,line width=0.4pt,dash pattern=on 0.4pt off 1.6pt] (60,-4.2) -- (150,-4.2);
+    \node[anchor=east,inner sep=0,font=\FMed\fontsize{9}{11}\selectfont,text=encre] at (174,-3.5)
+      {\if\relax\detokenize{#3}\relax p.\,\pageref{#2}\else p.\,\pageref{#2}\,–\,\pageref{#3}\fi};
+  \end{tikzpicture}\par}
+
+\newcommand\pageidentification{%
+  \pdfbookmark[0]{Identification}{identification}%
+  \titresection{01}{Identification}{بطاقة تعريفية}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-58);
+    \draw[trait,line width=0.5pt,rounded corners=2.4mm] (0,0) rectangle (174,-58);
+    \champ{6}{-8}{PROFESSEUR}{\prof}
+    \champ{64}{-8}{MATIÈRE}{Mathématiques}
+    \champ{122}{-8}{ANNÉE SCOLAIRE}{\annee}
+    \champ{6}{-21.5}{ÉTABLISSEMENT}{\etablissement}
+    \champ{64}{-21.5}{DIRECTION PROVINCIALE}{Essaouira}
+    \champ{122}{-21.5}{ACADÉMIE RÉGIONALE}{Marrakech-Safi}
+    \champvide{6}{-35}{N° PPR (SOM)}
+    \champvide{64}{-35}{CIN}
+    \champvide{122}{-35}{CADRE}
+    \champvide{6}{-48.5}{GRADE ET ÉCHELON}
+    \champvide{64}{-48.5}{PRISE DE FONCTION}
+    \champ{122}{-48.5}{VOLUME HORAIRE}{\sitoutes{20 h par semaine}{5 h par semaine}}
+  \end{tikzpicture}\par\vspace{8mm}
+  \soustitre{Classes}{الأقسام المسندة}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm,pleine]
+    \foreach \x/\t in {0/CLASSE,28/NIVEAU,58/EFFECTIF,82/GARÇONS,104/FILLES,126/SALLE,148/PAGES}
+      \node[lab] at (\x+2,-4) {\t};
+    \draw[encre,line width=0.6pt] (0,-6.5) -- (174,-6.5);
+    \def\rangee{0}
+    \foreach \c/\n/\cl in {1APIC1/1re année/cA,1APIC2/1re année/cB,3APIC1/3e année/cC,3APIC2/3e année/cD}{
+      \siclasse{\c}{%
+        \node[chip=\cl,anchor=west] at (2,-12.5-\rangee*9) {\c};
+        \node[anchor=west,inner sep=0,font=\FBook\fontsize{9}{11}\selectfont,text=encre] at (30,-12.5-\rangee*9) {\n};
+        \foreach \x in {60,84,106,128} \draw[ligne] (\x,-14.5-\rangee*9) -- ++(16,0);
+        \node[anchor=west,inner sep=0,font=\FMed\fontsize{9}{11}\selectfont,text=encre] at (150,-12.5-\rangee*9)
+          {\pageref{debut-\c}\,–\,\pageref{fin-\c}};
+        \draw[filet,line width=0.4pt] (0,-17-\rangee*9) -- (174,-17-\rangee*9);
+        \pgfmathtruncatemacro\r{\rangee+1}\global\let\rangee\r
+      }}
+  \end{tikzpicture}\par\vspace{10mm}
+  \soustitre{Sommaire}{الفهرس}
+  \lignesommaire{Emploi du temps}{p-edt}{}
+  \lignesommaire{Calendrier scolaire}{p-calendrier}{}
+  \lignesommaire{Dates clés}{p-dates}{}
+  \siniveau{1APIC}{\lignesommaire{Progression annuelle 1APIC}{p-progression-1APIC}{}}
+  \siniveau{3APIC}{\lignesommaire{Progression annuelle 3APIC}{p-progression-3APIC}{}}
+  \lignesommaire{Contrôle continu}{p-controle}{}
+  \siclasse{1APIC1}{\lignesommaire{Classe 1APIC1}{debut-1APIC1}{fin-1APIC1}}
+  \siclasse{1APIC2}{\lignesommaire{Classe 1APIC2}{debut-1APIC2}{fin-1APIC2}}
+  \siclasse{3APIC1}{\lignesommaire{Classe 3APIC1}{debut-3APIC1}{fin-3APIC1}}
+  \siclasse{3APIC2}{\lignesommaire{Classe 3APIC2}{debut-3APIC2}{fin-3APIC2}}
+  \clearpage}
+
+% ------------------------------------------------------------- emploi du temps
+\newcommand\edtX[1]{\pgfmathsetmacro\ex{25+#1*18.1+(#1>3)*5}}
+\newcommand\edtcase[4]{% jour, créneau, classe, couleur
+  \edtX{#2}\pgfmathsetmacro\ey{-16-#1*14}%
+  \ifdefined\seuleclasse\edef\@tmpa{#3}\ifx\@tmpa\seuleclasse\def\@edtc{#4}\else\def\@edtc{grisclair}\fi
+  \else\def\@edtc{#4}\fi
+  \fill[\@edtc!24,rounded corners=1.6mm] (\ex+0.6,\ey-0.6) rectangle (\ex+17.5,\ey-12.4);
+  \draw[\@edtc,line width=0.6pt,rounded corners=1.6mm] (\ex+0.6,\ey-0.6) rectangle (\ex+17.5,\ey-12.4);
+  \node[text=\@edtc!85!black,font=\FSemi\fontsize{8.6}{10}\selectfont] at (\ex+9.05,\ey-6.5) {#3};}
+\newcommand\signature[2]{% x, titre
+  \node[lab] at (#1,-4) {#2};
+  \draw[trait,line width=0.5pt,rounded corners=2mm] (#1,-7) rectangle ++(52,-24);}
+\newcommand\pageemploidutemps{%
+  \pdfbookmark[0]{Emploi du temps}{edt}\label{p-edt}%
+  \titresection{02}{Emploi du temps}{استعمال الزمن}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm,pleine]
+    \node[font=\FCaps\fontsize{6.5}{8}\selectfont,text=gris] at (25+2*18.1,-3) {MATIN · \ar{\fontsize{9}{8}\selectfont الصباح}};
+    \node[font=\FCaps\fontsize{6.5}{8}\selectfont,text=gris] at (30+6*18.1,-3) {APRÈS-MIDI · \ar{\fontsize{9}{8}\selectfont بعد الزوال}};
+    \foreach \i/\h in {0/8h–9h,1/9h–10h,2/10h–11h,3/11h–12h,4/14h–15h,5/15h–16h,6/16h–17h,7/17h–18h}{
+      \edtX{\i}\node[font=\FMed\fontsize{7}{8}\selectfont,text=grisclair] at (\ex+9.05,-11) {\h};}
+    \foreach \j/\d/\a in {0/Lundi/الإثنين,1/Mardi/الثلاثاء,2/Mercredi/الأربعاء,3/Jeudi/الخميس,4/Vendredi/الجمعة}{
+      \node[anchor=west,inner sep=0,font=\FSemi\fontsize{9}{10}\selectfont,text=encre] at (0,-20.6-\j*14) {\d};
+      \node[anchor=west,inner sep=0,font=\fontsize{9}{11}\selectfont,text=grisclair] at (0,-26-\j*14) {\ar{\a}};
+      \foreach \i in {0,...,7}{\edtX{\i}
+        \fill[fond,rounded corners=1.6mm] (\ex+0.6,-16.6-\j*14) rectangle (\ex+17.5,-28.4-\j*14);}}
+    \input{gen/edt.tex}
+  \end{tikzpicture}\par\vspace{7mm}
+  \foreach \c/\cl in {1APIC1/cA,1APIC2/cB,3APIC1/cC,3APIC2/cD}{%
+    \siclasse{\c}{\noindent\puce{\c}{\cl}\hspace{3mm}{\FBook\fontsize{8.5}{10}\selectfont\color{gris}%
+      \stat{creneaux}{\c}}\par\vspace{2.4mm}}}
+  \vspace{1mm}{\FBook\fontsize{8}{10}\selectfont\color{grisclair}%
+    Volume horaire : 5 h par classe et par semaine\sitoutes{, soit 20 h.}{.}}\par
+  \vspace{12mm}
+  \soustitre{Visas}{التوقيعات}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm,pleine]
+    \signature{0}{LE PROFESSEUR}
+    \signature{61}{LE DIRECTEUR}
+    \signature{122}{L'INSPECTEUR}
+  \end{tikzpicture}\par
+  \clearpage}
+
+% ------------------------------------------------------------- calendrier
+\def\mW{8}\def\mH{6.3}% case d'un jour (mm)
+\newcommand\minimois[2]{% titre, cases
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,1) rectangle (56,-52);
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{9.4}{11}\selectfont,text=encre] at (0,0) {#1};
+    \foreach \i/\l in {0/L,1/M,2/M,3/J,4/V,5/S,6/D}
+      \node[font=\FMed\fontsize{6.2}{7}\selectfont,text=grisclair] at (\i*\mW+\mW/2,-8.6) {\l};
+    \draw[filet,line width=0.4pt] (0,-11) -- (56,-11);
+    #2
+  \end{tikzpicture}}
+\newcommand\cj[5]{% colonne, ligne, jour, style, ramadan
+  \pgfmathsetmacro\cx{#1*\mW+\mW/2}\pgfmathsetmacro\cy{-15-#2*\mH}%
+  \csname cj@#4\endcsname{#3}%
+  \ifnum#5=1 \draw[cD,line width=0.6pt] (\cx-2.2,\cy-2.75) -- (\cx+2.2,\cy-2.75);\fi}
+\newcommand\cjtexte[2]{\node[font=\FBook\fontsize{7.4}{8}\selectfont,text=#1] at (\cx,\cy) {#2};}
+\expandafter\def\csname cj@c\endcsname#1{\cjtexte{encre}{#1}}
+\expandafter\def\csname cj@w\endcsname#1{\cjtexte{grisclair}{#1}}
+\expandafter\def\csname cj@o\endcsname#1{\cjtexte{grisclair}{#1}}% hors année : comme les week-ends (trait, L* 55, sortait pâle)
+\expandafter\def\csname cj@v\endcsname#1{\fill[vac] (\cx-\mW/2,\cy-2.55) rectangle (\cx+\mW/2,\cy+2.55);\cjtexte{encre}{#1}}
+\expandafter\def\csname cj@f\endcsname#1{\fill[rouge] (\cx,\cy) circle (2.55);\node[font=\FSemi\fontsize{7.2}{8}\selectfont,text=white] at (\cx,\cy) {#1};}
+\expandafter\def\csname cj@p\endcsname#1{\draw[rouge,line width=0.7pt] (\cx,\cy) circle (2.4);\node[font=\FSemi\fontsize{7.2}{8}\selectfont,text=rouge] at (\cx,\cy) {#1};}
+\expandafter\def\csname cj@e\endcsname#1{\draw[encre,line width=0.7pt,rounded corners=0.8mm] (\cx-2.9,\cy-2.45) rectangle (\cx+2.9,\cy+2.45);\cjtexte{encre}{#1}}
+\expandafter\def\csname cj@r\endcsname#1{\fill[cA] (\cx,\cy) circle (2.55);\node[font=\FSemi\fontsize{7.2}{8}\selectfont,text=white] at (\cx,\cy) {#1};}
+
+\newcommand\legendeitem[3]{% y, dessin, texte
+  \begin{scope}[shift={(4,#1)}]#2\end{scope}
+  \node[anchor=west,inner sep=0,font=\FBook\fontsize{7.6}{9}\selectfont,text=gris] at (10,#1) {#3};}
+\newcommand\legende{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,1) rectangle (56,-52);
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{9.4}{11}\selectfont,text=encre] at (0,0) {Légende};
+    \draw[filet,line width=0.4pt] (0,-11) -- (56,-11);
+    \legendeitem{-15.5}{\fill[cA] (0,0) circle (2.55);}{Début des cours}
+    \legendeitem{-21.8}{\fill[vac] (-4,-2.55) rectangle (4,2.55);}{Vacances scolaires}
+    \legendeitem{-28.1}{\fill[rouge] (0,0) circle (2.55);}{Jour férié}
+    \legendeitem{-34.4}{\draw[rouge,line width=0.7pt] (0,0) circle (2.4);}{Jour férié, date prévue}
+    \legendeitem{-40.7}{\draw[encre,line width=0.7pt,rounded corners=0.8mm] (-2.9,-2.45) rectangle (2.9,2.45);}{Examen 3APIC}
+    \legendeitem{-47}{\draw[cD,line width=0.6pt] (-2.2,-1) -- (2.2,-1);}{Ramadan, dates prévues}
+  \end{tikzpicture}}
+\newcommand\enchiffres{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,1) rectangle (56,-52);
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{9.4}{11}\selectfont,text=encre] at (0,0) {Séances prévues};
+    \draw[filet,line width=0.4pt] (0,-11) -- (56,-11);
+    \foreach \c/\cl [count=\i from 0] in {1APIC1/cA,1APIC2/cB,3APIC1/cC,3APIC2/cD}{
+      \node[chip=\cl,anchor=west] at (0,-16.5-\i*7.6) {\c};
+      \node[anchor=east,inner sep=0,font=\FMed\fontsize{9}{10}\selectfont,text=encre] at (56,-16.5-\i*7.6)
+        {\stat{nbseances}{\c}\,h};}
+    \node[anchor=north west,inner sep=0,font=\FBook\fontsize{6.8}{8.4}\selectfont,text=grisclair,text width=56mm,align=left]
+      at (0,-45) {\hyphenpenalty=10000 Séances d'une heure, hors vacances et jours fériés.};
+  \end{tikzpicture}}
+
+\newcommand\pagecalendrier{%
+  \pdfbookmark[0]{Calendrier scolaire}{calendrier}\label{p-calendrier}%
+  \titresection{03}{Calendrier scolaire}{تنظيم السنة الدراسية}
+  {\spaceskip=1mm plus 1fil\relax\noindent
+   \input{gen/calendrier.tex}\legende\ \enchiffres\par}
+  \clearpage}
+
+\newcommand\evenement[4]{% style, quand, libellé, arabe
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-6.8);
+    \begin{scope}[shift={(2.2,-3.4)}]\csname ev@#1\endcsname\end{scope}
+    \node[anchor=west,inner sep=0,font=\FMed\fontsize{8.4}{10}\selectfont,text=encre] at (7,-3.4) {#2};
+    \node[anchor=west,inner sep=0,font=\FBook\fontsize{8.4}{10}\selectfont,text=gris] at (62,-3.4) {#3};
+    \node[anchor=east,inner sep=0,font=\fontsize{9.6}{10}\selectfont,text=grisclair] at (174,-3.15) {\ar{#4}};
+    \draw[filet,line width=0.35pt] (0,-6.8) -- (174,-6.8);
+  \end{tikzpicture}\par}
+\expandafter\def\csname ev@r\endcsname{\fill[cA] (0,0) circle (1.5);}
+\expandafter\def\csname ev@v\endcsname{\fill[vac] (-2,-1.5) rectangle (2,1.5);}
+\expandafter\def\csname ev@f\endcsname{\fill[rouge] (0,0) circle (1.5);}
+\expandafter\def\csname ev@p\endcsname{\draw[rouge,line width=0.6pt] (0,0) circle (1.4);}
+\expandafter\def\csname ev@e\endcsname{\draw[encre,line width=0.6pt,rounded corners=0.5mm] (-1.8,-1.5) rectangle (1.8,1.5);}
+\expandafter\def\csname ev@m\endcsname{\draw[cD,line width=0.6pt] (-1.8,-0.9) -- (1.8,-0.9);}
+\expandafter\def\csname ev@d\endcsname{\fill[encre] (0,0) circle (0.8);}
+\expandafter\def\csname ev@o\endcsname{\draw[grisclair,line width=0.6pt] (0,0) circle (1.3);}
+
+\newcommand\pagedates{%
+  \pdfbookmark[0]{Dates clés}{dates}\label{p-dates}%
+  \titresection{04}{Dates clés}{المواعيد الرئيسية}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-6);
+    \node[lab] at (7,-3.6) {DATE}; \node[lab] at (62,-3.6) {ÉVÉNEMENT};
+    \node[lab,anchor=base east] at (174,-3.6) {\ar{\fontsize{8}{9}\selectfont الحدث}};
+    \draw[encre,line width=0.6pt] (0,-6) -- (174,-6);
+  \end{tikzpicture}\par
+  \input{gen/evenements.tex}
+  \vspace{4mm}
+  {\FBook\fontsize{7.4}{9.6}\selectfont\color{grisclair}
+   Source : décision du ministre de l'Éducation nationale n°~047.26 du 3 juillet 2026
+   portant organisation de l'année scolaire 2026/2027. Les fêtes religieuses suivent l'observation
+   du croissant lunaire : leurs dates sont données d'après le calcul astronomique et restent à confirmer.\par}
+  \clearpage}
+
+% ------------------------------------------------------------- progression
+\newcommand\chapitre[6]{% n, titre, domaine, séances (1 h), début, fin
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-9.2);
+    \node[circle,fill=cl!22,text=cl!85!black,minimum size=6mm,inner sep=0,font=\FSemi\fontsize{8}{9}\selectfont] at (4,-4.6) {#1};
+    \node[anchor=west,inner sep=0,font=\FMed\fontsize{9}{11}\selectfont,text=encre,text width=67mm,align=left]
+      at (11,-4.6) {\lefthyphenmin=64 #2};
+    \node[anchor=west,inner sep=0,font=\FBook\fontsize{7.4}{9}\selectfont,text=gris] at (81,-4.6) {#3};
+    \node[anchor=east,inner sep=0,font=\FMed\fontsize{9}{11}\selectfont,text=encre] at (122,-4.6) {#4\,h};
+    \draw[ligne] (126,-6.4) -- ++(13,0);
+    \draw[ligne] (143,-6.4) -- ++(13,0);
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=stylo] at (127,-5.7) {#5};
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=stylo] at (144,-5.7) {#6};
+    \draw[ligne] (160,-6.4) -- ++(14,0);
+    \draw[filet,line width=0.4pt] (0,-9.2) -- (174,-9.2);
+  \end{tikzpicture}\par}
+\newcommand\enteteprogression{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-6);
+    \node[lab] at (0,-4) {N°}; \node[lab] at (11,-4) {CHAPITRE};
+    \node[lab] at (81,-4) {DOMAINE}; \node[lab,anchor=base east] at (122,-4) {HEURES};
+    \node[lab] at (126,-4) {DÉBUT}; \node[lab] at (143,-4) {FIN}; \node[lab] at (160,-4) {VISA};
+    \draw[encre,line width=0.6pt] (0,-6) -- (174,-6);
+  \end{tikzpicture}\par}
+\newcommand\semestre[2]{% numéro, texte à droite
+  \vspace{3.2mm}\noindent{\FCaps\fontsize{7}{9}\selectfont\color{cl}SEMESTRE #1}\hfill
+  {\FBook\fontsize{7.5}{9}\selectfont\color{grisclair}#2}\par\vspace{0.8mm}}
+\newcommand\pageprogression[3]{% niveau, couleur, note
+  \clearpage
+  \colorlet{cl}{#2}%
+  \pdfbookmark[0]{Progression annuelle #1}{progression-#1}\label{p-progression-#1}%
+  \titresection{05}{Progression annuelle · #1}{التوزيع السنوي}
+  \enteteprogression
+  \input{gen/progression-#1.tex}
+  \vspace{4mm}{\FBook\fontsize{7.5}{9.5}\selectfont\color{grisclair}#3\par}
+  \colorlet{cl}{encre}}
+
+% ------------------------------------------------------------- contrôle continu (repères)
+\newcommand\regle[1]{\noindent{\color{encre}\FBook\fontsize{9}{12.4}\selectfont
+  \begin{tikzpicture}[baseline=-0.6ex]\fill[encre] (0,0) circle (0.5mm);\end{tikzpicture}\hspace{2.5mm}%
+  \parbox[t]{165mm}{\hyphenpenalty=10000 #1}}\par\vspace{2.2mm}}
+\newcommand\repere[5]{% semestre, devoir, période, correction, durée
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-8.6);
+    \node[anchor=west,inner sep=0,font=\FSemi\fontsize{9}{11}\selectfont,text=encre] at (0,-4.3) {Devoir surveillé #2};
+    \node[anchor=west,inner sep=0,font=\FCaps\fontsize{6}{7}\selectfont,text=grisclair] at (36,-4.3) {S#1};
+    \node[anchor=west,inner sep=0,font=\FBook\fontsize{8.8}{11}\selectfont,text=encre] at (46,-4.3) {#3};
+    \node[anchor=west,inner sep=0,font=\FBook\fontsize{8.8}{11}\selectfont,text=gris] at (106,-4.3) {#4};
+    \node[anchor=east,inner sep=0,font=\FMed\fontsize{8.8}{11}\selectfont,text=encre] at (174,-4.3) {#5};
+    \draw[filet,line width=0.4pt] (0,-8.6) -- (174,-8.6);
+  \end{tikzpicture}\par}
+\newcommand\pagecontrole{%
+  \clearpage
+  \pdfbookmark[0]{Contrôle continu}{controle}\label{p-controle}%
+  \titresection{06}{Contrôle continu}{فروض المراقبة المستمرة}
+  \regle{Trois devoirs surveillés par semestre. Chaque devoir surveillé est précédé d'un devoir
+    à la maison réalisé et corrigé, et les élèves connaissent ses dates à l'avance.}
+  \regle{Pour chaque devoir, le cahier de textes porte le sujet, le barème, la date de passation
+    et la date de correction, ainsi qu'un bilan des résultats.}
+  \regle{Durée : 1 h. En 3APIC, le troisième devoir de chaque semestre dure 2 h.}
+  \vspace{5mm}
+  \soustitre{Repères 2026/2027}{الجدولة المقترحة}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-6);
+    \node[lab] at (0,-4) {DEVOIR}; \node[lab] at (46,-4) {PÉRIODE};
+    \node[lab] at (106,-4) {CORRECTION}; \node[lab,anchor=base east] at (174,-4) {DURÉE};
+    \draw[encre,line width=0.6pt] (0,-6) -- (174,-6);
+  \end{tikzpicture}\par
+  \input{gen/reperes.tex}
+  \vspace{4mm}
+  {\FBook\fontsize{7.4}{9.6}\selectfont\color{grisclair}
+   Semaines comptées dans chaque semestre, vacances exclues. Sources : notes ministérielles
+   n°~175 du 19 novembre 2010 et n°~192 du 13 décembre 2010 (mathématiques, cycle collégial) ;
+   décision n°~047.26 du 3 juillet 2026 pour les derniers contrôles et la saisie sur Massar.
+   Le suivi de chaque classe se trouve au début de sa partie, les sujets à la fin.\par}
+  \clearpage}
+
+% ------------------------------------------------------------- séances
+% Icônes vectorielles (style trait), dessinées une fois par classe dans des boîtes ;
+% chaque séance ne pose que ses textes et ses boîtes : la compilation reste rapide.
+\def\bW{174}\def\bH{47.6}\def\bR{27}\def\bD{127}
+\providecommand\semainesmax{100000}
+\newcommand\chrono[1]{\ifdefined\profilage\directlua{texio.write_nl("PROF #1 cpu=" .. os.clock())}\fi}
+\newcounter{semainesrendues}
+\newcounter{lignecontenu}
+\newif\ifsauter
+\newsavebox\fondseance
+\newsavebox\fondseanceram
+\newsavebox\fondpasdecours
+\def\listeicones{definition,propriete,regle,remarque,exemple,exercice,theoreme,methode,vocabulaire,contact,diagnostic,soutien,correction,evaluation}
+\@for\@ic:=\listeicones\do{\expandafter\newsavebox\csname ico@\@ic\endcsname
+  \expandafter\newsavebox\csname icoblanc@\@ic\endcsname
+  \expandafter\newsavebox\csname icogris@\@ic\endcsname}
+\def\ic@definition{\draw (0.5,0.12) -- (0.5,0.84);
+  \draw (0.5,0.12) .. controls (0.36,0.2) and (0.2,0.2) .. (0.06,0.16) -- (0.06,0.86)
+    .. controls (0.2,0.9) and (0.36,0.9) .. (0.5,0.84) .. controls (0.64,0.9) and (0.8,0.9) .. (0.94,0.86)
+    -- (0.94,0.16) .. controls (0.8,0.2) and (0.64,0.2) .. (0.5,0.12);}
+\def\ic@propriete{\draw (0.5,0.6) circle (0.3); \fill (0.5,0.6) circle (0.1);
+  \draw (0.37,0.33) -- (0.28,0.02) -- (0.42,0.09) -- (0.5,0.0) -- (0.58,0.09) -- (0.72,0.02) -- (0.63,0.33);}
+\def\ic@regle{\begin{scope}[rotate around={38:(0.5,0.5)}]\draw (0.0,0.34) rectangle (1.0,0.66);
+  \foreach \x in {0.2,0.4,0.6,0.8} \draw (\x,0.66) -- (\x,0.5);\end{scope}}
+\def\ic@remarque{\draw (0.5,0.63) circle (0.27); \draw (0.39,0.38) -- (0.39,0.24) -- (0.61,0.24) -- (0.61,0.38);
+  \draw (0.43,0.08) -- (0.57,0.08);}
+\def\ic@exemple{\draw (0.42,0.58) circle (0.28); \draw[line width=0.75pt] (0.63,0.37) -- (0.92,0.08);}
+\def\ic@exercice{\draw (0.08,0.08) -- (0.14,0.34) -- (0.72,0.92) -- (0.92,0.72) -- (0.34,0.14) -- cycle;
+  \draw (0.14,0.34) -- (0.34,0.14); \draw (0.6,0.8) -- (0.8,0.6);}
+\def\ic@theoreme{\draw (0.5,0.96) -- (0.94,0.5) -- (0.5,0.04) -- (0.06,0.5) -- cycle; \fill (0.5,0.5) circle (0.11);}
+\def\ic@methode{\foreach \y in {0.18,0.5,0.82} {\fill (0.12,\y) circle (0.08); \draw (0.32,\y) -- (0.94,\y);}}
+\def\ic@vocabulaire{\draw[rounded corners=0.6pt] (0.04,0.3) rectangle (0.96,0.94); \draw (0.26,0.3) -- (0.18,0.04) -- (0.46,0.3);
+  \draw (0.24,0.62) -- (0.76,0.62);}
+\def\ic@contact{\draw (0.33,0.7) circle (0.17); \draw (0.02,0.06) .. controls (0.06,0.44) and (0.6,0.44) .. (0.64,0.06);
+  \draw (0.73,0.74) circle (0.13); \draw (0.7,0.46) .. controls (0.92,0.46) and (0.98,0.3) .. (0.98,0.12);}
+\def\ic@diagnostic{\draw (0.5,0.5) circle (0.44); \draw (0.5,0.5) circle (0.25); \fill (0.5,0.5) circle (0.08);}
+\def\ic@soutien{\draw (0.5,0.5) circle (0.44); \draw (0.5,0.5) circle (0.2);
+  \foreach \a in {45,135,225,315} \draw ({0.5+0.2*cos(\a)},{0.5+0.2*sin(\a)}) -- ({0.5+0.44*cos(\a)},{0.5+0.44*sin(\a)});}
+\def\ic@correction{\draw[rounded corners=0.7pt] (0.06,0.06) rectangle (0.94,0.94); \draw (0.24,0.5) -- (0.43,0.3) -- (0.77,0.7);}
+\def\ic@evaluation{\draw[rounded corners=0.5pt] (0.14,0.02) rectangle (0.86,0.86); \fill[rounded corners=0.3pt] (0.34,0.8) rectangle (0.66,0.98);
+  \draw (0.3,0.6) -- (0.7,0.6); \draw (0.3,0.42) -- (0.7,0.42); \draw (0.3,0.24) -- (0.56,0.24);}
+\newcommand\iconetikz[3]{% nom, couleur, taille (mm)
+  \tikz[x=#3mm,y=#3mm,line width=0.38pt,line cap=round,line join=round,draw=#2,fill=#2,baseline=0pt]{%
+    \path[use as bounding box] (0,0) rectangle (1,1);\csname ic@#1\endcsname}}
+\newcommand\ico[1]{\raisebox{-0.45mm}{\usebox{\csname ico@#1\endcsname}}}
+% sélecteur du type de séance (A accueil, C cours, E exercices, R correction, V évaluation, S soutien)
+\def\typesseance{A/contact/Accueil,C/definition/Cours,E/exercice/Exercices,R/correction/Correction,V/evaluation/Évaluation,S/soutien/Soutien}
+\@for\@t:=A,C,E,R,V,S\do{\expandafter\newsavebox\csname sel@\@t\endcsname\expandafter\newsavebox\csname off@\@t\endcsname}
+
+\newcommand\dessinfond[1]{% #1 : pastille de l'horaire
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-\bH);
+    \begin{scope}
+      \clip[rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+      \fill[cl!20] (0,0) rectangle (\bR,-\bH);
+      \fill[cl!85] (0,0) rectangle (0.9,-\bH);
+    \end{scope}
+    \draw[trait,line width=0.6pt,rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+    #1
+    \node[lab] at (\bR+4,-9) {LEÇON};
+    \draw[ligne] (\bR+15.5,-9) -- (\bD-3.5,-9);
+    \foreach \i in {0,...,5} \draw[ligne] (\bR+4,-15.3-\i*5.2) -- (\bD-3.5,-15.3-\i*5.2);
+    \draw[filet,line width=0.5pt] (\bD,-3.5) -- (\bD,-\bH+3.5);
+    \node[lab] at (\bD+4,-9) {TRAVAIL À FAIRE};
+    \foreach \y in {-16,-23,-30} \draw[ligne] (\bD+4,\y) -- (\bW-4,\y);
+    \node[lab] at (\bD+4,-37) {POUR LE};
+    \draw[ligne] (\bD+17,-37) -- (\bW-4,-37);
+    \draw[filet,line width=0.4pt] (\bR+3,-42.1) -- (\bD-3,-42.1);
+  \end{tikzpicture}}
+\newcommand\preparerfonds{% après \colorlet{cl}{...} : fonds, icônes et sélecteur de la classe
+  \@for\@ic:=\listeicones\do{%
+    \expandafter\sbox\csname ico@\@ic\endcsname{\iconetikz{\@ic}{cl}{2.6}}%
+    \expandafter\sbox\csname icoblanc@\@ic\endcsname{\iconetikz{\@ic}{white}{2.3}}%
+    \expandafter\sbox\csname icogris@\@ic\endcsname{\iconetikz{\@ic}{grisclair}{2.6}}}%
+  \@for\@t:=\typesseance\do{\expandafter\preparertype\@t\@nil}%
+  \sbox\fondseance{\dessinfond{%
+    \fill[cl,rounded corners=1.7mm] (\bR/2-9.75,-33.6) rectangle (\bR/2+9.75,-28.8);}}%
+  \sbox\fondseanceram{\dessinfond{%
+    \draw[cl,line width=0.5pt,rounded corners=1.7mm] (\bR/2-9.75,-33.6) rectangle (\bR/2+9.75,-28.8);
+    \node[font=\FBook\fontsize{6.2}{7}\selectfont,text=grisclair] at (\bR/2,-31.2) {h \quad à \quad h};}}}
+\def\preparertype#1/#2/#3\@nil{%
+  \expandafter\sbox\csname sel@#1\endcsname{\tikz[baseline=-0.6mm]{\fill[cl] (0,0) circle (1.75mm);
+      \node at (0,0) {\usebox{\csname icoblanc@#2\endcsname}};}%
+    \hspace{0.9mm}{\FSemi\fontsize{6}{7}\selectfont\color{cl}#3}}%
+  % icône grise pleine plutôt qu'une transparence (opacity) : nette à l'impression
+  \expandafter\sbox\csname off@#1\endcsname{\tikz[baseline=-0.6mm]{\draw[trait,line width=0.5pt] (0,0) circle (1.75mm);
+      \node at (0,0) {\usebox{\csname icogris@#2\endcsname}};}%
+    \hspace{0.9mm}{\FBook\fontsize{6}{7}\selectfont\color{grisclair}#3}}}
+\newcommand\preparerfondpasdecours{%
+  \sbox\fondpasdecours{\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-\bH);
+    \begin{scope}
+      \clip[rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+      \fill[fond] (0,0) rectangle (\bR,-\bH);
+      \fill[pattern={Lines[angle=45,distance=2.3mm,line width=0.35pt]},pattern color=filet]
+        (\bR,0) rectangle (\bW,-\bH);
+    \end{scope}
+    \draw[trait,line width=0.6pt,rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+    \fill[white,rounded corners=2mm] ({(\bR+\bW)/2-46},-\bH/2-12.5) rectangle ({(\bR+\bW)/2+46},-\bH/2+12.5);
+  \end{tikzpicture}}}
+\newcommand\posetexte[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand\textejour[4]{% jour, jj, mois, couleur du jour
+  \posetexte{13.5}{-5.6}{\FCaps\fontsize{6.3}{7}\selectfont\color{#4}\MakeUppercase{#1}}%
+  \posetexte{13.5}{-14.6}{\FLight\fontsize{25}{25}\selectfont\color{encre}#2}%
+  \posetexte{13.5}{-22.6}{\FBook\fontsize{7.4}{8}\selectfont\color{gris}#3}}
+% contenu écrit : \contenu{leçon}{\li...\li...}{travail}{pour le}{types}
+\def\@clecon{}\def\@clignes{}\def\@ctravail{}\def\@cpourle{}\def\@ccases{}
+\newcommand\contenu[5]{\def\@clecon{#1}\def\@clignes{#2}\def\@ctravail{#3}\def\@cpourle{#4}\def\@ccases{#5}}
+\newcommand\ajuste[2]{\sbox\@tempboxa{#2}%
+  \ifdim\wd\@tempboxa>#1\relax\resizebox{#1}{!}{\usebox\@tempboxa}\else\usebox\@tempboxa\fi}
+\newcommand\et[2]{\hspace{1.8mm}\ico{#1}\hspace{0.7mm}{\FMed\fontsize{6.8}{8}\selectfont\color{stylo}#2}}
+\newcommand\li[5]{% niveau, icône de tête, titre, étiquettes, encre (S rouge, s vert, t noir)
+  \sbox\@tempboxa{\if\relax\detokenize{#2}\relax\else\ico{#2}\hspace{0.7mm}\fi
+    {\ifnum#1=0 \FSemi\else\FBook\fi\fontsize{7.8}{9}\selectfont
+     \if S#5\color{stylorouge}\else\if s#5\color{stylovert}\else\color{stylo}\fi\fi#3}#4}%
+  \ifdim\wd\@tempboxa>\dimexpr92mm-3.4mm*#1\relax\typeout{DEBORDEMENT-LARGEUR \the\value{page}: #3}\fi
+  \ifnum\value{lignecontenu}>5 \typeout{DEBORDEMENT-LIGNES \the\value{page}: #3}\fi
+  \put(\fpeval{31+3.4*#1},\fpeval{-14.6-5.2*\value{lignecontenu}}){\usebox\@tempboxa}%
+  \stepcounter{lignecontenu}}
+\newcommand\ecrit[5]{% x, y, largeur, lignes max, texte (travail à faire)
+  \sbox\@tempboxa{\parbox[t]{#3}{\FBook\fontsize{8.3}{19.92}\selectfont\raggedright
+    \lefthyphenmin=64 \leavevmode\color{stylo}#5}}%
+  \ifdim\dimexpr\ht\@tempboxa+\dp\@tempboxa\relax>\dimexpr#4mm*7-2.5mm\relax
+    \typeout{DEBORDEMENT \the\value{page}: \detokenize\expandafter{#5}}\fi
+  \put(#1,#2){\usebox\@tempboxa}}
+\newcommand\selecteur{% positions calées sur la largeur des libellés
+  \@for\@t:=A/31,C/45.4,E/57.8,R/74.4,V/91.4,S/108.6\do{\expandafter\posetype\@t\@nil}}
+\def\posetype#1/#2\@nil{\edef\@tmpa{\noexpand\in@{#1}{\@ccases}}\@tmpa
+  \put(#2,-44.9){\ifin@\usebox{\csname sel@#1\endcsname}\else\usebox{\csname off@#1\endcsname}\fi}}
+\newcommand\seance[6]{% jour, jj, mois, horaire ('' = Ramadan), n, note
+  \ifsauter\else\seancebloc{#1}{#2}{#3}{#4}{#5}{#6}\fi}
+\newcommand\seancebloc[6]{\chrono{seance}%
+  \noindent\if\relax\detokenize{#4}\relax\usebox\fondseanceram\else\usebox\fondseance\fi
+  \llap{\setlength\unitlength{1mm}\begin{picture}(174,47.6)(0,-47.6)
+    \textejour{#1}{#2}{#3}{cl}%
+    \if\relax\detokenize{#4}\relax\else
+      \posetexte{13.5}{-31.2}{\FMed\fontsize{7.6}{8}\selectfont\color{white}#4}\fi
+    \if\relax\detokenize{#6}\relax\else
+      \posetexte{13.5}{-37.4}{\FMed\fontsize{6}{7}\selectfont\color{rouge}#6}\fi
+    \posetexte{13.5}{-43}{\FBook\fontsize{6.4}{7}\selectfont\color{gris}Séance #5}%
+    \ifx\@clecon\empty\else
+      \put(42.5,-8.3){\color{stylorouge}\ajuste{80mm}{\FSemi\fontsize{8.6}{9}\selectfont\@clecon}}\fi
+    \setcounter{lignecontenu}{0}\@clignes
+    \ifx\@ctravail\empty\else\ecrit{131}{-15.3}{39mm}{3}{\@ctravail}\fi
+    \ifx\@cpourle\empty\else
+      \put(144.8,-36.3){\color{stylo}\ajuste{25mm}{\FBook\fontsize{8}{9}\selectfont\@cpourle}}\fi
+    \selecteur
+  \end{picture}}\par\vspace{2.3mm}%
+  \def\@clecon{}\def\@clignes{}\def\@ctravail{}\def\@cpourle{}\def\@ccases{}}
+\newcommand\pasdecours[6]{% jour, jj, mois, genre, libellé, arabe
+  \ifsauter\else\pasdecoursbloc{#1}{#2}{#3}{#4}{#5}{#6}\fi}
+\newcommand\pasdecoursbloc[6]{%
+  \noindent\usebox\fondpasdecours
+  \llap{\setlength\unitlength{1mm}\begin{picture}(174,47.6)(0,-47.6)
+    \textejour{#1}{#2}{#3}{grisclair}%
+    \posetexte{100.5}{-23.8}{\begin{tabular}{@{}c@{}}
+      {\FCaps\fontsize{6.3}{8}\selectfont\color{grisclair}\MakeUppercase{#4}}\\[1.2mm]
+      {\FMed\fontsize{11}{13}\selectfont\color{gris}#5}%
+      \if\relax\detokenize{#6}\relax\else\\[0.4mm]{\fontsize{11}{14}\selectfont\color{grisclair}\ar{#6}}\fi
+    \end{tabular}}%
+  \end{picture}}\par\vspace{2.3mm}}
+\newcommand\semaine[7]{% n (semestre), dates, semestre, séances, étiquette, signet, semaines du semestre
+  \stepcounter{semainesrendues}%
+  \ifnum\value{semainesrendues}>\semainesmax\relax\sautertrue\else\sauterfalse
+    \semaineentete{#1}{#2}{#3}{#4}{#5}{#6}{#7}\fi}
+\newcommand\semaineentete[7]{\chrono{semaine}%
+  \clearpage
+  \pdfbookmark[1]{#6}{sem-\ongletclasse-#3-#1}%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-14);
+    \node[chip=cl,anchor=north west,minimum height=8.6mm,inner xsep=3mm,font=\FSemi\fontsize{11}{12}\selectfont] (c) at (0,0) {\ongletclasse};
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{14.5}{16}\selectfont,text=encre] at ($(c.north east)+(4.5,-0.2)$) {Semaine #1};
+    \node[anchor=north west,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=gris] at ($(c.north east)+(4.5,-7.4)$) {#2};
+    \node[anchor=north east,draw=cl,text=cl,rounded corners=1.8mm,line width=0.6pt,inner xsep=2.6mm,
+      minimum height=5.6mm,font=\FMed\fontsize{7.6}{8}\selectfont] (s) at (\bW,-0.6) {Semestre #3};
+    \node[anchor=north east,inner sep=0,font=\FBook\fontsize{7.2}{9}\selectfont,text=grisclair] at (\bW,-8.2) {#4};
+    \fill[filet,rounded corners=0.5mm] (\bW-38,-12.6) rectangle (\bW,-13.7);
+    \fill[cl,rounded corners=0.5mm] (\bW-38,-12.6) rectangle ({\bW-38+38*#1/#7},-13.7);
+    \node[anchor=east,inner sep=0,font=\FMed\fontsize{6.4}{7}\selectfont,text=cl] at (\bW-39.5,-13.15) {#1/#7};
+    \if\relax\detokenize{#5}\relax\else
+      \node[anchor=east,fill=cl!20,text=cl!80!black,rounded corners=1.8mm,inner xsep=2.6mm,minimum height=5.6mm,
+        font=\FMed\fontsize{7.6}{8}\selectfont] at ($(s.west)+(-2,0)$) {#5};
+    \fi
+  \end{tikzpicture}\par\vspace{3.2mm}}
+\newcommand\finsemaine{}
+
+% ------------------------------------------------------------- partie d'une classe
+\newcommand\enteteclasse[3]{% titre, titre arabe, sous-titre à droite
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-14);
+    \node[chip=cl,anchor=north west,minimum height=8.6mm,inner xsep=3mm,font=\FSemi\fontsize{11}{12}\selectfont] (c) at (0,0) {\ongletclasse};
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{14.5}{16}\selectfont,text=encre] at ($(c.north east)+(4.5,-0.2)$) {#1};
+    \node[anchor=north west,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=gris] at ($(c.north east)+(4.5,-7.4)$) {#3};
+    \node[anchor=north east,inner sep=0,font=\fontsize{13}{17}\selectfont,text=gris] at (\bW,0.4) {\ar{#2}};
+  \end{tikzpicture}\par\vspace{5mm}}
+\newcommand\visas{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm,pleine]
+    \foreach \x/\t in {0/DATE,26/VISA DE,62/OBSERVATIONS,140/SIGNATURE ET CACHET} \node[lab] at (\x,-4) {\t};
+    \draw[encre,line width=0.6pt] (0,-6.5) -- (174,-6.5);
+    \foreach \r in {0,...,9}{
+      \draw[ligne] (0,-18-\r*16.5) -- ++(22,0);
+      \node[anchor=base west,inner sep=0,font=\FBook\fontsize{7}{8}\selectfont,text=grisclair] at (26,-18-\r*16.5+0.6) {Direction \quad Inspection};
+      \draw[ligne] (62,-13.5-\r*16.5) -- ++(74,0);
+      \draw[ligne] (62,-19.5-\r*16.5) -- ++(74,0);
+      \draw[filet,line width=0.4pt] (0,-23-\r*16.5) -- (174,-23-\r*16.5);}
+  \end{tikzpicture}\par}
+\newcommand\ouvertureclasse[5]{% classe, couleur, rang, niveau, niveau arabe
+  \cleardoublepage
+  \colorlet{cl}{#2}\def\ongletclasse{#1}\pgfmathtruncatemacro\ongletY{40+#3*34}%
+  \setcounter{semainesrendues}{0}\sauterfalse\preparerfonds
+  \pdfbookmark[0]{Classe #1}{classe-#1}\label{debut-#1}%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-58);
+    \node[lab] at (0,-5) {CLASSE · \ar{\fontsize{8}{8}\selectfont القسم}};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{54}{54}\selectfont,text=cl] at (-1.2,-27) {#1};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10}{12}\selectfont,text=encre] at (0,-37) {Mathématiques · #4};
+    \node[anchor=base west,inner sep=0,font=\fontsize{10.5}{13}\selectfont,text=gris] at (0,-44.5) {\ar{#5}};
+    \node[lab] at (100,-5) {HORAIRE HEBDOMADAIRE};
+    \def\creneau##1##2##3{%
+      \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=gris] at (100,-11-##1*5.2) {##2};
+      \node[anchor=base west,inner sep=0,font=\FMed\fontsize{8.6}{10}\selectfont,text=encre] at (122,-11-##1*5.2) {##3};}
+    \csname creneauxliste-#1\endcsname
+    \node[lab] at (100,-41) {SÉANCES PRÉVUES};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10}{12}\selectfont,text=encre] at (100,-47.5)
+      {\stat{nbseances}{#1} séances · \stat{nbsemaines}{#1} semaines};
+    \node[lab] at (152,-41) {EFFECTIF};
+    \draw[ligne] (152,-48) -- (174,-48);
+    \draw[filet,line width=0.5pt] (0,-55) -- (174,-55);
+  \end{tikzpicture}\par\vspace{3mm}
+  \soustitre{Visas de la direction et de l'inspection}{تأشيرات الإدارة والتفتيش}
+  \visas}
+
+% suivi des devoirs de la classe
+% données des devoirs (gen/devoirs-<classe>.tex) : \devoir{classe-s-k}{DM donné}{DM corrigé}
+% {DS}{DS corrigé}{durée}{chapitres (court)}{chapitres (long)}{date du DS en toutes lettres}
+\newcommand\devoir[9]{%
+  \expandafter\def\csname dv-#1-dmdonne\endcsname{#2}\expandafter\def\csname dv-#1-dmcorr\endcsname{#3}%
+  \expandafter\def\csname dv-#1-ds\endcsname{#4}\expandafter\def\csname dv-#1-corr\endcsname{#5}%
+  \expandafter\def\csname dv-#1-duree\endcsname{#6}\expandafter\def\csname dv-#1-court\endcsname{#7}%
+  \expandafter\def\csname dv-#1-long\endcsname{#8}\expandafter\def\csname dv-#1-date\endcsname{#9}}
+\newcommand\dv[2]{\ifcsname dv-\ongletclasse-#1-#2\endcsname\csname dv-\ongletclasse-#1-#2\endcsname\fi}
+% chapitres du DM, écrits dès qu'il est donné (DM 2 donné le 26/11 : écrit ; DS 2 du 3/12 : vierge)
+\newcommand\devoirdm[3]{% classe-s-k, chapitres (court), chapitres (long)
+  \expandafter\def\csname dv-#1-dmcourt\endcsname{#2}\expandafter\def\csname dv-#1-dmlong\endcsname{#3}}
+% sujets réellement donnés, joints au cahier : \sujetjoint{classe-s-k}{ds|dm}{fichier}{pages} ;
+% test diagnostique de début d'année : \testjoint{classe}{fichier}{pages}
+\newcommand\sujetjoint[4]{\expandafter\def\csname sj-#1-#2\endcsname{{#3}{#4}}}
+\newcommand\testjoint[3]{\expandafter\def\csname tj-#1\endcsname{{#2}{#3}}}
+\newcommand\lignedevoir[6]{% rangée, nom, prévu le, durée, chapitres, corrigé le
+  \node[anchor=west,inner sep=0,font=\FMed\fontsize{8.8}{10}\selectfont,text=encre] at (0,-4.6-#1*8.6) {#2};
+  \foreach \x/\l in {26/20,50/20,90/42,136/16,156/18} \draw[ligne] (\x,-6.6-#1*8.6) -- ++(\l,0);
+  \if\relax\detokenize{#4}\relax
+    \draw[ligne] (74,-6.6-#1*8.6) -- ++(12,0);
+  \else
+    \node[anchor=west,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=encre] at (74,-4.6-#1*8.6) {#4};
+  \fi
+  \foreach \x/\t in {27/#3,91/#5,137/#6}
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.4}{10}\selectfont,text=stylo] at (\x,-5.9-#1*8.6) {\t};
+  \draw[filet,line width=0.4pt] (0,-8.6-#1*8.6) -- (174,-8.6-#1*8.6);}
+\newcommand\suividevoirs[1]{% durée du DS 3 (1 h ou 2 h)
+  \clearpage
+  \pdfbookmark[1]{Contrôle continu}{controle-\ongletclasse}%
+  \enteteclasse{Contrôle continu}{فروض المراقبة المستمرة}{Devoirs à la maison et devoirs surveillés}
+  \foreach \s in {1,2}{%
+    \noindent{\FCaps\fontsize{7}{9}\selectfont\color{cl}SEMESTRE \s}\par\vspace{1.5mm}
+    \noindent\begin{tikzpicture}[x=1mm,y=1mm,pleine]
+      \foreach \x/\t in {0/DEVOIR,26/PRÉVU LE,50/FAIT LE,74/DURÉE,90/CHAPITRES,136/CORRIGÉ LE,156/MOYENNE}
+        \node[lab] at (\x,-3.6) {\t};
+      \draw[encre,line width=0.6pt] (0,-5.6) -- (174,-5.6);
+      \begin{scope}[shift={(0,-5.6)}]
+        \lignedevoir{0}{À la maison 1}{\dv{\s-1}{dmcorr}}{}{\dv{\s-1}{dmcourt}}{\dv{\s-1}{dmcorr}}
+        \lignedevoir{1}{Surveillé 1}{\dv{\s-1}{ds}}{1 h}{\dv{\s-1}{court}}{\dv{\s-1}{corr}}
+        \lignedevoir{2}{À la maison 2}{\dv{\s-2}{dmcorr}}{}{\dv{\s-2}{dmcourt}}{\dv{\s-2}{dmcorr}}
+        \lignedevoir{3}{Surveillé 2}{\dv{\s-2}{ds}}{1 h}{\dv{\s-2}{court}}{\dv{\s-2}{corr}}
+        \lignedevoir{4}{À la maison 3}{\dv{\s-3}{dmcorr}}{}{\dv{\s-3}{dmcourt}}{\dv{\s-3}{dmcorr}}
+        \lignedevoir{5}{Surveillé 3}{\dv{\s-3}{ds}}{#1}{\dv{\s-3}{court}}{\dv{\s-3}{corr}}
+      \end{scope}
+    \end{tikzpicture}\par\vspace{8mm}}
+  {\FBook\fontsize{7.4}{9.6}\selectfont\color{grisclair}
+   Dates de référence : page~\pageref{p-controle}. Sujets, barèmes et résultats des devoirs surveillés :
+   pages~\pageref{ds-\ongletclasse-1-1} à~\pageref{ds-\ongletclasse-2-3}.\par}}
+
+% une page par devoir surveillé : sujet, barème, résultats
+\newcommand\cartechamps[1]{% liste \champ dans une carte
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-17);
+    \draw[trait,line width=0.5pt,rounded corners=2.4mm] (0,0) rectangle (174,-17);
+    #1
+  \end{tikzpicture}\par\vspace{3mm}}
+\newcommand\champligne[4][]{% [texte écrit], x, étiquette, longueur
+  \node[lab] at (#2,-6.5) {#3};
+  \draw[ligne] (#2,-12.5) -- ++(#4,0);
+  \node[anchor=base west,inner sep=0,font=\FBook\fontsize{9}{10}\selectfont,text=stylo] at (#2+1,-11.8) {#1};}
+\newcommand\resultats[1]{% 1 : avec deux lignes de remarques ; 0 : cases seules
+  \ifnum#1=1 \def\@hres{-36}\else\def\@hres{-21}\fi
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,\@hres);
+    \node[lab] at (0,-3) {RÉSULTATS};
+    \foreach \t [count=\i from 0] in {PRÉSENTS,ABSENTS,NOTE MAX,NOTE MIN,MOYENNE,NOTES ≥ 10,RÉUSSITE}{
+      \draw[trait,line width=0.6pt,rounded corners=1.6mm] (\i*25,-6) rectangle ++(23.4,-14);
+      \node[lab,anchor=north] at (\i*25+11.7,-8.4) {\t};
+      \ifnum\i=6 \node[anchor=base east,inner sep=0,font=\FBook\fontsize{8}{9}\selectfont,text=grisclair] at (\i*25+21,-17.5) {\%};\fi}
+    \ifnum#1=1
+      \node[lab] at (0,-26.5) {REMARQUES ET REMÉDIATION};
+      \draw[ligne] (40,-26.5) -- (174,-26.5);
+      \draw[ligne] (0,-34) -- (174,-34);
+    \fi
+  \end{tikzpicture}\par}
+\newcommand\remediation[1]{% nombre de lignes pour l'analyse des résultats
+  \vspace{4mm}\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,{-4-8*#1});
+    \node[lab] at (0,-3) {ANALYSE DES RÉSULTATS · ERREURS FRÉQUENTES · REMÉDIATION};
+    \foreach \i in {1,...,#1} \draw[ligne] (0,{-3-8*\i}) -- (174,{-3-8*\i});
+  \end{tikzpicture}\par}
+% une page jointe : en-tête de la classe, puis la page du sujet telle qu'il a été donné (84 %)
+\newcommand\pagejointe[6]{% titre, titre arabe, sous-titre, fichier, page du fichier, étiquette (ou vide)
+  \clearpage
+  \if\relax\detokenize{#6}\relax\else\pdfbookmark[1]{#1}{#6}\label{#6}\fi
+  \enteteclasse{#1}{#2}{#3}%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-246);
+    \node[inner sep=0,anchor=north] (sj) at (87,-1.5)
+      {\includegraphics[page=#5,trim=4mm 4mm 4mm 4mm,clip,width=170mm,height=242mm,keepaspectratio]{#4}};
+    \draw[trait,line width=0.6pt,rounded corners=2mm]
+      ($(sj.north west)+(-1.5,1.5)$) rectangle ($(sj.south east)+(1.5,-1.5)$);
+  \end{tikzpicture}\par}
+\newcommand\joindre[6]{% fichier, pages, titre, titre arabe, sous-titre, étiquette de la 1re page
+  \pagejointe{#3}{#4}{#5\ifnum#2>1 \ · page 1 sur #2\fi}{#1}{1}{#6}%
+  \ifnum#2>1 \foreach \p in {2,...,#2}{\pagejointe{#3}{#4}{#5 · page \p\ sur #2}{#1}{\p}{}}\fi}
+\newcommand\joindresujet[5]{% clé (classe-s-k-ds|dm), titre, titre arabe, sous-titre, étiquette
+  \ifcsname sj-#1\endcsname
+    \expandafter\expandafter\expandafter\joindre\csname sj-#1\endcsname{#2}{#3}{#4}{#5}%
+  \fi}
+\newcommand\pagetest{% test diagnostique de début d'année, s'il est joint (3APIC)
+  \ifcsname tj-\ongletclasse\endcsname
+    \expandafter\expandafter\expandafter\joindre\csname tj-\ongletclasse\endcsname
+      {Test diagnostique}{التقويم التشخيصي}{Début d'année · évaluation diagnostique des acquis}{tj-\ongletclasse}%
+  \fi}
+\newcommand\pagedevoir[3]{% semestre, numéro, durée
+  \clearpage
+  \pdfbookmark[1]{Devoir surveillé #2 · S#1}{ds-\ongletclasse-#1-#2}\label{ds-\ongletclasse-#1-#2}%
+  \enteteclasse{Devoir surveillé #2}{الفرض المحروس رقم #2}{Semestre #1 · durée #3}
+  \cartechamps{%
+    \champligne[\dv{#1-#2}{ds}]{6}{DATE}{30}
+    \champligne[\dv{#1-#2}{long}]{42}{CHAPITRES ÉVALUÉS}{88}
+    \champligne[\dv{#1-#2}{corr}]{136}{CORRIGÉ LE}{32}}
+  \cartechamps{%
+    \node[lab] at (6,-6.5) {DEVOIR À LA MAISON PRÉALABLE};
+    \champligne[\dv{#1-#2}{dmdonne}]{60}{DONNÉ LE}{30}
+    \champligne[\dv{#1-#2}{dmcorr}]{96}{RENDU LE}{30}
+    \champligne[\dv{#1-#2}{dmcorr}]{136}{CORRIGÉ LE}{32}}
+  \ifcsname sj-\ongletclasse-#1-#2-ds\endcsname
+    % sujets joints : renvoi aux pages suivantes, puis résultats et analyse
+    \cartechamps{%
+      \node[lab] at (6,-6.5) {SUJETS JOINTS, TELS QU'ILS ONT ÉTÉ DONNÉS AUX ÉLÈVES};
+      \node[anchor=base west,inner sep=0,font=\FMed\fontsize{9}{10}\selectfont,text=encre] at (6,-12.4)
+        {Devoir surveillé #2 : page \pageref{sj-\ongletclasse-#1-#2-ds}%
+         \ifcsname sj-\ongletclasse-#1-#2-dm\endcsname
+           \qquad Devoir à la maison #2 : page \pageref{sj-\ongletclasse-#1-#2-dm}\fi};}
+    \resultats{0}%
+    \remediation{15}%
+  \else
+    \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+      \path[use as bounding box] (0,0) rectangle (174,-150);
+      \node[lab] at (0,-3) {SUJET ET BARÈME};
+      \draw[trait,line width=0.6pt,dash pattern=on 2pt off 1.6pt,rounded corners=2.4mm] (0,-6) rectangle (174,-150);
+      \node[font=\FBook\fontsize{9}{11}\selectfont,text=grisclair,align=center] at (87,-78)
+        {Coller ou recopier ici le sujet\\avec son barème};
+    \end{tikzpicture}\par\vspace{4mm}
+    \resultats{1}%
+  \fi
+  \joindresujet{\ongletclasse-#1-#2-ds}{Devoir surveillé #2 · sujet}{موضوع الفرض المحروس رقم #2}%
+    {Semestre #1 · sujet et barème, durée #3}{sj-\ongletclasse-#1-#2-ds}%
+  \joindresujet{\ongletclasse-#1-#2-dm}{Devoir à la maison #2 · sujet}{موضوع الفرض المنزلي رقم #2}%
+    {Semestre #1 · devoir préalable au devoir surveillé #2}{sj-\ongletclasse-#1-#2-dm}}
+
+\newcommand\classe[6]{% classe, couleur, rang, niveau, niveau arabe, durée du DS 3
+  \siclasse{#1}{%
+    \input{gen/devoirs-#1.tex}%
+    \ouvertureclasse{#1}{#2}{#3}{#4}{#5}%
+    \suividevoirs{#6}%
+    \input{gen/semaines-#1.tex}%
+    \ifsauter\else\fi\sauterfalse
+    \pagetest
+    \pagedevoir{1}{1}{1 h}\pagedevoir{1}{2}{1 h}\pagedevoir{1}{3}{#6}%
+    \pagedevoir{2}{1}{1 h}\pagedevoir{2}{2}{1 h}\pagedevoir{2}{3}{#6}%
+    \label{fin-#1}}}
+
+\AtBeginDocument{\preparerfondpasdecours}
+\makeatother
+% =====================================================================
+\begin{document}
+\couverturemarine
+\pageidentification
+\pageemploidutemps
+\pagecalendrier
+\pagedates
+\siniveau{1APIC}{\pageprogression{1APIC}{cB}{Ordre des chapitres : cours de 1APIC suivi en classe, avec le chapitre
+  « Équations » du programme officiel. Heures indicatives d'après la répartition officielle de 2009 (5 h par semaine) ;
+  les devoirs, leur correction et le soutien s'y ajoutent. Début et fin : dates des chapitres faits au
+  2 décembre 2026 ; les suivantes s'écrivent au fil de l'année.}}
+\siniveau{3APIC}{\pageprogression{3APIC}{cC}{Ordre des chapitres : cahier de cours de 3APIC suivi en classe (le semestre 2
+  reprend la numérotation à 1). Heures indicatives d'après la répartition officielle de 2009 ; les devoirs, leur correction
+  et le soutien s'y ajoutent. Examen local (18~et~19~janvier) : chapitres du semestre 1 ; examen régional (23~et~24~juin) :
+  chapitres du semestre 2. Début et fin : dates des chapitres faits au 2 décembre 2026 ; les suivantes
+  s'écrivent au fil de l'année.}}
+\pagecontrole
+\classe{1APIC1}{cA}{0}{1re année du cycle collégial}{السنة الأولى من التعليم الثانوي الإعدادي}{1 h}
+\classe{1APIC2}{cB}{1}{1re année du cycle collégial}{السنة الأولى من التعليم الثانوي الإعدادي}{1 h}
+\classe{3APIC1}{cC}{2}{3e année du cycle collégial}{السنة الثالثة من التعليم الثانوي الإعدادي}{2 h}
+\classe{3APIC2}{cD}{3}{3e année du cycle collégial}{السنة الثالثة من التعليم الثانوي الإعدادي}{2 h}
+\quatriemecouverture
+\end{document}

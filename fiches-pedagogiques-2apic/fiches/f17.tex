@@ -1,0 +1,451 @@
+% Fiche S2, chapitre 17 : Pyramide et cône de révolution (8 h)
+% Vérification des calculs, des figures et des réponses : verif/f17.py
+% Valeur approchée utilisée pour pi : 3,14
+\begin{fiche}{2}{17}{Pyramide et cône de révolution}{8}
+
+\cadre{%
+  \item Prisme droit et cylindre (1\textsuperscript{re} année).
+  \item Aires usuelles, périmètre du cercle.
+  \item Théorème de Pythagore (chapitre 10).
+  \item Proportionnalité (chapitre 14).
+}{%
+  \item Reconnaître et décrire une pyramide et un cône de révolution.
+  \item Les représenter en perspective cavalière.
+  \item Dessiner leurs patrons.
+  \item Calculer l'aire latérale, l'aire totale et le volume $V=\frac{B\times h}{3}$.
+}{%
+  \item Nommer sommet, base, faces latérales, arêtes, hauteur, génératrice.
+  \item Construire un patron de pyramide et de cône.
+  \item Calculer aires et volumes (avec $\pi\approx3{,}14$).
+  \item Réinvestir le prisme droit et le cylindre.
+}{%
+  \item Tableau, craies de couleur.
+  \item Solides et patrons en carton.
+  \item Règle, équerre, compas, rapporteur.
+  \item Calculatrice.
+}{%
+  \item Programme et orientations pédagogiques, cycle collégial.
+  \item Manuel EspritMATHS 2AC, chapitre 14.
+}
+
+\ouverture{%
+  \rh{I}{Rappels : prisme droit et cylindre}{1}
+  \rh{II}{La pyramide : description et perspective}{1,5}
+  \rh{III}{Patron et aire d'une pyramide}{1,5}
+  \rh{IV}{Le cône de révolution : description, patron, aire}{1,5}
+  \rh{V}{Volume de la pyramide et du cône}{1}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Au souk, un marchand d'épices dresse le cumin en forme de cône de révolution : rayon de la base $15\U{cm}$, hauteur $20\U{cm}$.
+  \begin{enumerate}
+    \item Quel volume de cumin faut-il pour former ce cône ?
+    \item Il le verse ensuite dans une boîte cylindrique de même base et de même hauteur. Quelle fraction de la boîte sera remplie ?
+    \item Pour le protéger, il le couvre d'un chapeau en papier qui épouse sa surface latérale. Quelle surface de papier faut-il ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : décrire le cône de révolution, calculer son aire latérale (partie IV) et son volume (partie V), avec $\pi\approx3{,}14$.}
+}
+
+\difficultes{%
+    \item Confondre hauteur et arête latérale (ou génératrice) : colorier la hauteur, perpendiculaire à la base, et coder l'angle droit.
+    \item Oublier le facteur $\frac13$ dans le volume : rappeler l'expérience (trois pyramides remplissent le prisme de même base et de même hauteur).
+    \item Patron du cône : prendre le rayon de la base comme rayon du secteur ; le secteur a pour rayon la génératrice et son arc mesure le périmètre de la base.
+    \item Perspective : arêtes cachées en trait plein, fuyantes non réduites ; écrire $\mathrm{cm^2}$ pour une aire, $\mathrm{cm^3}$ pour un volume.
+}
+
+\begin{deroulement}
+\partie{I}{Rappels : prisme droit et cylindre (1 h)}
+\phase{situation}{10}{%
+  Présente la situation-problème, puis une collection d'objets ; fait trier les solides en deux familles.
+}{%
+  Objets : boîte d'allumettes, boîte de thé, toit d'une tente, cornet, tas d'épices.\\
+  Prismes droits et cylindres : deux bases superposables et parallèles. Pyramides et cônes : une seule base et un sommet.
+}{%
+  Manipulent les objets, les classent, justifient.
+}{%
+  Combien de bases a un cornet de glace ?
+}
+\phase{rappel}{20}{%
+  Fait rappeler les éléments et les formules de 1\textsuperscript{re} année sur une boîte de thé et sur un prisme en carton.
+}{%
+  \rappel[Prisme droit et cylindre (1\textsuperscript{re} année)]{%
+  \begin{minipage}[t]{0.74\linewidth}\vspace{0pt}\raggedright
+  Prisme droit : deux bases polygonales superposables et parallèles, faces latérales rectangulaires ; hauteur : longueur d'une arête latérale. Cylindre : deux bases qui sont des disques de rayon $r$, hauteur $h$.\\
+  Aire latérale $=$ périmètre de la base $\times h$ \ (cylindre : $2\pi r\times h$).\\
+  Volume $=$ aire de la base $\times h$ : \ $V=B\times h$ \ (cylindre : $V=\pi r^2h$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.23\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \draw[dashed,line width=0.5pt] (0.9,0) arc[start angle=0,end angle=180,x radius=0.9,y radius=0.27];
+    \draw[line width=0.6pt] (-0.9,0) arc[start angle=180,end angle=360,x radius=0.9,y radius=0.27];
+    \draw[line width=0.6pt] (0,1.8) ellipse (0.9 and 0.27);
+    \draw[line width=0.6pt] (-0.9,0) -- (-0.9,1.8) (0.9,0) -- (0.9,1.8);
+    \draw[sarcelle,line width=0.6pt] (0,0) -- (0.9,0); \fill (0,0) circle (0.8pt);
+    \node[above,inner sep=1pt] at (0.45,0) {$r$};
+    \node[right,inner sep=1pt] at (0.9,0.9) {$h$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Rappellent les formules, les appliquent oralement sur un exemple simple.
+}{%
+  Volume d'un cube d'arête $3\U{cm}$ ? ($27\U{cm^3}$)
+}
+\phase{application}{25}{%
+  Donne les deux exercices, fait écrire chaque formule avant de remplacer.
+}{%
+  \consigne{Exercice d'application.} On prend $\pi\approx3{,}14$.\\
+  1) Un prisme droit a pour base un triangle rectangle de côtés $3\U{cm}$, $4\U{cm}$ et $5\U{cm}$ ; sa hauteur est $10\U{cm}$. Calculer l'aire latérale, l'aire totale et le volume.\\
+  2) Une boîte de thé cylindrique a un rayon de $5\U{cm}$ et une hauteur de $8\U{cm}$. Calculer son aire latérale et son volume.\\[0.6mm]
+  Réponses : 1) $(3+4+5)\times10=120\U{cm^2}$ ; \ $B=\frac{3\times4}{2}=6\U{cm^2}$ ; \ $120+2\times6=132\U{cm^2}$ ; \ $V=6\times10=60\U{cm^3}$. \ 2) $2\times3{,}14\times5\times8=251{,}2\U{cm^2}$ ; \ $V=3{,}14\times5^2\times8=628\U{cm^3}$.
+}{%
+  Identifient la base et la hauteur, calculent, précisent les unités.
+}{%
+  Erreur fréquente : aire totale sans les deux bases.
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Un aquarium a la forme d'un pavé droit de $60\U{cm}$ sur $30\U{cm}$ et de hauteur $40\U{cm}$. Quelle est sa contenance en litres ?\\
+  Réponse : $60\times30\times40=72\,000\U{cm^3}=72\U{dm^3}=72\U{L}$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{La pyramide : description et perspective (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Distribue trois pyramides en carton (bases triangulaire, carrée, hexagonale), fait compter faces, arêtes et sommets.
+}{%
+  \consigne{Activité 1.} Compléter le tableau.\\[0.6mm]
+  {\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|}\hline Base & triangle & carré & hexagone\\\hline Nombre de faces & $4$ & $5$ & $7$\\\hline Nombre d'arêtes & $6$ & $8$ & $12$\\\hline Nombre de sommets & $4$ & $5$ & $7$\\\hline\end{tabular}}\\[0.6mm]
+  Constat : si la base a $n$ côtés, il y a $n$ faces latérales (triangles), $n+1$ faces, $2n$ arêtes et $n+1$ sommets.
+}{%
+  Manipulent, comptent, cherchent la règle générale.
+}{%
+  Toutes les faces d'une pyramide sont-elles des triangles ?
+}
+\phase{institution}{25}{%
+  Dicte la définition sur la figure, fait colorier la base, une face latérale et la hauteur ; présente la pyramide régulière et le tétraèdre.
+}{%
+  \definition[Pyramide]{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Une \textbf{pyramide} est un solide limité par : une \textbf{base}, qui est un polygone, et des \textbf{faces latérales}, qui sont des triangles ayant un sommet commun $S$, le \textbf{sommet} de la pyramide.\\
+  Les côtés des faces latérales issus de $S$ sont les \textbf{arêtes latérales}.\\
+  La \textbf{hauteur} est le segment $[SH]$ perpendiculaire au plan de la base, $H$ étant dans ce plan ; sa longueur est aussi appelée hauteur.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.6mm,y=5.6mm,font=\scriptsize,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5.4142,1.4142);
+    \coordinate (D) at (1.4142,1.4142); \coordinate (H) at (2.7071,0.7071); \coordinate (S) at (2.7071,5.7071);
+    \fill[fondsarcelle] (A) -- (B) -- (S) -- cycle;
+    \draw[dashed,line width=0.4pt] (A) -- (D) -- (C) (S) -- (D) (A) -- (C) (B) -- (D);
+    \draw[orangefonce,dashed,line width=0.9pt] (S) -- (H);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- (S) -- cycle (S) -- (B);
+    \angledroit{S}{H}{B}
+    \node[above,inner sep=1pt] at (S) {$S$}; \node[below left,inner sep=1pt] at (A) {$A$};
+    \node[below right,inner sep=1pt] at (B) {$B$}; \node[right,inner sep=1pt] at (C) {$C$};
+    \node[above left,inner sep=1pt] at (D) {$D$}; \node[below,inner sep=1.5pt] at (H) {$H$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Une pyramide est \textbf{régulière} si sa base est un polygone régulier (triangle équilatéral, carré, \dots) dont le centre est le pied $H$ de la hauteur ; ses faces latérales sont alors des triangles isocèles superposables. Une pyramide à base triangulaire est un \textbf{tétraèdre}.}
+}{%
+  Recopient, nomment sur la figure la base $ABCD$, la face $SAB$ (colorée), la hauteur $[SH]$.
+}{%
+  Combien d'arêtes latérales a $SABCD$ ? Lesquelles ?
+}
+\phase{institution}{20}{%
+  Construit au tableau, étape par étape, la pyramide de la figure en perspective cavalière.
+}{%
+  \methode[Dessiner une pyramide en perspective cavalière]{1) Dessiner la base : les arêtes de face en vraie grandeur, les arêtes fuyantes inclinées à $45\dg$ et de longueur réduite de moitié.\\
+  2) Placer le pied $H$ de la hauteur (pour un carré : intersection des diagonales).\\
+  3) Tracer la hauteur $[HS]$ verticale, en vraie grandeur.\\
+  4) Joindre $S$ aux sommets de la base ; les arêtes cachées sont en pointillés.}
+  \exemple{Figure de la définition : base carrée de côté $4$ ($AB=4$ de face, fuyante $[AD]$ tracée à $2$), $SH=5$ ; arêtes cachées $[AD]$, $[DC]$, $[SD]$.}
+}{%
+  Reproduisent la construction sur papier quadrillé (fuyantes en diagonale des carreaux).
+}{%
+  Quelle longueur donner à une fuyante de $6\U{cm}$ ? ($3\U{cm}$)
+}
+\phase{application}{20}{%
+  Donne les trois questions, circule pour contrôler les dessins.
+}{%
+  \consigne{Exercice d'application.} 1) Pyramide à base pentagonale : nombre de faces, d'arêtes, de sommets ?\\
+  2) Dessiner en perspective cavalière une pyramide régulière à base carrée de côté $3\U{cm}$ et de hauteur $4\U{cm}$.\\
+  3) Vrai ou faux ? a) Les faces latérales d'une pyramide sont des triangles. b) Une pyramide à base carrée est toujours régulière. c) La hauteur est toujours une arête.\\
+  Réponses : 1) $6$ faces, $10$ arêtes, $6$ sommets. \ 2) face $3\U{cm}$, fuyantes $1{,}5\U{cm}$ à $45\dg$, hauteur $4\U{cm}$ au centre. \ 3) a) vrai ; b) faux (le pied de la hauteur peut être hors du centre) ; c) faux.
+}{%
+  Comptent, dessinent, justifient les réponses du vrai ou faux.
+}{%
+  Erreur fréquente : fuyantes de $3\U{cm}$ (non réduites).
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  $SABCD$ est une pyramide de base le rectangle $ABCD$ ($AB=4\U{cm}$, $BC=3\U{cm}$) ; $[SA]$ est sa hauteur et $SA=4\U{cm}$. La dessiner en perspective cavalière ($[AB]$ de face) et coder les angles droits.\\
+  Réponse : fuyantes $[AD]$ et $[BC]$ de $1{,}5\U{cm}$ ; $[SA]$ vertical de $4\U{cm}$ ; angles droits en $A$ dans $SAB$ et $SAD$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Patron et aire d'une pyramide (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Propose de fabriquer une lanterne en papier : fait construire le patron au compas, découper et plier.
+}{%
+  \consigne{Activité 2.} Une lanterne a la forme d'une pyramide régulière à base carrée de côté $6\U{cm}$ ; ses arêtes latérales mesurent $5\U{cm}$.\\
+  1) Construire un patron (base carrée, puis chaque face au compas). \ 2) Découper, plier : les quatre sommets des triangles se rejoignent en $S$. \ 3) Calculer la hauteur d'une face latérale.\\
+  Réponse 3) : la moitié d'une face est un triangle rectangle d'hypoténuse $5$ et de côté $3$ ; sa hauteur $x$ vérifie $x^2=5^2-3^2=16$, donc $x=4\U{cm}$.
+}{%
+  Construisent au compas, découpent, plient, vérifient que le solide se ferme.
+}{%
+  Pourquoi les quatre triangles doivent-ils être superposables ?
+}
+\phase{institution}{20}{%
+  Dicte la définition du patron et la méthode de construction sur la figure.
+}{%
+  \definition[Patron]{%
+  \begin{minipage}[t]{0.53\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{patron} d'un solide est une figure plane qui, après découpage et pliage, permet de fabriquer ce solide.\\
+  Patron d'une pyramide : la base et toutes les faces latérales, chacune attachée à la base (ou à une autre face) par un côté commun.\\
+  Construction : tracer la base, puis chaque face latérale au compas, à partir des longueurs des arêtes latérales.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.55mm,y=2.55mm,font=\scriptsize,line join=round]
+    \fill[fondsarcelle] (-3,-3) rectangle (3,3);
+    \draw[line width=0.6pt] (-3,-3) -- (0,-7) -- (3,-3) -- (7,0) -- (3,3) -- (0,7) -- (-3,3) -- (-7,0) -- cycle;
+    \draw[line width=0.4pt] (-3,-3) rectangle (3,3);
+    \draw[orangefonce,dashed,line width=0.6pt] (3,0) -- (7,0);
+    \node[above,inner sep=1pt,text=orangefonce] at (5,0) {$4$};
+    \node[above right,inner sep=0.5pt] at (1.5,5) {$5$};
+    \node[above,inner sep=1pt] at (0,-3) {$6$};
+    \node[above,inner sep=1pt] at (0,7) {$S$}; \node[below,inner sep=1pt] at (0,-7) {$S$};
+    \node[right,inner sep=1pt] at (7,0) {$S$}; \node[left,inner sep=1pt] at (-7,0) {$S$};
+    \node at (0,0) {base};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, repèrent les côtés qui se recollent au pliage.
+}{%
+  Combien de faces faut-il dessiner pour le patron d'un tétraèdre ? ($4$)
+}
+\phase{institution}{15}{%
+  Fait calculer l'aire du patron de la lanterne, puis dicte la règle.
+}{%
+  \regle[Aires d'une pyramide]{L'\textbf{aire latérale} est la somme des aires des faces latérales ; l'\textbf{aire totale} est l'aire latérale plus l'aire de la base.\\
+  Pyramide régulière : si $a$ est la hauteur d'une face latérale (issue de $S$), \ aire latérale $=\frac{\text{périmètre de la base}\times a}{2}$.}
+  \exemple{Lanterne : $4\times\frac{6\times4}{2}=48\U{cm^2}$ \ (ou $\frac{24\times4}{2}=48\U{cm^2}$) ; aire totale : $48+6^2=84\U{cm^2}$.}
+}{%
+  Calculent l'aire d'une face, puis des quatre, comparent avec la formule.
+}{%
+  Quelle est l'aire de la base de la lanterne ? ($36\U{cm^2}$)
+}
+\phase{application}{30}{%
+  Donne les trois exercices, fait d'abord identifier la base et la hauteur des faces.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Une pyramide régulière à base carrée de côté $10\U{cm}$ a des faces latérales de hauteur $13\U{cm}$. Calculer son aire latérale et son aire totale.\\
+  2) Le toit d'une tour est une pyramide régulière à base carrée de côté $4\U{m}$ ; la hauteur de ses faces latérales est $3\U{m}$. Il faut $25$ tuiles par $\mathrm{m^2}$. Combien de tuiles faut-il ?\\
+  3) Construire un patron d'un tétraèdre régulier d'arête $4\U{cm}$.\\[0.6mm]
+  Réponses : 1) $\frac{40\times13}{2}=260\U{cm^2}$ ; \ $260+100=360\U{cm^2}$. \ 2) $\frac{16\times3}{2}=24\U{m^2}$ ; \ $24\times25=600$ tuiles. \ 3) quatre triangles équilatéraux de côté $4\U{cm}$ (un triangle central et trois triangles accolés à ses côtés).
+}{%
+  Calculent, construisent au compas, découpent le patron du tétraèdre.
+}{%
+  Erreur fréquente au 1) : $40\times13$ sans diviser par $2$.
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Construire un patron d'une pyramide régulière dont la base est un triangle équilatéral de côté $4\U{cm}$ et dont les arêtes latérales mesurent $6\U{cm}$.\\
+  Réponse : un triangle équilatéral de côté $4\U{cm}$ et trois triangles isocèles de côtés $6$, $6$, $4\U{cm}$ accolés à ses côtés.
+}{%
+  Notent l'exercice.
+}{%
+  Contrôle du patron par pliage à la séance suivante.
+}
+
+\partie{IV}{Le cône de révolution : description, patron, aire (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait tourner un triangle rectangle en carton collé sur une baguette, puis fait enrouler un secteur de disque en papier.
+}{%
+  \consigne{Activité 3.} Le triangle $SOM$, rectangle en $O$, avec $SO=4\U{cm}$ et $OM=3\U{cm}$, tourne autour de la droite $(SO)$.\\
+  1) Quelle surface décrit le côté $[OM]$ ? le côté $[SM]$ ? \ 2) Calculer $SM$.\\
+  Réponses : 1) $[OM]$ décrit un disque de centre $O$ et de rayon $3\U{cm}$ ; $[SM]$ décrit la surface latérale d'un cône. \ 2) $SM^2=4^2+3^2=25$, donc $SM=5\U{cm}$.
+}{%
+  Observent le solide « fantôme », enroulent le secteur, décrivent.
+}{%
+  Quelle figure plane obtient-on si l'on déroule un cornet en papier ?
+}
+\phase{institution}{20}{%
+  Dicte la définition sur la figure, fait colorier la hauteur et une génératrice.
+}{%
+  \definition[Cône de révolution]{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  Le \textbf{cône de révolution} de sommet $S$ est le solide obtenu en faisant tourner un triangle $SOM$ rectangle en $O$ autour de la droite $(SO)$.\\
+  Sa \textbf{base} est le disque de centre $O$ et de rayon $r=OM$ ; sa \textbf{hauteur} est $h=SO$, perpendiculaire à la base ; $[SM]$ est une \textbf{génératrice}, de longueur $a$.\\
+  D'après Pythagore : \ $a^2=r^2+h^2$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,font=\scriptsize,line join=round]
+    \coordinate (S) at (0,4); \coordinate (O) at (0,0); \coordinate (M) at (3,0);
+    \draw[dashed,line width=0.4pt] (2.9231,0.2025) arc[start angle=13.0029,end angle=166.9971,x radius=3,y radius=0.9];
+    \draw[line width=0.6pt] (-2.9231,0.2025) arc[start angle=166.9971,end angle=373.0029,x radius=3,y radius=0.9];
+    \draw[line width=0.6pt] (-2.9231,0.2025) -- (S) -- (2.9231,0.2025);
+    \draw[orangefonce,dashed,line width=0.9pt] (S) -- (O);
+    \draw[sarcelle,line width=0.9pt] (S) -- (M);
+    \draw[line width=0.5pt] (O) -- (M);
+    \angledroit{S}{O}{M}
+    \fill (O) circle (0.9pt);
+    \node[above,inner sep=1pt] at (S) {$S$}; \node[below left,inner sep=1pt] at (O) {$O$};
+    \node[right,inner sep=1pt] at (M) {$M$};
+    \node[left,inner sep=1pt,text=orangefonce] at (0,2) {$h$};
+    \node[above,inner sep=1pt] at (1.6,0) {$r$};
+    \node[above right,inner sep=1pt,text=sarcelle] at (1.5,2) {$a$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, nomment les éléments sur le cornet en papier.
+}{%
+  Pourquoi $a$ est-il toujours plus grand que $h$ ?
+}
+\phase{institution}{20}{%
+  Déroule le cornet, fait relier l'arc du secteur au cercle de base, puis établit l'angle et l'aire par proportionnalité.
+}{%
+  \propriete[Patron et aire latérale du cône]{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Le patron est formé d'un \textbf{secteur} de disque de rayon $a$ et du disque de base de rayon $r$. L'arc du secteur a pour longueur le périmètre de la base, $2\pi r$.\\
+  La longueur de l'arc et l'aire du secteur sont proportionnelles à son angle $\alpha$ : \ $\alpha=360\dg\times\frac{r}{a}$.\\
+  Aire latérale : \ $\pi\times r\times a$ ; \ aire totale : \ $\pi ra+\pi r^2$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.2mm,y=3.2mm,font=\scriptsize,line join=round]
+    \filldraw[fill=fondsarcelle,draw=encre,line width=0.6pt] (0,0) -- (-4.7553,1.5451) arc[start angle=162,end angle=378,radius=5] -- cycle;
+    \draw[line width=0.4pt] (-0.8559,0.2781) arc[start angle=162,end angle=378,radius=0.9];
+    \node[inner sep=1pt] at (0,-1.7) {$216\dg$};
+    \filldraw[fill=fondorange,draw=encre,line width=0.6pt] (0,-8) circle (3);
+    \draw[line width=0.5pt] (0,-8) -- (3,-8); \fill (0,-8) circle (0.9pt);
+    \node[above,inner sep=1pt] at (1.5,-8) {$3$};
+    \node[above,inner sep=1pt] at (-2.4,0.8) {$5$};
+    \node[above,inner sep=1pt] at (0,0.35) {$S$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \exemple{$r=3\U{cm}$, $a=5\U{cm}$ (figure) : $\alpha=360\dg\times\frac35=216\dg$ ; \ aire latérale $\approx3{,}14\times3\times5=47{,}1\U{cm^2}$ ; \ aire totale $\approx47{,}1+3{,}14\times9=75{,}36\U{cm^2}$.}
+}{%
+  Vérifient que l'arc s'enroule exactement autour du disque de base.
+}{%
+  Quel angle pour $r=2{,}5\U{cm}$ et $a=5\U{cm}$ ? ($180\dg$)
+}
+\phase{application}{30}{%
+  Donne les trois exercices ; fait résoudre la question 3 de la situation-problème.
+}{%
+  \consigne{Exercice d'application.} On prend $\pi\approx3{,}14$.\\
+  1) Un cône a pour rayon $r=8\U{cm}$ et pour hauteur $h=6\U{cm}$. Calculer sa génératrice, l'angle de son patron, son aire latérale et son aire totale.\\
+  2) Construire un patron d'un cône de rayon $2\U{cm}$ et de génératrice $5\U{cm}$.\\
+  3) Situation : quelle surface de papier faut-il pour le cône de cumin ?\\[0.6mm]
+  Réponses : 1) $a^2=64+36=100$, $a=10\U{cm}$ ; $\alpha=360\dg\times\frac{8}{10}=288\dg$ ; $3{,}14\times8\times10=251{,}2\U{cm^2}$ ; $251{,}2+3{,}14\times64=452{,}16\U{cm^2}$.\\
+  2) secteur de rayon $5\U{cm}$ et d'angle $360\dg\times\frac25=144\dg$, disque de rayon $2\U{cm}$ tangent à l'arc.\\
+  3) $a^2=15^2+20^2=625$, $a=25\U{cm}$ ; \ $3{,}14\times15\times25=1\,177{,}5\U{cm^2}$.
+}{%
+  Calculent avec Pythagore, construisent au compas et au rapporteur.
+}{%
+  Erreur fréquente : secteur de rayon $2\U{cm}$ au lieu de $5\U{cm}$.
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Un chapeau de fête conique a un rayon de $8\U{cm}$ et une hauteur de $15\U{cm}$. Calculer sa génératrice et l'angle de son patron (arrondi au degré).\\
+  Réponses : $a^2=64+225=289$, $a=17\U{cm}$ ; \ $\alpha=360\dg\times\frac{8}{17}\approx169\dg$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{V}{Volume de la pyramide et du cône (1 h)}
+\phase{decouverte}{15}{%
+  Remplit de semoule une pyramide en carton et la verse dans un prisme droit de même base et de même hauteur ; recommence avec un cône et un cylindre.
+}{%
+  \consigne{Activité 4.} Combien de pyramides pleines faut-il pour remplir le prisme ? Combien de cônes pour remplir le cylindre ?\\
+  Constat : il en faut $3$ dans les deux cas. Le volume de la pyramide est le tiers de celui du prisme : \ $\frac{B\times h}{3}$.
+}{%
+  Comptent les versements, formulent la conjecture.
+}{%
+  Volume d'une pyramide dont le prisme associé a $60\U{cm^3}$ ? ($20\U{cm^3}$)
+}
+\phase{institution}{15}{%
+  Dicte la propriété et les deux exemples.
+}{%
+  \propriete[Volume d'une pyramide et d'un cône]{Le volume d'une pyramide ou d'un cône de révolution est le tiers du produit de l'aire $B$ de sa base par sa hauteur $h$ :\\
+  $V=\frac{B\times h}{3}$ \ ; \ pour un cône de rayon $r$ : \ $V=\frac{\pi\times r^2\times h}{3}$.}
+  \exemple[Exemples]{Pyramide de base un rectangle de $6\U{cm}$ sur $5\U{cm}$ et de hauteur $7\U{cm}$ : $V=\frac{30\times7}{3}=70\U{cm^3}$.\\
+  Cône de rayon $3\U{cm}$ et de hauteur $4\U{cm}$ : $V\approx\frac{3{,}14\times9\times4}{3}=37{,}68\U{cm^3}$.}
+}{%
+  Recopient, calculent les exemples.
+}{%
+  Quelle est l'unité d'un volume si les longueurs sont en m ?
+}
+\phase{application}{25}{%
+  Donne les quatre exercices ; fait résoudre les questions 1 et 2 de la situation-problème.
+}{%
+  \consigne{Exercice d'application.} On prend $\pi\approx3{,}14$.\\
+  1) Pyramide régulière à base carrée de côté $8\U{cm}$ et de hauteur $9\U{cm}$ : volume ?\\
+  2) Situation : volume du cône de cumin ; volume de la boîte cylindrique ; fraction remplie ?\\
+  3) Pyramide de hauteur $10\U{cm}$ dont la base est un triangle rectangle de côtés de l'angle droit $6\U{cm}$ et $4\U{cm}$ : volume ?\\
+  4) Une pyramide à base carrée de côté $6\U{cm}$ a un volume de $96\U{cm^3}$. Quelle est sa hauteur ?\\[0.6mm]
+  Réponses : 1) $\frac{64\times9}{3}=192\U{cm^3}$. \ 2) $\frac{3{,}14\times225\times20}{3}=4\,710\U{cm^3}$ ; $3{,}14\times225\times20=14\,130\U{cm^3}$ ; $\frac{4\,710}{14\,130}=\frac13$. \ 3) $B=12\U{cm^2}$, $V=\frac{12\times10}{3}=40\U{cm^3}$. \ 4) $\frac{36\times h}{3}=96$, $12h=96$, $h=8\U{cm}$.
+}{%
+  Calculent l'aire de la base d'abord, puis le volume ; résolvent l'équation du 4).
+}{%
+  Erreur fréquente au 3) : $B=6\times4=24$ (aire du triangle non divisée par $2$).
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Un entonnoir conique a un rayon de $6\U{cm}$ et une hauteur de $10\U{cm}$. Quelle est sa contenance, en $\mathrm{cm^3}$ puis en litres ?\\
+  Réponse : $V\approx\frac{3{,}14\times36\times10}{3}=376{,}8\U{cm^3}\approx0{,}38\U{L}$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau comparatif des quatre solides.
+}{%
+  Prisme droit, cylindre : deux bases ; aire latérale $=$ périmètre de la base $\times h$ ; $V=B\times h$.\\
+  Pyramide : une base, faces latérales triangulaires, sommet $S$ ; hauteur $[SH]$ ; régulière : aire latérale $=\frac{\text{périmètre}\times a}{2}$ ; $V=\frac{B\times h}{3}$.\\
+  Cône : base un disque de rayon $r$, génératrice $a$ ($a^2=r^2+h^2$) ; patron : secteur d'angle $360\dg\times\frac{r}{a}$ ; aire latérale $\pi ra$ ; $V=\frac{\pi r^2h}{3}$.
+}{%
+  Complètent le tableau, donnent un objet de la vie courante pour chaque solide.
+}{%
+  Questions orales : « $V$ d'une pyramide de base $9\U{cm^2}$ et de hauteur $5\U{cm}$ ? » ($15\U{cm^3}$)
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 20 points).} On prend $\pi\approx3{,}14$.\\
+  1) (8 pts) $SABCD$ est une pyramide régulière à base carrée de côté $6\U{cm}$ et de hauteur $SH=4\U{cm}$ ; $I$ est le milieu de $[BC]$. a) Nature des faces latérales. b) Calculer $SI$ (on admet que $SHI$ est rectangle en $H$ et $HI=3\U{cm}$). c) Aire latérale. d) Aire totale. e) Volume.\\
+  2) (3 pts) Construire un patron de cette pyramide.\\
+  3) (9 pts) Un cône de révolution a pour rayon $5\U{cm}$ et pour hauteur $12\U{cm}$. a) Calculer sa génératrice. b) Son aire latérale. c) Son volume. d) L'angle de son patron, arrondi au degré.\\[0.6mm]
+  Réponses : 1) a) triangles isocèles superposables ; b) $SI^2=16+9=25$, $SI=5\U{cm}$ ; c) $\frac{24\times5}{2}=60\U{cm^2}$ ; d) $60+36=96\U{cm^2}$ ; e) $\frac{36\times4}{3}=48\U{cm^3}$. \ 2) carré de côté $6\U{cm}$ et quatre triangles isocèles de base $6\U{cm}$ et de hauteur $5\U{cm}$. \ 3) a) $a=13\U{cm}$ ; b) $3{,}14\times5\times13=204{,}1\U{cm^2}$ ; c) $\frac{3{,}14\times25\times12}{3}=314\U{cm^3}$ ; d) $360\dg\times\frac{5}{13}\approx138\dg$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Volume d'une pyramide à base carrée de côté $3\U{cm}$ et de hauteur $8\U{cm}$ ; génératrice et volume d'un cône de rayon $3\U{cm}$ et de hauteur $4\U{cm}$. Réponses : $\frac{9\times8}{3}=24\U{cm^3}$ ; \ $a=5\U{cm}$, $V\approx37{,}68\U{cm^3}$.\\
+  \consigne{Approfondissement.} Un cube a pour arête $6\U{cm}$ ; $S$ est le centre de sa face du dessus. Quelle fraction du cube occupe la pyramide de sommet $S$ et de base la face du dessous ? Réponse : $\frac{36\times6}{3}=72\U{cm^3}$ et $6^3=216\U{cm^3}$ : un tiers.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

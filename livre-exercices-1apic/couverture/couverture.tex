@@ -1,0 +1,176 @@
+% Couverture (page 1) et quatrième de couverture (page 2) du livre d'exercices 1APIC.
+% Compilation depuis le dossier du livre :
+%   lualatex -output-directory=couverture couverture/couverture.tex
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0mm]{geometry}
+\usepackage{fontspec}
+\usepackage[bidi=default,french]{babel}
+\babelprovide[import]{arabic}
+\babelfont{rm}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Numbers={Lining}]{FiraSans}
+\babelfont{sf}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Numbers={Lining}]{FiraSans}
+\babelfont[arabic]{rm}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\babelfont[arabic]{sf}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\renewcommand\familydefault{\sfdefault}
+\newfontfamily\FBlack{FiraSans}[Extension=.otf,UprightFont=*-Bold,Numbers={Lining}]
+\newfontfamily\FHeavy{FiraSans}[Extension=.otf,UprightFont=*-ExtraBold,Numbers={Lining}]
+\newfontfamily\FLight{FiraSans}[Extension=.otf,UprightFont=*-Light,Numbers={Lining}]
+\newfontfamily\FCaps{FiraSans}[Extension=.otf,UprightFont=*-SemiBold,Numbers={Lining},LetterSpace=12]
+\newfontfamily\FMath{XCharter}[Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic]
+\newcommand\ar[1]{\foreignlanguage{arabic}{\rmfamily #1}}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes.geometric,angles}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{marine}{HTML}{1C3A6B}
+\definecolor{marinefonce}{HTML}{12284D}
+\definecolor{marineclair}{HTML}{3D5F94}
+\definecolor{sarcelle}{HTML}{0B5A5F}
+\definecolor{prune}{HTML}{5A2A6C}
+\definecolor{orange}{HTML}{F5821F}
+\definecolor{encre}{gray}{0}
+\definecolor{gris}{HTML}{3B414B}
+\definecolor{fond}{HTML}{EEF2F7}
+\definecolor{niv1}{HTML}{2E7D32}
+\definecolor{niv2}{HTML}{E08A00}
+\definecolor{niv3}{HTML}{C62828}
+
+\newcommand\nbexercices{\textbf{?}}
+\newcommand\nbchapitres{21}
+\IfFileExists{gen/stats.tex}{\let\nbexercices\relax\let\nbchapitres\relax\input{gen/stats.tex}}{}
+
+% Liste des chapitres (écrite par generer.py)
+\newcommand\listeS{}\newcommand\listeSS{}
+\newcommand\chapliste[4]{%
+  \ifnum#3=1 \expandafter\gdef\expandafter\listeS\expandafter{\listeS\lignechap{#1}{#2}{#4}}%
+  \else      \expandafter\gdef\expandafter\listeSS\expandafter{\listeSS\lignechap{#1}{#2}{#4}}\fi}
+\IfFileExists{gen/listechap.tex}{\input{gen/listechap.tex}}{}
+\newcommand\lignechap[3]{%
+  \parbox[t]{7mm}{\leavevmode\color{marine}\FBlack #1}\parbox[t]{72mm}{\leavevmode\raggedright\small #2}\par\vspace{1.6mm}}
+
+\newcommand\etoile[2]{\node[star,star points=5,star point ratio=2.3,minimum size=#2,inner sep=0pt,#1]}
+
+\begin{document}
+% =====================================================================
+%  PAGE 1 : COUVERTURE
+% =====================================================================
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+  \begin{scope}[shift={(current page.south west)}]
+    % fond
+    \fill[marine] (0,0) rectangle (210,297);
+    \fill[marinefonce] (0,0) rectangle (210,58);
+    \fill[orange] (0,58) rectangle (210,60.2);
+
+    % ---- composition géométrique (traits seulement) ----
+    \begin{scope}[line width=0.5pt,draw=marineclair]
+      % quadrillage léger
+      \foreach \i in {0,...,14} { \draw[line width=0.25pt] (112+\i*7,150) -- (112+\i*7,282); }
+      \foreach \j in {0,...,18} { \draw[line width=0.25pt] (112,150+\j*7.33) -- (210,150+\j*7.33); }
+      % triangle, cercle inscrit et hauteur
+      \draw[line width=1.1pt,white] (122,170) -- (196,178) -- (150,262) -- cycle;
+      \coordinate (A) at (122,170); \coordinate (B) at (196,178); \coordinate (C) at (150,262);
+      \draw[line width=0.8pt,orange] (156.54,198.60) circle (24.72);
+      \fill[orange] (156.54,198.60) circle (1.2);
+      % cercle et tangente
+      \draw[line width=0.8pt,white] (176,242) circle (16);
+      \draw[line width=0.6pt,white,dashed] (176,242) -- (192,242);
+      \draw[line width=0.8pt,white] (192,222) -- (192,264);
+      % rapporteur
+      \draw[line width=0.7pt,white] (118,150) arc (180:0:18) -- cycle;
+      \foreach \a in {0,15,...,180} { \draw[line width=0.4pt,white] ($(136,150)+(\a:15)$) -- ($(136,150)+(\a:18)$); }
+      \draw[line width=0.8pt,orange] (136,150) -- ($(136,150)+(52:17)$);
+    \end{scope}
+    % symboles
+    \node[text=marineclair,font=\FMath\itshape\fontsize{30}{30}\selectfont] at (198,160) {$\pi$};
+    \node[text=marineclair,font=\FMath\fontsize{24}{24}\selectfont] at (120,272) {$\frac{3}{4}$};
+    \node[text=marineclair,font=\FMath\fontsize{22}{22}\selectfont] at (140,282) {$x^2$};
+    \node[text=marineclair,font=\FMath\fontsize{22}{22}\selectfont] at (200,278) {$\%$};
+
+    % ---- en-tête établissement ----
+    \node[anchor=west,text=white,font=\FCaps\fontsize{8.5}{10}\selectfont] at (18,284) {LYCÉE COLLÉGIAL IBNO SINA\enspace·\enspace ESSAOUIRA};
+    \node[anchor=west,text=white,font=\fontsize{12}{14}\selectfont] at (18,276.5) {\ar{ملحقة ثانوية ابن سينا الإعدادية}};
+
+    % ---- titre ----
+    \node[anchor=west,fill=orange,text=encre,font=\FBlack\fontsize{12}{14}\selectfont,
+          rounded corners=1.5mm,inner xsep=3mm,inner ysep=2mm] at (18,246) {1\textsuperscript{re} année APIC};
+    \node[anchor=base west,text=white,font=\FHeavy\fontsize{46}{50}\selectfont] at (16.5,214) {Mathématiques};
+    \node[anchor=base west,text=white,font=\FLight\fontsize{27}{32}\selectfont] at (18,199) {Exercices et corrigés};
+    \fill[orange] (18,190) rectangle (58,191.6);
+    \node[anchor=north west,text=white,font=\fontsize{11.5}{15}\selectfont,text width=100mm,align=left] at (18,185)
+      {\hyphenchar\font=-1 Tout le programme de la première année du cycle secondaire collégial,
+       semestre 1 et semestre 2, avec la solution détaillée de chaque exercice.};
+
+    % ---- titre arabe ----
+    \node[anchor=east,text=white,font=\fontsize{34}{40}\selectfont] at (192,130) {\ar{\bfseries كتاب التمارين والحلول}};
+    \node[anchor=east,text=white,font=\fontsize{16}{20}\selectfont] at (192,117) {\ar{مادة الرياضيات}};
+    \node[anchor=east,text=white,font=\fontsize{13}{16}\selectfont] at (192,108) {\ar{السنة الأولى من التعليم الثانوي الإعدادي}};
+
+    % ---- chiffres clés ----
+    \foreach \x/\gros/\petit in {18/\nbchapitres/chapitres, 78/\nbexercices/exercices corrigés, 138/3/niveaux de difficulté} {
+      \draw[white,line width=0.6pt,rounded corners=2mm] (\x,72) rectangle (\x+54,96);
+      \node[anchor=base west,text=white,font=\FHeavy\fontsize{24}{26}\selectfont] at (\x+5,83.5) {\gros};
+      \node[anchor=base west,text=white,font=\fontsize{10}{12}\selectfont] at (\x+5,76) {\petit};
+    }
+    \etoile{fill=niv1,draw=white,line width=0.3pt}{4.2mm} at (176,87.5) {};
+    \etoile{fill=niv2,draw=white,line width=0.3pt}{4.2mm} at (181.5,87.5) {};
+    \etoile{fill=niv3,draw=white,line width=0.3pt}{4.2mm} at (187,87.5) {};
+
+    % ---- pied ----
+    \fill[white,rounded corners=3mm] (160,8) rectangle (200,48);
+    \node at (180,28) {\includegraphics[width=36mm]{couverture/embleme-ibno-sina.pdf}};
+    \node[anchor=base west,text=white,font=\fontsize{9}{11}\selectfont] at (18,40) {Auteur};
+    \node[anchor=base west,text=white,font=\FBlack\fontsize{17}{20}\selectfont] at (18,31) {Pr. Zouhir Mahjoubi};
+    \node[anchor=base west,text=white,font=\fontsize{10.5}{13}\selectfont] at (18,22) {Professeur de mathématiques au Lycée Collégial Ibno Sina};
+    \node[anchor=base west,text=white,font=\FCaps\fontsize{9}{11}\selectfont] at (18,12) {ANNÉE SCOLAIRE 2026 / 2027};
+  \end{scope}
+\end{tikzpicture}
+\newpage
+% =====================================================================
+%  PAGE 2 : QUATRIÈME DE COUVERTURE
+% =====================================================================
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[marine] (0,247) rectangle (210,297);
+    \fill[orange] (0,245) rectangle (210,247);
+    \node[anchor=base west,text=white,font=\FHeavy\fontsize{24}{28}\selectfont] at (18,272) {Mathématiques 1APIC};
+    \node[anchor=base west,text=white,font=\FLight\fontsize{16}{20}\selectfont] at (18,260) {Exercices et corrigés};
+    \node[anchor=east,text=white,font=\fontsize{20}{24}\selectfont] at (192,266) {\ar{\bfseries كتاب التمارين والحلول}};
+
+    \node[anchor=north west,text width=174mm,align=justify,font=\fontsize{10.5}{14.5}\selectfont,text=encre] at (18,236) {%
+      Ce livre accompagne l'élève de première année du collège tout au long de l'année.
+      Chaque chapitre s'ouvre sur ses objectifs et l'essentiel du cours, puis propose une vingtaine
+      d'exercices originaux rangés en trois niveaux. Toutes les solutions sont rédigées en détail,
+      à la fin de chaque chapitre, pour apprendre à justifier et à vérifier ses résultats.};
+
+    % niveaux
+    \foreach \y/\n/\c/\t in {205/1/niv1/{Je m'entraîne : appliquer directement une règle du cours.},
+                             197/2/niv2/{J'approfondis : enchaîner plusieurs étapes, résoudre un problème.},
+                             189/3/niv3/{Je relève le défi : raisonner, démontrer, chercher.}} {
+      \foreach \k in {1,2,3} {
+        \pgfmathsetmacro{\plein}{\k<=\n ? 1 : 0}
+        \ifnum\plein=1 \etoile{fill=\c,draw=\c}{3.4mm} at (18+\k*4.6,\y+1.2) {};
+        \else \etoile{draw=gris,line width=0.4pt}{3.4mm} at (18+\k*4.6,\y+1.2) {}; \fi
+      }
+      \node[anchor=base west,font=\fontsize{10}{12}\selectfont,text=encre] at (38,\y) {\t};
+    }
+
+    % sommaire en deux colonnes
+    \fill[fond,rounded corners=3mm] (14,40) rectangle (196,180);
+    \node[anchor=north west,font=\FBlack\fontsize{12}{14}\selectfont,text=marine] at (20,174) {Semestre 1};
+    \node[anchor=north west,text width=80mm,font=\fontsize{9.5}{12}\selectfont,text=encre] at (20,166) {\listeS};
+    \node[anchor=north west,font=\FBlack\fontsize{12}{14}\selectfont,text=marine] at (108,174) {Semestre 2};
+    \node[anchor=north west,text width=80mm,font=\fontsize{9.5}{12}\selectfont,text=encre] at (108,166) {\listeSS};
+
+    \node[anchor=base west,font=\FBlack\fontsize{11}{13}\selectfont,text=marine] at (20,48) {\nbchapitres{} chapitres\enspace·\enspace \nbexercices{} exercices corrigés\enspace·\enspace semestre 1 et semestre 2};
+    \fill[marine] (0,0) rectangle (210,30);
+    \fill[white,rounded corners=2mm] (176,4) rectangle (198,26);
+    \node at (187,15) {\includegraphics[width=20mm]{couverture/embleme-ibno-sina.pdf}};
+    \node[anchor=base west,text=white,font=\FBlack\fontsize{12}{14}\selectfont] at (18,17) {Pr. Zouhir Mahjoubi};
+    \node[anchor=base west,text=white,font=\fontsize{9.5}{12}\selectfont] at (18,9) {Lycée Collégial Ibno Sina, Essaouira\enspace·\enspace Année scolaire 2026 / 2027};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

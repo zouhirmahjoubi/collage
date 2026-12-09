@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+"""Vérification exacte des calculs de la fiche S1-2 : Développement, factorisation et identités
+remarquables (fiches/f02.tex). Les numéros ex() suivent les parties de la fiche (I = 1, ...)."""
+import sys
+from outils import *
+
+# Situation-problème et difficultés (page 1)
+ex(0)
+ident("(x+2)*(x+2)", "x^2 + 2x + 2x + 4")
+calc("12^2", "144"); calc("10^2 + 2*10 + 2*10 + 4", "144")
+calc("(3+2)^2", "25"); calc("3^2 + 2^2", "13")
+ident("-(2x-3)", "-2x + 3")
+vrai("-(2x-3) != -2x-3 (erreur citée)", nb("-(2*5-3)") != nb("-2*5-3"))
+ident("(2x+3)^2", "4x^2 + 12x + 9")
+ident("6x^2 + 9x", "3(2x^2 + 3x)"); ident("6x^2 + 9x", "3x(2x + 3)")
+
+# I. Vocabulaire
+ex(1)
+ident("x^2 + 2x + 2x + 4", "x^2 + 4x + 4")
+x5 = 5
+egal("(x+2)^2 pour x=5", (x5 + 2) ** 2, "49"); egal("x^2+4x+4 pour x=5", x5**2 + 4 * x5 + 4, "49")
+calc("2*5 - 7", "3")
+ident("3x^2 - 5x + 2x^2 + 7x - 4", "5x^2 + 2x - 4")
+ident("7a - 3 + 2a - 5", "9a - 8")
+ident("x^2 - 4x + 3x^2 + x - 1", "4x^2 - 3x - 1")
+ident("(3x-2) - (5x-4)", "-2x + 2")
+calc("5*(-1)^2 + 2*(-1) - 4", "-1")
+ident("2y + 6 - y - 9", "y - 3")
+calc("10^2 + 4*10 + 4", "144")
+
+# II. Développement et factorisation
+ex(2)
+ident("5(x+3)", "5x + 15")
+ident("(a+b)(c+d)", "a*c + a*d + b*c + b*d")
+ident("4(x+1)", "4x + 4")
+ident("3(2x-5)", "6x - 15"); ident("-2(x-4)", "-2x + 8")
+ident("(x+3)(2x-1)", "2x^2 - x + 6x - 3"); ident("(x+3)(2x-1)", "2x^2 + 5x - 3")
+calc("(sqrt(2)+1)(sqrt(2)-3)", "2 - 3sqrt(2) + sqrt(2) - 3"); calc("(sqrt(2)+1)(sqrt(2)-3)", "-1 - 2sqrt(2)")
+ident("(x-2)(x+5)", "x^2 + 3x - 10")
+ident("6x + 9", "3(2x+3)"); ident("5x^2 - 10x", "5x(x-2)")
+ident("(x+1)(2x-3) + (x+1)(x+5)", "(x+1)(3x+2)")
+ident("(2x+4)(x-1) - (x+2)(3x+1)", "2(x+2)(x-1) - (x+2)(3x+1)")
+ident("(2x+4)(x-1) - (x+2)(3x+1)", "(x+2)(2(x-1) - (3x+1))")
+ident("(2x+4)(x-1) - (x+2)(3x+1)", "(x+2)(-x-3)")
+ident("4x^2 + 6x", "2x(2x+3)")
+ident("4(3x-2)", "12x - 8"); ident("(x-5)(2x+3)", "2x^2 - 7x - 15")
+ident("14x - 21", "7(2x-3)")
+ident("(x-2)(x+4) + (x-2)(3x-1)", "(x-2)(4x+3)")
+ident("(3x-6)(x+1) - (x-2)(2x+5)", "(x-2)(3(x+1) - (2x+5))")
+ident("(3x-6)(x+1) - (x-2)(2x+5)", "(x-2)(x-2)")
+ident("(3x-6)(x+1) - (x-2)(2x+5)", "(x-2)^2")
+ident("(2x-1)(x+4)", "2x^2 + 7x - 4"); ident("9x^2 - 12x", "3x(3x-4)")
+ident("(x+3)(2x-1) - (x+3)(x-4)", "(x+3)(x+3)"); ident("(x+3)(2x-1) - (x+3)(x-4)", "(x+3)^2")
+
+# III. Identités remarquables
+ex(3)
+ident("a^2 + a*b + a*b + b^2", "(a+b)^2")
+ident("(a+b)^2", "a^2 + 2*a*b + b^2"); ident("(a-b)^2", "a^2 - 2*a*b + b^2")
+ident("(a+b)(a-b)", "a^2 - b^2"); ident("(a-b)(a-b)", "a^2 - 2*a*b + b^2")
+ident("(x+3)^2", "x^2 + 6x + 9"); ident("(2x-5)^2", "4x^2 - 20x + 25")
+ident("(3x+1)(3x-1)", "9x^2 - 1"); calc("(sqrt(3)+1)^2", "4 + 2sqrt(3)")
+ident("(x+2)^2", "x^2 + 4x + 4"); ident("(x+2)^2 - x^2", "4x + 4")
+calc("4*10 + 4", "44")
+ident("(x-1)^2", "x^2 - 2x + 1")
+ident("(x+4)^2", "x^2 + 8x + 16"); ident("(3x-2)^2", "9x^2 - 12x + 4")
+ident("(5-2x)(5+2x)", "25 - 4x^2"); calc("(sqrt(5)-2)^2", "9 - 4sqrt(5)")
+calc("101^2", "10201"); calc("(100+1)^2", "10201")
+calc("99^2", "9801"); calc("(100-1)^2", "9801")
+calc("98*102", "9996"); calc("(100-2)(100+2)", "9996")
+ident("x^2 + 10x + 25", "(x+5)^2"); ident("4x^2 - 12x + 9", "(2x-3)^2")
+ident("9x^2 - 16", "(3x-4)(3x+4)"); ident("x^2 - 36", "(x-6)(x+6)")
+ident("x^2 - 6x + 9", "(x-3)^2"); ident("16x^2 + 8x + 1", "(4x+1)^2")
+ident("x^2 - 49", "(x-7)(x+7)")
+ident("(x+1)^2 - 9", "(x+1-3)(x+1+3)"); ident("(x+1)^2 - 9", "(x-2)(x+4)")
+ident("x^2 - 4 + (x+2)(3x-1)", "(x-2)(x+2) + (x+2)(3x-1)")
+ident("x^2 - 4 + (x+2)(3x-1)", "(x+2)(4x-3)")
+ident("(x-7)^2", "x^2 - 14x + 49"); ident("25x^2 - 1", "(5x-1)(5x+1)"); ident("x^2 + 2x + 1", "(x+1)^2")
+
+# IV. Synthèse, évaluation, soutien
+ex(4)
+ident("3x^2 - 2x + 5 - x^2 + 7x - 8", "2x^2 + 5x - 3")
+ident("(2x+3)(x-4)", "2x^2 - 5x - 12"); ident("(3x-1)^2", "9x^2 - 6x + 1")
+ident("4x^2 - 25", "(2x-5)(2x+5)"); ident("(x-1)(2x+3) - (x-1)(x-2)", "(x-1)(x+5)")
+calc("1001^2", "1002001"); calc("49*51", "2499")
+ident("(x+5)^2", "x^2 + 10x + 25"); ident("7x^2 + 14x", "7x(x+2)")
+ident("(x-3)^2 - (x-3)(2x+1)", "(x-3)(-x-4)")
+
+sys.exit(fin("f02"))

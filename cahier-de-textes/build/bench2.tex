@@ -1,0 +1,16 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}
+\newfontfamily\FBook{FiraSans}[Extension=.otf,UprightFont=*-Book,Numbers={Lining}]
+\usepackage{tikz}
+\newcommand\debutchrono{\directlua{bench_t0 = os.clock()}}
+\newcommand\fin[1]{\directlua{texio.write_nl("BENCH #1 : " .. string.format("\csstring\%.3f", os.clock() - bench_t0) .. " s")}}
+\begin{document}
+\tikz\node[font=\FBook\fontsize{7.4}{8}\selectfont]{Abc};
+\debutchrono\foreach \i in {1,...,40}{\tikz\draw (0,0) -- (1,1);}\fin{40 tikz sans texte}
+\debutchrono\foreach \i in {1,...,40}{\tikz\node{Abc};}\fin{40 tikz noeud police defaut}
+\debutchrono\foreach \i in {1,...,40}{\tikz\node[font=\FBook\fontsize{7.4}{8}\selectfont]{Abc};}\fin{40 tikz noeud Fira}
+\debutchrono\foreach \i in {1,...,40}{{\FBook\fontsize{7.4}{8}\selectfont Abc }}\fin{40 textes Fira sans tikz}
+\debutchrono\foreach \i in {1,...,40}{\tikz\draw[dash pattern=on 0.5pt off 1.5pt] (0,0) -- (1,1);}\fin{40 tikz pointilles}
+\debutchrono\foreach \i in {1,...,40}{\tikz\draw[rounded corners=2mm] (0,0) rectangle (1,1);}\fin{40 tikz coins arrondis}
+\clearpage
+\end{document}

@@ -1,0 +1,439 @@
+% Fiche S2, chapitre 14 : Parallélogramme (7 h)
+% Vérification des calculs et des figures : verif/f14.py
+\begin{fiche}{2}{14}{Parallélogramme}{7}
+
+\cadre{%
+  \item Droites parallèles, tracé à la règle et à l'équerre (chapitre 7).
+  \item Angles, somme des angles d'un triangle (chapitre 9).
+  \item Équations du premier degré (chapitre 12).
+  \item Symétrie centrale et ses propriétés (chapitre 13).
+}{%
+  \item Construire un parallélogramme à partir de données (côtés, diagonales, angle).
+  \item Utiliser les propriétés pour calculer des longueurs et des angles.
+  \item Démontrer qu'un quadrilatère est un parallélogramme.
+  \item Calculer l'aire d'un parallélogramme.
+}{%
+  \item Définir le parallélogramme et son centre.
+  \item Connaître les propriétés des diagonales, des côtés et des angles, et leurs réciproques.
+  \item Savoir que deux angles consécutifs sont supplémentaires.
+  \item Tracer une hauteur ; aire $=$ côté $\times$ hauteur.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas, rapporteur.
+  \item Papier calque.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,134 à 142.
+}
+
+\ouverture{%
+  \rh{I}{Le parallélogramme}{1}
+  \rh{II}{Propriétés des diagonales}{1,5}
+  \rh{III}{Propriétés des côtés}{1}
+  \rh{IV}{Propriétés des angles}{1}
+  \rh{V}{Hauteur et aire d'un parallélogramme}{1}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Au parking du collège, les places « en épi » sont des parallélogrammes. Le peintre a marqué trois coins $A$, $B$, $D$ d'une place.
+  \begin{enumerate}
+    \item Comment placer le coin $C$ pour que les côtés opposés soient parallèles ?
+    \item Les diagonales $[AC]$ et $[BD]$ se coupent en $O$, avec $OA=OC$ et $OB=OD$. Le tracé est-il juste ?
+    \item $AB=3\U{m}$ et la distance entre $(AB)$ et $(DC)$ est $5\U{m}$. Quelle est l'aire d'une place ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : la définition (partie I), les diagonales (partie II), l'aire avec la hauteur (partie V).}
+}
+
+\difficultes{%
+    \item Mal nommer le parallélogramme (sommets dans le désordre) : faire suivre le contour, sommet après sommet.
+    \item Confondre côtés opposés et côtés consécutifs, angles opposés et angles consécutifs : colorier les paires sur la figure.
+    \item Croire que les diagonales ont la même longueur : mesurer sur un exemple, puis réserver cette propriété au rectangle.
+    \item Prendre un côté oblique pour la hauteur : rappeler que la hauteur est perpendiculaire au côté choisi.
+}
+
+\begin{deroulement}
+\partie{I}{Le parallélogramme (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait chercher la question 1 par binômes, à la règle et à l'équerre.
+}{%
+  Propositions : on trace la parallèle à $(AB)$ qui passe par $D$ et la parallèle à $(AD)$ qui passe par $B$ ; elles se coupent en $C$.\\
+  Les questions 2 et 3 restent affichées ; on y reviendra (parties II et V).
+}{%
+  Construisent le point $C$, comparent avec leur voisin.
+}{%
+  Combien de parallèles faut-il tracer pour placer $C$ ?
+}
+\phase{decouverte}{10}{%
+  Fait reprendre la construction avec trois points $A$, $B$, $D$ non alignés, puis fait nommer le quadrilatère obtenu.
+}{%
+  \consigne{Activité 1.} On trace $(\Delta)$, parallèle à $(AB)$ passant par $D$, et $(\Delta')$, parallèle à $(AD)$ passant par $B$. Elles se coupent en $C$.\\
+  Dans $ABCD$ : $(AB)\parallel(DC)$ et $(AD)\parallel(BC)$. On dit que $ABCD$ est un parallélogramme.
+}{%
+  Tracent, repassent en couleur les paires de côtés parallèles.
+}{%
+  Quels sont les côtés opposés au côté $[AB]$ et au côté $[AD]$ ?
+}
+\phase{institution}{15}{%
+  Dicte la définition et la remarque sur la façon de nommer un parallélogramme.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \definition{Un \textbf{parallélogramme} est un quadrilatère dont les côtés opposés sont parallèles.}
+  \exemple{$(AB)\parallel(DC)$ et $(AD)\parallel(BC)$, donc $ABCD$ est un parallélogramme.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5.2,2); \coordinate (D) at (1.2,2);
+    \draw[grisclair,dashed,line width=0.5pt] (-0.6,2) -- (6,2) (3.4,-1) -- (5.8,3);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above,font=\small] at (5.05,2) {$C$}; \node[above,font=\small] at (1.2,2) {$D$};
+    \node[above,font=\scriptsize] at (-0.2,2) {$(\Delta)$}; \node[right,font=\scriptsize] at (3.4,-1) {$(\Delta')$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{On nomme un parallélogramme en suivant son contour : $ABCD$, $BCDA$ ou $ADCB$ conviennent, mais pas $ABDC$.}
+}{%
+  Recopient la définition, nomment la figure de plusieurs façons.
+}{%
+  $ACBD$ désigne-t-il le même parallélogramme ?
+}
+\phase{application}{20}{%
+  Fait construire deux parallélogrammes, circule, aide au choix des instruments.
+}{%
+  \consigne{Exercice 1.} Construire un parallélogramme $LISE$ tel que $LI=5\U{cm}$, $IS=2{,}5\U{cm}$ (règle et équerre).\\
+  Réponse : on trace $[LI]$ et $[IS]$, puis la parallèle à $(LI)$ par $S$ et la parallèle à $(IS)$ par $L$ ; elles se coupent en $E$.\\[1mm]
+  \consigne{Exercice 2.} Sur quadrillage : de $E$ à $F$, $4$ carreaux à droite ; de $F$ à $G$, $1$ à droite et $2$ vers le haut ; de $G$ à $H$, $4$ à gauche. Le quadrilatère $EFGH$ est-il un parallélogramme ?\\
+  Réponse : de $H$ à $E$, on fait $1$ à gauche et $2$ vers le bas, comme de $G$ à $F$ : $(EH)\parallel(FG)$ et $(EF)\parallel(HG)$, donc oui.
+}{%
+  Construisent, vérifient le parallélisme à l'équerre.
+}{%
+  Erreur fréquente : tracer la parallèle par le mauvais point.
+}
+
+\partie{II}{Propriétés des diagonales (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait tracer les diagonales d'un parallélogramme, puis utiliser la symétrie de centre $I$, milieu de $[DB]$.
+}{%
+  \consigne{Activité 2.} $ABCD$ est un parallélogramme, $I$ est le milieu de $[DB]$.\\
+  Le symétrique de $B$ par rapport à $I$ est $D$. La droite $(BC)$ a pour symétrique la parallèle à $(BC)$ passant par $D$ : c'est $(DA)$. De même, $(DC)$ a pour symétrique $(BA)$.\\
+  Donc $C=(BC)\cap(DC)$ a pour symétrique $(DA)\cap(BA)=A$ : $I$ est aussi le milieu de $[AC]$.
+}{%
+  Tracent, mesurent $IA$ et $IC$, justifient avec la symétrie.
+}{%
+  Les diagonales ont-elles la même longueur ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété directe et définit le centre.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 1]{Si un quadrilatère est un parallélogramme, alors ses diagonales \textbf{se coupent en leur milieu}.}
+  \remarque{Ce point $O$ est le \textbf{centre} du parallélogramme : c'est son centre de symétrie.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5.2,2); \coordinate (D) at (1.2,2); \coordinate (O) at (2.6,1);
+    \draw[grisclair,line width=0.5pt] (A) -- (C) (B) -- (D);
+    \draw[line width=0.5pt] (1.347,0.379) -- (1.253,0.621); \draw[line width=0.5pt] (3.947,1.379) -- (3.853,1.621);
+    \draw[line width=0.5pt] (3.412,0.58) -- (3.261,0.368); \draw[line width=0.5pt] (3.339,0.632) -- (3.188,0.42);
+    \draw[line width=0.5pt] (2.012,1.58) -- (1.861,1.368); \draw[line width=0.5pt] (1.939,1.632) -- (1.788,1.42);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \fill (O) circle (1.3pt);
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above right,font=\small] at (C) {$C$}; \node[above left,font=\small] at (D) {$D$};
+    \node[below,font=\small] at (2.6,0.9) {$O$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, codent les milieux sur la figure.
+}{%
+  $ABCD$ est un parallélogramme de centre $O$ et $AC=8\U{cm}$ : combien mesure $OA$ ?
+}
+\phase{application}{15}{%
+  Fait traiter l'exercice de calcul, insiste sur la justification.
+}{%
+  \consigne{Exercice 3.} $EFGH$ est un parallélogramme de centre $O$ avec $EG=7\U{cm}$ et $FH=4\U{cm}$. Calculer $OE$, $OG$, $OF$ et $OH$.\\
+  Réponse : les diagonales se coupent en leur milieu $O$, donc $OE=OG=7\div2=3{,}5\U{cm}$ et $OF=OH=4\div2=2\U{cm}$.
+}{%
+  Calculent, rédigent « on sait que... donc... ».
+}{%
+  Erreur fréquente : $OE=7\U{cm}$ (oublier de diviser par $2$).
+}
+\phase{institution}{10}{%
+  Énonce la réciproque, montre qu'elle permet de \emph{démontrer} qu'un quadrilatère est un parallélogramme.
+}{%
+  \propriete[Propriété 2 (réciproque)]{Si les diagonales d'un quadrilatère se coupent en leur milieu, alors ce quadrilatère est un parallélogramme.}
+  Retour à la situation, question 2 : $O$ est le milieu de $[AC]$ et de $[BD]$, donc la place $ABCD$ est bien un parallélogramme.
+}{%
+  Recopient, répondent à la question 2 de la situation.
+}{%
+  Que suffit-il de mesurer pour contrôler un parallélogramme ?
+}
+\phase{application}{20}{%
+  Fait construire la figure de l'application du cours, puis faire la démonstration.
+}{%
+  \consigne{Exercice 4.} $ABC$ est un triangle et $I$ le milieu de $[AC]$. $D$ est le symétrique de $B$ par rapport à $I$. Montrer que $ABCD$ est un parallélogramme.\\
+  Réponse : $I$ est le milieu de $[AC]$ et, comme $D$ est le symétrique de $B$, $I$ est le milieu de $[BD]$. Les diagonales de $ABCD$ se coupent en leur milieu : $ABCD$ est un parallélogramme.\\[1mm]
+  \consigne{Exercice 5.} Construire un parallélogramme $EFGH$ de centre $O$ tel que $EG=6\U{cm}$, $FH=4\U{cm}$ et $\ang{GOF}=50\dg$.\\
+  Réponse : on trace $[EG]$ et son milieu $O$, puis une droite faisant $50\dg$ avec $(OG)$ ; on y place $F$ et $H$ avec $OF=OH=2\U{cm}$.
+}{%
+  Construisent, rédigent la démonstration.
+}{%
+  Pourquoi $I$ est-il le milieu de $[BD]$ ?
+}
+\phase{evaluation}{15}{%
+  Pose la question écrite, ramasse quelques cahiers.
+}{%
+  Les diagonales $[EG]$ et $[FH]$ du quadrilatère $EFGH$ se coupent en $I$, avec $IE=2{,}5\U{cm}$, $IG=2{,}6\U{cm}$ et $IF=IH=3\U{cm}$. $EFGH$ est-il un parallélogramme ?\\
+  Réponse : $IE\neq IG$, donc $I$ n'est pas le milieu de $[EG]$ : les diagonales ne se coupent pas en leur milieu, $EFGH$ n'est pas un parallélogramme.
+}{%
+  Répondent sur le cahier, justifient.
+}{%
+  Relever ceux qui concluent sans comparer $IE$ et $IG$.
+}
+
+\partie{III}{Propriétés des côtés (1 h)}
+\phase{decouverte}{10}{%
+  Fait construire les symétriques $C$ et $D$ de $A$ et $B$ par rapport à $O$, puis comparer les côtés.
+}{%
+  \consigne{Activité 3.} $A$, $B$, $O$ sont non alignés ; $C$ et $D$ sont les symétriques de $A$ et $B$ par rapport à $O$.\\
+  $[DC]$ est le symétrique de $[BA]$ et $[BC]$ celui de $[DA]$ : $(AB)\parallel(DC)$, $(AD)\parallel(BC)$, donc $ABCD$ est un parallélogramme ; de plus $AB=DC$ et $AD=BC$.
+}{%
+  Construisent, mesurent les côtés opposés.
+}{%
+  Quelle propriété de la symétrie donne $AB=DC$ ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété directe, sa réciproque et l'autre propriété.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 3]{Si un quadrilatère est un parallélogramme, alors ses côtés opposés ont \textbf{la même longueur}.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5.2,2); \coordinate (D) at (1.2,2);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.5pt] (2.0,-0.13) -- (2.0,0.13); \draw[line width=0.5pt] (3.2,1.87) -- (3.2,2.13);
+    \draw[line width=0.5pt] (0.688,0.895) -- (0.465,1.028); \draw[line width=0.5pt] (0.735,0.972) -- (0.512,1.105);
+    \draw[line width=0.5pt] (4.688,0.895) -- (4.465,1.028); \draw[line width=0.5pt] (4.735,0.972) -- (4.512,1.105);
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above right,font=\small] at (C) {$C$}; \node[above left,font=\small] at (D) {$D$};
+  \end{tikzpicture}
+  \end{minipage}
+  \propriete[Propriété 4 (réciproque)]{Si un quadrilatère (non croisé) a ses côtés opposés de même longueur, alors c'est un parallélogramme.}
+  \propriete[Propriété 5]{Si un quadrilatère (non croisé) a deux côtés opposés \textbf{parallèles et de même longueur}, alors c'est un parallélogramme.}
+}{%
+  Recopient, codent les longueurs égales.
+}{%
+  Deux côtés parallèles suffisent-ils, sans l'égalité des longueurs ?
+}
+\phase{application}{10}{%
+  Fait traiter les deux exercices courts, corrige au tableau.
+}{%
+  \consigne{Exercice 6.} $EFGH$ est un parallélogramme avec $EF=4{,}5\U{cm}$ et $FG=3{,}5\U{cm}$. Calculer $GH$, $EH$ et le périmètre.\\
+  Réponse : côtés opposés de même longueur : $GH=4{,}5\U{cm}$, $EH=3{,}5\U{cm}$ ; périmètre $2\times(4{,}5+3{,}5)=16\U{cm}$.\\[1mm]
+  \consigne{Exercice 7.} Le quadrilatère non croisé $EFGH$ vérifie $(EF)\parallel(GH)$, $EF=4\U{cm}$ et $GH=6\U{cm}$. Est-ce un parallélogramme ?\\
+  Réponse : non, car dans un parallélogramme les côtés opposés ont la même longueur et $EF\neq GH$.
+}{%
+  Calculent, justifient par une propriété.
+}{%
+  Erreur fréquente : conclure « parallélogramme » avec une seule paire de côtés parallèles.
+}
+\phase{application}{10}{%
+  Fait chercher la démonstration par binômes, puis la fait rédiger au tableau.
+}{%
+  \consigne{Exercice 8.} $BOUE$ et $BRUT$ sont deux parallélogrammes ; $S$ est le centre de $BRUT$. Montrer que $TE=RO$.\\
+  Réponse : $S$ est le milieu de $[BU]$, donc aussi le centre de $BOUE$ : $S$ est le milieu de $[RT]$ et de $[OE]$. Le quadrilatère $TORE$ a ses diagonales qui se coupent en leur milieu : c'est un parallélogramme, donc $TE=RO$.
+}{%
+  Tracent une figure à main levée, repèrent le centre commun $S$.
+}{%
+  Quel point est le centre des deux parallélogrammes ?
+}
+\phase{devoir}{15}{%
+  Donne le devoir, fait commencer la construction en classe.
+}{%
+  \consigne{Devoir.} Construire un parallélogramme $EFGH$ tel que $EF=5\U{cm}$, $FG=3\U{cm}$ et $\ang{EFG}=60\dg$. Donner $GH$, $EH$ et le périmètre.\\
+  Réponses : $GH=5\U{cm}$, $EH=3\U{cm}$ ; périmètre $2\times(5+3)=16\U{cm}$.
+}{%
+  Notent le devoir, tracent l'angle de $60\dg$ en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Propriétés des angles (1 h)}
+\phase{decouverte}{10}{%
+  Fait trouver les symétriques des angles de $RSTU$ par rapport à son centre $O$.
+}{%
+  \consigne{Activité 4.} $RSTU$ est un parallélogramme de centre $O$. Dans la symétrie de centre $O$ : $R\to T$, $S\to U$.\\
+  Donc $\ang{URS}\to\ang{STU}$ et $\ang{RST}\to\ang{TUR}$ : les angles opposés ont la même mesure.
+}{%
+  Complètent le tableau des symétriques, vérifient au rapporteur.
+}{%
+  Quel est le symétrique de l'angle $\ang{RUT}$ ?
+}
+\phase{institution}{10}{%
+  Énonce la propriété et sa réciproque.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 6]{Si un quadrilatère est un parallélogramme, alors ses angles opposés ont \textbf{la même mesure}.}
+  \propriete[Propriété 7 (réciproque)]{Si un quadrilatère (non croisé) a ses angles opposés de même mesure, alors c'est un parallélogramme.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4.855,2.349); \coordinate (D) at (0.855,2.349);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.5pt] (0.6,0) arc[start angle=0,end angle=70,radius=0.6];
+    \draw[line width=0.5pt] (4.255,2.349) arc[start angle=180,end angle=250,radius=0.6];
+    \draw[orangefonce,line width=0.5pt] (4.137,0.376) arc[start angle=70,end angle=180,radius=0.4];
+    \draw[orangefonce,line width=0.5pt] (0.718,1.973) arc[start angle=250,end angle=360,radius=0.4];
+    \node[font=\scriptsize] at (1.25,0.45) {$70\dg$}; \node[font=\scriptsize] at (3.65,1.9) {$70\dg$};
+    \node[font=\scriptsize] at (3.35,0.55) {$110\dg$}; \node[font=\scriptsize] at (1.55,1.8) {$110\dg$};
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above right,font=\small] at (C) {$C$}; \node[above left,font=\small] at (D) {$D$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, codent les angles égaux de la même couleur.
+}{%
+  Dans $ABCD$, $\ang{ABC}=110\dg$ : que vaut $\ang{CDA}$ ?
+}
+\phase{institution}{10}{%
+  Fait observer la figure : $70+110=180$ ; énonce la propriété des angles consécutifs.
+}{%
+  \propriete[Propriété 8]{Dans un parallélogramme, deux angles consécutifs sont \textbf{supplémentaires} (leur somme est $180\dg$).}
+  \exemple{Dans $ABCD$ : $\ang{DAB}+\ang{ABC}=180\dg$ et $\ang{ADC}+\ang{DAB}=180\dg$.}
+}{%
+  Recopient, vérifient sur leur figure au rapporteur.
+}{%
+  Deux angles consécutifs peuvent-ils être égaux ? Dans quel cas ?
+}
+\phase{application}{20}{%
+  Fait traiter les trois exercices, corrige au tableau.
+}{%
+  \consigne{Exercice 9.} $ABCD$ est un parallélogramme tel que $\ang{DAB}=65\dg$. Calculer ses autres angles.\\
+  Réponse : $\ang{BCD}=65\dg$ (opposés) ; $\ang{ABC}=180\dg-65\dg=115\dg$ (consécutifs) ; $\ang{CDA}=115\dg$.\\[1mm]
+  \consigne{Exercice 10.} $ABCD$ est un parallélogramme de centre $O$ avec $\ang{ABD}=25\dg$ et $\ang{BCD}=55\dg$. Calculer $\ang{DBC}$.\\
+  Réponse : par la symétrie de centre $O$, $\ang{ABD}$ a pour symétrique $\ang{CDB}$, donc $\ang{CDB}=25\dg$. Dans le triangle $BCD$ : $\ang{DBC}=180\dg-55\dg-25\dg=100\dg$.\\[1mm]
+  \consigne{Exercice 11.} Dans $ABCD$, $\ang{BAD}=(3x+10)\dg$ et $\ang{BCD}=(5x-30)\dg$. Calculer $x$, puis $\ang{BAD}$.\\
+  Réponse : angles opposés : $3x+10=5x-30$, donc $2x=40$, $x=20$ et $\ang{BAD}=70\dg$.
+}{%
+  Calculent, citent la propriété utilisée à chaque étape.
+}{%
+  Erreur fréquente : prendre les angles consécutifs pour des angles égaux.
+}
+\phase{evaluation}{10}{%
+  Pose la question flash, corrige collectivement.
+}{%
+  Dans un parallélogramme, un angle mesure le double de son angle consécutif. Calculer ces deux angles.\\
+  Réponse : $x+2x=180$, donc $3x=180$, $x=60$ : les angles mesurent $60\dg$ et $120\dg$.
+}{%
+  Écrivent l'équation sur l'ardoise.
+}{%
+  Relever ceux qui écrivent $x+2x=360$.
+}
+
+\partie{V}{Hauteur et aire d'un parallélogramme (1 h)}
+\phase{decouverte}{10}{%
+  Fait découper un parallélogramme le long d'une hauteur et recoller le triangle de l'autre côté.
+}{%
+  \consigne{Activité 5.} On découpe le triangle $AHD$ et on le recolle contre $[BC]$ : on obtient un rectangle de longueur $AB$ et de largeur $DH$.\\
+  Le parallélogramme et le rectangle ont la même aire.
+}{%
+  Découpent, recollent, comparent les aires.
+}{%
+  Quelle est la longueur du rectangle obtenu ?
+}
+\phase{institution}{15}{%
+  Dicte la définition de la hauteur et la formule de l'aire.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \definition{Une \textbf{hauteur} d'un parallélogramme est une droite qui passe par un sommet et qui est perpendiculaire au côté opposé. On appelle aussi hauteur le segment $[DH]$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5.2,2); \coordinate (D) at (1.2,2); \coordinate (H) at (1.2,0);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[orangefonce,dashed,line width=0.6pt] (D) -- (H);
+    \angledroit{D}{H}{B}
+    \fill (H) circle (1.2pt);
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above right,font=\small] at (C) {$C$}; \node[above left,font=\small] at (D) {$D$};
+    \node[below,font=\small] at (H) {$H$};
+  \end{tikzpicture}
+  \end{minipage}
+  \regle[Aire]{Aire d'un parallélogramme $=$ côté $\times$ hauteur relative à ce côté : $\mathcal{A}=AB\times DH$.}
+  Retour à la situation, question 3 : $\mathcal{A}=3\times5=15\U{m^2}$.
+}{%
+  Recopient, tracent une deuxième hauteur (relative à $[AD]$).
+}{%
+  Combien de hauteurs peut-on tracer dans un parallélogramme ?
+}
+\phase{application}{25}{%
+  Fait traiter l'exercice de calcul, puis le problème de la parcelle.
+}{%
+  \consigne{Exercice 12.} $ABCD$ est un parallélogramme, $AB=6\U{cm}$, $AD=4\U{cm}$ ; la hauteur relative à $[AB]$ est $DK=3{,}5\U{cm}$. Calculer l'aire, le périmètre, puis la hauteur $BL$ relative à $[AD]$.\\
+  Réponse : $\mathcal{A}=6\times3{,}5=21\U{cm^2}$ ; périmètre $2\times(6+4)=20\U{cm}$ ; $4\times BL=21$, donc $BL=21\div4=5{,}25\U{cm}$.\\[1mm]
+  \consigne{Exercice 13.} À Berrechid, une parcelle a la forme d'un parallélogramme : un côté mesure $45\U{m}$, la hauteur relative à ce côté $28\U{m}$, l'autre côté $32\U{m}$. Calculer l'aire, le prix de vente à $350$~DH le mètre carré, puis le prix du grillage à $60$~DH le mètre.\\
+  Réponse : $45\times28=1\,260\U{m^2}$ ; $1\,260\times350=441\,000$~DH ; périmètre $2\times(45+32)=154\U{m}$ ; $154\times60=9\,240$~DH.
+}{%
+  Calculent, présentent les étapes au tableau.
+}{%
+  Erreur fréquente : $\mathcal{A}=6\times4$ (côté oblique au lieu de la hauteur).
+}
+\phase{devoir}{10}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  \consigne{Devoir.} Un parallélogramme $EFGH$ a pour périmètre $30\U{cm}$, et $EF$ mesure $3\U{cm}$ de plus que $FG$. On note $x=FG$. Écrire une équation et calculer $FG$ et $EF$.\\
+  Réponse : $2\times(x+3+x)=30$, donc $2x+3=15$, $x=6$ : $FG=6\U{cm}$ et $EF=9\U{cm}$.
+}{%
+  Notent le devoir, écrivent l'équation en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe la carte mentale du chapitre.
+}{%
+  Définition : côtés opposés parallèles. Centre : milieu commun des diagonales.\\
+  Propriétés et réciproques : diagonales qui se coupent en leur milieu ; côtés opposés de même longueur ; angles opposés de même mesure.\\
+  Deux côtés opposés parallèles et de même longueur $\Rightarrow$ parallélogramme. Angles consécutifs supplémentaires.\\
+  Aire $=$ côté $\times$ hauteur relative à ce côté.
+}{%
+  Complètent la carte mentale, donnent un exemple pour chaque propriété.
+}{%
+  Questions orales : « pour montrer qu'un quadrilatère est un parallélogramme, je peux... »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $ABCD$ est un parallélogramme de centre $O$, $AC=8\U{cm}$ et $BD=5\U{cm}$. Calculer $OA$ et $OB$.
+    \item (2 pts) $ABCD$ est un parallélogramme, $AB=6\U{cm}$ et $BC=4\U{cm}$. Donner $CD$, $AD$ et le périmètre.
+    \item (2 pts) Dans le parallélogramme $ABCD$, $\ang{ABC}=72\dg$. Calculer $\ang{ADC}$ et $\ang{BAD}$.
+    \item (2 pts) Les diagonales du quadrilatère $EFGH$ se coupent en leur milieu. Quelle est sa nature ? Justifier.
+    \item (2 pts) Un parallélogramme a un côté de $7\U{cm}$ et la hauteur relative à ce côté mesure $3\U{cm}$. Calculer son aire.
+  \end{enumerate}
+  Réponses : 1) $OA=4\U{cm}$, $OB=2{,}5\U{cm}$ ; 2) $CD=6\U{cm}$, $AD=4\U{cm}$, périmètre $20\U{cm}$ ; 3) $\ang{ADC}=72\dg$, $\ang{BAD}=108\dg$ ; 4) un parallélogramme (propriété 2) ; 5) $21\U{cm^2}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} $MNPQ$ est un parallélogramme, $MN=5\U{cm}$ et $\ang{QMN}=50\dg$. Compléter : $PQ=\dots$, $\ang{NPQ}=\dots$, $\ang{MNP}=\dots$\\
+  Réponses : $PQ=5\U{cm}$ ; $\ang{NPQ}=50\dg$ (opposés) ; $\ang{MNP}=180\dg-50\dg=130\dg$ (consécutifs).\\[1mm]
+  \consigne{Approfondissement.} $ABCD$ est un parallélogramme de centre $O$ ; $E$ et $F$ sont les milieux de $[OA]$ et de $[OC]$. Montrer que $EBFD$ est un parallélogramme.\\
+  Réponse : $OE=\frac{OA}{2}=\frac{OC}{2}=OF$, donc $O$ est le milieu de $[EF]$ ; $O$ est aussi le milieu de $[BD]$. Les diagonales de $EBFD$ se coupent en leur milieu.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

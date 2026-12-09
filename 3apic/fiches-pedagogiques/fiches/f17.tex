@@ -1,0 +1,392 @@
+% Fiche S2, chapitre 8 : Géométrie dans l'espace (8 h)
+% Vérification des calculs et des figures : verif/f17.py
+\begin{fiche}{2}{8}{Géométrie dans l'espace}{8}
+% styles locaux à cette fiche
+\tikzset{
+  dixsepta/.style={line width=0.7pt},
+  dixseptc/.style={line width=0.5pt,dashed},
+  dixseptr/.style={rouge,line width=0.9pt},
+}
+
+\cadre{%
+  \item Cube, pavé droit, pyramide, cône : éléments, patrons.
+  \item Aires et volumes usuels.
+  \item Théorèmes de Pythagore et de Thalès dans le plan.
+  \item Droites perpendiculaires, droites parallèles.
+}{%
+  \item Reconnaître une droite perpendiculaire ou parallèle à un plan.
+  \item Utiliser les théorèmes de Pythagore et de Thalès dans un solide.
+  \item Calculer des longueurs, des aires et des volumes après agrandissement ou réduction.
+}{%
+  \item Connaître la définition et la propriété de l'orthogonalité d'une droite et d'un plan.
+  \item Connaître la définition et la propriété du parallélisme d'une droite et d'un plan.
+  \item Calculer une diagonale de pavé ou de cube.
+  \item Utiliser $k$, $k^2$ et $k^3$ pour les longueurs, les aires et les volumes.
+}{%
+  \item Tableau, craies de couleur.
+  \item Solides en carton, cube en fil de fer.
+  \item Règle, équerre.
+  \item Calculatrice scientifique.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,76 à 80.
+}
+
+\ouverture{%
+  \rh{I}{Orthogonalité d'une droite et d'un plan}{1,5}
+  \rh{II}{Le théorème de Pythagore dans l'espace}{1}
+  \rh{III}{Parallélisme d'une droite et d'un plan}{1}
+  \rh{IV}{Le théorème de Thalès dans l'espace}{1}
+  \rh{V}{Agrandissement et réduction}{2}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Un menuisier de Safi fabrique un coffre en forme de pavé droit : longueur $4\U{dm}$, largeur $3\U{dm}$, hauteur $12\U{dm}$.
+  \begin{enumerate}
+    \item Comment vérifier que le pied (arête verticale) est bien perpendiculaire au fond ?
+    \item Peut-on ranger dans le coffre une canne droite de $12{,}5\U{dm}$ ? de $13{,}5\U{dm}$ ?
+    \item Il fabrique un modèle réduit de rapport $\frac12$. Son volume est-il la moitié de celui du coffre ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : orthogonalité droite et plan, diagonale du pavé par Pythagore ($13\U{dm}$), effet d'une réduction sur le volume ($\times\frac18$).}
+}
+
+\difficultes{%
+    \item Croire qu'une droite perpendiculaire à une seule droite du plan l'est au plan : montrer un contre-exemple avec une équerre.
+    \item Mal lire la perspective (angle droit non dessiné droit) : manipuler le solide en carton.
+    \item Appliquer Pythagore dans un triangle non rectangle : justifier d'abord l'angle droit par l'orthogonalité.
+    \item Multiplier aires et volumes par $k$ : vérifier sur un cube de côté 1 agrandi de rapport 2.
+}
+
+\begin{deroulement}
+\partie{I}{Orthogonalité d'une droite et d'un plan (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation avec une boîte en carton.
+}{%
+  Un seul angle droit ne suffit pas : on vérifie l'équerre dans deux directions du fond (questions 2 et 3 : parties II et V).
+}{%
+  Testent la boîte avec l'équerre, proposent des critères.
+}{%
+  Combien d'angles droits faut-il vérifier ?
+}
+\phase{decouverte}{15}{%
+  Fait observer dans un cube en fil de fer l'arête $\seg{AE}$ et les droites de la face $ABCD$ passant par $A$.
+}{%
+  $\dte{AE}\perp\dte{AB}$ et $\dte{AE}\perp\dte{AD}$ ; on constate aussi $\dte{AE}\perp\dte{AC}$ : $\dte{AE}$ est perpendiculaire à toutes les droites de la face passant par $A$.
+}{%
+  Vérifient les angles droits avec l'équerre sur le cube.
+}{%
+  $\dte{AE}$ est-elle perpendiculaire à $\dte{AC}$ ?
+}
+\phase{institution}{25}{%
+  Dicte la définition et les deux propriétés, illustre sur le cube dessiné en perspective cavalière.
+}{%
+  \begin{minipage}[c]{0.66\linewidth}\raggedright
+  \definition{Une droite $(D)$ est \textbf{perpendiculaire} à un plan $(P)$ en un point $A$ lorsqu'elle est perpendiculaire à deux droites sécantes en $A$ de ce plan.}
+  \propriete[Propriété 1]{Si une droite est perpendiculaire à un plan en $A$, alors elle est perpendiculaire à toutes les droites de ce plan passant par $A$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.32\linewidth}\centering
+  \begin{tikzpicture}[scale=0.85,font=\footnotesize]
+    \coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (2.8,0.5); \coordinate (D) at (0.8,0.5);
+    \coordinate (E) at (0,2); \coordinate (F) at (2,2); \coordinate (G) at (2.8,2.5); \coordinate (H) at (0.8,2.5);
+    \draw[dixsepta] (A)--(B)--(C)--(G)--(H)--(E)--cycle (E)--(F)--(G) (B)--(F);
+    \draw[dixseptc] (A)--(D)--(C) (D)--(H);
+    \draw[dixseptr] (A)--(E); \draw[rouge,dashed,line width=0.6pt] (A)--(C);
+    \angledroit{B}{A}{E} \angledroit{D}{A}{E}
+    \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[right] at (C){$C$}; \node[above left,inner sep=1pt] at (D){$D$};
+    \node[left] at (E){$E$}; \node[below right,inner sep=1pt] at (F){$F$}; \node[above right] at (G){$G$}; \node[above] at (H){$H$};
+  \end{tikzpicture}
+  \end{minipage}
+  \exemple{Dans le cube : $\dte{AE}\perp\dte{AB}$ et $\dte{AE}\perp\dte{AD}$, donc $\dte{AE}\perp\dte{ABC}$, donc $\dte{AE}\perp\dte{AC}$.}
+}{%
+  Recopient, repèrent les deux droites sécantes du plan.
+}{%
+  Citer une droite perpendiculaire au plan $\dte{EFG}$.
+}
+\phase{application}{20}{%
+  Fait travailler sur la figure du cube, corrige au tableau.
+}{%
+  \consigne{Exercice d'application.} $ABCDEFGH$ est un cube.
+  \begin{enumerate}
+    \item Montrer que $\dte{BF}$ est perpendiculaire au plan $\dte{ABC}$.
+    \item En déduire la nature du triangle $FBD$.
+  \end{enumerate}
+  Réponses : 1) $\dte{BF}\perp\dte{BA}$ et $\dte{BF}\perp\dte{BC}$ (faces carrées), $\dte{BA}$ et $\dte{BC}$ sécantes en $B$ dans $\dte{ABC}$. \ 2) $\dte{BD}$ est dans le plan et passe par $B$ : $\dte{BF}\perp\dte{BD}$, $FBD$ est rectangle en $B$.
+}{%
+  Justifient avec la définition, puis la propriété 1.
+}{%
+  Erreur fréquente : citer une seule droite perpendiculaire.
+}
+\phase{evaluation}{15}{%
+  Pose une question vrai ou faux, fait justifier.
+}{%
+  Dans le cube : a) $\dte{DH}\perp\dte{ABC}$ ; \ b) $\dte{EF}\perp\dte{BCG}$ ; \ c) $\dte{AE}\perp\dte{BD}$.\\
+  Réponses : a) vrai ; b) vrai ($\dte{EF}\perp\dte{FB}$ et $\dte{EF}\perp\dte{FG}$) ; c) vrai ($\dte{AE}\perp\dte{ABC}$ et $\dte{BD}$ est dans ce plan).
+}{%
+  Répondent sur l'ardoise, justifient.
+}{%
+  Relever les justifications incomplètes.
+}
+
+\partie{II}{Le théorème de Pythagore dans l'espace (1 h)}
+\phase{decouverte}{10}{%
+  Reprend la question 2 de la situation.
+}{%
+  La plus longue canne suit la diagonale $\seg{AG}$ du pavé.
+}{%
+  Repèrent la diagonale.
+}{%
+  $ACG$ est-il rectangle ?
+}
+\phase{institution}{15}{%
+  Rappelle les deux théorèmes et les applique dans un triangle rectangle d'un solide.
+}{%
+  \propriete[Théorème de Pythagore et sa réciproque]{Dans un triangle $ABC$ (d'un plan de l'espace) :
+  si $ABC$ est rectangle en $A$, alors $BC^2=AB^2+AC^2$ ; \ si $BC^2=AB^2+AC^2$, alors $ABC$ est rectangle en $A$.}
+  \methode[Diagonale d'un pavé droit]{Dans le pavé de la situation ($AB=4$, $BC=3$, $CG=12$) :\\
+  $ABC$ rectangle en $B$ : $AC^2=4^2+3^2=25$, $AC=5$.\\
+  $\dte{CG}\perp\dte{ABC}$, donc $ACG$ est rectangle en $C$ : $AG^2=5^2+12^2=169$, $AG=13\U{dm}$.}
+}{%
+  Recopient, justifient chaque angle droit.
+}{%
+  La canne de $13{,}5\U{dm}$ entre-t-elle ? (non, $13{,}5>13$)
+}
+\phase{application}{25}{%
+  Donne deux exercices : un calcul direct et une réciproque.
+}{%
+  \consigne{Exercice 1.} Cube d'arête $6\U{cm}$ : diagonale d'une face, puis du cube.\\
+  Réponses : $\sqrt{6^2+6^2}=6\sqrt2\U{cm}$ ; \ $\sqrt{(6\sqrt2)^2+6^2}=\sqrt{108}=6\sqrt3\U{cm}$.\\[1mm]
+  \begin{minipage}[c]{0.7\linewidth}\raggedright
+  \consigne{Exercice 2.} $SABC$ est une pyramide : $SA=6$, $AB=8$, $SB=10$, $AC=4{,}5$, $SC=7{,}5$. Montrer que $\dte{SA}\perp\dte{ABC}$.
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.28\linewidth}\centering
+  \begin{tikzpicture}[scale=0.5,font=\footnotesize]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (1.5,1.2); \coordinate (S) at (0,3);
+    \draw[dixsepta] (S)--(A)--(B)--cycle (S)--(C)--(B); \draw[dixseptc] (A)--(C);
+    \angledroit{S}{A}{B}
+    \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[right] at (C){$C$}; \node[above] at (S){$S$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  Réponse : $6^2+8^2=100=10^2$ : $SAB$ rectangle en $A$ ; $6^2+4{,}5^2=56{,}25=7{,}5^2$ : $SAC$ rectangle en $A$. Donc $\dte{SA}\perp\dte{AB}$ et $\dte{SA}\perp\dte{AC}$ : $\dte{SA}\perp\dte{ABC}$.
+}{%
+  Calculent, comparent les carrés, concluent avec la définition.
+}{%
+  Erreur fréquente : $\sqrt{6^2+6^2}=12$.
+}
+\phase{evaluation}{10}{%
+  Question flash à la calculatrice.
+}{%
+  Pavé droit de dimensions $6$, $8$ et $24$ : calculer la diagonale de la base, puis celle du pavé.\\
+  Réponses : $\sqrt{36+64}=10$ ; \ $\sqrt{100+576}=26$.
+}{%
+  Calculent seuls.
+}{%
+  Vérifier l'ordre des deux calculs.
+}
+
+\partie{III}{Parallélisme d'une droite et d'un plan (1 h)}
+\phase{decouverte}{10}{%
+  Fait observer sur le cube $\dte{EF}$ et la face $ABCD$.
+}{%
+  $\dte{EF}$ ne rencontre pas le plan $\dte{ABC}$ et $\dte{EF}\parallel\dte{AB}$.
+}{%
+  Prolongent les arêtes avec des baguettes.
+}{%
+  Point commun à $\dte{EF}$ et $\dte{ABC}$ ?
+}
+\phase{institution}{20}{%
+  Dicte la définition et la propriété 2.
+}{%
+  \definition{Une droite $(D)$ est \textbf{parallèle} à un plan $(P)$ si elle n'a aucun point commun avec $(P)$ ou si elle est contenue dans $(P)$.}
+  \propriete[Propriété 2]{Si une droite est parallèle à une droite d'un plan, alors elle est parallèle à ce plan.\\
+  Réciproquement, si une droite est parallèle à un plan, alors elle est parallèle à au moins une droite de ce plan.}
+  \exemple[Exemples]{Dans le cube : $\dte{EF}\parallel\dte{AB}$ et $\dte{AB}\subset\dte{ABC}$, donc $\dte{EF}\parallel\dte{ABC}$. De même $\dte{HG}\parallel\dte{ABC}$ et $\dte{EH}\parallel\dte{BCG}$.}
+}{%
+  Recopient, cherchent d'autres exemples sur le cube.
+}{%
+  Citer une droite parallèle au plan $\dte{ADH}$.
+}
+\phase{application}{20}{%
+  Donne l'exercice, fait justifier chaque réponse.
+}{%
+  \consigne{Exercice d'application.} $ABCDEFGH$ est un pavé droit.
+  \begin{enumerate}
+    \item Montrer que $\dte{FG}\parallel\dte{ABC}$ et que $\dte{AC}\parallel\dte{EFG}$.
+    \item La droite $\dte{AG}$ est-elle parallèle au plan $\dte{ABC}$ ?
+  \end{enumerate}
+  Réponses : 1) $\dte{FG}\parallel\dte{BC}$ avec $\dte{BC}\subset\dte{ABC}$ ; $\dte{AC}\parallel\dte{EG}$ ($ACGE$ est un rectangle) avec $\dte{EG}\subset\dte{EFG}$. \ 2) Non : $A\in\dte{ABC}$ et $G\notin\dte{ABC}$, la droite coupe le plan en $A$.
+}{%
+  Cherchent la droite du plan parallèle à la droite donnée.
+}{%
+  Erreur fréquente : confondre droite parallèle et droite contenue.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison.
+}{%
+  Pyramide $SABCD$ de base le rectangle $ABCD$ : montrer que $\dte{AB}\parallel\dte{SCD}$.\\
+  Réponse : $\dte{AB}\parallel\dte{CD}$ ($ABCD$ rectangle) et $\dte{CD}\subset\dte{SCD}$.
+}{%
+  Notent le travail, dessinent la pyramide.
+}{%
+  Correction en début de séance.
+}
+
+\partie{IV}{Le théorème de Thalès dans l'espace (1 h)}
+\phase{decouverte}{10}{%
+  Montre une pyramide en carton coupée par un plan parallèle à la base, fait mesurer $SA'$, $SA$, $A'B'$, $AB$.
+}{%
+  La section $A'B'C'D'$ a la même forme que la base. Dans la face $SAB$ : $\dte{A'B'}\parallel\dte{AB}$, on retrouve la configuration de Thalès.
+}{%
+  Mesurent, calculent les rapports.
+}{%
+  Les rapports $\frac{SA'}{SA}$ et $\frac{A'B'}{AB}$ sont-ils égaux ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété directe et la réciproque dans une face de la pyramide.
+}{%
+  \begin{minipage}[c]{0.62\linewidth}\raggedright
+  \propriete[Propriété directe]{Un plan parallèle à la base coupe $\seg{SA}$ en $A'$ et $\seg{SB}$ en $B'$ ; alors $\dte{A'B'}\parallel\dte{AB}$ et
+  \[\frac{SA'}{SA}=\frac{SB'}{SB}=\frac{A'B'}{AB}.\]}
+  \propriete[Propriété réciproque]{Si $A'\in\seg{SA}$, $B'\in\seg{SB}$ et $\frac{SA'}{SA}=\frac{SB'}{SB}$, alors $\dte{A'B'}\parallel\dte{AB}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.36\linewidth}\centering
+  \begin{tikzpicture}[scale=0.66,font=\footnotesize]
+    \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4.2,0.9); \coordinate (D) at (1.2,0.9);
+    \coordinate (S) at (2.1,3.6);
+    \coordinate (A') at (1.4,2.4); \coordinate (B') at (2.4,2.4); \coordinate (C') at (2.8,2.7); \coordinate (D') at (1.8,2.7);
+    \draw[dixsepta] (A)--(B)--(C) (S)--(A) (S)--(B) (S)--(C);
+    \draw[dixseptc] (A)--(D)--(C) (S)--(D);
+    \draw[rouge,line width=0.6pt] (A')--(B')--(C'); \draw[rouge,dashed,line width=0.5pt] (A')--(D')--(C');
+    \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[right] at (C){$C$}; \node[above left,inner sep=1pt] at (D){$D$};
+    \node[above] at (S){$S$}; \node[left] at (A'){$A'$}; \node[right] at (B'){$B'$};
+  \end{tikzpicture}
+  \end{minipage}
+  \exemple{$SA=9$, $SA'=3$, $AB=6$ : $\frac{A'B'}{6}=\frac39$, donc $A'B'=2$.}
+}{%
+  Recopient, repèrent la face où l'on applique Thalès.
+}{%
+  Dans quel plan applique-t-on Thalès ?
+}
+\phase{application}{20}{%
+  Donne l'exercice, fait écrire l'égalité des rapports.
+}{%
+  \consigne{Exercice d'application.} $SABCD$ est une pyramide, un plan parallèle à la base coupe $\seg{SA}$, $\seg{SB}$, $\seg{SC}$ en $A'$, $B'$, $C'$. $SA=12$, $SA'=4$, $AB=9$, $BC=6$.
+  \begin{enumerate}
+    \item Calculer $A'B'$ et $B'C'$.
+    \item $M\in\seg{SB}$ avec $SM=5$ et $SB=15$, $N\in\seg{SC}$ avec $SN=4$ et $SC=12$. Montrer que $\dte{MN}\parallel\dte{BC}$.
+  \end{enumerate}
+  Réponses : 1) $\frac{SA'}{SA}=\frac4{12}=\frac13$ : $A'B'=3$, $B'C'=2$. \ 2) $\frac{SM}{SB}=\frac5{15}=\frac13$ et $\frac{SN}{SC}=\frac4{12}=\frac13$ : réciproque de Thalès dans la face $SBC$.
+}{%
+  Calculent les rapports, appliquent la propriété adaptée.
+}{%
+  Erreur fréquente : $\frac{SA'}{A'A}$ au lieu de $\frac{SA'}{SA}$.
+}
+\phase{evaluation}{10}{%
+  Question flash, corrigée aussitôt.
+}{%
+  $SA'=2$, $SA=8$, $AB=10$ (section parallèle à la base). Calculer $A'B'$. \ Réponse : $\frac28\times10=2{,}5$.
+}{%
+  Calculent seuls.
+}{%
+  Relever les rapports mal écrits.
+}
+
+\partie{V}{Agrandissement et réduction (2 h)}
+\phase{decouverte}{20}{%
+  Fait construire un cube de côté $1$ avec des petits cubes, puis un cube de côté $2$ et de côté $3$ ; fait compter.
+}{%
+  Côté $\times2$ : une face contient $4$ petits carrés, le cube $8$ petits cubes. Côté $\times3$ : $9$ et $27$.\\
+  Les aires sont multipliées par $k^2$, les volumes par $k^3$.
+}{%
+  Assemblent, comptent, remplissent un tableau côté, aire, volume.
+}{%
+  Combien de petits cubes pour un cube de côté $4$ ?
+}
+\phase{institution}{25}{%
+  Dicte la définition et les remarques importantes.
+}{%
+  \definition{Agrandir ou réduire une figure (ou un solide) de rapport $k$, c'est multiplier toutes ses longueurs par $k$. Si $k>1$, c'est un \textbf{agrandissement} ; si $0<k<1$, c'est une \textbf{réduction}.}
+  \remarque[Remarques importantes]{Un agrandissement ou une réduction conserve les mesures des angles, le parallélisme et l'orthogonalité.\\
+  La section d'une pyramide (ou d'un cône) par un plan parallèle à la base est une réduction de la base ; la petite pyramide $SA'B'C'D'$ est une réduction de $SABCD$ de rapport $k=\frac{SA'}{SA}$.}
+}{%
+  Recopient, reconnaissent la réduction dans la pyramide coupée.
+}{%
+  Un rapport $k=1{,}5$ : agrandissement ou réduction ?
+}
+\phase{institution}{25}{%
+  Énonce la propriété 3, l'illustre par le coffre de la situation.
+}{%
+  \propriete[Propriété 3]{Dans un agrandissement ou une réduction de rapport $k$ : les longueurs sont multipliées par $k$, les \textbf{aires} par $k^2$ et les \textbf{volumes} par $k^3$.}
+  \exemple[Exemples]{Cube de côté $2\U{cm}$ agrandi de rapport $3$ : face $4\U{cm^2}\mapsto36\U{cm^2}$ ($\times9$) ; volume $8\U{cm^3}\mapsto216\U{cm^3}$ ($\times27$).\\
+  Coffre : $V=4\times3\times12=144\U{dm^3}$ ; modèle de rapport $\frac12$ : $V'=\left(\frac12\right)^3\times144=18\U{dm^3}$, soit le huitième.}
+  \remarque{Le volume n'est pas divisé par 2 mais par $2^3=8$.}
+}{%
+  Recopient, vérifient le volume du modèle réduit : $2\times1{,}5\times6=18$.
+}{%
+  Aire multipliée par combien si $k=5$ ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice de la pyramide coupée, fait corriger étape par étape.
+}{%
+  \consigne{Exercice d'application.} $SABCD$ est une pyramide de base le carré $ABCD$ de côté $6\U{cm}$ et de hauteur $SO=9\U{cm}$. Un plan parallèle à la base coupe $\seg{SO}$ en $O'$ avec $SO'=3\U{cm}$.
+  \begin{enumerate}
+    \item Calculer le volume $V$ de $SABCD$.
+    \item Donner le rapport $k$ de réduction, puis le côté et l'aire de la section, et le volume $V'$ de la petite pyramide.
+    \item Calculer le volume du tronc de pyramide.
+  \end{enumerate}
+  Réponses : 1) $V=\frac13\times36\times9=108\U{cm^3}$. \ 2) $k=\frac39=\frac13$ ; côté $2\U{cm}$ ; aire $\frac{36}{9}=4\U{cm^2}$ ; $V'=\frac{108}{27}=4\U{cm^3}$ (contrôle : $\frac13\times4\times3=4$). \ 3) $108-4=104\U{cm^3}$.
+}{%
+  Calculent, contrôlent avec la formule du volume.
+}{%
+  Erreur fréquente : $V'=\frac{108}{3}$.
+}
+\phase{evaluation}{20}{%
+  Pose deux questions courtes, corrigées aussitôt.
+}{%
+  a) Solide de volume $5\U{cm^3}$, d'aire $12\U{cm^2}$, agrandi de rapport $2$ : volume, aire ? \ b) Cône de $250\U{cm^3}$ réduit de rapport $\frac15$ : volume ?\\
+  Réponses : a) $40\U{cm^3}$ ; $48\U{cm^2}$. \ b) $\frac{250}{125}=2\U{cm^3}$.
+}{%
+  Répondent seuls, comparent avec le voisin.
+}{%
+  Relever les élèves qui multiplient par $k$.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale du chapitre.
+}{%
+  Orthogonalité (deux droites sécantes du plan), parallélisme (une droite du plan), Pythagore et Thalès dans une face ; rapport $k$ : longueurs $\times k$, aires $\times k^2$, volumes $\times k^3$.
+}{%
+  Complètent la carte mentale dans leur cahier.
+}{%
+  Questions orales rapides sur chaque notion.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 20 points).}
+  \begin{enumerate}
+    \item (6 pts) $ABCDEFGH$ est un pavé droit : $AB=6$, $BC=8$, $AE=24$. Montrer que $\dte{CG}\perp\dte{ABC}$, puis calculer $AC$ et $AG$.
+    \item (4 pts) Citer deux droites parallèles au plan $\dte{ABC}$ et justifier.
+    \item (10 pts) Pyramide $SABCD$, base carrée de côté $9\U{cm}$, hauteur $SO=12\U{cm}$, coupée parallèlement à la base en $O'\in\seg{SO}$, $SO'=4\U{cm}$. Calculer $V$, $k$, $A'B'$, l'aire de la section et $V'$.
+  \end{enumerate}
+  Réponses : 1) $\dte{CG}\perp\dte{CB}$, $\dte{CG}\perp\dte{CD}$ ; $AC=10$ ; $AG=26$. \ 2) $\dte{EF}\parallel\dte{AB}$, $\dte{FG}\parallel\dte{BC}$. \ 3) $V=324\U{cm^3}$ ; $k=\frac13$ ; $A'B'=3\U{cm}$ ; $9\U{cm^2}$ ; $V'=12\U{cm^3}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Sur le cube en carton : une droite perpendiculaire et une droite parallèle au fond ; diagonale d'un cube d'arête $3$ ($3\sqrt3$).\\
+  \consigne{Approfondissement.} Cône de hauteur $10\U{cm}$ coupé parallèlement à la base à $4\U{cm}$ du sommet : fraction du volume dans le petit cône ? ($k=\frac25$, $k^3=\frac{8}{125}$)
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

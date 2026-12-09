@@ -1,0 +1,335 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+%
+% Devoir surveillé nº 2 : 3 APIC, semestre 1, durée 1 h (présentation professionnelle).
+% Chapitres évalués : théorème de Thalès ; théorème de Pythagore ; ordre et opérations.
+% Les puissances ne figurent pas dans ce devoir : elles ont été vues avant le devoir surveillé nº 1
+% (précision du professeur, 2 décembre 2026). Une version avec un exercice sur les puissances
+% est gardée dans build/devoir-surveille-2-3apic.avec-puissances.tex.
+% Lycée Collégial Ibno Sina, année scolaire 2026/2027
+%
+% Une feuille recto verso, les élèves répondent sur la feuille :
+%   page 1 : exercice 1 (Thalès), en pleine largeur avec la figure ;
+%   page 2 : exercice 2 (Pythagore) et exercice 3 (ordre et opérations, en deux colonnes).
+% Texte en noir pur et titres en bleu marine foncé : l'impression reste nette en noir et blanc.
+% La première présentation (cartes de couleur et personnages) est gardée dans
+% build/devoir-surveille-2-3apic.mignon.tex.
+% Deux versions à partir de ce seul fichier (compiler deux fois pour le numéro de la dernière page) :
+%   Sujet :
+%     pdflatex -aux-directory=build devoir-surveille-2-3apic.tex
+%   Corrigé et barème (réponses en rouge sur les lignes) :
+%     pdflatex -aux-directory=build -jobname=devoir-surveille-2-3apic-corrige "\def\corrigemode{}\input{devoir-surveille-2-3apic}"
+
+\newif\ifcorrige
+\ifdefined\corrigemode \corrigetrue \fi
+
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------- Page
+\usepackage[a4paper, top=9mm, bottom=12mm, left=11mm, right=11mm, footskip=6mm]{geometry}
+
+% ---------------------------------------------------------------- Langue et polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{XCharter}                       % texte
+\usepackage[xcharter,vvarbb]{newtxmath}     % formules
+\usepackage[scale=0.9,lining]{FiraSans}     % en-tête, titres, numéros et barème
+\usepackage{icomma}                         % 6,5 : virgule décimale sans espace
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- Outils
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, babel}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\ifcorrige \def\suffixe{, corrigé}\else \def\suffixe{}\fi
+\hypersetup{
+  pdftitle   = {Devoir surveillé nº 2 : Thalès, Pythagore, ordre et opérations (3 APIC)\suffixe},
+  pdfauthor  = {Zouhir Mahjoubi},
+  pdfsubject = {Mathématiques, 3 APIC, semestre 1, Lycée Collégial Ibno Sina},
+}
+
+% ---------------------------------------------------------------- Couleurs (sûres à l'impression)
+\definecolor{encre}{gray}{0}         % texte : noir pur
+\definecolor{accent}{HTML}{1C3A6B}   % bleu marine : titres, numéros, figures
+\definecolor{gris}{HTML}{3B414B}     % barème et textes secondaires
+\definecolor{trait}{HTML}{7C8490}    % pointillés (des traits, jamais du texte)
+\definecolor{filet}{HTML}{A7AEB8}    % filets
+\definecolor{fond}{HTML}{EDF1F7}     % fonds légers
+\definecolor{stylo}{HTML}{B71C1C}    % réponses du corrigé
+
+% ---------------------------------------------------------------- Réglages
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\relpenalty=10000   % pas de coupure de ligne dans une égalité
+\binoppenalty=10000
+\AtBeginDocument{\raggedright\color{encre}}
+
+% ---------------------------------------------------------------- Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\scriptsize\color{gris}3 APIC\enspace\textperiodcentered\enspace
+  Devoir surveillé n\textsuperscript{o}\,2\ifcorrige\enspace\textperiodcentered\enspace Corrigé et barème\fi}
+\fancyfoot[R]{\sffamily\scriptsize\color{gris}Page \thepage\,/\,\pageref{LastPage}}
+
+% ---------------------------------------------------------------- En-tête
+\newcommand{\pointilles}{{\color{trait}\cleaders\hbox to 1.45mm{\hss.\hss}\hfill}\kern0pt}
+\newcommand{\entete}{%
+  \noindent\begin{tikzpicture}[x=1mm, y=1mm]
+    \useasboundingbox (0,0) rectangle (188,35);   % le trait du cadre ne déborde pas de la marge
+    % bande du bas : identité de l'élève
+    \begin{scope}
+      \clip[rounded corners=2mm] (0,0) rectangle (188,35);
+      \fill[fond] (0,0) rectangle (188,10);
+    \end{scope}
+    \draw[filet, line width=0.5pt] (0,10) -- (188,10);
+    \draw[accent, line width=0.9pt, rounded corners=2mm] (0,0) rectangle (188,35);
+    % établissement
+    \node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\small, text=encre] at (5,31)
+      {{\bfseries Lycée Collégial Ibno Sina}\\[1mm]
+       Année scolaire : 2026/2027\\[1mm]
+       Niveau : 3 APIC\\[1mm]
+       Prof : Zouhir Mahjoubi};
+    \draw[filet, line width=0.5pt] (61,14) -- (61,31);
+    % titre
+    \node[font=\sffamily\bfseries\scriptsize, text=accent] at (103.5,29.2)
+      {\textls[160]{MATHÉMATIQUES}\enspace\textperiodcentered\enspace\textls[160]{SEMESTRE 1}};
+    \node[font=\sffamily\bfseries\fontsize{19}{23}\selectfont, text=encre] at (103.5,22)
+      {Devoir surveillé n\textsuperscript{o}\,2};
+    \node[font=\sffamily\small, text=gris] at (103.5,14.8)
+      {Durée : 1 heure\ifcorrige\quad{\color{stylo}\bfseries Corrigé et barème}\fi};
+    \draw[filet, line width=0.5pt] (146,14) -- (146,31);
+    % note
+    \draw[accent, line width=0.7pt, rounded corners=1.5mm] (153,13.5) rectangle (182,31);
+    \node[font=\sffamily\bfseries\scriptsize, text=gris] at (167.5,27.8) {\textls[160]{NOTE}};
+    \node[anchor=east, font=\sffamily\bfseries\Large, text=encre] at (179.5,18.4) {/\,20};
+    % identité
+    \node[anchor=west, font=\sffamily\small, text=encre, inner sep=0pt] at (5,5)
+      {\hbox to 178mm{Nom et prénom :\ \makebox[86mm]{\pointilles}\hfill
+       Classe :\ \makebox[24mm]{\pointilles}\hfill
+       N\textsuperscript{o} :\ \makebox[14mm]{\pointilles}}};
+  \end{tikzpicture}\par}
+
+% ---------------------------------------------------------------- Exercices
+% \begin{exo}{titre}{numéro}{points}
+\NewDocumentEnvironment{exo}{m m m}{%
+  \par\noindent
+  \tikz[baseline=(e.base)]\node[fill=accent, rounded corners=1.1mm, text=white,
+    font=\sffamily\bfseries\small, inner xsep=2.1mm, inner ysep=1.05mm] (e) {Exercice #2};%
+  \hspace{2.2mm}{\sffamily\bfseries\small\color{accent}#1}%
+  \hspace{2mm}{\color{filet}\leaders\hrule height 0.62ex depth -0.5ex\hfill}%
+  \hspace{2mm}\tikz[baseline=(p.base)]\node[draw=accent, line width=0.6pt, rounded corners=1.1mm,
+    text=accent, font=\sffamily\bfseries\footnotesize, inner xsep=1.6mm, inner ysep=0.85mm] (p) {#3};%
+  \par\vspace{1.4mm}%
+}{\par}
+
+% ---------------------------------------------------------------- Énoncés et questions
+\newlength{\qmarge} \setlength{\qmarge}{6.4mm}   % place du numéro
+\newlength{\ptsl}   \setlength{\ptsl}{13mm}      % place du barème
+\newlength{\qavant} \setlength{\qavant}{2.4mm}   % espace avant une question
+\NewDocumentCommand{\qnum}{m}{\tikz[baseline=(q.base)]\node[circle, draw=accent, line width=0.6pt,
+  text=accent, font=\sffamily\bfseries\scriptsize, inner sep=0pt, minimum size=4.5mm] (q) {#1};}
+% \question{numéro}{points}{énoncé} ; \question* : première question de l'exercice
+\NewDocumentCommand{\question}{s m m m}{%
+  \par\IfBooleanF{#1}{\vspace{\qavant}}\noindent
+  \makebox[\qmarge][l]{\qnum{#2}}%
+  \parbox[t]{\dimexpr\linewidth-\qmarge-\ptsl\relax}{\raggedright#4}%
+  \makebox[\ptsl][r]{\sffamily\footnotesize\color{gris}(#3)}\par}
+% texte commun à toutes les questions d'un exercice
+\NewDocumentCommand{\enonce}{m}{\par\noindent{\raggedright#1\par}}   % minipage remet la justification
+% droites parallèles, notation du cours : (MN) // (BC)
+\newcommand{\parallele}{\mathrel{/\mkern-5mu/}}
+
+% ---------------------------------------------------------------- Réponses
+% Chaque ligne a la même hauteur et la même profondeur, avec ou sans fraction :
+% le sujet et le corrigé ont donc la même mise en page.
+\newlength{\hligne} \setlength{\hligne}{5.7mm}   % hauteur au-dessus de la ligne de base
+\newlength{\pligne} \setlength{\pligne}{3mm}     % profondeur sous la ligne de base (fractions)
+\newcommand{\strutligne}{\rule[-\pligne]{0pt}{\dimexpr\hligne+\pligne\relax}}
+% ligne plus profonde, dans le sujet comme dans le corrigé : fraction avec une racine au dénominateur
+\newcommand{\profond}{\rule[-4.2mm]{0pt}{0pt}}
+% ligne de réponse : \ligne{début}{réponse du corrigé}
+\NewDocumentCommand{\ligne}{m m}{%
+  \par\noindent\strutligne#1\ifcorrige\enspace{\color{stylo}#2}\fi\pointilles\par}
+
+% ---------------------------------------------------------------- Figures (unité : 1 cm)
+% Thalès : BC = 9, AB = 7,5, AC = 6 ; A = (45/8 ; 15√7/8).
+% M et N au rapport 0,4 de A vers B et C ; E et F de l'autre côté de A, au rapport 2/3 ;
+% K sur [BC] avec CK = 0,6 × CB (parallèle à (AB) passant par N).
+\newcommand{\figthales}{%
+  \begin{tikzpicture}[x=6.4mm, y=6.4mm, line join=round, line cap=round,
+      pt/.style={font=\small, text=encre, inner sep=1.6pt}]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (9,0);
+    \coordinate (A) at (5.625,4.960784);
+    \coordinate (M) at ($(A)!0.4!(B)$);
+    \coordinate (N) at ($(A)!0.4!(C)$);
+    \coordinate (E) at ($(A)!-0.6666667!(B)$);
+    \coordinate (F) at ($(A)!-0.6666667!(C)$);
+    \coordinate (K) at ($(C)!0.6!(B)$);
+    \fill[fond] (A) -- (B) -- (C) -- cycle;
+    \fill[fond] (A) -- (E) -- (F) -- cycle;
+    \draw[encre, line width=0.8pt] (E) -- (B) -- (C) -- (F) -- cycle;
+    \draw[accent, line width=0.9pt] (M) -- (N) -- (K);
+    \foreach \p in {A,B,C,M,N,E,F,K} \fill[encre] (\p) circle (1.35pt);
+    \node[pt, left=1.2mm]  at (A) {$A$};
+    \node[pt, below left]  at (B) {$B$};
+    \node[pt, below right] at (C) {$C$};
+    \node[pt, left]        at (M) {$M$};
+    \node[pt, right]       at (N) {$N$};
+    \node[pt, right]       at (E) {$E$};
+    \node[pt, left]        at (F) {$F$};
+    \node[pt, below]       at (K) {$K$};
+  \end{tikzpicture}}
+% Pythagore : PQR rectangle en Q, PQ = 2√5 ≈ 4,472 136, QR = 4, PR = 6 (6 mm pour 1 cm).
+\newcommand{\figpyth}{%
+  \begin{tikzpicture}[x=6mm, y=6mm, line join=round,
+      pt/.style={font=\small, text=encre, inner sep=1.6pt}]
+    \coordinate (Q) at (0,0);
+    \coordinate (R) at (4,0);
+    \coordinate (P) at (0,4.472136);
+    \fill[fond] (P) -- (Q) -- (R) -- cycle;
+    \draw[accent, line width=0.6pt] (0.5,0) -- (0.5,0.5) -- (0,0.5);
+    \draw[encre, line width=0.8pt] (P) -- (Q) -- (R) -- cycle;
+    \node[pt, above]       at (P) {$P$};
+    \node[pt, below left]  at (Q) {$Q$};
+    \node[pt, below right] at (R) {$R$};
+    \node[left, font=\footnotesize, text=gris]       at ($(P)!0.5!(Q)$) {$2\sqrt{5}$};
+    \node[above right, font=\footnotesize, text=gris] at ($(P)!0.5!(R)$) {$6$};
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------- Mise en page
+\newlength{\entre} \setlength{\entre}{7mm}       % espace entre deux exercices
+\newlength{\demi}                                 % colonnes de l'exercice 3
+\newcommand{\tournez}{%
+  \par\vfill\noindent\hfill{\sffamily\small\bfseries\color{gris}Tournez la page\enspace
+  \tikz[baseline=-0.6ex]\draw[gris, line width=0.9pt, -{Stealth[length=2mm, width=1.8mm]}] (0,0) -- (7mm,0);}\par}
+
+% =================================================================
+\begin{document}
+
+\entete
+\par\vspace{6mm}
+
+% ================================================================= Page 1
+% ------------------------------------------------------------ Exercice 1 : théorème de Thalès
+\begin{exo}{Théorème de Thalès}{1}{7 pts}
+  \setlength{\qavant}{3.6mm}% page 1 : un peu plus d'air entre les questions
+  \begin{minipage}[t]{\dimexpr\linewidth-70mm\relax}
+    \enonce{Sur la figure ci-contre, $ABC$ est un triangle, $M \in [AB]$, $N \in [AC]$ et
+      $(MN) \parallele (BC)$. On donne : $AB = 7,5$ ; $AM = 3$ ; $AN = 2,4$ et $BC = 9$
+      (l'unité de longueur est le centimètre).}
+    \question{1}{2 pts}{Calculer $AC$ et $MN$.}
+    \ligne{}{Dans le triangle $ABC$ : $M \in [AB]$, $N \in [AC]$ et $(MN) \parallele (BC)$,}
+    \ligne{}{d'après le théorème de Thalès : $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$,}
+    \ligne{}{donc $\dfrac{3}{7,5} = \dfrac{2,4}{AC} = \dfrac{MN}{9}$.}
+    \ligne{$AC = $}{$\dfrac{2,4\times7,5}{3} = 6$}
+    \ligne{$MN = $}{$\dfrac{3\times9}{7,5} = 3,6$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{68mm}
+    \vspace{0pt}\centering\figthales\par\vspace{1mm}
+    {\footnotesize\itshape\color{gris}La figure n'est pas en vraie grandeur.\par}
+  \end{minipage}
+  \question{2}{2 pts}{Les points $E$ et $F$ sont tels que $A \in [EB]$, $A \in [FC]$, $AE = 5$ et $AF = 4$.\\
+    Montrer que les droites $(EF)$ et $(BC)$ sont parallèles.}
+  \ligne{}{$\dfrac{AE}{AB} = \dfrac{5}{7,5} = \dfrac{2}{3}$\quad et\quad $\dfrac{AF}{AC} = \dfrac{4}{6} = \dfrac{2}{3}$,}
+  \ligne{}{donc $\dfrac{AE}{AB} = \dfrac{AF}{AC}$.}
+  \ligne{}{De plus, les points $E$, $A$, $B$ et les points $F$, $A$, $C$ sont alignés dans le même ordre.}
+  \ligne{}{D'après la réciproque du théorème de Thalès, les droites $(EF)$ et $(BC)$ sont parallèles.}
+  \ligne{}{}
+  \question{3}{1 pt}{Calculer $EF$.}
+  \ligne{}{$(EF) \parallele (BC)$, d'après le théorème de Thalès : $\dfrac{AE}{AB} = \dfrac{EF}{BC}$,}
+  \ligne{}{donc $\dfrac{2}{3} = \dfrac{EF}{9}$.}
+  \ligne{$EF = $}{$\dfrac{2\times9}{3} = 6$}
+  \question{4}{2 pts}{La parallèle à $(AB)$ passant par $N$ coupe le segment $[BC]$ en $K$.
+    Calculer $CN$, puis $CK$.}
+  \ligne{$CN = $}{$AC - AN = 6 - 2,4 = 3,6$}
+  \ligne{}{Dans le triangle $ABC$ : $N \in [CA]$, $K \in [CB]$ et $(NK) \parallele (AB)$,}
+  \ligne{}{d'après le théorème de Thalès : $\dfrac{CN}{CA} = \dfrac{CK}{CB}$,}
+  \ligne{}{donc $\dfrac{3,6}{6} = \dfrac{CK}{9}$.}
+  \ligne{$CK = $}{$\dfrac{3,6\times9}{6} = 5,4$}
+\end{exo}
+\tournez
+\newpage
+
+% ================================================================= Page 2
+% page 2 : la place restante va aux lignes de réponse
+\setlength{\hligne}{6.4mm}
+\setlength{\qavant}{3.2mm}
+\setlength{\entre}{7.5mm}
+% ------------------------------------------------------------ Exercice 2 : théorème de Pythagore
+\begin{exo}{Théorème de Pythagore}{2}{5 pts}
+  \begin{minipage}[t]{\dimexpr\linewidth-40mm\relax}
+    \question*{1}{2 pts}{$PQR$ est un triangle rectangle en $Q$ tel que $PR = 6$ et $PQ = 2\sqrt{5}$
+      (voir la figure). Calculer $QR$.}
+    \ligne{}{Le triangle $PQR$ est rectangle en $Q$, d'après le théorème de Pythagore :}
+    \ligne{}{$PR^{2} = PQ^{2} + QR^{2}$, donc $QR^{2} = PR^{2} - PQ^{2} = 6^{2} - (2\sqrt{5})^{2} = 36 - 20 = 16$}
+    \ligne{$QR = $}{$\sqrt{16} = 4$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{36mm}
+    \vspace{0pt}\centering\figpyth
+  \end{minipage}
+  \question{2}{2 pts}{$IJK$ est un triangle tel que $IJ = 4,5$ ; $IK = 6$ et $JK = 7,5$.
+    Montrer que le triangle $IJK$ est rectangle en $I$.}
+  \ligne{}{$JK^{2} = 7,5^{2} = 56,25$\quad et\quad $IJ^{2} + IK^{2} = 4,5^{2} + 6^{2} = 20,25 + 36 = 56,25$}
+  \ligne{}{donc $JK^{2} = IJ^{2} + IK^{2}$ ; d'après la réciproque du théorème de Pythagore,}
+  \ligne{}{le triangle $IJK$ est rectangle en $I$.}
+  \question{3}{1 pt}{$XYZ$ est un triangle tel que $XY = 4$ ; $YZ = 6$ et $XZ = 7$.
+    Le triangle $XYZ$ est-il rectangle ? Justifier.}
+  \ligne{}{$[XZ]$ est le plus grand côté : $XZ^{2} = 7^{2} = 49$ et $XY^{2} + YZ^{2} = 4^{2} + 6^{2} = 16 + 36 = 52$.}
+  \ligne{}{$XZ^{2} \ne XY^{2} + YZ^{2}$, donc le triangle $XYZ$ n'est pas rectangle.}
+\end{exo}
+
+\par\vspace{\entre}
+% ------------------------------------------------------------ Exercice 3 : ordre et opérations
+\begin{exo}{Ordre et opérations}{3}{8 pts}
+  \setlength{\demi}{\dimexpr(\linewidth-9mm)/2\relax}%
+  \begin{minipage}[t]{\demi}
+    \question*{1}{1,5 pt}{Comparer les nombres $3\sqrt{5}$ et $2\sqrt{11}$.}
+    \ligne{$(3\sqrt{5})^{2} = $}{$9\times5 = 45$}
+    \ligne{$(2\sqrt{11})^{2} = $}{$4\times11 = 44$}
+    \ligne{}{$45 > 44$ et les deux nombres sont positifs,}
+    \ligne{}{donc $3\sqrt{5} > 2\sqrt{11}$.}
+    \question{2}{1,5 pt}{En déduire une comparaison de :\\[1.2mm]
+      a)\enspace $\dfrac{1}{3\sqrt{5}}$ et $\dfrac{1}{2\sqrt{11}}$\\[1.2mm]
+      b)\enspace $7 - 3\sqrt{5}$ et $7 - 2\sqrt{11}$}
+    \ligne{a)\enspace}{$3\sqrt{5} > 2\sqrt{11} > 0$, donc}
+    \ligne{\profond}{$\dfrac{1}{3\sqrt{5}} < \dfrac{1}{2\sqrt{11}}$.}
+    \ligne{b)\enspace}{$-3\sqrt{5} < -2\sqrt{11}$, donc}
+    \ligne{}{$7 - 3\sqrt{5} < 7 - 2\sqrt{11}$.}
+    \question{3}{1 pt}{Soient $a$ et $b$ deux réels tels que $a < b$.\\
+      Comparer $-3a + 1$ et $-3b + 1$.}
+    \ligne{}{$a < b$ et $-3 < 0$, donc $-3a > -3b$,}
+    \ligne{}{donc $-3a + 1 > -3b + 1$.}
+  \end{minipage}\hfill{\color{filet}\vrule width 0.5pt}\hfill
+  \begin{minipage}[t]{\demi}
+    \question*{4}{1,5 pt}{Soit $t$ un nombre réel.\\
+      Montrer que $t^{2} + 9 \ge 6t$.}
+    \ligne{}{$(t^{2} + 9) - 6t = t^{2} - 6t + 9 = (t - 3)^{2}$}
+    \ligne{}{et $(t - 3)^{2} \ge 0$,}
+    \ligne{}{donc $t^{2} + 9 \ge 6t$.}
+    \question{5}{2,5 pts}{Soient $x$ et $y$ deux réels tels que :\\
+      $2 \le x \le 5$ et $-3 \le y \le -1$.\\
+      Encadrer $x + y$, $x - y$, $xy$, $\dfrac{1}{x}$ et $2x - 3y$.}
+    \ligne{$x + y$ : }{$2 + (-3) \le x + y \le 5 + (-1)$}
+    \ligne{}{donc $-1 \le x + y \le 4$.}
+    \ligne{$x - y$ : }{$1 \le -y \le 3$, donc $3 \le x - y \le 8$.}
+    \ligne{$xy$ : }{$2 \le x \le 5$ et $1 \le -y \le 3$,}
+    \ligne{}{donc $2 \le -xy \le 15$, d'où $-15 \le xy \le -2$.}
+    \ligne{$\dfrac{1}{x}$ : }{$\dfrac{1}{5} \le \dfrac{1}{x} \le \dfrac{1}{2}$}
+    \ligne{$2x - 3y$ : }{$4 \le 2x \le 10$ et $3 \le -3y \le 9$,}
+    \ligne{}{donc $7 \le 2x - 3y \le 19$.}
+  \end{minipage}
+\end{exo}
+
+\par\vspace{4mm}
+{\centering\sffamily\bfseries\itshape\color{accent}Bon courage !\par}
+
+\end{document}

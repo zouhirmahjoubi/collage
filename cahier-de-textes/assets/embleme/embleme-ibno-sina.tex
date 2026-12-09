@@ -1,0 +1,93 @@
+%% Emblème rond du cahier de textes (même idée qu'un sceau d'établissement : anneau de texte,
+%% disque central avec l'année et un livre ouvert). Dessin original, couleurs de la couverture.
+%% lualatex embleme-ibno-sina.tex  ->  embleme-ibno-sina.pdf (inclus ensuite avec \includegraphics)
+\documentclass[tikz,border=1mm]{standalone}
+\usepackage{fontspec}
+\usepackage[bidi=default,french]{babel}
+\babelprovide[import]{arabic}
+\babelfont{sf}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold]{FiraSans}
+\babelfont[arabic]{sf}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\renewcommand\familydefault{\sfdefault}
+\newfontfamily\FSemi{FiraSans}[Extension=.otf,UprightFont=*-SemiBold,Numbers={Lining},LetterSpace=6]
+\newfontfamily\FBold{FiraSans}[Extension=.otf,UprightFont=*-Bold,Numbers={Lining}]
+\newfontfamily\FAr{Amiri}[Renderer=HarfBuzz,Script=Arabic,Extension=.ttf,UprightFont=*-Bold]
+\usetikzlibrary{decorations.text,shapes.geometric}
+\definecolor{marine}{HTML}{1C3A6B}
+\definecolor{orangevif}{HTML}{F5821F}
+\definecolor{orangetexte}{HTML}{B4560C}% orange foncé pour le texte (L* 47 : reste net en noir et blanc)
+% Arc du haut : les mots arabes sont mesurés puis posés de droite à gauche, chacun droit et
+% tangent au cercle (l'arabe ne se courbe pas lettre par lettre sans casser les liaisons).
+\newcommand\arfont{\FAr\fontsize{10.5}{12}\selectfont}
+\newcommand\rayonar{21.2}% rayon de la ligne de base, en mm
+\newcommand\ecartar{2.2}% espace entre deux mots, en mm
+\newlength\motlg
+% Les largeurs se mesurent hors de la tikzpicture (dedans, \settowidth rend 0 pt).
+\newcommand\angleduMot[1]{% largeur du mot -> \angmot (degrés)
+  \settowidth\motlg{\arfont\textdir TRT #1}%
+  \pgfmathsetmacro\angmot{deg((\motlg/1mm)/\rayonar)}}
+\newcount\nbmots
+\newcommand\preparerarc[1]{% liste de mots dans l'ordre de lecture -> \arcmot<i>, \arcangle<i>
+  \nbmots=0 \def\total{0}%
+  \def\do##1{\angleduMot{##1}\global\advance\nbmots 1
+    \expandafter\gdef\csname arcmot\the\nbmots\endcsname{##1}%
+    \expandafter\xdef\csname arclg\the\nbmots\endcsname{\angmot}%
+    \pgfmathsetmacro\t{\total+\angmot}\global\let\total\t}%
+  \mapliste#1,\relax,%
+  \pgfmathsetmacro\courant{90-(\total+(\nbmots-1)*deg(\ecartar/\rayonar))/2}% premier mot à droite
+  \count255=0
+  \loop\ifnum\count255<\nbmots \advance\count255 1
+    \pgfmathsetmacro\centre{\courant+\csname arclg\the\count255\endcsname/2}%
+    \expandafter\xdef\csname arcangle\the\count255\endcsname{\centre}%
+    \pgfmathsetmacro\courant{\courant+\csname arclg\the\count255\endcsname+deg(\ecartar/\rayonar)}%
+  \repeat}
+\def\mapliste#1,{\ifx\relax#1\else\do{#1}\expandafter\mapliste\fi}
+\newcommand\arcarabe{% à appeler dans la tikzpicture, après \preparerarc
+  \foreach \i in {1,...,\the\nbmots}{%
+    \node[rotate=\csname arcangle\i\endcsname-90,inner sep=0,anchor=base,text=marine,font=\arfont]
+      at (\csname arcangle\i\endcsname:\rayonar) {\textdir TRT \csname arcmot\i\endcsname};}}
+\begin{document}
+\preparerarc{ملحقة,ثانوية,ابن,سينا,الإعدادية}%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % anneaux
+  \fill[white] (0,0) circle (30);
+  \draw[marine,line width=1.7pt] (0,0) circle (29.4);
+  \draw[marine,line width=0.5pt] (0,0) circle (27.9);
+  \draw[marine,line width=0.6pt] (0,0) circle (19.3);
+  % arc du haut : nom de l'établissement en arabe, mot par mot, de droite à gauche
+  \arcarabe
+  % arc du bas : nom en français (lu de gauche à droite, pied des lettres vers l'extérieur)
+  \path[decorate,decoration={text along path,text align=center,
+    text={|\FSemi\fontsize{7.6}{8}\selectfont\color{marine}|LYCÉE COLLÉGIAL IBNO SINA}}]
+    (205:25.1) arc[start angle=205,end angle=335,radius=25.1];
+  % séparateurs
+  \fill[orangevif] (0:23.6) circle (0.85);
+  \fill[orangevif] (180:23.6) circle (0.85);
+  % disque central à bord festonné
+  \fill[marine] (0,0) circle (15.4);
+  \foreach \a in {0,11.25,...,349} \fill[marine] (\a:15.4) circle (0.95);
+  \draw[white,line width=0.45pt] (0,0) circle (13.9);
+  % symboles mathématiques dans l'anneau blanc autour du disque (droits, marine et orange alternés)
+  \foreach \s [count=\k] in {π,Σ,∞,÷,θ,×,Δ,{\scalebox{0.78}{∫}},α,+,≠,\%}{
+    \pgfmathsetmacro\a{105-(\k-1)*30}
+    \ifodd\k\def\cs{orangetexte}\else\def\cs{marine}\fi
+    \node[text=\cs,inner sep=0,font=\FBold\fontsize{8.2}{9}\selectfont] at (\a:17.8) {\s};}
+  % cinq étoiles en arc au sommet du disque (celle du milieu plus grande)
+  \foreach \a/\d in {126/1.9,108/2.3,90/2.9,72/2.3,54/1.9}
+    \node[star,star points=5,star point ratio=2.45,fill=orangevif,inner sep=0,minimum size=\d mm] at (\a:11.2) {};
+  % mot du haut
+  \node[text=white,inner sep=0,font=\FAr\fontsize{11}{12}\selectfont] at (0,5.7) {\textdir TRT الرياضيات};
+  % bandeau de l'année
+  \fill[white,rounded corners=1mm] (-12.2,-3.5) rectangle (12.2,2.0);
+  \node[text=marine,inner sep=0,font=\FBold\fontsize{10}{11}\selectfont] at (0,-0.75) {2026 · 2027};
+  % livre ouvert
+  \begin{scope}[shift={(0,-9.5)},scale=0.8,white,line width=0.55pt,line join=round]
+    \draw (0,-2.2) .. controls (-2.2,-1.1) and (-4.6,-1.1) .. (-6.6,-1.6) -- (-6.6,2.4)
+          .. controls (-4.6,2.9) and (-2.2,2.9) .. (0,1.6) .. controls (2.2,2.9) and (4.6,2.9) .. (6.6,2.4)
+          -- (6.6,-1.6) .. controls (4.6,-1.1) and (2.2,-1.1) .. (0,-2.2) -- cycle;
+    \draw (0,-2.2) -- (0,1.6);
+    \foreach \d in {0.9,0}{
+      \draw[line width=0.35pt] (-1.2,0.9-\d) .. controls (-2.6,1.5-\d) and (-4,1.5-\d) .. (-5.4,1.3-\d);
+      \draw[line width=0.35pt] (1.2,0.9-\d) .. controls (2.6,1.5-\d) and (4,1.5-\d) .. (5.4,1.3-\d);}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

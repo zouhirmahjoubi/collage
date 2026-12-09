@@ -1,0 +1,658 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+%
+% Série d’exercices : Puissance d’un nombre relatif (1 APIC)
+% Lycée Collégial Ibno Sina, année scolaire 2026/2027
+%
+% Version élève : compiler deux fois avec pdfLaTeX (le décor des pages a besoin de deux passages).
+% Corrigé : remplacer \corrigefalse par \corrigetrue (section Versions), ou bien
+%   pdflatex -jobname=serie-puissances-1apic-corrige "\def\corrigemode{}\input{serie-puissances-1apic}"
+% Fond : blanc par défaut. Pour un papier crème quadrillé, remplacer \fondfalse par \fondtrue.
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- Versions
+\newif\ifcorrige
+\corrigefalse
+\ifdefined\corrigemode \corrigetrue \fi
+\newif\iffond
+\fondfalse
+
+% ---------------------------------------------------------------- Page
+\usepackage[a4paper, top=21mm, bottom=26mm, left=23mm, right=23mm, footskip=10mm]{geometry}
+
+% ---------------------------------------------------------------- Langue et polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{icomma}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={\,}, group-minimum-digits=4}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- Outils
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, shapes.symbols, decorations.pathmorphing, babel}
+\usepackage[skins]{tcolorbox}
+\usepackage{array, tabularx, colortbl}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle   = {Série d’exercices : Puissance d’un nombre relatif (1 APIC)},
+  pdfauthor  = {Zouhir Mahjoubi},
+  pdfsubject = {Mathématiques, 1 APIC, Lycée Collégial Ibno Sina},
+}
+\ifcorrige
+  \hypersetup{pdftitle = {Corrigé de la série d’exercices : Puissance d’un nombre relatif (1 APIC)}}
+\fi
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{cPaper}{HTML}{FFF7EC}   % papier crème
+\definecolor{cGrid}{HTML}{F3E2D0}    % quadrillage
+\definecolor{cBrown}{HTML}{3B2618}   % titres
+\definecolor{cInk}{HTML}{2C2420}     % texte
+\definecolor{cMuted}{HTML}{8C7A6E}   % texte secondaire
+\definecolor{cNavy}{HTML}{3A4763}    % contours des nuages
+\definecolor{cTeal}{HTML}{93D2C3}   \definecolor{cTealD}{HTML}{3E9482}
+\definecolor{cPeach}{HTML}{F8B79C}  \definecolor{cPeachD}{HTML}{DA7451}
+\definecolor{cButter}{HTML}{F9DA7A} \definecolor{cButterD}{HTML}{C99726}
+\definecolor{cBlue}{HTML}{B5CAEE}   \definecolor{cBlueD}{HTML}{6A8CCB}
+\definecolor{cPink}{HTML}{F6B7C4}   \definecolor{cPinkD}{HTML}{D7738B}
+\definecolor{cBlush}{HTML}{F49C9C}
+\definecolor{cWood}{HTML}{F5D5B0}
+
+% ---------------------------------------------------------------- Réglages
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\relpenalty=10000   % pas de coupure de ligne dans une égalité
+\binoppenalty=10000
+\AtBeginDocument{\raggedright\color{cInk}}
+\newcommand{\cute}[1][eb]{\fontfamily{Nunito-TLF}\fontseries{#1}\selectfont}
+
+% ================================================================= Personnages et décor
+\tikzset{
+  % visage kawaii ; #1 = largeur du visage (mm)
+  pics/visage/.style={code={%
+    \begin{scope}[x=#1mm, y=#1mm]
+      \fill[cBrown] (-0.27,0.07) circle (0.085) (0.27,0.07) circle (0.085);
+      \fill[white] (-0.245,0.105) circle (0.03) (0.295,0.105) circle (0.03);
+      \draw[cBrown, line width=0.55pt, line cap=round]
+        (-0.1,-0.06) .. controls (-0.05,-0.15) and (0.05,-0.15) .. (0.1,-0.06);
+      \fill[cBlush, opacity=0.8] (-0.47,-0.1) ellipse (0.1 and 0.06) (0.47,-0.1) ellipse (0.1 and 0.06);
+    \end{scope}}},
+  % étoile douce ; remplissage, contour, rayon (mm)
+  pics/etoile/.style n args={3}{code={%
+    \pgfmathsetmacro\etri{0.5*#3}\pgfmathsetmacro\etrc{0.12*#3}%
+    \draw[fill=#1, draw=#2, line width=0.6pt, line join=round, rounded corners=\etrc mm]
+      (90:#3mm) -- (126:\etri mm) -- (162:#3mm) -- (198:\etri mm) -- (234:#3mm) -- (270:\etri mm)
+      -- (306:#3mm) -- (342:\etri mm) -- (18:#3mm) -- (54:\etri mm) -- cycle;}},
+  % étoile avec un visage
+  pics/ketoile/.style n args={3}{code={%
+    \pic {etoile={#1}{#2}{#3}};
+    \pgfmathsetmacro\kfs{0.8*#3}\pgfmathsetmacro\kdy{-0.05*#3}%
+    \pic at (0,\kdy mm) {visage=\kfs};}},
+  % fleur ; pétales, contour, taille (mm)
+  pics/fleur/.style n args={3}{code={%
+    \pgfmathsetmacro\flr{0.36*#3}\pgfmathsetmacro\fld{0.47*#3}\pgfmathsetmacro\flc{0.27*#3}%
+    \foreach \a in {90,162,234,306,18}
+      \draw[fill=#1, draw=#2, line width=0.5pt] (\a:\fld mm) circle (\flr mm);
+    \draw[fill=cButter, draw=#2, line width=0.5pt] (0,0) circle (\flc mm);}},
+  % crayon horizontal, pointe vers la droite (24 mm)
+  pics/crayon/.style={code={%
+    \begin{scope}[x=1mm, y=1mm, line width=0.65pt, line join=round]
+      \draw[fill=cPink, draw=cBrown, rounded corners=1.1mm] (-13,-2.1) rectangle (-9,2.1);
+      \draw[fill=cBlue, draw=cBrown] (-9.6,-2.1) rectangle (-7.4,2.1);
+      \draw[fill=cButter, draw=cBrown] (-7.4,-2.1) rectangle (6,2.1);
+      \draw[cButterD, line width=0.5pt] (-7.4,0.7) -- (6,0.7) (-7.4,-0.7) -- (6,-0.7);
+      \draw[fill=cWood, draw=cBrown] (6,-2.1) -- (11,0) -- (6,2.1) -- cycle;
+      \fill[cBrown] (9.45,-0.65) -- (11,0) -- (9.45,0.65) -- cycle;
+    \end{scope}}},
+  % livre avec un visage (origine : coin bas gauche de la couverture)
+  pics/livre/.style={code={%
+    \begin{scope}[x=1mm, y=1mm, line width=0.7pt, line join=round]
+      \draw[fill=white, draw=cBrown, rounded corners=1.5mm] (1.6,-1.5) rectangle (18.8,20.6);
+      \draw[cBrown!40, line width=0.45pt] (17.4,-0.4) -- (17.4,19.5);
+      \draw[fill=cPeach, draw=cBrown, rounded corners=1.8mm] (0,0) rectangle (16.6,22);
+      \draw[fill=cTeal, draw=cBrown, rounded corners=1.5mm] (-1.8,-0.3) rectangle (3.2,22.3);
+      \draw[cTealD, line width=0.6pt] (-1.8,3.2) -- (3.2,3.2) (-1.8,18.8) -- (3.2,18.8);
+      \pic at (10,10.5) {visage=10};
+    \end{scope}}},
+  % pi kawaii ; remplissage, contour, taille (mm)
+  pics/kpi/.style n args={3}{code={%
+    \pgfmathsetmacro\pio{0.27*#3}\pgfmathsetmacro\pii{0.19*#3}\pgfmathsetmacro\pif{0.44*#3}%
+    \begin{scope}[x=#3mm, y=#3mm, line cap=round, line join=round]
+      \foreach \lw/\col in {\pio/#2, \pii/#1}
+        \draw[\col, line width=\lw mm]
+          (-0.46,0.3) .. controls (-0.2,0.42) and (0.2,0.33) .. (0.48,0.4)
+          (-0.17,0.34) .. controls (-0.17,0.0) and (-0.2,-0.22) .. (-0.32,-0.44)
+          (0.19,0.35) .. controls (0.16,0.0) and (0.15,-0.32) .. (0.36,-0.38);
+      \pic at (0.01,0.355) {visage=\pif};
+    \end{scope}}},
+  % sigma kawaii ; remplissage, contour, taille (mm)
+  pics/ksigma/.style n args={3}{code={%
+    \pgfmathsetmacro\sio{0.25*#3}\pgfmathsetmacro\sii{0.17*#3}\pgfmathsetmacro\sif{0.42*#3}%
+    \begin{scope}[x=#3mm, y=#3mm, line cap=round, line join=round]
+      \foreach \lw/\col in {\sio/#2, \sii/#1}
+        \draw[\col, line width=\lw mm]
+          (0.36,0.42) -- (-0.34,0.42) -- (0.08,0.0) -- (-0.34,-0.42) -- (0.38,-0.42);
+      \pic at (0.01,0.42) {visage=\sif};
+    \end{scope}}},
+}
+
+% vagues de la bordure (coordonnées en mm, origine en bas à gauche de la page)
+\newcommand{\vagueH}[4]{% couleur, x1, x2, y
+  \draw[#1, line width=1.6pt, line cap=round]
+    plot[domain=#2:#3, samples=70, smooth, variable=\t] (\t, {#4+1.2*sin((\t-#2)*30)});}
+\newcommand{\vagueV}[4]{% couleur, y1, y2, x
+  \draw[#1, line width=1.6pt, line cap=round]
+    plot[domain=#2:#3, samples=70, smooth, variable=\t] ({#4+1.2*sin((\t-#2)*30)}, \t);}
+\newcommand{\pastel}[3]{\pic at (#1) {etoile={c#2}{c#2D}{#3}};}
+\newcommand{\fleurette}[2]{\pic at (#1) {fleur={c#2}{c#2D}{4.6}};}
+\newcommand{\point}[2]{\fill[c#2] (#1) circle (0.75);}
+
+\newcommand{\bordure}{%
+  % haut
+  \vagueH{cBlue}{27}{57}{287}
+  \pastel{63,288.2}{Butter}{2.3} \fleurette{72.5,287}{Peach} \point{80.5,286.2}{Blue}
+  \vagueH{cTeal}{86}{116}{287}
+  \pastel{122,288.2}{Teal}{2.3} \fleurette{131.5,287}{Blue} \point{139.5,286.2}{Peach}
+  \vagueH{cPeach}{145}{175}{287}
+  \pastel{181,288.2}{Butter}{2.3}
+  % bas
+  \vagueH{cPeach}{29}{59}{10}
+  \fleurette{65,10}{Blue} \pastel{74,11.2}{Teal}{2.3} \point{82,9.2}{Butter}
+  \vagueH{cTeal}{88}{118}{10}
+  \fleurette{124,10}{Peach} \pastel{133,11.2}{Butter}{2.3} \point{141,9.2}{Blue}
+  \vagueH{cBlue}{147}{177}{10}
+  % gauche
+  \vagueV{cBlue}{29}{65}{9}
+  \pastel{9,71}{Butter}{2.3} \fleurette{9,80}{Peach}
+  \vagueV{cTeal}{87}{123}{9}
+  \point{9,129}{Blue} \pastel{9,135}{Teal}{2.3}
+  \vagueV{cPeach}{141}{177}{9}
+  \fleurette{9,184}{Blue} \pastel{9,193}{Butter}{2.3}
+  \vagueV{cBlue}{200}{236}{9}
+  \point{9,242}{Peach} \pastel{9,248}{Teal}{2.3}
+  \vagueV{cTeal}{254}{268}{9}
+  % droite
+  \vagueV{cPeach}{29}{65}{201}
+  \fleurette{201,71}{Blue} \pastel{201,80}{Teal}{2.3}
+  \vagueV{cBlue}{87}{123}{201}
+  \point{201,129}{Butter} \pastel{201,135}{Peach}{2.3}
+  \vagueV{cTeal}{141}{177}{201}
+  \fleurette{201,184}{Peach} \pastel{201,193}{Butter}{2.3}
+  \vagueV{cPeach}{200}{236}{201}
+  \point{201,242}{Blue} \pastel{201,248}{Teal}{2.3}
+  \vagueV{cBlue}{254}{268}{201}
+  % coins
+  \pic[rotate=-10] at (15,281.5) {ketoile={cTeal}{cTealD}{7.5}};
+  \pic[rotate=6] at (195.5,281.5) {kpi={cTeal}{cTealD}{14}};
+  \pic[rotate=-6] at (15,16) {ksigma={cBlue}{cBlueD}{13}};
+  \pic[rotate=12] at (195,16) {ketoile={cButter}{cButterD}{7.5}};
+}
+
+\newcommand{\decor}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \iffond
+      \fill[cPaper] (current page.south west) rectangle (current page.north east);
+      \begin{scope}[shift={(current page.south west)}]
+        \draw[cGrid, line width=0.35pt, step=5mm] (0,0) grid (\paperwidth,\paperheight);
+      \end{scope}
+    \fi
+    \begin{scope}[shift={(current page.south west)}, x=1mm, y=1mm]
+      \bordure
+    \end{scope}
+  \end{tikzpicture}}
+\AddToHook{shipout/background}{\put(0,0){\decor}}
+
+% ---------------------------------------------------------------- Pied de page
+\newcommand{\pastille}[1]{\tikz[baseline=(p.base)]\node[draw=cTealD, fill=white, rounded corners=2mm,
+  line width=0.6pt, inner xsep=2.4mm, inner ysep=0.9mm, font={\cute[eb]\footnotesize}, text=cBrown] (p) {#1};}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\cute[sb]\footnotesize\color{cMuted}%
+  Puissance d’un nombre relatif\quad\textbullet\quad 1 APIC\ifcorrige\quad\textbullet\quad Corrigé\fi}
+\fancyfoot[R]{\pastille{\thepage\,/\,\pageref{LastPage}}}
+
+% ---------------------------------------------------------------- En-tête
+\newcommand{\chip}[2]{\tikz[baseline=(c.base)]\node[fill=c#1, draw=c#1D, line width=0.5pt,
+  rounded corners=2mm, inner xsep=2.6mm, inner ysep=0.8mm, font={\cute[eb]\footnotesize}, text=cBrown]
+  (c) {\strut#2};}
+\newcommand{\entete}{%
+  \noindent\begin{tikzpicture}[x=1mm, y=1mm]
+    \useasboundingbox (0,0) rectangle (164,30);
+    \pic[rotate=9] at (5,4) {livre};
+    \node[fill=cTeal, draw=cTealD, line width=0.6pt, rounded corners=2.4mm, inner xsep=3.2mm,
+      inner ysep=1mm, font={\cute[ub]\small}, text=cBrown] at (82,26)
+      {\strut Série d’exercices\ifcorrige\enspace\textbullet\enspace Corrigé\fi};
+    \node[font={\cute[ub]\fontsize{23}{26}\selectfont}, text=cBrown] at (82,13.5)
+      {Puissance d’un nombre relatif};
+    \pic[rotate=12] at (147,23) {ketoile={cButter}{cButterD}{6.2}};
+    \pic[rotate=50] at (157,10) {crayon};
+  \end{tikzpicture}\par
+  \vspace{2.5mm}
+  \begin{tcolorbox}[enhanced, colback=white, frame hidden,
+      borderline={0.6pt}{0pt}{cTealD, dash pattern=on 2.2pt off 1.6pt}, arc=3mm,
+      left=4mm, right=4mm, top=2mm, bottom=2mm, boxsep=0pt, before skip=0pt, after skip=0pt]
+    \small
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r@{}}
+      {\cute[ub]\color{cBrown}Lycée Collégial Ibno Sina} & \chip{Teal}{Mathématiques} &
+        Niveau : \textbf{1 APIC}\\[0.8mm]
+      Année scolaire : 2026/2027 & \chip{Peach}{Semestre 01} & Prof : Zouhir Mahjoubi
+    \end{tabular*}
+  \end{tcolorbox}\par
+  \ifcorrige\else
+    \vspace{4.5mm}
+    \noindent Nom : \makebox[96mm]{\color{cMuted}\dotfill}\hfill
+    Date : \makebox[40mm]{\color{cMuted}\dotfill}\par
+  \fi
+}
+
+% ---------------------------------------------------------------- Parties et exercices
+\newcommand{\coulpartie}{Teal}
+% rappel du cours : l'étiquette à gauche, le texte en retrait à droite
+\NewDocumentEnvironment{rappel}{m}{%
+  \begin{tcolorbox}[enhanced, colback=white, frame hidden,
+      borderline={0.6pt}{0pt}{c#1D, dash pattern=on 2.2pt off 1.6pt}, arc=3mm,
+      left=3.4mm, right=3.4mm, top=1.9mm, bottom=1.9mm, boxsep=0pt,
+      before skip=0pt, after skip=0pt, fontupper=\small, fontlower=\small,
+      sidebyside, sidebyside align=top, lefthand width=13.5mm, sidebyside gap=0.5mm,
+      segmentation hidden, before lower=\raggedright]
+    {\cute[ub]\color{c#1D}Rappel}\tcblower}
+  {\end{tcolorbox}}
+\NewDocumentCommand{\partie}{O{58mm} m m m +m}{% [hauteur à garder] numéro, couleur, titre, rappel
+  \renewcommand{\coulpartie}{#3}%
+  \arrayrulecolor{c#3}%
+  \par\needspace{#1}\vspace{6mm}%
+  \noindent\begin{tikzpicture}[baseline=(t.base)]
+    \coordinate (R) at ([xshift=-1mm]\linewidth,0pt);
+    \node[fill=c#3, draw=c#3D, line width=0.7pt, rounded corners=3.3mm, inner xsep=3.4mm,
+      inner ysep=1.5mm, font={\cute[ub]\normalsize}, text=cBrown, anchor=west] (t) at (0,0)
+      {\strut\hspace{6.2mm}#4};
+    \node[circle, fill=white, draw=c#3D, line width=0.7pt, minimum size=5.6mm, inner sep=0pt,
+      font={\cute[ub]\small}, text=c#3D] at ([xshift=4.6mm]t.west) {#2};
+    \draw[c#3, line width=1.5pt, line cap=round, decorate,
+      decoration={snake, amplitude=1.1mm, segment length=11mm}]
+      ([xshift=3.5mm]t.east) -- (t.east -| R);
+  \end{tikzpicture}\par
+  \vspace{2.8mm}%
+  \begin{rappel}{#3}#5\end{rappel}\par}
+
+% titre d'exercice ; une consigne longue revient à la ligne en retrait
+\newcounter{exo}
+\newsavebox{\exobox}
+\NewDocumentCommand{\exo}{O{38mm} m}{% [hauteur à garder] {consigne}
+  \par\needspace{#1}\vspace{5mm}%
+  \refstepcounter{exo}%
+  \sbox{\exobox}{\tikz[baseline=-0.8ex]\pic{etoile={c\coulpartie}{c\coulpartie D}{2.5}};\hspace{1.8mm}%
+    {\cute[ub]\color{cBrown}Exercice~\theexo}\hspace{2.4mm}}%
+  \noindent\hangindent=\wd\exobox\hangafter=1\usebox{\exobox}#2\par
+  \vspace{2.6mm}}
+
+% numéros des sous-questions
+\NewDocumentCommand{\qn}{m}{\tikz[baseline=(q.base)]\node[circle, fill=cButter, draw=cButterD,
+  line width=0.5pt, inner sep=0pt, minimum size=4.6mm, font={\cute[ub]\footnotesize}, text=cBrown]
+  (q) {#1};}
+
+% ---------------------------------------------------------------- Réponses
+\newcommand{\rep}[1]{\ifcorrige\leavevmode{\color{cTealD}#1}\fi}
+\newlength{\nuagelarg}
+\setlength{\nuagelarg}{20mm}
+\NewDocumentCommand{\nuage}{O{\nuagelarg} m}{%
+  \tikz[baseline=(n.base)]{%
+    \node[cloud, cloud puffs=11, cloud puff arc=110, aspect=2.6, cloud ignores aspect, draw=cNavy, line width=0.55pt,
+      fill=white, minimum width=#1, minimum height=7.6mm, inner sep=0.3mm, text=cTealD] (n)
+      {\ifcorrige$#2$\else\vphantom{$8$}\fi};
+    \ifcorrige\else
+      \draw[cNavy!55, line width=0.5pt, line cap=round]
+        ([xshift=-0.2*#1, yshift=-1.3mm]n.center) -- ([xshift=0.2*#1, yshift=-1.3mm]n.center);
+    \fi}}
+% petit nuage en position d'exposant
+\NewDocumentCommand{\nexp}{m}{%
+  \tikz[baseline=(n.base)]\node[cloud, cloud puffs=8, cloud puff arc=115, aspect=1.5, draw=cNavy,
+    line width=0.5pt, fill=white, minimum width=9.5mm, minimum height=6.2mm, inner sep=0.2mm,
+    font=\small, text=cTealD] (n) {\ifcorrige$#1$\else\vphantom{$8$}\fi};}
+% une égalité à compléter : \calc{expression}{réponse} ; \calc* ajoute l'étoile « défi »
+\NewDocumentCommand{\calc}{s m m}{%
+  $\displaystyle #2 = {}$\,\nuage{#3}\IfBooleanT{#1}{\,\defi}}
+\newcommand{\defi}{\tikz[baseline=-0.7ex]\pic{etoile={cButter}{cButterD}{1.9}};}
+% signe à entourer : \sig{puissance}{p ou m}
+\NewDocumentCommand{\sig}{m m}{%
+  $#1$\hspace{3.2mm}%
+  \tikz[baseline=-0.75ex]{%
+    \node[circle, draw=cNavy, fill=white, line width=0.55pt, minimum size=5.6mm, inner sep=0pt]
+      (P) at (0,0) {$+$};
+    \node[circle, draw=cNavy, fill=white, line width=0.55pt, minimum size=5.6mm, inner sep=0pt]
+      (M) at (7.6mm,0) {$-$};
+    \ifcorrige
+      \if p#2\def\bon{P}\else\def\bon{M}\fi
+      \draw[cTealD, line width=1.2pt] (\bon) circle (3.9mm);
+    \fi}}
+% grille d'égalités : colonnes alignées, espacées sur toute la largeur
+\newlength{\grillesep}
+\setlength{\grillesep}{2.6mm}
+\newcommand{\saut}{\\[\grillesep]}
+\NewDocumentEnvironment{grille}{O{0pt} m}{% [retrait] {colonnes après la première}
+  \par\noindent\hspace*{#1}%
+  \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}%
+  \begin{tabular*}{\dimexpr\linewidth-#1\relax}{@{}l@{\extracolsep{\fill}}#2@{}}}
+  {\end{tabular*}\par}
+% deux colonnes : la seconde commence au milieu de la ligne
+\NewDocumentEnvironment{deux}{O{0pt}}{% [retrait]
+  \par\noindent\hspace*{#1}%
+  \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}%
+  \begin{tabular}{@{}*{2}{>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-#1)/2\relax}}@{}}}
+  {\end{tabular}\par}
+% choix du QCM ; \qcmok entoure la bonne réponse dans le corrigé
+\newcommand{\qcm}[1]{$#1$}
+\newcommand{\qcmok}[1]{\ifcorrige\tikz[baseline=(b.base)]{\node[inner sep=0.5pt] (b) {$#1$};
+  \draw[cTealD, line width=1pt, overlay] (b.center) ellipse (5.6mm and 3.1mm);}\else$#1$\fi}
+
+% tableaux dans une carte blanche
+\newtcolorbox{carte}[1][]{enhanced, colback=white, colframe=c\coulpartie D, boxrule=0.6pt, arc=3mm,
+  left=1.6mm, right=1.6mm, top=1.6mm, bottom=1.6mm, boxsep=0pt, before skip=0pt, after skip=0pt, #1}
+\newcommand{\tete}[1]{\leavevmode{\cute[ub]\small\color{cBrown}#1}}
+\newcommand{\entetetab}{\rowcolor{c\coulpartie!40}[\tabcolsep][\dimexpr\tabcolsep+0.4pt\relax]}
+\setlength{\arrayrulewidth}{0.5pt}
+
+% aide du corrigé (absente de la version élève)
+\newtcolorbox{aidebox}{enhanced, colback=cTeal!14, frame hidden, arc=3mm, left=3.4mm, right=3.4mm,
+  top=2mm, bottom=2mm, boxsep=0pt, before skip=3.5mm, after skip=0pt, fontupper=\small,
+  before upper={\raggedright{\cute[ub]\color{cTealD}Aide}\enspace}}
+\ifcorrige
+  \newenvironment{aide}{\begin{aidebox}}{\end{aidebox}}
+\else
+  \newenvironment{aide}{\setbox0=\vbox\bgroup}{\egroup}
+\fi
+
+% =================================================================
+\begin{document}
+
+\entete
+
+% ================================================================= Partie 1
+\partie{1}{Teal}{Calculer une puissance}{%
+  Pour $n$ entier naturel supérieur ou égal à 2 : $a^n = a\times a\times\dots\times a$
+  ($n$~facteurs).\par
+  De plus, $a^1 = a$ et, pour $a$ non nul, $a^0 = 1$.}
+
+% ------------------------------------------------------------ Exercice 1
+\exo[95mm]{Pour chaque ligne, entourer la bonne réponse, puis justifier.}
+\begin{carte}
+\renewcommand{\arraystretch}{1.45}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{6mm}
+    >{\raggedright\arraybackslash}p{42mm} *{3}{>{\centering\arraybackslash}p{12.5mm}}
+    >{\raggedright\arraybackslash}X@{}}
+  \entetetab
+  \tete{N\textsuperscript{o}} & \tete{Énoncé} & \tete{A} & \tete{B} & \tete{C} & \tete{Justification}\\
+  1 & \og 3 puissance 4 \fg{} s’écrit & \qcm{3\times4} & \qcmok{3^4} & \qcm{4^3} &
+    \rep{\small $3\times3\times3\times3$}\\ \hline
+  2 & $5\times5\times5\times5\times5\times5$ & \qcm{5^5} & \qcm{6^5} & \qcmok{5^6} &
+    \rep{\small 6 facteurs égaux à 5}\\ \hline
+  3 & $(-10)^2$ est égal à & \qcm{-100} & \qcm{-20} & \qcmok{100} &
+    \rep{\small $(-10)\times(-10) = 100$}\\ \hline
+  4 & $-10^2$ est égal à & \qcmok{-100} & \qcm{-20} & \qcm{100} &
+    \rep{\small $-(10\times10) = -100$}\\ \hline
+  5 & $2^6$ est égal à & \qcm{32} & \qcm{12} & \qcmok{64} &
+    \rep{\small $2^5\times2 = 32\times2$}\\ \hline
+  6 & $2,5^2$ est égal à & \qcm{5} & \qcmok{6,25} & \qcm{5,65} &
+    \rep{\small $2,5\times2,5 = 6,25$}\\ \hline
+  7 & $1^{100}$ est égal à & \qcm{100} & \qcm{0} & \qcmok{1} &
+    \rep{\small $1\times1\times\dots\times1 = 1$}\\ \hline
+  8 & $35^0$ est égal à & \qcm{35} & \qcmok{1} & \qcm{0} &
+    \rep{\small $a^0 = 1$ pour $a$ non nul}\\ \hline
+  9 & $0^{100}$ est égal à & \qcmok{0} & \qcm{1} & \qcm{100} &
+    \rep{\small $0\times0\times\dots\times0 = 0$}\\ \hline
+  10 & $(-1)^6$ est égal à & \qcm{-1} & \qcmok{1} & \qcm{6} &
+    \rep{\small base $-1$, exposant pair}\\ \hline
+  11 & $(-1)^9$ est égal à & \qcmok{-1} & \qcm{1} & \qcm{9} &
+    \rep{\small base $-1$, exposant impair}
+\end{tabularx}
+\end{carte}
+
+% ------------------------------------------------------------ Exercice 2
+\exo[46mm]{}
+\qn{1}\enspace Écrire sous la forme $a^n$, où $a$ est un nombre relatif et $n$ un nombre entier naturel.
+\par\vspace{2.4mm}
+\begin{deux}[6.6mm]
+  \calc{3\times3\times3\times3}{3^4} & \calc{(-9)\times(-9)\times(-9)}{(-9)^3}
+\end{deux}
+\vspace{3.6mm}
+\qn{2}\enspace Calculer les puissances suivantes.
+\par\vspace{2.4mm}
+\begin{grille}[6.6mm]{lll}
+  \calc{4^2}{16} & \calc{(-8)^2}{64} & \calc{3^3}{27} & \calc{2^5}{32}
+\end{grille}
+
+% ------------------------------------------------------------ Exercice 3
+\exo[66mm]{Compléter le tableau sans utiliser la calculatrice. La première ligne est un exemple.}
+\begin{carte}
+\renewcommand{\arraystretch}{1.6}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{40mm}
+    >{\centering\arraybackslash}p{19mm} >{\centering\arraybackslash}X
+    >{\centering\arraybackslash}p{18mm}@{}}
+  \entetetab
+  \tete{\hspace*{1.5mm}Se lit} & \tete{Puissance} & \tete{Produit} & \tete{Valeur}\\
+  \rowcolor{cButter!25}
+  \hspace*{1.5mm}\og 5 au carré \fg{} & $5^2$ & $5\times5$ & $25$\\ \hline
+  \hspace*{1.5mm}\og 1 puissance 4 \fg{} & \rep{$1^4$} & \rep{$1\times1\times1\times1$} & \rep{$1$}\\ \hline
+  \hspace*{1.5mm}\rep{\og $(-2)$ puissance 5 \fg{}} & $(-2)^5$ &
+    \rep{$(-2)\times(-2)\times(-2)\times(-2)\times(-2)$} & \rep{$-32$}\\ \hline
+  \hspace*{1.5mm}\og $(-7)$ au cube \fg{} & \rep{$(-7)^3$} & \rep{$(-7)\times(-7)\times(-7)$} &
+    \rep{$-343$}\\ \hline
+  \hspace*{1.5mm}\rep{\og $(-3)$ puissance 4 \fg{}} & \rep{$(-3)^4$} & $(-3)\times(-3)\times(-3)\times(-3)$ &
+    \rep{$81$}\\ \hline
+  \hspace*{1.5mm}\rep{\og 10 au cube \fg{}} & \rep{$10^3$} & \rep{$10\times10\times10$} & $\num{1000}$
+\end{tabularx}
+\end{carte}
+
+% ------------------------------------------------------------ Exercice 4
+\exo[58mm]{Calculer.}
+\setlength{\nuagelarg}{19mm}%
+\begin{grille}{lll}
+  \calc{3^2}{9} & \calc{(-2)^5}{-32} & \calc{3^4}{81} & \calc{5^3}{125} \saut
+  \calc{(0,5)^2}{0,25} & \calc{10^6}{\num{1000000}} & \calc{(-10)^3}{-\num{1000}} & \calc{0^{15}}{0} \saut
+  \calc{1^8}{1} & \calc{(-1)^7}{-1} & \calc{(-37,5)^0}{1} & \calc{(0,15)^0}{1} \saut
+  \calc{\Bigl(\frac{1}{2}\Bigr)^5}{\dfrac{1}{32}} & \calc{\Bigl(\frac{2}{3}\Bigr)^3}{\dfrac{8}{27}} &
+  \calc{\Bigl(\frac{4}{5}\Bigr)^3}{\dfrac{64}{125}} & \calc{\Bigl(\frac{12}{25}\Bigr)^1}{\dfrac{12}{25}}
+\end{grille}
+
+% ------------------------------------------------------------ Exercice 5
+\exo[30mm]{Calculer en respectant les priorités des opérations.}
+\setlength{\nuagelarg}{20mm}%
+\begin{grille}{ll}
+  \calc{5^2+3^2}{34} & \calc{(5+3)^2}{64} & \calc{5\times3^2}{45} \saut
+  \calc{(5\times3)^2}{225} & \calc{7+3^2}{16} & \calc{5^2+5\times3}{40}
+\end{grille}
+\begin{aide}
+$5^2 + 3^2 = 25 + 9$ ;\quad $5\times3^2 = 5\times9$ ;\quad $7 + 3^2 = 7 + 9$ ;\quad
+$5^2 + 5\times3 = 25 + 15$.
+\end{aide}
+
+% ================================================================= Partie 2
+\partie[96mm]{2}{Peach}{Le signe d’une puissance}{%
+  Une puissance est négative si sa base est négative et son exposant impair.
+  Elle est positive dans les autres cas.}
+
+% ------------------------------------------------------------ Exercice 6
+\exo[66mm]{Compléter les tableaux.}
+\newcommand{\tabsigne}[1]{%
+  \begin{carte}
+  \setlength{\tabcolsep}{1.3mm}%
+  \renewcommand{\arraystretch}{1.6}%
+  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{17.5mm}
+      >{\centering\arraybackslash}p{14mm} >{\raggedright\arraybackslash}X@{}}
+    \entetetab
+    \tete{Puissance} & \tete{Signe} & \tete{Justification}\\
+    #1
+  \end{tabularx}
+  \end{carte}}
+\nointerlineskip
+\noindent\begin{minipage}[t]{0.493\linewidth}
+\vspace{0pt}
+\tabsigne{%
+  $1^{14}$ & \rep{positive} & \rep{\footnotesize la base 1 est positive}\\ \hline
+  $-25^6$ & \rep{négative} & \rep{\footnotesize opposé de $25^6$ (positif)}\\ \hline
+  $(-1)^7$ & \rep{négative} & \rep{\footnotesize base $<0$, exposant impair}\\ \hline
+  $-(-3)^8$ & \rep{négative} & \rep{\footnotesize opposé de $(-3)^8$ (positif)}\\ \hline
+  $9^0$ & \rep{positive} & \rep{\footnotesize $9^0 = 1$}\\ \hline
+  $27^{25}$ & \rep{positive} & \rep{\footnotesize la base 27 est positive}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.493\linewidth}
+\vspace{0pt}
+\tabsigne{%
+  $150^{230}$ & \rep{positive} & \rep{\footnotesize la base 150 est positive}\\ \hline
+  $(-27)^{35}$ & \rep{négative} & \rep{\footnotesize base $<0$, exposant impair}\\ \hline
+  $(-47)^{52}$ & \rep{positive} & \rep{\footnotesize base $<0$, exposant pair}\\ \hline
+  $(-55)^{25}$ & \rep{négative} & \rep{\footnotesize base $<0$, exposant impair}\\ \hline
+  $-10^{28}$ & \rep{négative} & \rep{\footnotesize opposé de $10^{28}$ (positif)}}
+\end{minipage}
+
+% ------------------------------------------------------------ Exercice 7
+\exo[28mm]{Pour chaque puissance, entourer son signe.}
+\begin{grille}{ll}
+  \sig{9^2}{p} & \sig{(-7)^4}{p} & \sig{(-1)^{2026}}{p} \saut
+  \sig{(-1)^{2027}}{m} & \sig{(-13)^{33}}{m} & \sig{(-27)^{21}}{m}
+\end{grille}
+
+% ================================================================= Partie 3
+\partie[96mm]{3}{Blue}{Opérations sur les puissances}{%
+  Pour $a$ et $b$ non nuls, et $m$ et $n$ entiers naturels :\par\vspace{1.4mm}
+  {\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.2}%
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+    $a^m\times a^n = a^{m+n}$ & $a^n\times b^n = (a\times b)^n$ & $(a^m)^n = a^{m\times n}$\\[1.2mm]
+    $\dfrac{a^m}{a^n} = a^{m-n}$ si $m > n$ & $\dfrac{a^n}{b^n} = \Bigl(\dfrac{a}{b}\Bigr)^n$ &
+  \end{tabular*}}}
+
+% ------------------------------------------------------------ Exercice 8
+\exo[66mm]{Écrire sous la forme d’une seule puissance.}
+\setlength{\nuagelarg}{20mm}%
+\begin{grille}{ll}
+  \calc{9^4\times9^{15}}{9^{19}} & \calc{(-7)^3\times(-7)^{12}}{(-7)^{15}} &
+  \calc{(-3)^3\times(-3)^5}{(-3)^8} \saut
+  \calc{14^8\times2^8}{28^8} & \calc{(-9)^4\times2^4}{(-18)^4} & \calc{(-5)^8\times(-7)^8}{35^8} \saut
+  \calc{7^{35}\times3^{35}}{21^{35}} & \calc{5^7\times3^7\times2^7}{30^7} &
+  \calc*{7^9\times2^9\times14^{25}}{14^{34}} \saut
+  \calc{\frac{(-5)^7}{(-5)^4}}{(-5)^3} & \calc{\frac{(-24)^7}{6^7}}{(-4)^7} &
+  \calc*{0,25^{2026}\times4^{2026}}{1^{2026}}
+\end{grille}
+\vspace{\grillesep}
+\begin{deux}
+  \calc{(-17)^{50}\times(-17)^{31}}{(-17)^{81}} & \calc{(-52)^{85}\times(-52)^9\times(-52)}{(-52)^{95}}
+\end{deux}
+\begin{aide}
+$(-9)^4\times2^4 = \bigl((-9)\times2\bigr)^4 = (-18)^4$ ;\quad
+$\dfrac{(-24)^7}{6^7} = \Bigl(\dfrac{-24}{6}\Bigr)^7 = (-4)^7$ ;\quad
+$7^9\times2^9\times14^{25} = 14^9\times14^{25} = 14^{34}$ ;\quad
+$0,25^{2026}\times4^{2026} = (0,25\times4)^{2026} = 1^{2026}$, qui vaut 1.
+\end{aide}
+
+% ------------------------------------------------------------ Exercice 9
+\exo[44mm]{Écrire sous la forme d’une seule puissance.}
+\setlength{\nuagelarg}{20mm}%
+\begin{grille}{ll}
+  \calc{(24^7)^5}{24^{35}} & \calc{\bigl((-2)^6\bigr)^{10}}{(-2)^{60}} & \calc{(6^4)^7}{6^{28}} \saut
+  \calc{\bigl((-3)^2\bigr)^8}{(-3)^{16}} & \calc{\bigl((-37)^2\bigr)^{52}}{(-37)^{104}} &
+  \calc{\bigl((-81)^5\bigr)^4}{(-81)^{20}} \saut
+  \calc{\Bigl(\bigl((+15)^2\bigr)^3\Bigr)^4}{15^{24}} & &
+\end{grille}
+
+% ------------------------------------------------------------ Exercice 10
+\exo[40mm]{Écrire sous la forme d’une seule puissance ($a$ est un nombre relatif non nul).}
+\setlength{\nuagelarg}{20mm}%
+\begin{deux}
+  \calc{a^{37}\times a^{50}\times a^{11}}{a^{98}} & \calc{(a^9)^4\times a^3}{a^{39}} \saut
+  \calc{a\times(a^5)^3\times a^4}{a^{20}} & \calc{(a^2\times a^5)^2\times a^{18}}{a^{32}} \saut
+  \calc*{(-a)^{19}\times a^{50}}{(-a)^{69}} & \calc*{2^{13}\times a^6\times5^{13}\times a^7}{(10a)^{13}}
+\end{deux}
+\begin{aide}
+$a^{50} = (-a)^{50}$ car 50 est pair, donc $(-a)^{19}\times a^{50} = (-a)^{19}\times(-a)^{50} = (-a)^{69}$.\par
+$2^{13}\times a^6\times5^{13}\times a^7 = (2\times5)^{13}\times a^{13} = 10^{13}\times a^{13} = (10a)^{13}$.
+\end{aide}
+
+% ------------------------------------------------------------ Exercice 11
+\exo[44mm]{$a$, $b$ et $c$ sont des nombres relatifs non nuls. Simplifier.}
+\setlength{\nuagelarg}{24mm}%
+\begin{deux}
+  \calc{7a^2\times3a^{10}}{21a^{12}} & \calc{5a^2b^3c^5\times3a^4b^6c}{15a^6b^9c^6} \saut
+  \calc{2a^3b^5\times(a^2)^4\times7b^6}{14a^{11}b^{11}} & \calc{(a^2b^3)^4\times a^5}{a^{13}b^{12}} \saut
+  \calc{2^5\times a^4\times(ab^2)^6\times3^5}{6^5a^{10}b^{12}} &
+\end{deux}
+\begin{aide}
+$(a^2b^3)^4 = a^8b^{12}$ ;\quad $(ab^2)^6 = a^6b^{12}$ et $2^5\times3^5 = 6^5$
+(on peut aussi écrire $6^5 = \num{7776}$).
+\end{aide}
+
+% ================================================================= Partie 4
+\partie[72mm]{4}{Butter}{Puissances de 10}{%
+  $10^n$ s’écrit avec le chiffre 1 suivi de $n$ zéros.\par
+  Pour un exposant négatif : $10^{-n} = 0,0\dots01$ avec $n$ chiffres après la virgule.}
+
+% ------------------------------------------------------------ Exercice 12
+\exo[42mm]{Compléter.}
+\begin{grille}{ll}
+  $\num{10000000} = 10^{\nexp{7}}$ & $\num{100000} = 10^{\nexp{5}}$ &
+  $\num{1000000000} = 10^{\nexp{9}}$ \saut
+  $1 = 10^{\nexp{0}}$ & $\num{1000} = 10^{\nexp{3}}$ & $\num{10000} = 10^{\nexp{4}}$ \saut
+  $\num{100000000} = 10^{\nexp{8}}$ & $1\underbrace{00\dots0}_{\text{60 zéros}} = 10^{\nexp{60}}$ &
+  $\num{0.000000000001} = 10^{\nexp{-12}}$
+\end{grille}
+
+% ------------------------------------------------------------ Exercice 13
+\exo[56mm]{Écrire sous la forme d’une seule puissance de 10.}
+\setlength{\nuagelarg}{18mm}%
+\begin{grille}{ll}
+  \calc{10^5\times10^{12}}{10^{17}} & \calc{10^8\times10}{10^9} & \calc{10^{52}\times10^{31}}{10^{83}} \saut
+  \calc{(10^3)^2}{10^6} & \calc{(10^4)^2\times10^6}{10^{14}} & \calc{(10^7)^2\times10^{80}}{10^{94}} \saut
+  \calc{\frac{10^4}{10^2}}{10^2} & \calc{\frac{10^5}{10^5}}{10^0} & \calc*{\frac{10^4}{10^6}}{10^{-2}} \saut
+  \calc{100^3\times\num{1000}^2}{10^{12}} & \calc{10\times(10^5\times10^3)^4}{10^{33}} &
+  \calc*{2^{71}\times10^{31}\times5^{71}}{10^{102}}
+\end{grille}
+\begin{aide}
+$\dfrac{10^5}{10^5} = 1 = 10^0$ ;\quad
+$\dfrac{10^4}{10^6} = \dfrac{\num{10000}}{\num{1000000}} = 0,01 = 10^{-2}$ ;\quad
+$100^3\times\num{1000}^2 = (10^2)^3\times(10^3)^2 = 10^6\times10^6$ ;\quad
+$2^{71}\times5^{71} = 10^{71}$.
+\end{aide}
+
+% ================================================================= Partie 5
+\partie[78mm]{5}{Pink}{Notation scientifique}{%
+  La notation scientifique d’un nombre positif est $a\times10^n$, avec $1\leqslant a<10$ et
+  $n$ entier relatif.\par
+  Pour un nombre négatif, on place le signe $-$ devant : $-45 = -4,5\times10^1$.}
+
+% ------------------------------------------------------------ Exercice 14
+\exo[48mm]{Donner la notation scientifique des nombres suivants.}
+\setlength{\nuagelarg}{27mm}%
+\begin{grille}{ll}
+  \calc{\num{7000}}{7\times10^3} & \calc{-\num{300000}}{-3\times10^5} & \calc{\num{5200}}{5,2\times10^3} \saut
+  \calc{\num{5600}}{5,6\times10^3} & \calc{120}{1,2\times10^2} &
+\end{grille}
+\vspace{\grillesep}
+\begin{deux}
+  \calc{700\times(-3)\times10^{52}}{-2,1\times10^{55}} &
+  \calc{\num{2600}\times(10^8\times10^2)^3}{2,6\times10^{33}} \saut
+  \calc{\num{1000}\times5\times(10^2)^3\times600}{3\times10^{12}} &
+\end{deux}
+\begin{aide}
+$700\times(-3)\times10^{52} = -\num{2100}\times10^{52} = -2,1\times10^3\times10^{52}$ ;\quad
+$\num{1000}\times5\times600 = \num{3000000} = 3\times10^6$, puis $\times\,10^6$ ;\quad
+$\num{2600}\times(10^{10})^3 = 2,6\times10^3\times10^{30}$.
+\end{aide}
+
+\par\vspace{10mm}
+\begin{center}
+  \tikz[baseline=-0.7ex]\pic{ketoile={cButter}{cButterD}{4.4}};\hspace{3mm}%
+  {\cute[ub]\Large\color{cBrown}Bon travail !}\hspace{3mm}%
+  \tikz[baseline=-0.7ex]\pic{ketoile={cTeal}{cTealD}{4.4}};
+\end{center}
+
+\end{document}

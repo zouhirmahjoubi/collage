@@ -1,0 +1,309 @@
+% Fiche S1, chapitre 8 : Périmètres et aires (4 h)
+% Vérification des calculs et des figures : verif/f08.py
+\begin{fiche}{1}{8}{Périmètres et aires}{4}
+
+\cadre{%
+  \item Unités de longueur et conversions (mm, cm, m, km).
+  \item Calcul sur les nombres décimaux (chapitre 1).
+  \item Figures usuelles : carré, rectangle, triangle, losange, cercle (primaire).
+  \item Tracer une perpendiculaire à l'équerre (chapitre 7).
+}{%
+  \item Calculer le périmètre d'un polygone et d'un cercle.
+  \item Calculer l'aire d'une figure usuelle.
+  \item Calculer l'aire d'une figure composée en ajoutant ou en retirant des aires.
+  \item Convertir des unités d'aire.
+  \item Résoudre un problème de la vie courante (clôture, gazon, peinture).
+}{%
+  \item Définir le périmètre et l'aire d'une figure et ne pas les confondre.
+  \item Connaître les formules des périmètres et des aires des figures usuelles.
+  \item Exprimer les longueurs dans la même unité avant de calculer.
+  \item Choisir la hauteur qui correspond à la base.
+  \item Utiliser $\pi\approx3{,}14$ pour le cercle et le disque.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Papier quadrillé.
+  \item Calculatrice.
+  \item Manuel de l'élève.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cours du professeur, p.\,67 à 71.
+}
+
+\ouverture{%
+  \rh{I}{Périmètres}{1}
+  \rh{II}{Aires}{1,5}
+  \rh{III}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Le club environnement du collège veut aménager un jardin rectangulaire de $12\U{m}$ de long et $8\U{m}$ de large.
+  \begin{enumerate}
+    \item Quelle longueur de grillage faut-il pour entourer le jardin ?
+    \item Quelle surface faut-il couvrir de gazon ? Le jardin est partagé en carrés de $1\U{m}$ de côté : combien y en a-t-il ?
+    \item Un sac de graines couvre $10\U{m^2}$. Combien de sacs faut-il acheter ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : distinguer la longueur du contour (le périmètre, en m) et la mesure de la surface (l'aire, en $\mathrm{m^2}$).}
+}
+
+\difficultes{%
+    \item Confondre périmètre et aire : faire repasser le contour en rouge et colorier la surface en vert ; comparer les unités cm et $\mathrm{cm^2}$.
+    \item Additionner des longueurs d'unités différentes : convertir d'abord toutes les longueurs dans la même unité.
+    \item Utiliser le diamètre à la place du rayon dans $\pi\times r\times r$ : écrire d'abord $r=D\div2$.
+    \item Prendre un côté oblique comme hauteur : tracer la hauteur à l'équerre ; convertir les aires avec $\times100$ et non $\times10$.
+}
+
+\begin{deroulement}
+\partie{I}{Périmètres (1 h)}
+\phase{situation}{10}{%
+  Présente la situation-problème, fait dessiner le jardin à l'échelle sur papier quadrillé, recueille les réponses à la question 1.
+}{%
+  \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}\raggedright
+  Pour entourer le jardin, on fait le tour de son contour :\\
+  $12+8+12+8=40$, \ il faut $40\U{m}$ de grillage.\\
+  Les questions 2 et 3 seront traitées dans la partie II.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2mm,y=2mm,line join=round]
+    \draw[rouge,line width=1pt] (0,0) rectangle (12,8);
+    \node[below,font=\scriptsize] at (6,0) {$12\U{m}$};
+    \node[right,font=\scriptsize] at (12,4) {$8\U{m}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Dessinent le jardin, repassent le contour, additionnent les quatre côtés.
+}{%
+  Erreur fréquente : $12+8=20\U{m}$ (deux côtés seulement).
+}
+\phase{rappel}{5}{%
+  Fait convertir oralement des longueurs avec le tableau de conversion.
+}{%
+  $1\U{m}=10\U{dm}=100\U{cm}=1\,000\U{mm}$ \quad $1\U{km}=1\,000\U{m}$\\
+  $2{,}4\U{cm}=24\U{mm}$ \quad $1{,}3\U{cm}=13\U{mm}$ \quad $3{,}5\U{km}=3\,500\U{m}$
+}{%
+  Répondent oralement, utilisent le tableau des unités.
+}{%
+  Convertir $77\U{mm}$ en cm ($7{,}7\U{cm}$).
+}
+\phase{institution}{15}{%
+  Dicte la définition, construit avec la classe les formules des figures usuelles.
+}{%
+  \definition{Le \textbf{périmètre} d'une figure fermée est la longueur de son contour. Pour un polygone, c'est la somme des longueurs de tous ses côtés ; pour un cercle, c'est la longueur d'un tour complet.}
+  \regle[Périmètres des figures usuelles]{%
+  \begin{minipage}[t]{0.72\linewidth}\vspace{0pt}\raggedright
+  Carré de côté $c$ : $P=4\times c$\\
+  Rectangle : $P=2\times(L+\ell)$\\
+  Losange de côté $c$ : $P=4\times c$\\
+  Triangle, parallélogramme, trapèze : somme des longueurs des côtés\\
+  Cercle de rayon $r$ : $P=2\times\pi\times r$ \ ($\pi\approx3{,}14$)
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.26\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.6pt] (0,15) rectangle (18,25);
+    \node[below,font=\scriptsize,inner sep=1pt] at (9,15) {$L$};
+    \node[right,font=\scriptsize,inner sep=1pt] at (18,20) {$\ell$};
+    \draw[line width=0.6pt] (9,5.5) circle (5.5);
+    \fill (9,5.5) circle (0.5);
+    \draw[sarcelle,line width=0.6pt] (9,5.5) -- (14.5,5.5);
+    \node[above,font=\scriptsize,inner sep=1pt] at (11.75,5.5) {$r$};
+    \node[left,font=\scriptsize,inner sep=1pt] at (9,5.5) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Un périmètre s'exprime en unité de longueur (unité légale : le mètre). On additionne des longueurs exprimées dans la même unité.}
+}{%
+  Recopient la définition et les formules, justifient $P=2\times(L+\ell)$ par le tour du rectangle.
+}{%
+  Pourquoi le périmètre du carré est-il $4\times c$ ?
+}
+\phase{application}{20}{%
+  Fait calculer le périmètre de la maison (unités différentes), puis les autres figures ; corrige au tableau.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} 1) Calculer le périmètre du polygone $ABCDE$ ci-contre.\\
+  2) Rectangle de $7{,}5\U{m}$ sur $4{,}2\U{m}$ ; carré de côté $6{,}5\U{cm}$ ; cercle de rayon $5\U{cm}$ ; cercle de diamètre $12\U{cm}$.\\[1mm]
+  Réponses : 1) $12+24+12+13+13=74\U{mm}=7{,}4\U{cm}$.\\
+  2) $23{,}4\U{m}$ ; \ $26\U{cm}$ ; \ $31{,}4\U{cm}$ ; \ $3{,}14\times12=37{,}68\U{cm}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1.1mm,y=1.1mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (24,0); \coordinate (D) at (24,12);
+    \coordinate (E) at (12,17); \coordinate (A) at (0,12);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+    \angledroit{A}{B}{C} \angledroit{B}{C}{D}
+    \node[below left,font=\scriptsize,inner sep=1pt] at (B) {$B$}; \node[below right,font=\scriptsize,inner sep=1pt] at (C) {$C$};
+    \node[right,font=\scriptsize] at (D) {$D$}; \node[above,font=\scriptsize] at (E) {$E$}; \node[left,font=\scriptsize] at (A) {$A$};
+    \node[below,font=\scriptsize] at (12,0) {$2{,}4\U{cm}$};
+    \node[right,font=\scriptsize,inner sep=1pt] at (0.4,6) {$12\U{mm}$};
+    \node[left,font=\scriptsize,inner sep=1pt] at (23.6,6) {$12\U{mm}$};
+    \node[above right,font=\scriptsize,inner sep=0.5pt] at (18.4,14.8) {$1{,}3\U{cm}$};
+    \node[above left,font=\scriptsize,inner sep=0.5pt] at (5.6,14.8) {$13\U{mm}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Convertissent les longueurs en mm, additionnent, utilisent la calculatrice pour le cercle.
+}{%
+  Erreur fréquente : $12+2{,}4+12+1{,}3+13$ (unités mélangées).
+}
+\phase{evaluation}{10}{%
+  Pose deux questions flash, fait répondre sur l'ardoise, corrige aussitôt.
+}{%
+  1) Un carré a un périmètre de $34\U{cm}$. Longueur de son côté ?\\
+  2) La roue d'une brouette a un diamètre de $40\U{cm}$. Quelle distance parcourt-elle en un tour ?\\
+  Réponses : 1) $34\div4=8{,}5\U{cm}$ ; \ 2) $3{,}14\times40=125{,}6\U{cm}$.
+}{%
+  Répondent individuellement, expliquent leur calcul.
+}{%
+  Un tour de roue correspond-il au périmètre ou à l'aire ?
+}
+
+\partie{II}{Aires (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait compter les carrés de $1\U{m}$ de côté dans le jardin, puis compare avec un jardin de $16\U{m}$ sur $4\U{m}$.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  Jardin de la situation : $8$ rangées de $12$ carrés, soit $8\times12=96$ carrés de $1\U{m^2}$ : son aire est $96\U{m^2}$.\\
+  Jardin de $16\U{m}$ sur $4\U{m}$ : périmètre $2\times(16+4)=40\U{m}$, aire $16\times4=64\U{m^2}$.\\
+  Même périmètre, mais des aires différentes.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.2mm,y=2.2mm]
+    \fill[fondvert] (0,0) rectangle (12,8);
+    \draw[filet,line width=0.3pt] (0,0) grid[step=1] (12,8);
+    \draw[line width=0.6pt] (0,0) rectangle (12,8);
+    \node[below,font=\scriptsize] at (6,0) {$12\U{m}$};
+    \node[right,font=\scriptsize] at (12,4) {$8\U{m}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Comptent par rangées, découvrent que l'aire du rectangle est $L\times\ell$.
+}{%
+  Deux figures de même périmètre ont-elles toujours la même aire ?
+}
+\phase{institution}{20}{%
+  Dicte la définition, présente le tableau des unités d'aire et la règle des conversions.
+}{%
+  \definition{La \textbf{surface} d'une figure fermée est la partie située à l'intérieur de cette figure. L'\textbf{aire} est la mesure de cette surface. L'unité légale est le mètre carré ($\mathrm{m^2}$) : l'aire d'un carré de $1\U{m}$ de côté.}
+  \regle[Unités d'aire]{On passe d'une unité d'aire à la suivante en multipliant ou en divisant par $100$.\\[0.6mm]
+  {\footnotesize\setlength{\tabcolsep}{1.2mm}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+  $\mathrm{km^2}$ & $\mathrm{hm^2}$ & $\mathrm{dam^2}$ & $\mathrm{m^2}$ & $\mathrm{dm^2}$ & $\mathrm{cm^2}$ & $\mathrm{mm^2}$\\
+   & ha & a & & & & \\\hline
+  \end{tabular}}\\[0.6mm]
+  $1\U{a}=100\U{m^2}$ \quad $1\U{ha}=100\U{a}=10\,000\U{m^2}$}
+  \exemple[Exemples]{$3{,}5\U{m^2}=35\,000\U{cm^2}$ ; \ $7\U{cm^2}=700\U{mm^2}$ ; \ $4{,}2\U{ha}=42\,000\U{m^2}$ ; \ $650\U{a}=6{,}5\U{ha}$.}
+}{%
+  Recopient, complètent le tableau des unités, font les conversions avec deux chiffres par colonne.
+}{%
+  Erreur fréquente : $3{,}5\U{m^2}=350\U{cm^2}$ (on multiplie par $10\,000$).
+}
+\phase{institution}{20}{%
+  Construit avec la classe le tableau des aires, fait tracer la hauteur du triangle à l'équerre.
+}{%
+  \regle[Aires des figures usuelles]{%
+  \begin{minipage}[t]{0.77\linewidth}\vspace{0pt}\raggedright
+  \begin{tabular}{@{}l@{\hspace{2.5mm}}l@{}}
+  Carré : $\mathcal{A}=c\times c$ & Rectangle : $\mathcal{A}=L\times\ell$\\
+  Triangle : $\mathcal{A}=b\times h\div2$ & Parallélogramme : $\mathcal{A}=b\times h$\\
+  Losange : $\mathcal{A}=D\times d\div2$ & Trapèze : $\mathcal{A}=(B+b)\times h\div2$\\
+  \multicolumn{2}{@{}l@{}}{Disque de rayon $r$ : $\mathcal{A}=\pi\times r\times r$}
+  \end{tabular}\\
+  La hauteur $h$ est perpendiculaire à la base $b$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.21\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4); \coordinate (H) at (2,0);
+    \fill[fondvert] (A) -- (B) -- (C) -- cycle;
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[sarcelle,dashed,line width=0.6pt] (C) -- (H);
+    \angledroit{C}{H}{B}
+    \node[below,font=\scriptsize] at (4,0) {$b$};
+    \node[left,font=\scriptsize] at (2,2) {$h$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \exemple[Exemples]{Rectangle de $6\U{cm}$ sur $4\U{cm}$ : $6\times4=24\U{cm^2}$. Triangle de base $6\U{cm}$ et de hauteur $4\U{cm}$ : $6\times4\div2=12\U{cm^2}$.}
+}{%
+  Recopient le tableau, retrouvent l'aire du triangle comme moitié d'un rectangle.
+}{%
+  Quelle est l'aire d'un carré de côté $7\U{m}$ ? ($49\U{m^2}$)
+}
+\phase{application}{20}{%
+  Donne l'exercice, fait découper la figure composée en un carré et un triangle, corrige au tableau.
+}{%
+  \begin{minipage}[t]{0.72\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} 1) Calculer l'aire de la figure ci-contre (un carré de côté $3\U{cm}$ et un triangle de hauteur $4\U{cm}$).\\
+  2) Aire d'un parallélogramme ($b=7\U{cm}$, $h=4\U{cm}$), d'un losange (diagonales $8\U{cm}$ et $5\U{cm}$), d'un trapèze ($B=9\U{cm}$, $b=5\U{cm}$, $h=4\U{cm}$), d'un disque de rayon $3\U{cm}$.\\[1mm]
+  Réponses : 1) $3\times3+3\times4\div2=9+6=15\U{cm^2}$.\\
+  2) $28\U{cm^2}$ ; \ $20\U{cm^2}$ ; \ $(9+5)\times4\div2=28\U{cm^2}$ ; \ $3{,}14\times3\times3=28{,}26\U{cm^2}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.26\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4.5mm,y=4.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3,3); \coordinate (D) at (0,3);
+    \coordinate (E) at (1.5,7); \coordinate (K) at (1.5,3);
+    \fill[fondvert] (A) -- (B) -- (C) -- (E) -- (D) -- cycle;
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- (E) -- (D) -- cycle;
+    \draw[line width=0.4pt] (D) -- (C);
+    \draw[sarcelle,dashed,line width=0.5pt] (E) -- (K);
+    \angledroit{E}{K}{C}
+    \node[below,font=\scriptsize] at (1.5,0) {$3\U{cm}$};
+    \node[right,font=\scriptsize,inner sep=1pt] at (2.45,5.3) {$4\U{cm}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Découpent la figure, choisissent la formule, rédigent « aire du carré + aire du triangle ».
+}{%
+  Erreur fréquente : disque de rayon $3$ calculé $3{,}14\times3\times2$.
+}
+\phase{devoir}{15}{%
+  Donne le problème à terminer à la maison, fait faire la figure en classe.
+}{%
+  \consigne{Problème.} Un jardin carré de $12\U{m}$ de côté est couvert de gazon, sauf un bassin circulaire de rayon $2\U{m}$. Calculer l'aire du gazon. Un sac de graines couvre $25\U{m^2}$ : combien de sacs faut-il ?\\
+  Réponses : $144-3{,}14\times2\times2=144-12{,}56=131{,}44\U{m^2}$ ; \ $131{,}44\div25\approx5{,}26$, il faut $6$ sacs.
+}{%
+  Notent le problème, commencent la figure à l'échelle.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau récapitulatif « figure, périmètre, aire » et revient à la situation-problème.
+}{%
+  Périmètre : longueur du contour, en $\mathrm{m}$, $\mathrm{cm}$... \ Aire : mesure de la surface, en $\mathrm{m^2}$, $\mathrm{cm^2}$...\\
+  Rectangle : $P=2\times(L+\ell)$ et $\mathcal{A}=L\times\ell$ ; \ cercle et disque : $P=2\times\pi\times r$ et $\mathcal{A}=\pi\times r\times r$.\\
+  Retour à la situation : $40\U{m}$ de grillage ; $96\U{m^2}$ de gazon ; $96\div10=9{,}6$, donc $10$ sacs.
+}{%
+  Complètent le tableau, citent l'unité de chaque résultat.
+}{%
+  Questions orales : « périmètre ou aire ? » pour la clôture, le carrelage, la peinture.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).} On prend $\pi\approx3{,}14$.
+  \begin{enumerate}
+    \item (2 pts) Périmètre et aire d'un rectangle de $9\U{cm}$ sur $6\U{cm}$.
+    \item (2 pts) Périmètre d'un cercle et aire d'un disque de rayon $4\U{cm}$.
+    \item (2 pts) Convertir : $3{,}5\U{m^2}$ en $\mathrm{cm^2}$ ; $4{,}2\U{ha}$ en $\mathrm{m^2}$.
+    \item (2 pts) Aire d'un triangle de base $8\U{cm}$ et de hauteur $5\U{cm}$ ; aire d'un trapèze de bases $7\U{cm}$ et $3\U{cm}$, de hauteur $4\U{cm}$.
+    \item (2 pts) Un mur de $5\U{m}$ sur $2{,}8\U{m}$ a une porte de $0{,}9\U{m}$ sur $2{,}1\U{m}$. Calculer l'aire à peindre.
+  \end{enumerate}
+  Réponses : 1) $30\U{cm}$ ; $54\U{cm^2}$. \ 2) $25{,}12\U{cm}$ ; $50{,}24\U{cm^2}$. \ 3) $35\,000\U{cm^2}$ ; $42\,000\U{m^2}$. \ 4) $20\U{cm^2}$ ; $20\U{cm^2}$. \ 5) $14-1{,}89=12{,}11\U{m^2}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent un problème d'approfondissement.
+}{%
+  \consigne{Soutien.} Un rectangle a une aire de $54\U{cm^2}$ et une longueur de $9\U{cm}$. Calculer sa largeur et son périmètre. ($6\U{cm}$ ; $30\U{cm}$)\\
+  \consigne{Approfondissement.} Une grande pizza de $30\U{cm}$ de diamètre ou deux petites de $20\U{cm}$ de diamètre, pour le même prix : quel choix donne le plus de pizza ?\\
+  Réponse : $3{,}14\times15\times15=706{,}5\U{cm^2}$ contre $2\times3{,}14\times10\times10=628\U{cm^2}$ : la grande, de $78{,}5\U{cm^2}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

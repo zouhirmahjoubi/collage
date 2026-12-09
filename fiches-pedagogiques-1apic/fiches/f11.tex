@@ -1,0 +1,416 @@
+% Fiche S2, chapitre 11 : Calcul littéral : développement et factorisation (8 h)
+% Vérification des calculs : verif/f11.py
+\begin{fiche}{2}{11}{Calcul littéral : développement et factorisation}{8}
+
+\cadre{%
+  \item Opérations sur les nombres relatifs (chapitres 4 et 5).
+  \item Puissances : $a^2$, $a^3$ (chapitre 6).
+  \item Périmètre et aire du carré et du rectangle (chapitre 8).
+  \item Priorités opératoires.
+}{%
+  \item Écrire une expression littérale et calculer sa valeur.
+  \item Réduire une expression littérale.
+  \item Développer et factoriser une expression simple.
+  \item Utiliser les identités remarquables.
+}{%
+  \item Appliquer les conventions d'écriture : $3x$, $ab$, $x^2$.
+  \item Regrouper les termes semblables.
+  \item Supprimer des parenthèses précédées de $+$ ou de $-$.
+  \item Développer $k(a+b)$, $k(a-b)$ et $(a+b)(c+d)$.
+  \item Factoriser à l'aide d'un facteur commun.
+  \item Développer $(a+b)^2$, $(a-b)^2$, $(a+b)(a-b)$.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Papier quadrillé, rectangles découpés.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,111 à 119.
+}
+
+\ouverture{%
+  \rh{I}{Expression littérale}{1}
+  \rh{II}{Réduire une expression littérale}{1,5}
+  \rh{III}{Développer une expression}{2}
+  \rh{IV}{Factoriser une expression}{1}
+  \rh{V}{Identités remarquables}{1}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Imane possède un jardin carré de côté $x$ mètres. Elle l'agrandit : elle ajoute $3\U{m}$ à la longueur et $2\U{m}$ à la largeur. Le nouveau jardin est un rectangle.
+  \begin{enumerate}
+    \item Écrire le périmètre de l'ancien jardin, puis celui du nouveau jardin, en fonction de $x$.
+    \item Écrire l'aire du nouveau jardin de deux façons : un seul rectangle, puis la somme des aires de quatre morceaux.
+    \item Calculer ces deux aires pour $x=8$. Que remarque-t-on ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : écrire et calculer des expressions littérales (partie I), puis justifier l'égalité $(x+3)(x+2)=x^2+5x+6$ par le développement (partie III).}
+}
+
+\difficultes{%
+    \item Réduire des termes non semblables ($3x+2=5x$) : tester l'égalité avec une valeur de $x$.
+    \item Écrire $10-(x+4)=10-x+4$ : changer le signe de \textbf{chaque} terme de la parenthèse.
+    \item Distribuer à un seul terme ($3(x+2)=3x+2$) : tracer une flèche du facteur vers chaque terme.
+    \item Oublier le double produit ($(x+3)^2=x^2+9$) : contre-exemple avec $x=1$ : $16\neq10$.
+}
+
+\begin{deroulement}
+\partie{I}{Expression littérale (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait dessiner les deux jardins, recueille les écritures des élèves.
+}{%
+  Ancien jardin : $P=4\times x$. \ Nouveau jardin : longueur $x+3$, largeur $x+2$ ;\\
+  $P=2\times(x+3+x+2)$.\\
+  Pour $x=8$ : ancien périmètre $4\times8=32\U{m}$ ; nouveau $2\times(11+10)=42\U{m}$ ; nouvelle aire $11\times10=110\U{m^2}$.
+}{%
+  Dessinent, écrivent les formules avec la lettre $x$, remplacent $x$ par $8$.
+}{%
+  Ancien périmètre pour $x=5$ ? \ ($20\U{m}$)
+}
+\phase{institution}{15}{%
+  Dicte la définition et les conventions d'écriture, montre comment calculer une expression.
+}{%
+  \definition{Une \textbf{expression littérale} est une expression qui contient une ou plusieurs lettres ; ces lettres désignent des nombres.}
+  \regle[Conventions d'écriture]{On peut supprimer le signe $\times$ devant une lettre ou une parenthèse ; on écrit le nombre devant la lettre :\\
+  $3\times x=3x$ ; \ $x\times5=5x$ ; \ $a\times b=ab$ ; \ $2\times(x+1)=2(x+1)$ ; \ $1\times x=x$ ; \ $x\times x=x^2$ ; \ $x\times x\times x=x^3$.}
+  \remarque{Pour calculer une expression, on remplace la lettre par sa valeur en rétablissant le signe $\times$ : pour $x=2$, \ $3x+5=3\times2+5=11$.}
+}{%
+  Recopient, réécrivent les formules de la situation : $P=4x$.
+}{%
+  Écrire $y\times7\times y$ sans le signe $\times$. \ ($7y^2$)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Écrire sans le signe $\times$ : \ $3\times x$ ; \ $x\times5$ ; \ $a\times b$ ; \ $4\times a\times a$ ; \ $y\times y\times y$ ; \ $2\times(x+1)$.\\
+  2) On donne $A=3x+5$, \ $B=x^2+2x$, \ $C=4(x-1)$. Calculer $A$, $B$, $C$ pour $x=2$, puis pour $x=5$.\\[1mm]
+  Réponses : 1) $3x$ ; $5x$ ; $ab$ ; $4a^2$ ; $y^3$ ; $2(x+1)$.\\
+  2) Pour $x=2$ : $11$ ; $8$ ; $4$. \ Pour $x=5$ : $20$ ; $35$ ; $16$.
+}{%
+  Écrivent les calculs en rétablissant les signes $\times$.
+}{%
+  Erreur fréquente : pour $x=2$, $3x=32$.
+}
+\phase{evaluation}{10}{%
+  Fait traduire des phrases par des expressions, sur l'ardoise.
+}{%
+  Écrire, puis calculer pour $x=10$ : le double de $x$ ; le triple de $x$ augmenté de $4$ ; le produit de $5$ par la somme de $x$ et $7$.\\
+  Réponses : $2x=20$ ; \ $3x+4=34$ ; \ $5(x+7)=85$.
+}{%
+  Écrivent l'expression, puis la calculent.
+}{%
+  $5(x+7)$ et non $5x+7$ : la somme est un facteur.
+}
+
+\partie{II}{Réduire une expression littérale (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Présente l'affirmation de Soufiane : « $4+3x=7x$, car pour $x=1$ les deux membres valent 7 ». Fait tester d'autres valeurs.
+}{%
+  Pour $x=1$ : $4+3\times1=7$ et $7\times1=7$.\\
+  Pour $x=2$ : $4+3\times2=10$ mais $7\times2=14$ : l'égalité est fausse.\\
+  En revanche $3x+5x=8x$ : 3 fois un nombre plus 5 fois ce nombre, c'est 8 fois ce nombre.
+}{%
+  Testent plusieurs valeurs, cherchent quand on peut regrouper.
+}{%
+  Une seule valeur suffit-elle pour prouver une égalité ?
+}
+\phase{institution}{15}{%
+  Énonce les propriétés du produit, montre comment réduire un produit.
+}{%
+  \propriete{Pour tous nombres $a$ et $b$ : \ $a\times0=0$ ; \ $a\times1=a$ ; \ $a\times a=a^2$ ; \ $a\times a\times a=a^3$ ; \ $a\times b=b\times a$.}
+  \exemple[Exemples]{$2\times x\times7=14x$ ; \ $y\times5=5y$ ; \ $b\times b\times4\times b=4b^3$ ; \ $t\times t\times6=6t^2$.}
+}{%
+  Recopient, regroupent les nombres puis les lettres.
+}{%
+  Réduire $3\times a\times4$. \ ($12a$)
+}
+\phase{application}{15}{%
+  Donne l'exercice, insiste sur l'ordre : nombres d'abord, puis lettres.
+}{%
+  \consigne{Exercice d'application.} Réduire :\\
+  $3\times4x$ ; \ $2x\times5$ ; \ $4a\times3a$ ; \ $2x\times3y$ ; \ $0{,}5\times8y$ ; \ $3a\times2a\times a$.\\[1mm]
+  Réponses : $12x$ ; $10x$ ; $12a^2$ ; $6xy$ ; $4y$ ; $6a^3$.
+}{%
+  Calculent individuellement, puis comparent.
+}{%
+  Erreur fréquente : $4a\times3a=12a$.
+}
+\phase{institution}{15}{%
+  Dicte la définition et la règle de réduction d'une somme.
+}{%
+  \definition{\textbf{Réduire} une expression, c'est l'écrire avec le moins de termes possible.}
+  \regle{Pour réduire une somme, on regroupe les termes semblables (même lettre et même exposant).}
+  \exemple[Exemples]{$3x+5x=8x$ ; \ $4y^2-6y^2=-2y^2$ ; \ $8x-5+2x+15=10x+10$ ;\\ $-5y-2-4y+7+y^2=y^2-9y+5$.}
+  \remarque{$3x$ et $3x^2$ ne sont pas semblables : $3x^2+3x$ ne se réduit pas.}
+}{%
+  Recopient, soulignent les termes semblables de la même couleur.
+}{%
+  Réduire $9a-4a$. \ ($5a$)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait passer quatre élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Réduire :\\
+  $A=6x-5+2x-1$ ; \ $B=3\times x\times5+2x-1$ ; \ $C=-7x+2+7x-3+4x$ ;\\
+  $D=2x^2-4x+x^2+5-3x+x^2+1$ ; \ $E=4x+2x^2+x+3x^2$.\\[1mm]
+  Réponses : $A=8x-6$ ; $B=17x-1$ ; $C=4x-1$ ; $D=4x^2-7x+6$ ; $E=5x^2+5x$.
+}{%
+  Soulignent les termes semblables, puis réduisent.
+}{%
+  Pour $C$ : $-7x+7x=0$.
+}
+\phase{evaluation}{10}{%
+  Propose un vrai ou faux ; une égalité fausse est justifiée par une valeur de $x$.
+}{%
+  Pour tout nombre $x$, vrai ou faux ?\
+  1) $3x+2=5x$ \quad 2) $x\times x=2x$ \quad 3) $x+x=2x$ \quad 4) $5x-x=5$\\
+  Réponses : 1) faux ($x=2$ : $8\neq10$) ; \ 2) faux ($x=3$ : $9\neq6$) ; \ 3) vrai ; \ 4) faux, $5x-x=4x$.
+}{%
+  Répondent sur l'ardoise, donnent un contre-exemple.
+}{%
+  Relever les élèves qui réduisent $3x+2$.
+}
+
+\partie{III}{Développer une expression (2 h)}
+\phase{decouverte}{10}{%
+  Fait comparer, pour $x=1$, les écritures $10-(x+4)$, \ $10-x-4$ \ et \ $10-x+4$.
+}{%
+  $10-(1+4)=5$ ; \ $10-1-4=5$ ; \ $10-1+4=13$.\\
+  Donc $10-(x+4)=10-x-4=6-x$ : on change le signe de chaque terme de la parenthèse.
+}{%
+  Calculent les trois écritures, choisissent la bonne.
+}{%
+  Que devient $-(x-3)$ ? \ ($-x+3$)
+}
+\phase{institution}{10}{%
+  Énonce la règle de suppression des parenthèses.
+}{%
+  \regle[Supprimer des parenthèses]{Précédées d'un signe $+$ : on supprime les parenthèses sans changer les signes : \ $a+(b-c)=a+b-c$.\\
+  Précédées d'un signe $-$ : on change le signe de chaque terme : \ $a-(b-c)=a-b+c$.}
+  \exemple[Exemples]{$x+(3+y)=x+y+3$ ; \ $8-(x-3)=11-x$ ; \ $2x-(x-7)=x+7$ ; \ $(4a+1)-(a+1)=3a$.}
+}{%
+  Recopient, entourent le signe placé devant chaque parenthèse.
+}{%
+  Supprimer les parenthèses : $5+(x-2)$. \ ($x+3$)
+}
+\phase{decouverte}{15}{%
+  Distribue un rectangle quadrillé de largeur $3$ et de longueur $5+2$, fait calculer son aire de deux façons.
+}{%
+  Aire du grand rectangle : $3\times(5+2)=3\times7=21$.\\
+  Somme des aires des deux morceaux : $3\times5+3\times2=15+6=21$.\\
+  Donc $3\times(5+2)=3\times5+3\times2$ ; de même $k(a+b)=ka+kb$.
+}{%
+  Comptent les carreaux, écrivent les deux calculs, généralisent avec des lettres.
+}{%
+  Écrire $4\times(10+3)$ sans parenthèses. \ ($40+12$)
+}
+\phase{institution}{15}{%
+  Dicte la définition du développement et la distributivité simple.
+}{%
+  \definition{\textbf{Développer}, c'est transformer un produit en une somme (ou une différence).}
+  \propriete[Distributivité]{Pour tous nombres $k$, $a$ et $b$ : \quad $k(a+b)=ka+kb$ \quad et \quad $k(a-b)=ka-kb$.}
+  \exemple[Exemples]{$2(x+1)=2x+2$ ; \ $7(x-4)=7x-28$ ; \ $-3x(x-1)=-3x\times x-(-3x)\times1=-3x^2+3x$.}
+}{%
+  Recopient, tracent les flèches de distribution.
+}{%
+  Développer $5(2a-1)$. \ ($10a-5$)
+}
+\phase{application}{20}{%
+  Donne l'exercice, fait supprimer les parenthèses avant de réduire.
+}{%
+  \consigne{Exercice d'application.} Développer et réduire :\\
+  $A=3(x+2)$ ; \ $B=5(2a-1)$ ; \ $C=x(x+3)$ ; \ $D=0{,}5(4x+6)$ ;\\
+  $E=3(x+4)+2(x+1)$ ; \ $F=6(x+2)-2(x+5)$.\\[1mm]
+  Réponses : $A=3x+6$ ; $B=10a-5$ ; $C=x^2+3x$ ; $D=2x+3$ ;\\ $E=5x+14$ ; $F=6x+12-2x-10=4x+2$.
+}{%
+  Développent, puis regroupent les termes semblables.
+}{%
+  Pour $F$ : la parenthèse $(2x+10)$ est précédée d'un signe $-$.
+}
+\phase{institution}{20}{%
+  Fait calculer l'aire d'un rectangle découpé en quatre, énonce la double distributivité, puis revient à la situation.
+}{%
+  \propriete[Double distributivité]{Pour tous nombres $a$, $b$, $c$ et $d$ :\\ $(a+b)(c+d)=ac+ad+bc+bd$.}
+  \exemple{$(x+1)(x-2)=x^2-2x+x-2=x^2-x-2$.}
+  \begin{minipage}[t]{0.68\linewidth}\vspace{0pt}\raggedright
+  \consigne{Retour à la situation.} Les quatre morceaux du nouveau jardin ont pour aires $x^2$, $3x$, $2x$ et $6$ :\\
+  $(x+3)(x+2)=x^2+2x+3x+6=x^2+5x+6$.\\
+  Pour $x=8$ : $64+40+6=110\U{m^2}$, comme $11\times10$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.29\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1.15mm,y=1.15mm,font=\scriptsize]
+    \fill[fondsarcelle] (0,0) rectangle (16,16);
+    \fill[fond] (16,0) rectangle (22,16); \fill[fond] (0,16) rectangle (16,20);
+    \draw[line width=0.6pt] (0,0) rectangle (22,20);
+    \draw (16,0) -- (16,20); \draw (0,16) -- (22,16);
+    \node at (8,8) {$x^2$}; \node at (19,8) {$3x$}; \node at (8,18) {$2x$}; \node at (19,18) {$6$};
+    \node[below] at (8,0) {$x$}; \node[below] at (19,0) {$3$};
+    \node[left] at (0,8) {$x$}; \node[left] at (0,18) {$2$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Calculent l'aire de chaque morceau, comparent les deux écritures.
+}{%
+  Combien de produits dans $(a+b)(c+d)$ ? \ (quatre)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait écrire les quatre produits avant de réduire.
+}{%
+  \consigne{Exercice d'application.} Développer et réduire :\\
+  $A=(x+2)(x+5)$ ; \ $B=(a+3)(2a+1)$ ; \ $C=(x+4)(y+1)$ ;\\
+  $D=(2x+1)(3x+2)$ ; \ $E=(x-2)(x+7)$.\\[1mm]
+  Réponses : $A=x^2+7x+10$ ; $B=2a^2+7a+3$ ; $C=xy+x+4y+4$ ;\\ $D=6x^2+7x+2$ ; $E=x^2+5x-14$.
+}{%
+  Écrivent les quatre produits, réduisent, vérifient avec $x=1$.
+}{%
+  Pour $E$ : $(-2)\times7=-14$.
+}
+\phase{devoir}{10}{%
+  Donne le programme de calcul à la maison, vérifie que la consigne est comprise.
+}{%
+  Choisir un nombre ; ajouter $4$ ; multiplier le résultat par $3$ ; soustraire $12$.\\
+  1) Appliquer à $5$, puis à $2{,}5$. \ 2) Écrire le résultat en fonction de $x$, puis développer et réduire.\\
+  Réponses : $15$ ; $7{,}5$ ; \ $3(x+4)-12=3x+12-12=3x$ : on obtient le triple du nombre choisi.
+}{%
+  Notent le travail demandé dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Factoriser une expression (1 h)}
+\phase{decouverte}{10}{%
+  Fait lire l'égalité de distributivité de droite à gauche sur un calcul mental.
+}{%
+  $17\times23+17\times77=17\times(23+77)=17\times100=1\,700$.\\
+  De même : $3x+3y=3(x+y)$ : la somme devient un produit.
+}{%
+  Calculent astucieusement, repèrent le nombre qui se répète.
+}{%
+  Calculer $8\times13-8\times3$. \ ($80$)
+}
+\phase{institution}{15}{%
+  Dicte la définition, la propriété et la méthode de recherche du facteur commun.
+}{%
+  \definition{\textbf{Factoriser}, c'est transformer une somme (ou une différence) en un produit.}
+  \propriete{Pour tous nombres $k$, $a$ et $b$ : \quad $ka+kb=k(a+b)$ \quad et \quad $ka-kb=k(a-b)$.\\
+  Le nombre $k$ est un \textbf{facteur commun} aux termes $ka$ et $kb$.}
+  \exemple[Exemples]{$a^2+4a=a\times a+4\times a=a(a+4)$ ; \ $15x-25y+5=5\times3x-5\times5y+5\times1=5(3x-5y+1)$.}
+  \remarque{Avant de factoriser, on cherche le facteur commun. On vérifie en développant.}
+}{%
+  Recopient, écrivent chaque terme comme un produit.
+}{%
+  Facteur commun de $7a-14$ ? \ ($7$)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait vérifier chaque factorisation en développant.
+}{%
+  \consigne{Exercice d'application.} Factoriser :\\
+  $A=5x+15$ ; \ $B=7a-14$ ; \ $C=12y+8$ ; \ $D=x^2+4x$ ; \ $E=6a^2-9a$ ;\\ $F=2x(x+1)+3(x+1)$.\\[1mm]
+  Réponses : $A=5(x+3)$ ; $B=7(a-2)$ ; $C=4(3y+2)$ ; $D=x(x+4)$ ;\\ $E=3a(2a-3)$ ; $F=(x+1)(2x+3)$.
+}{%
+  Cherchent le facteur commun, factorisent, redéveloppent pour vérifier.
+}{%
+  Pour $F$ : le facteur commun est la parenthèse $(x+1)$.
+}
+\phase{evaluation}{15}{%
+  Propose une question flash, puis corrige collectivement.
+}{%
+  1) Factoriser : $4x+8y+12$ ; \ $3x+3$.\\
+  2) Calculer astucieusement : $25\times47+25\times53$.\\
+  Réponses : $4(x+2y+3)$ ; $3(x+1)$ ; \ $25\times100=2\,500$.
+}{%
+  Répondent seuls, puis s'autocorrigent.
+}{%
+  Erreur fréquente : $3x+3=3x$ (oubli du $1$).
+}
+
+\partie{V}{Identités remarquables (1 h)}
+\phase{decouverte}{15}{%
+  Fait développer $(a+b)^2$, $(a-b)^2$ et $(a+b)(a-b)$ avec la double distributivité.
+}{%
+  $(a+b)^2=(a+b)(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2$\\
+  $(a-b)^2=(a-b)(a-b)=a^2-ab-ba+b^2=a^2-2ab+b^2$\\
+  $(a+b)(a-b)=a^2-ab+ba-b^2=a^2-b^2$
+}{%
+  Développent, réduisent ($ab=ba$), comparent les trois résultats.
+}{%
+  Vérifier $(a+b)^2$ avec $a=3$ et $b=1$ : $16=9+6+1$.
+}
+\phase{institution}{15}{%
+  Énonce les trois identités remarquables et la mise en garde sur le double produit.
+}{%
+  \propriete[Identités remarquables]{Pour tous nombres $a$ et $b$ :\\[0.5mm]
+  $(a+b)^2=a^2+2ab+b^2$ \qquad $(a-b)^2=a^2-2ab+b^2$ \qquad $(a+b)(a-b)=a^2-b^2$}
+  \exemple[Exemples]{$(x+3)^2=x^2+2\times x\times3+3^2=x^2+6x+9$ ; \ $(4-y)^2=16-8y+y^2$ ;\\ $(x-5)(x+5)=x^2-25$.}
+  \remarque{$(x+3)^2$ n'est pas égal à $x^2+9$ : il ne faut pas oublier le double produit $6x$.}
+}{%
+  Recopient, repèrent $a$ et $b$ dans chaque exemple.
+}{%
+  Développer $(y+1)^2$. \ ($y^2+2y+1$)
+}
+\phase{application}{20}{%
+  Donne l'exercice, fait écrire la ligne intermédiaire $a^2+2ab+b^2$.
+}{%
+  \consigne{Exercice d'application.} Développer :\\
+  $A=(x+7)^2$ ; \ $B=(8-y)^2$ ; \ $C=(2x+3)^2$ ; \ $D=(b-4)(b+4)$ ; \ $E=(2a+5)(2a-5)$.\\[1mm]
+  Réponses : $A=x^2+14x+49$ ; $B=64-16y+y^2$ ; $C=4x^2+12x+9$ ;\\ $D=b^2-16$ ; $E=4a^2-25$.
+}{%
+  Identifient $a$ et $b$, appliquent l'identité.
+}{%
+  Pour $C$ : $(2x)^2=4x^2$ et non $2x^2$.
+}
+\phase{evaluation}{10}{%
+  Propose un calcul mental avec les identités, corrigé aussitôt.
+}{%
+  $101^2=(100+1)^2=10\,000+200+1=10\,201$ ;\\
+  $99^2=(100-1)^2=10\,000-200+1=9\,801$ ; \ $49\times51=(50-1)(50+1)=2\,500-1=2\,499$.
+}{%
+  Calculent de tête, expliquent l'identité utilisée.
+}{%
+  Calculer $31^2$ de tête. \ ($961$)
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale du chapitre.
+}{%
+  Conventions : $3x$, $ab$, $x^2$ ; \ réduire : regrouper les termes semblables ; \ parenthèses précédées de $-$ : changer les signes ;\\
+  développer : $k(a+b)=ka+kb$, \ $(a+b)(c+d)=ac+ad+bc+bd$ ; \ factoriser : $ka+kb=k(a+b)$ ;\\
+  identités : $(a+b)^2$, $(a-b)^2$, $(a+b)(a-b)$.
+}{%
+  Complètent la carte mentale, donnent un exemple pour chaque branche.
+}{%
+  Questions orales rapides : réduire $2x+5x$ ; développer $2(x-3)$.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Calculer $A=2x^2-3x+1$ pour $x=3$, puis pour $x=0{,}5$. \hfill $10$ ; $0$
+    \item (2 pts) Réduire : $B=5x+3-2x+4$ ; \ $C=3x\times4x$. \hfill $3x+7$ ; $12x^2$
+    \item (3 pts) Développer et réduire : $D=4(2x-3)$ ; \ $E=(x+3)(x-1)$ ; \ $F=(x-6)^2$.\par\hfill $8x-12$ ; $x^2+2x-3$ ; $x^2-12x+36$
+    \item (3 pts) Factoriser : $G=6x+18$ ; \ $H=x^2-5x$ ; \ $I=7(y+1)+y(y+1)$.\par\hfill $6(x+3)$ ; $x(x-5)$ ; $(y+1)(7+y)$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Supprimer les parenthèses et réduire : $8-(x-3)$ ; \ $2x-(x-7)$. \ Réponses : $11-x$ ; $x+7$.\\
+  \consigne{Approfondissement.} Développer et réduire $A=(x+3)(x+2)-x(x+5)$, puis calculer sans calculatrice $1\,003\times1\,002-1\,000\times1\,005$.\\
+  Réponses : $A=6$ pour tout $x$ ; le calcul vaut $6$ (c'est $A$ pour $x=1\,000$).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

@@ -1,0 +1,276 @@
+% Fiche S1, chapitre 5 : Multiplication et division des nombres relatifs (5 h)
+% Vérification des calculs : verif/f05.py
+\begin{fiche}{1}{5}{Multiplication et division des nombres relatifs}{5}
+
+\cadre{%
+  \item Nombres relatifs : signe, distance à zéro, opposé (chapitre 3).
+  \item Addition et soustraction des nombres relatifs (chapitre 4).
+  \item Multiplication et division des nombres décimaux.
+  \item Priorités opératoires (chapitre 1).
+}{%
+  \item Calculer le produit de deux nombres relatifs.
+  \item Déterminer le signe d'un produit de plusieurs nombres relatifs.
+  \item Calculer le quotient de deux nombres relatifs.
+  \item Donner une valeur approchée d'un quotient.
+}{%
+  \item Énoncer et appliquer la règle des signes pour un produit.
+  \item Compter les facteurs négatifs pour trouver le signe d'un produit.
+  \item Définir le quotient $\frac ab$ ($b\neq0$) et connaître son signe.
+  \item Encadrer un quotient, donner sa valeur par défaut, par excès, son arrondi.
+  \item Calculer une expression avec des relatifs en respectant les priorités.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Thermomètre gradué dessiné au tableau.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,51 à 56.
+}
+
+\ouverture{%
+  \rh{I}{Produit de deux nombres relatifs}{1}
+  \rh{II}{Produit de plusieurs nombres relatifs}{1}
+  \rh{III}{Quotient de deux nombres relatifs}{1,5}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Une nuit de janvier à Ifrane, il fait $0\U{^\circ C}$ à minuit. La température baisse régulièrement de $2\U{^\circ C}$ par heure toute la nuit.
+  \begin{enumerate}
+    \item Quelle est la température à 3 h du matin ? Écrire le calcul avec une multiplication.
+    \item Quelle était la température à 21 h, c'est-à-dire trois heures avant minuit ?
+    \item À quelle heure la température atteint-elle $-8\U{^\circ C}$ ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : traduire « 3 heures après » par $(+3)\times(-2)$ et « 3 heures avant » par $(-3)\times(-2)$ pour découvrir la règle des signes (partie I), puis $(-8)\div(-2)$ pour le quotient (partie III).}
+}
+
+\difficultes{%
+    \item Appliquer au produit la règle de l'addition ($(-3)\times(-4)=-12$) : comparer avec $(-3)+(-4)=-7$ et répéter « même signe, produit positif ».
+    \item Oublier un facteur négatif dans un long produit : entourer chaque signe $-$, puis compter (pair ou impair).
+    \item Écrire $\frac{5}{0}=0$ : revenir à la définition, aucun nombre $c$ ne vérifie $0\times c=5$.
+    \item Calculer de gauche à droite sans priorités ($-3+(-4)\times5=-5$) : souligner d'abord les produits et les quotients.
+}
+
+\begin{deroulement}
+\partie{I}{Produit de deux nombres relatifs (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, dessine un thermomètre gradué au tableau et fait chercher les questions 1 et 2 par binômes.
+}{%
+  Chaque heure, la température varie de $-2\U{^\circ C}$.\\
+  À 3 h : \ $(-2)+(-2)+(-2)=-6$, \ on écrit $(+3)\times(-2)=-6$ : il fait $-6\U{^\circ C}$.\\
+  À 21 h, trois heures avant minuit, il faisait plus chaud : $+6\U{^\circ C}$. On écrira $(-3)\times(-2)=+6$.
+}{%
+  Lisent le thermomètre heure par heure, écrivent la somme répétée.
+}{%
+  Température à 5 h du matin ? \ ($5\times(-2)=-10$, soit $-10\U{^\circ C}$)
+}
+\phase{decouverte}{10}{%
+  Fait compléter un extrait de la table de multiplication par $(-3)$ en observant la régularité.
+}{%
+  $(-3)\times3=-9$ \quad $(-3)\times2=-6$ \quad $(-3)\times1=-3$ \quad $(-3)\times0=0$\\
+  $(-3)\times(-1)=3$ \quad $(-3)\times(-2)=6$ \quad $(-3)\times(-3)=9$\\
+  Le second facteur diminue de 1 : le produit augmente de 3.
+}{%
+  Prolongent la suite, formulent une conjecture sur le signe du produit.
+}{%
+  Que vaut $(-3)\times(-4)$ ? \ (12)
+}
+\phase{institution}{15}{%
+  Dicte la règle des signes et la méthode, écrit les cas particuliers avec la craie de couleur.
+}{%
+  \regle[Règle des signes]{Le produit de deux nombres relatifs de \textbf{même signe} est \textbf{positif}.\\
+  Le produit de deux nombres relatifs de \textbf{signes contraires} est \textbf{négatif}.}
+  \regle[Calculer un produit]{On détermine le signe du produit avec la règle des signes, puis on multiplie les distances à zéro.}
+  \exemple[Exemples]{$(+3)\times(+5)=15$ ; \ $(-6{,}1)\times(-2)=12{,}2$ ; \ $(-3)\times(+2)=-6$ ; \ $(+5{,}5)\times(-2{,}3)=-12{,}65$.}
+  \remarque{Pour tout nombre relatif $a$ : \ $1\times a=a$ ; \ $0\times a=0$ ; \ $(-1)\times a=-a$ (l'opposé de $a$).}
+}{%
+  Recopient, justifient chaque exemple : signe puis distances à zéro.
+}{%
+  Signe de $(-7{,}2)\times(+0{,}5)$ ? \ (négatif)
+}
+\phase{application}{10}{%
+  Distribue l'exercice, fait annoncer le signe avant le calcul.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $A=(-7)\times(+6)$ ; \ $B=(-8)\times(-5)$ ; \ $C=(+2{,}5)\times(-4)$ ;\\
+  $D=(-0{,}3)\times(-0{,}2)$ ; \ $E=(-12)\times0$ ; \ $F=(-1)\times(+9{,}4)$.\\[1mm]
+  Réponses : $A=-42$ ; $B=40$ ; $C=-10$ ; $D=0{,}06$ ; $E=0$ ; $F=-9{,}4$.
+}{%
+  Calculent individuellement, puis corrigent au tableau.
+}{%
+  Erreur fréquente : $D=0{,}6$. Compter les chiffres après la virgule.
+}
+\phase{evaluation}{10}{%
+  Propose une table à compléter sur l'ardoise, corrige collectivement.
+}{%
+  Compléter la table (produit de la ligne par la colonne) :\\[1mm]
+  {\renewcommand{\arraystretch}{1.15}\begin{tabular}{|c|c|c|c|}\hline
+  $\times$ & $-4$ & $+6$ & $-0{,}2$\\\hline
+  $-3$ & $12$ & $-18$ & $0{,}6$\\\hline
+  $+2{,}5$ & $-10$ & $15$ & $-0{,}5$\\\hline
+  \end{tabular}}
+}{%
+  Remplissent la table, expliquent le signe de chaque case.
+}{%
+  Relever les élèves qui confondent avec la règle de l'addition.
+}
+
+\partie{II}{Produit de plusieurs nombres relatifs (1 h)}
+\phase{decouverte}{10}{%
+  Fait calculer trois produits de proche en proche, puis compter les facteurs négatifs.
+}{%
+  $A=(+5)\times(-2)\times(-3)=(-10)\times(-3)=30$ \ (2 facteurs négatifs)\\
+  $B=(-4)\times(-1)\times(+3)\times(-2)=4\times3\times(-2)=-24$ \ (3)\\
+  $C=(-1)\times(+5)\times(+8)=-40$ \ (1)
+}{%
+  Calculent deux par deux, cherchent un moyen rapide de trouver le signe.
+}{%
+  Lien entre le nombre de facteurs négatifs et le signe ?
+}
+\phase{institution}{15}{%
+  Énonce la règle, montre la méthode pratique sur un exemple.
+}{%
+  \regle{Un produit de nombres relatifs non nuls est \textbf{positif} s'il comporte un nombre \textbf{pair} de facteurs négatifs ; il est \textbf{négatif} s'il en comporte un nombre \textbf{impair}.}
+  \methode{1) On compte les facteurs négatifs pour trouver le signe. \ 2) On multiplie les distances à zéro, en regroupant les facteurs qui donnent des calculs simples.}
+  \exemple[Exemples]{$(-2)\times(-1)\times(-5)=-10$ (trois facteurs négatifs) ; \ $(-2)\times(+3)\times(-5)=30$ (deux) ;\\
+  $(-5)\times(-2)\times(+1)\times(-4)=-40$ (trois).}
+  \remarque{Si l'un des facteurs est nul, le produit est nul.}
+}{%
+  Recopient, entourent les signes $-$ dans chaque exemple.
+}{%
+  Signe de $(-1)\times(-1)\times(-1)\times(-1)$ ? \ (positif)
+}
+\phase{application}{20}{%
+  Donne l'exercice, fait passer des élèves au tableau, insiste sur le regroupement astucieux.
+}{%
+  \consigne{Exercice d'application.} Donner le signe, puis calculer :\\
+  $A=(-2)\times(-5)\times(-3)$ ; \ $B=(-1)\times(+4)\times(-2{,}5)\times(-2)$ ;\\
+  $C=(-2)\times(-2)\times(-2)\times(-2)$ ; \ $D=(+3)\times(-0{,}5)\times(-4)\times(+10)$ ;\\
+  $E=(-6)\times(+7)\times0\times(-9)$ ; \ $F=(-25)\times(-7{,}3)\times(-4)$.\\[1mm]
+  Réponses : $A=-30$ ; $B=-20$ ; $C=16$ ; $D=60$ ; $E=0$ ;\\ $F=[(-25)\times(-4)]\times(-7{,}3)=100\times(-7{,}3)=-730$.
+}{%
+  Comptent les facteurs négatifs, puis calculent en regroupant.
+}{%
+  Pour $E$ : inutile de compter les signes, un facteur est nul.
+}
+\phase{evaluation}{15}{%
+  Rappelle les priorités opératoires, propose trois calculs à rédiger étape par étape.
+}{%
+  \rappel[Rappel : priorités]{On calcule d'abord dans les parenthèses, puis les multiplications et les divisions, puis les additions et les soustractions.}
+  Calculer : \ $A=-3+(-4)\times5$ ; \ $B=7-2\times(-3)\times(-1)$ ;\\ $C=4\times(-2{,}5)-(-6)\times(-0{,}5)$.\\[1mm]
+  Réponses : $A=-3+(-20)=-23$ ; \ $B=7-6=1$ ; \ $C=-10-3=-13$.
+}{%
+  Soulignent les produits, calculent, comparent avec le voisin.
+}{%
+  Erreur fréquente : $A=(-7)\times5=-35$.
+}
+
+\partie{III}{Quotient de deux nombres relatifs (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Part de $3\times5=15$, donc $5=\frac{15}{3}$, et fait compléter des égalités à trous. Revient à la question 3 de la situation.
+}{%
+  $4\times3=12$ \ donc \ $\frac{12}{4}=3$ ; \quad $7\times(-5)=-35$ \ donc \ $\frac{-35}{-5}=7$ ;\\
+  $(-6)\times6=-36$ \ donc \ $\frac{-36}{-6}=6$ ; \quad $(-7)\times(-3)=21$ \ donc \ $\frac{21}{-3}=-7$.\\
+  Situation : la température baisse de 2 degrés par heure ; pour atteindre $-8$ : $(-8)\div(-2)=4$, soit à 4 h du matin.
+}{%
+  Complètent, rangent les résultats dans un tableau (signe du numérateur, du dénominateur, du quotient).
+}{%
+  Signe de $\frac{-20}{4}$ ? \ (négatif)
+}
+\phase{institution}{20}{%
+  Dicte la définition, la règle des signes du quotient et les cas particuliers.
+}{%
+  \definition{Soient $a$ et $b$ deux nombres relatifs avec $b\neq0$. Le \textbf{quotient} de $a$ par $b$ est le nombre $c$ tel que $b\times c=a$. On écrit $\frac ab=c$ ou $a\div b=c$.}
+  \regle[Diviser deux nombres relatifs]{On divise les distances à zéro et on applique la règle des signes : même signe, quotient positif ; signes contraires, quotient négatif.}
+  \exemple[Exemples]{$(-10)\div5=-2$ car $5\times(-2)=-10$ ; \ $\frac{-21}{-7}=3$ ; \ $(-30)\div(+4)=-7{,}5$.}
+  \remarque{$\frac{-a}{b}=\frac{a}{-b}=-\frac ab$ ; \ $\frac a1=a$ ; \ $\frac 0b=0$ ; \ $\frac a0$ n'a pas de sens.}
+}{%
+  Recopient, vérifient chaque exemple par une multiplication.
+}{%
+  Calculer $\frac{63}{-7}$ et vérifier. \ ($-9$)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait vérifier chaque résultat par un produit.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $(-36)\div(+4)$ ; \ $(-45)\div(-9)$ ; \ $(+7{,}2)\div(-0{,}8)$ ; \ $(-1{,}5)\div(-0{,}5)$ ;\\
+  $0\div(-7)$ ; \ $\frac{-56}{8}$ ; \ $\frac{42}{-6}$ ; \ $\frac{-4{,}8}{-1{,}2}$.\\
+  Trouver le nombre manquant : \ $(-4)\times\square=28$ ; \ $\square\div(-6)=-5$.\\[1mm]
+  Réponses : $-9$ ; $5$ ; $-9$ ; $3$ ; $0$ ; $-7$ ; $-7$ ; $4$ ; \ $\square=-7$ ; $\square=30$.
+}{%
+  Calculent, puis vérifient : $(-1{,}2)\times4=-4{,}8$.
+}{%
+  Pour le nombre manquant : $\square=28\div(-4)$.
+}
+\phase{institution}{15}{%
+  Montre comment encadrer un quotient et le vocabulaire des valeurs approchées.
+}{%
+  \exemple{$17\div6=2{,}8333\ldots$ \ donc \ $2{,}83<17\div6<2{,}84$.}
+  \definition[Valeurs approchées]{$2{,}83$ est la valeur approchée de $17\div6$ \textbf{par défaut} à $0{,}01$ près, $2{,}84$ sa valeur approchée \textbf{par excès}. L'\textbf{arrondi} est la plus proche des deux : on regarde le chiffre suivant ; s'il est inférieur à 5 on garde la valeur par défaut, sinon on prend la valeur par excès.\\
+  L'arrondi de $17\div6$ au centième est $2{,}83$.}
+  \exemple{$13\div(-7)=-1{,}857\ldots$ \ donc \ $-1{,}9<\frac{13}{-7}<-1{,}8$.}
+}{%
+  Posent la division, encadrent, choisissent l'arrondi.
+}{%
+  Arrondi au dixième de $17\div6$ ? \ ($2{,}8$)
+}
+\phase{evaluation}{20}{%
+  Propose l'exercice, puis corrige au tableau.
+}{%
+  On donne $41\div7=5{,}857142\ldots$ Compléter :\\[1mm]
+  {\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|}\hline
+  Valeur approchée & par défaut & par excès & arrondi\\\hline
+  à l'unité & $5$ & $6$ & $6$\\\hline
+  au dixième & $5{,}8$ & $5{,}9$ & $5{,}9$\\\hline
+  au centième & $5{,}85$ & $5{,}86$ & $5{,}86$\\\hline
+  \end{tabular}}\\[1mm]
+  Puis : $29\div8=3{,}625$ ; arrondi au dixième : $3{,}6$.
+}{%
+  Complètent le tableau seuls, justifient l'arrondi par le chiffre suivant.
+}{%
+  Erreur fréquente : prendre toujours la valeur par défaut comme arrondi.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau récapitulatif des règles du chapitre.
+}{%
+  Produit et quotient : même signe, résultat positif ; signes contraires, résultat négatif.\\
+  Produit de plusieurs facteurs : nombre pair de facteurs négatifs, positif ; impair, négatif.\\
+  $\frac ab$ existe seulement si $b\neq0$. \ Valeur par défaut, par excès, arrondi.\\
+  Priorités : parenthèses, puis $\times$ et $\div$, puis $+$ et $-$.
+}{%
+  Complètent le tableau dans leur cahier, donnent un exemple pour chaque règle.
+}{%
+  Questions orales rapides : $(-9)\times(-4)$ ; \ $(-81)\div9$.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) Calculer : $(-6)\times(-7)$ ; $(+4{,}5)\times(-2)$ ; $(-72)\div(-8)$ ; $\frac{35}{-5}$.\par\hfill $42$ ; $-9$ ; $9$ ; $-7$
+    \item (2 pts) Donner le signe sans calculer : $A=(-2{,}3)\times(+5)\times(-1{,}7)\times(-4)$, puis calculer $B=(-1)\times(-2)\times(-3)\times(-4)$. \hfill $A<0$ ; $B=24$
+    \item (3 pts) Calculer : $C=-5+(-3)\times4$ ; \ $D=(-20)\div(-4)-2\times(-3)$. \hfill $C=-17$ ; $D=11$
+    \item (2 pts) $22\div7=3{,}1428\ldots$ : valeurs approchées au centième par défaut, par excès, arrondi. \hfill $3{,}14$ ; $3{,}15$ ; $3{,}14$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Calculer $(-8)\times(+0{,}5)$ ; $(-1{,}2)\times(-3)$ ; $\frac{-18}{-3}$. \ Réponses : $-4$ ; $3{,}6$ ; $6$.\\
+  \consigne{Approfondissement.} Trouver deux entiers relatifs dont le produit est $-24$ et la somme $-2$. \ Réponse : $-6$ et $4$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

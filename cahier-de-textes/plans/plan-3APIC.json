@@ -1,0 +1,2253 @@
+{
+ "niveau": "3APIC",
+ "chapitres": [
+  {
+   "semestre": 1,
+   "numero": 1,
+   "titre": "Les racines carrées",
+   "heures": 10,
+   "domaine": "Activités numériques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 1-4",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "La racine carrée d'un nombre réel positif",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Le carré d'une racine carrée",
+     "num": "4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Résolution de l'équation x² = a",
+     "num": "II"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Si a > 0",
+     "num": "1"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Si a = 0",
+     "num": "2"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Si a < 0",
+     "num": "3"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Les opérations sur les racines carrées",
+     "num": "III"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Racine carrée et produit",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2 : Extraire un carré parfait"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Racine carrée et division",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Suppression de la racine du dénominateur (Rendre le dénominateur rationnel)",
+     "num": "3"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 1 : Dénominateur ne contenant pas + ou −",
+     "num": "a"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 2 : Dénominateur contenant + et −",
+     "num": "b"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition : Le conjugué"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 2,
+   "titre": "Développement, factorisation et identités remarquables",
+   "heures": 6,
+   "domaine": "Activités numériques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 5-8",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Rappel : vocabulaire",
+     "num": "I"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Expression algébrique",
+     "num": "1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Expression numérique",
+     "num": "2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Somme algébrique",
+     "num": "3"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Réduire (Simplifier) une expression algébrique",
+     "num": "4"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "section",
+     "titre": "Développement et factorisation",
+     "num": "II"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Développement",
+     "num": "2"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Factorisation",
+     "num": "3"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 1 : facteur commun sans parenthèses"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 2 : facteur commun avec parenthèse"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 3 : factorisation double"
+    },
+    {
+     "type": "section",
+     "titre": "Identités remarquables",
+     "num": "III"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriétés"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Identités remarquables et développement"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Identités remarquables et factorisation"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Identités remarquables et double factorisation"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    }
+   ],
+   "court": "Développement, factorisation, identités remarquables"
+  },
+  {
+   "semestre": 1,
+   "numero": 3,
+   "titre": "Les puissances",
+   "heures": 6,
+   "domaine": "Activités numériques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 9-11",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Puissance d'un nombre réel",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques et cas particuliers"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Le signe d'une puissance",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Puissance à exposant négatif",
+     "num": "3"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "section",
+     "titre": "Les opérations sur les puissances",
+     "num": "II"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriétés"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "L'écriture scientifique",
+     "num": "III"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Puissances de 10",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Écriture scientifique",
+     "num": "2"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 4,
+   "titre": "Théorème de Thalès",
+   "heures": 12,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 12-14",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Théorème de Thalès direct",
+     "num": "I"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "theoreme",
+     "titre": "Théorème"
+    },
+    {
+     "type": "application",
+     "titre": "Application sur le triangle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "titre": "La réciproque du théorème de Thalès",
+     "num": "II"
+    },
+    {
+     "type": "reciproque",
+     "titre": "Théorème de Thalès réciproque"
+    },
+    {
+     "type": "application",
+     "titre": "Application sur le triangle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 5,
+   "titre": "Théorème de Pythagore",
+   "heures": 3,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 15-17",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Théorème de Pythagore direct",
+     "num": "I"
+    },
+    {
+     "type": "theoreme",
+     "titre": "Théorème"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Théorème réciproque de Pythagore",
+     "num": "II"
+    },
+    {
+     "type": "theoreme",
+     "titre": "Théorème"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Paragraphe supplémentaire : Les relations métriques"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 6,
+   "titre": "Ordre et opérations",
+   "heures": 12,
+   "domaine": "Activités numériques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 18-22",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Comparaison de deux nombres réels",
+     "num": "I"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Ordre et opérations",
+     "num": "II"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Ordre et addition",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Ordre et multiplication",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Ordre et inverse",
+     "num": "3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 5"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Autres propriétés : Carré et racine carrée",
+     "num": "4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 6 : Carré"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 7 : Racine carrée"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Encadrement",
+     "num": "III"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Encadrement d'une somme",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 8"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Encadrement d'un opposé",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 9"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Encadrement d'une différence",
+     "num": "3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 10"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Encadrement d'un produit",
+     "num": "4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 11"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Encadrement d'un inverse",
+     "num": "5"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 12"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Encadrement d'un quotient",
+     "num": "6"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 13"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercices d'application"
+    },
+    {
+     "type": "exercice",
+     "titre": "Exercice 1"
+    },
+    {
+     "type": "exercice",
+     "titre": "Exercice 2"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 7,
+   "titre": "Calcul trigonométrique",
+   "heures": 5,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 23-26",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Les rapports trigonométriques d'un angle aigu",
+     "num": "I"
+    },
+    {
+     "type": "vocabulaire",
+     "titre": "Vocabulaire"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "L'emploi de la calculatrice dans le calcul trigonométrique",
+     "num": "3"
+    },
+    {
+     "type": "section",
+     "titre": "Des relations entre les rapports trigonométriques d'un angle aigu",
+     "num": "II"
+    },
+    {
+     "type": "sous-section",
+     "titre": "La relation entre le cosinus et le sinus d'un angle aigu",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "La relation entre cosinus et sinus et tangente d'un angle aigu",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Les rapports trigonométriques de deux angles complémentaires",
+     "num": "3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Angles particuliers",
+     "num": "4"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 8,
+   "titre": "Angles inscrits et angles au centre",
+   "heures": 4,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 27-29",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Rappel de propriétés importantes",
+     "num": "I"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 5 : deux droites parallèles et une sécante"
+    },
+    {
+     "type": "section",
+     "titre": "Angle inscrit",
+     "num": "II"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "cas-particulier",
+     "titre": "Cas particulier"
+    },
+    {
+     "type": "section",
+     "titre": "Angle au centre",
+     "num": "III"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "titre": "Propriétés",
+     "num": "IV"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Angle inscrit et angle au centre associé",
+     "num": "1"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "cas-particulier",
+     "titre": "Cas particulier"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Deux angles inscrits interceptant le même arc",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "cas-particulier",
+     "titre": "Cas particulier"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 9,
+   "titre": "Triangles isométriques et triangles semblables",
+   "heures": 12,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 30-32",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Triangles isométriques",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple et vocabulaire"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Cas d'isométrie",
+     "num": "4"
+    },
+    {
+     "type": "section",
+     "titre": "Triangles semblables",
+     "num": "II"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Cas de similitude",
+     "num": "4"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 1",
+     "num": "a"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 2",
+     "num": "b"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas 3",
+     "num": "c"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 1,
+   "titre": "Équations et inéquations",
+   "heures": 10,
+   "domaine": "Activités numériques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 42-46",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Équations du premier degré à une inconnue",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Résolution d'une équation du premier degré à une inconnue",
+     "num": "3"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-sous-section",
+     "titre": "Cas et techniques de résolution",
+     "num": "b"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété : Le produit nul"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété : Les solutions de l'équation x² = a"
+    },
+    {
+     "type": "section",
+     "titre": "Résolution des problèmes",
+     "num": "II"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Mise en équation de problèmes",
+     "num": "1"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "titre": "Inéquations du premier degré à une inconnue",
+     "num": "III"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Représentation des solutions d'une inéquation sur une droite graduée",
+     "num": "3"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Résolution des inéquations",
+     "num": "4"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Problème et inéquations",
+     "num": "5"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 2,
+   "titre": "Vecteurs et translation",
+   "heures": 10,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 47-53",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Le vecteur",
+     "num": "I"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Caractéristiques d'un vecteur non nul",
+     "num": "1"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Vecteur nul",
+     "num": "2"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "sous-section",
+     "titre": "L'opposé d'un vecteur",
+     "num": "3"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "section",
+     "titre": "Égalité de deux vecteurs",
+     "num": "II"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriétés importantes"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Somme de deux vecteurs",
+     "num": "III"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Relation de Chasles",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Produit d'un vecteur par un nombre réel",
+     "num": "IV"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Vecteurs et milieu",
+     "num": "3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriétés importantes"
+    },
+    {
+     "type": "application",
+     "titre": "Exercices d'application"
+    },
+    {
+     "type": "exercice",
+     "titre": "Exercice 1"
+    },
+    {
+     "type": "exercice",
+     "titre": "Exercice 2"
+    },
+    {
+     "type": "section",
+     "titre": "La translation",
+     "num": "V"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété caractéristique"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "L'image de quelques figures par une translation",
+     "num": "VI"
+    },
+    {
+     "type": "sous-section",
+     "titre": "L'image d'une droite",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Image d'une demi-droite",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Image d'un segment",
+     "num": "3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Image d'un angle",
+     "num": "4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 5"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Image d'un cercle",
+     "num": "5"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 6"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 3,
+   "titre": "Le repère dans le plan",
+   "heures": 6,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 54-57",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Les coordonnées d'un point",
+     "num": "I"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Repère orthonormé du plan",
+     "num": "1"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Les coordonnées du milieu d'un segment",
+     "num": "3"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Les coordonnées d'un vecteur",
+     "num": "II"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Égalité de deux vecteurs",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Coordonnées de la somme et différence de deux vecteurs",
+     "num": "3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Les coordonnées du produit d'un vecteur par un nombre réel",
+     "num": "4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "La distance entre deux points",
+     "num": "III"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 1 : Propriété 4"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 2 : passage par le vecteur EF"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 4,
+   "titre": "Équation d'une droite",
+   "heures": 8,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 58-61",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "L'équation réduite d'une droite",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 3 : construction d'une droite définie par son équation réduite"
+    },
+    {
+     "type": "cas-particulier",
+     "titre": "Cas particuliers"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "titre": "Détermination de l'équation d'une droite",
+     "num": "II"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Pente d'une droite définie par deux points",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Détermination de l'équation réduite d'une droite définie par deux points",
+     "num": "2"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Détermination de l'équation réduite d'une droite définie par sa pente et un point",
+     "num": "3"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 1 : Vérification"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 2 : Calcul"
+    },
+    {
+     "type": "section",
+     "titre": "Parallélisme et orthogonalité de deux droites",
+     "num": "III"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Condition de parallélisme de deux droites",
+     "num": "1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Condition d'orthogonalité de deux droites",
+     "num": "2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 5,
+   "titre": "Systèmes de deux équations du premier degré à deux inconnues",
+   "heures": 10,
+   "domaine": "Activités numériques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 62-65",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Système de deux équations du premier degré à deux inconnues",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "section",
+     "titre": "La résolution des systèmes",
+     "num": "II"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "titre": "La résolution algébrique d'un système",
+     "num": "2"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode de substitution"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode de combinaison linéaire"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "methode",
+     "titre": "Technique 2"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "titre": "La résolution graphique",
+     "num": "3"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété récapitulative"
+    },
+    {
+     "type": "section",
+     "titre": "Systèmes et problèmes",
+     "num": "III"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    }
+   ],
+   "court": "Systèmes de deux équations à deux inconnues"
+  },
+  {
+   "semestre": 2,
+   "numero": 6,
+   "titre": "Fonction linéaire et fonction affine",
+   "heures": 14,
+   "domaine": "Graphiques, statistiques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 66-69",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Fonction linéaire",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété : Coefficient d'une fonction linéaire"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Représentation graphique d'une fonction linéaire",
+     "num": "4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "titre": "Fonction affine",
+     "num": "II"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété : Coefficient de la fonction affine"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Représentation graphique d'une fonction affine",
+     "num": "4"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 7,
+   "titre": "Statistiques",
+   "heures": 6,
+   "domaine": "Graphiques, statistiques",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 70-75",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Rappel",
+     "num": "I"
+    },
+    {
+     "type": "vocabulaire",
+     "titre": "Vocabulaire statistique"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "section",
+     "titre": "Tableau des effectifs, des effectifs cumulés, des fréquences et des fréquences cumulées",
+     "num": "II"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Série statistique discrète : en valeurs",
+     "num": "1"
+    },
+    {
+     "type": "application",
+     "titre": "Application 1"
+    },
+    {
+     "type": "application",
+     "titre": "Application 2"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Série statistique en classes",
+     "num": "2"
+    },
+    {
+     "type": "application",
+     "titre": "Application 3"
+    },
+    {
+     "type": "section",
+     "titre": "Les paramètres de position",
+     "num": "III"
+    },
+    {
+     "type": "sous-section",
+     "titre": "Le mode",
+     "num": "1"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 3"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "sous-section",
+     "titre": "La moyenne arithmétique",
+     "num": "2"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "titre": "La médiane",
+     "num": "3"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "definition",
+     "titre": "Autre définition : médiane"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "titre": "La dispersion",
+     "num": "IV"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 8,
+   "titre": "Géométrie dans l'espace",
+   "heures": 8,
+   "domaine": "Géométrie",
+   "source": "Cahier de cours 3APIC (manuscrit), p. 76-80",
+   "plan": [
+    {
+     "type": "section",
+     "titre": "Orthogonalité d'une droite et d'un plan",
+     "num": "I"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "theoreme",
+     "titre": "Théorème de Pythagore dans l'espace"
+    },
+    {
+     "type": "theoreme",
+     "titre": "Théorème de Pythagore direct"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "theoreme",
+     "titre": "Théorème de Pythagore réciproque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "titre": "Parallélisme d'une droite et d'un plan",
+     "num": "II"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "theoreme",
+     "titre": "Théorème de Thalès dans l'espace"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété directe"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété réciproque"
+    },
+    {
+     "type": "section",
+     "titre": "Agrandissement et réduction",
+     "num": "III"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "sous-section",
+     "titre": "L'influence de l'agrandissement ou la réduction sur les aires et les volumes",
+     "num": "3"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    }
+   ]
+  }
+ ]
+}

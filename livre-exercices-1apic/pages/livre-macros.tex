@@ -1,0 +1,58 @@
+% Macros propres au livre complet : page de titre, sommaire, pages de semestre.
+% (préambule.tex reste commun avec les tirages de test des chapitres)
+
+\providecommand\nbexercices{?}
+\providecommand\nbchapitres{21}
+\IfFileExists{gen/stats.tex}{\let\nbexercices\relax\let\nbchapitres\relax\input{gen/stats.tex}}{}
+
+% Liste des chapitres par semestre (gen/listechap.tex écrit par generer.py)
+\newcommand\listesemUn{}\newcommand\listesemDeux{}
+\newcommand\chapliste[4]{%
+  \ifnum#3=1 \expandafter\gdef\expandafter\listesemUn\expandafter{\listesemUn\lignesem{#1}{#2}{#4}}%
+  \else      \expandafter\gdef\expandafter\listesemDeux\expandafter{\listesemDeux\lignesem{#1}{#2}{#4}}\fi}
+\IfFileExists{gen/listechap.tex}{\input{gen/listechap.tex}}{}
+\newcommand\lignesem[3]{%
+  \noindent\makebox[10mm][l]{\textsf{\bfseries\color{white}#1}}%
+  \parbox[t]{120mm}{\leavevmode\color{white}\sffamily\raggedright #2}\hfill
+  \textsf{\small\color{white}#3 exercices}\par\vspace{2.6mm}}
+
+% ---------------------------------------------------------------------
+%  Page de semestre : \pagesemestre{semestre}{premier}{dernier}{exercices}
+% ---------------------------------------------------------------------
+\newcommand\pagesemestre[4]{%
+  \clearpage
+  \renewcommand{\numchap}{}\global\ongletfalse
+  \thispagestyle{vide}%
+  \phantomsection\label{sem:#1}%
+  \bookmark[level=0,dest=\@currentHref]{Semestre #1}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[marine] (current page.south west) rectangle (current page.north east);
+    \fill[orange] ([yshift=-120mm]current page.north west) rectangle ([yshift=-122.5mm,xshift=80mm]current page.north west);
+    \node[anchor=south west,text=white,font=\sffamily\bfseries\fontsize{14}{16}\selectfont]
+      at ([xshift=20mm,yshift=-62mm]current page.north west) {SEMESTRE};
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{110}{110}\selectfont]
+      at ([xshift=17mm,yshift=-62mm]current page.north west) {#1};
+    \node[anchor=north east,text=white,font=\sffamily\fontsize{13}{16}\selectfont,align=right]
+      at ([xshift=-22mm,yshift=-70mm]current page.north east)
+      {Chapitres #2 à #3\\[1mm] #4 exercices corrigés};
+    \node[anchor=north west,text width=170mm] at ([xshift=20mm,yshift=-136mm]current page.north west)
+      {\ifnum#1=1 \listesemUn\else\listesemDeux\fi};
+  \end{tikzpicture}%
+  \null\clearpage}
+
+% ---------------------------------------------------------------------
+%  Sommaire
+% ---------------------------------------------------------------------
+\newcommand\sommairesemestre[1]{%
+  \ifnum#1>1 \clearpage\fi
+  \par\vspace{4mm}%
+  \noindent{\sffamily\bfseries\Large\color{marine}Semestre #1}\par\vspace{1.5mm}
+  \noindent{\color{orange}\rule{28mm}{1.4pt}}\par\vspace{4mm}}
+\newcommand\lignesommaire[4]{%
+  \noindent\hyperref[ch:#1]{%
+  \parbox[c]{13mm}{\tikz\node[fill=#4,text=white,font=\sffamily\bfseries\large,minimum width=9mm,
+          minimum height=9mm,rounded corners=1.5mm,inner sep=0pt]{#1};}%
+  \parbox[c]{125mm}{\leavevmode\color{encre}\sffamily\bfseries #2\\[0.6mm]
+     {\small\mdseries\color{gris}#3 exercices corrigés\enspace\textbar\enspace corrigés p.~\pageref{cor:#1}}}%
+  \hfill\parbox[c]{14mm}{\raggedleft\sffamily\bfseries\Large\color{#4}\pageref{ch:#1}}}\par
+  \vspace{1.6mm}\noindent{\color{filet}\rule{\linewidth}{0.4pt}}\par\vspace{2.2mm}}

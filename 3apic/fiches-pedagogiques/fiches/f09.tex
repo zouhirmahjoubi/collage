@@ -1,0 +1,499 @@
+% Fiche S1, chapitre 9 : Triangles isométriques et triangles semblables (12 h)
+% Vérification des calculs et des figures : verif/f09.py
+\begin{fiche}{1}{9}{Triangles isométriques et triangles semblables}{12}
+% codage des côtés (styles locaux à cette fiche)
+\tikzset{
+  neufa/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with
+    {\draw[line width=0.6pt] (0,-1.6pt)--(0,1.6pt);}}},
+  neufb/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with
+    {\draw[line width=0.6pt] (-0.9pt,-1.6pt)--(-0.9pt,1.6pt) (0.9pt,-1.6pt)--(0.9pt,1.6pt);}}},
+  neufc/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with
+    {\draw[line width=0.6pt] (-1.6pt,-1.6pt)--(-1.6pt,1.6pt) (0,-1.6pt)--(0,1.6pt) (1.6pt,-1.6pt)--(1.6pt,1.6pt);}}},
+  neufang/.style={draw,angle radius=2.4mm,line width=0.5pt},
+}
+
+\cadre{%
+  \item Somme des angles d'un triangle.
+  \item Angles opposés par le sommet, alternes-internes.
+  \item Construction d'un triangle.
+  \item Thalès et Pythagore (semestre 1).
+  \item Proportionnalité.
+}{%
+  \item Reconnaître deux triangles isométriques et deux triangles semblables.
+  \item Utiliser les cas d'isométrie pour démontrer l'égalité de longueurs ou d'angles.
+  \item Utiliser les cas de similitude pour démontrer que deux triangles sont semblables.
+  \item Calculer des longueurs à l'aide du rapport de similitude.
+}{%
+  \item Définir deux triangles isométriques ; égalité des angles homologues.
+  \item Connaître et appliquer les deux cas d'isométrie.
+  \item Définir deux triangles semblables ; côtés proportionnels.
+  \item Connaître et appliquer les trois cas de similitude.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, compas, rapporteur.
+  \item Papier calque.
+  \item Manuel de l'élève.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,30 à 32.
+}
+
+\ouverture{%
+  \rh{I}{Triangles isométriques : définition et propriété}{2}
+  \rh{II}{Les cas d'isométrie}{2,5}
+  \rh{III}{Triangles semblables : définition et propriété}{2,5}
+  \rh{IV}{Les cas de similitude}{3}
+  \rh{V}{Synthèse, évaluation, soutien}{2}
+}{%
+  Pour décorer la cour du collège, on pose des carreaux triangulaires de modèle $ABC$ : $AB=6\U{cm}$, $AC=4\U{cm}$, $BC=5\U{cm}$.
+  \begin{enumerate}
+    \item Un carreau $EFG$ a pour côtés $6\U{cm}$, $4\U{cm}$, $5\U{cm}$. Peut-il remplacer le modèle ? A-t-il les mêmes angles ?
+    \item Sur une affiche, un carreau a pour côtés $9\U{cm}$, $6\U{cm}$, $7{,}5\U{cm}$. Même forme ? même taille ?
+    \item Quelles informations suffisent pour l'affirmer ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : distinguer triangles isométriques (même forme, même taille) et triangles semblables (même forme, rapport $1{,}5$).}
+}
+
+\difficultes{%
+    \item Mal associer les sommets homologues : écrire d'abord $A\mapsto E$, $B\mapsto F$, $C\mapsto G$.
+    \item Angle non compris entre les deux côtés (cas 1) : construire un contre-exemple.
+    \item Trois angles égaux, donc isométriques : montrer un agrandissement.
+    \item Rapports écrits dans des sens différents : toujours « grand triangle sur petit ».
+}
+
+\begin{deroulement}
+\partie{I}{Triangles isométriques : définition et propriété (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, distribue les deux carreaux découpés, laisse chercher par binômes.
+}{%
+  Les côtés de $EFG$ ont les mêmes longueurs que ceux de $ABC$ : en superposant (calque), les deux carreaux coïncident.\\
+  Le carreau de l'affiche a la même forme mais pas la même taille (partie III).
+}{%
+  Mesurent, superposent les carreaux, proposent une réponse argumentée.
+}{%
+  Deux triangles de mêmes côtés ont-ils les mêmes angles ?
+}
+\phase{rappel}{10}{%
+  Fait rappeler la somme des angles d'un triangle et les angles opposés par le sommet.
+}{%
+  Dans un triangle : $\ang A+\ang B+\ang C=180\dg$. Si $\ang A=70\dg$ et $\ang B=45\dg$, alors $\ang C=65\dg$.\\
+  Deux angles opposés par le sommet ont la même mesure.
+}{%
+  Calculent l'angle manquant, citent les angles égaux d'une figure.
+}{%
+  $\ang A=38\dg$, $\ang B=90\dg$ : $\ang C=52\dg$.
+}
+\phase{decouverte}{20}{%
+  Fait construire au compas un triangle de côtés $6\U{cm}$, $4\U{cm}$, $5\U{cm}$, puis comparer les triangles des élèves avec du papier calque.
+}{%
+  Tous les triangles construits se superposent (parfois après avoir retourné le calque).\\
+  On mesure les angles : environ $56\dg$, $41\dg$ et $83\dg$ dans chaque triangle.
+}{%
+  Construisent, décalquent, superposent avec le triangle du voisin, mesurent les angles.
+}{%
+  Que remarque-t-on sur les angles des deux triangles ?
+}
+\phase{institution}{30}{%
+  Dicte la définition, le vocabulaire et la propriété 1 ; code la figure aux craies de couleur.
+}{%
+  \definition{Deux triangles sont \textbf{isométriques} lorsque leurs côtés sont, deux à deux, de même longueur.}
+  \begin{minipage}[c]{0.55\linewidth}\raggedright
+  \exemple[Exemple et vocabulaire]{$AB=EF=6$, $AC=EG=4$, $BC=FG=5$ : les triangles $ABC$ et $EFG$ sont isométriques.\\
+  $A$ et $E$ sont des sommets homologues ; $\seg{AB}$ et $\seg{EF}$ des côtés homologues ; $\ang A$ et $\ang E$ des angles homologues.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.43\linewidth}\centering
+  \begin{tikzpicture}[scale=0.27,font=\footnotesize]
+    \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.25,{sqrt(10.9375)});
+    \draw[neufc] (A)--(B); \draw[neufb] (B)--(C); \draw[neufa] (C)--(A);
+    \pic[neufang]{angle=B--A--C};
+    \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+    \begin{scope}[shift={(13.5,{sqrt(10.9375)})},rotate=180]
+      \coordinate (E) at (0,0); \coordinate (F) at (6,0); \coordinate (G) at (2.25,{sqrt(10.9375)});
+      \draw[neufc] (E)--(F); \draw[neufb] (F)--(G); \draw[neufa] (G)--(E);
+      \pic[neufang]{angle=F--E--G};
+    \end{scope}
+    \node[above right] at (E){$E$}; \node[above left] at (F){$F$}; \node[below] at (G){$G$};
+  \end{tikzpicture}
+  \end{minipage}
+  \propriete[Propriété 1]{Si deux triangles sont isométriques, alors leurs angles homologues ont la même mesure.\\
+  Ici : $\ang A=\ang E$, \ $\ang B=\ang F$, \ $\ang C=\ang G$.}
+}{%
+  Recopient, codent la figure, nomment les éléments homologues.
+}{%
+  Quel est le côté homologue de $\seg{BC}$ ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice, insiste sur l'écriture de la correspondance des sommets, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item $ABC$ et $DEF$ isométriques : $AB=DE$, $BC=EF$, $AC=DF$, $\ang A=70\dg$, $\ang B=45\dg$. Calculer $\ang D$, $\ang E$, $\ang F$.
+    \item $ABCD$ est un parallélogramme. Montrer que $\ang{ABC}=\ang{CDA}$.
+  \end{enumerate}
+  Réponses : 1) $70\dg$, $45\dg$, $65\dg$. \ 2) $AB=CD$, $BC=DA$, $\seg{AC}$ commun : $ABC$ et $CDA$ isométriques, donc $\ang{ABC}=\ang{CDA}$.
+}{%
+  Écrivent la correspondance, appliquent la propriété 1.
+}{%
+  Erreur fréquente : associer $\ang B$ à $\ang F$ sans vérifier les côtés.
+}
+\phase{evaluation}{20}{%
+  Propose une question flash sur l'ardoise, corrige aussitôt.
+}{%
+  $MNP$ et $RST$ sont isométriques : $MN=RS=5$, $NP=ST=7$, $MP=RT=6$, et $\ang M=78\dg$. Quel angle de $RST$ mesure $78\dg$ ?\\
+  Réponse : $\ang R$ (homologue de $\ang M$).
+}{%
+  Répondent individuellement, justifient par les côtés homologues.
+}{%
+  Nommer les trois paires de côtés homologues.
+}
+
+\partie{II}{Les cas d'isométrie (2 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait construire deux triangles : l'un avec $AB=4\U{cm}$, $AC=3\U{cm}$, $\ang A=50\dg$ ; l'autre avec $BC=5\U{cm}$, $\ang B=40\dg$, $\ang C=60\dg$.
+}{%
+  Pour chaque consigne, tous les triangles de la classe se superposent : trois informations bien choisies suffisent.\\
+  Avec seulement trois angles ($50\dg$, $60\dg$, $70\dg$), les triangles ont la même forme mais pas la même taille.
+}{%
+  Construisent, comparent au calque, constatent que le triangle est unique.
+}{%
+  Peut-on construire deux triangles différents avec $AB=4$, $AC=3$, $\ang A=50\dg$ ?
+}
+\phase{institution}{25}{%
+  Énonce le cas 1 en insistant sur le mot « compris ».
+}{%
+  \begin{minipage}[c]{0.6\linewidth}
+  \propriete[Cas 1 d'isométrie]{Si deux triangles ont un angle de même mesure \textbf{compris} entre deux côtés respectivement de même longueur, alors ils sont isométriques.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\linewidth}\centering
+  \begin{tikzpicture}[scale=0.3,font=\footnotesize]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (50:3);
+    \draw[neufb] (A)--(B); \draw (B)--(C); \draw[neufa] (C)--(A);
+    \pic[neufang,"$50\dg$",angle eccentricity=2.1]{angle=B--A--C};
+    \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+    \begin{scope}[shift={(6.2,0)}]
+      \coordinate (E) at (0,0); \coordinate (F) at (4,0); \coordinate (G) at (50:3);
+      \draw[neufb] (E)--(F); \draw (F)--(G); \draw[neufa] (G)--(E);
+      \pic[neufang]{angle=F--E--G};
+    \end{scope}
+    \node[below left] at (E){$E$}; \node[below right] at (F){$F$}; \node[above] at (G){$G$};
+  \end{tikzpicture}
+  \end{minipage}
+  \exemple{$AB=EF=4$, $AC=EG=3$ et $\ang A=\ang E=50\dg$ : $ABC$ et $EFG$ sont isométriques, donc $BC=FG$.}
+}{%
+  Recopient, codent la figure avec les mêmes marques.
+}{%
+  Quel angle doit être égal si $AB=EF$ et $BC=FG$ ?
+}
+\phase{institution}{20}{%
+  Énonce le cas 2 et la mise en garde sur les trois angles.
+}{%
+  \begin{minipage}[c]{0.6\linewidth}
+  \propriete[Cas 2 d'isométrie]{Si deux triangles ont un côté de même longueur \textbf{compris} entre deux angles respectivement de même mesure, alors ils sont isométriques.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\linewidth}\centering
+  \begin{tikzpicture}[scale=0.42,font=\footnotesize]
+    \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+    \coordinate (B1) at (40:6); \coordinate (C1) at ($(C)+(120:6)$);
+    \coordinate (A) at (intersection of B--B1 and C--C1);
+    \draw[neufa] (B)--(C); \draw (C)--(A)--(B);
+    \pic[neufang,"$40\dg$",angle eccentricity=2.2]{angle=C--B--A};
+    \pic[neufang,"$60\dg$",angle eccentricity=2]{angle=A--C--B};
+    \node[below left] at (B){$B$}; \node[below right] at (C){$C$}; \node[above] at (A){$A$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{Trois angles égaux ne suffisent pas : deux triangles de mêmes angles peuvent avoir des tailles différentes.}
+}{%
+  Recopient, repèrent le côté compris entre les deux angles.
+}{%
+  $\ang B=\ang E$, $\ang C=\ang F$ : quel côté doit être égal ?
+}
+\phase{application}{35}{%
+  Donne les deux exercices, demande une rédaction complète : données, cas utilisé, conclusion.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Les segments $\seg{AC}$ et $\seg{BD}$ ont le même milieu $O$. Montrer que $OAB$ et $OCD$ sont isométriques et en déduire que $AB=CD$.
+    \item $ABC$ est isocèle en $A$ ; la bissectrice de $\ang{BAC}$ coupe $\seg{BC}$ en $I$. Montrer que $IB=IC$.
+  \end{enumerate}
+  Réponses : 1) $OA=OC$, $OB=OD$ et $\ang{AOB}=\ang{COD}$ (opposés par le sommet) : cas 1, donc $AB=CD$.\\
+  2) $AB=AC$, $\ang{BAI}=\ang{CAI}$, $\seg{AI}$ commun : $ABI$ et $ACI$ isométriques (cas 1), donc $IB=IC$.
+}{%
+  Codent la figure, choisissent le cas, rédigent.
+}{%
+  Erreur fréquente : oublier de citer l'angle compris.
+}
+\phase{evaluation}{25}{%
+  Fait reconnaître, dans trois situations, si les triangles sont isométriques et par quel cas.
+}{%
+  a) $AB=DE=4$, $BC=EF=6$, $\ang B=\ang E=35\dg$. \hfill oui, cas 1\\
+  b) $AB=DE=5$, $\ang A=\ang D=50\dg$, $\ang B=\ang E=60\dg$. \hfill oui, cas 2\\
+  c) $\ang A=\ang D=50\dg$, $\ang B=\ang E=60\dg$, $\ang C=\ang F=70\dg$. \hfill on ne peut pas conclure
+}{%
+  Répondent par écrit, justifient chaque choix.
+}{%
+  Relever les élèves qui répondent « oui » au c).
+}
+\phase{devoir}{25}{%
+  Donne le travail à la maison, fait tracer la figure en classe.
+}{%
+  $ABC$ est un triangle, $M$ le milieu de $\seg{BC}$ et $E$ le symétrique de $A$ par rapport à $M$. Montrer que $ABM$ et $ECM$ sont isométriques, puis que $AB=CE$.\\
+  Réponse : $MB=MC$, $MA=ME$, $\ang{AMB}=\ang{EMC}$ (opposés par le sommet) : cas 1, donc $AB=EC$.
+}{%
+  Tracent la figure, notent le travail.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Triangles semblables : définition et propriété (2 h 30 min)}
+\phase{decouverte}{25}{%
+  Revient à la question 2 de la situation : fait mesurer les angles du carreau de l'affiche et calculer les rapports des côtés.
+}{%
+  Les angles du carreau de l'affiche sont ceux du modèle (environ $56\dg$, $41\dg$, $83\dg$).\\
+  $\dfrac96=\dfrac64=\dfrac{7{,}5}{5}=1{,}5$ : les côtés sont proportionnels.
+}{%
+  Mesurent au rapporteur, calculent les rapports, comparent.
+}{%
+  Les deux carreaux ont-ils la même forme ? la même taille ?
+}
+\phase{institution}{25}{%
+  Dicte la définition, illustre par un agrandissement codé.
+}{%
+  \definition{Deux triangles sont \textbf{semblables} lorsque leurs angles sont, deux à deux, de même mesure.}
+  \begin{minipage}[c]{0.55\linewidth}\raggedright
+  \exemple{$A'B'C'$ est un agrandissement de $ABC$ : $\ang{A'}=\ang A$, $\ang{B'}=\ang B$, $\ang{C'}=\ang C$. Les triangles sont semblables.\\
+  $AB=6$, $AC=4$, $BC=5$ ; \ $A'B'=9$, $A'C'=6$, $B'C'=7{,}5$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.43\linewidth}\centering
+  \begin{tikzpicture}[scale=0.18,font=\footnotesize]
+    \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.25,{sqrt(10.9375)});
+    \draw (A)--(B)--(C)--cycle;
+    \pic[neufang,angle radius=2mm]{angle=B--A--C}; \pic[neufang,angle radius=2mm,double]{angle=C--B--A};
+    \node[below left] at (A){$A$}; \node[below right] at (B){$B$}; \node[above] at (C){$C$};
+    \begin{scope}[shift={(10,0)},scale=1.5]
+      \coordinate (A') at (0,0); \coordinate (B') at (6,0); \coordinate (C') at (2.25,{sqrt(10.9375)});
+    \end{scope}
+    \draw (A')--(B')--(C')--cycle;
+    \pic[neufang,angle radius=2mm]{angle=B'--A'--C'}; \pic[neufang,angle radius=2mm,double]{angle=C'--B'--A'};
+    \node[below left] at (A'){$A'$}; \node[below right] at (B'){$B'$}; \node[above] at (C'){$C'$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque[Remarques]{Deux triangles isométriques sont semblables. Si deux angles sont égaux deux à deux, le troisième l'est aussi (somme $180\dg$).}
+}{%
+  Recopient, codent les angles homologues.
+}{%
+  Deux triangles semblables sont-ils toujours isométriques ?
+}
+\phase{institution}{25}{%
+  Énonce la propriété 2, définit le rapport de similitude, fait le lien avec Thalès.
+}{%
+  \propriete[Propriété 2]{Si deux triangles $ABC$ et $A'B'C'$ sont semblables (sommets homologues dans cet ordre), alors les longueurs de leurs côtés homologues sont proportionnelles :
+  \[\frac{A'B'}{AB}=\frac{A'C'}{AC}=\frac{B'C'}{BC}=k.\]
+  $k$ est le \textbf{rapport de similitude}.}
+  \remarque[Remarques importantes]{Si $k>1$, $A'B'C'$ est un agrandissement de $ABC$ ; si $k<1$, une réduction ; si $k=1$, les triangles sont isométriques.\\
+  Si $M\in\seg{AB}$, $N\in\seg{AC}$ et $\dte{MN}\parallel\dte{BC}$, alors $AMN$ et $ABC$ sont semblables (angles correspondants).}
+}{%
+  Recopient, calculent $k$ dans l'exemple : $k=\frac96=1{,}5$.
+}{%
+  Calculer $k$ si $AB=4$ et $A'B'=10$.
+}
+\phase{application}{35}{%
+  Donne l'exercice, fait écrire l'égalité des rapports avant tout calcul.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item $ABC$ et $EFG$ sont semblables ($A\mapsto E$, $B\mapsto F$, $C\mapsto G$) avec $AB=4$, $BC=6$, $AC=5$ et $EF=6$. Calculer $k$, $FG$ et $EG$.
+    \item $M\in\seg{AB}$, $N\in\seg{AC}$, $\dte{MN}\parallel\dte{BC}$, $AM=2$, $AB=5$, $BC=7{,}5$. Calculer $MN$.
+  \end{enumerate}
+  Réponses : 1) $k=\frac64=1{,}5$ ; $FG=1{,}5\times6=9$ ; $EG=1{,}5\times5=7{,}5$.\\
+  2) $AMN$ et $ABC$ semblables, $k=\frac{AM}{AB}=\frac25$, donc $MN=\frac25\times7{,}5=3$.
+}{%
+  Écrivent la correspondance, calculent le rapport puis les longueurs.
+}{%
+  Erreur fréquente : $k=\frac{AB}{EF}$ puis multiplier par $k$.
+}
+\phase{evaluation}{20}{%
+  Pose une question écrite courte, corrigée aussitôt.
+}{%
+  Un triangle a pour côtés $3$, $4$ et $5$. Un triangle semblable a un rapport $k=2$. Donner ses côtés et comparer les périmètres.\\
+  Réponse : $6$, $8$, $10$ ; périmètres $12$ et $24$ : le périmètre est multiplié par $k=2$.
+}{%
+  Calculent seuls, comparent avec le voisin.
+}{%
+  Vérifier que les trois rapports valent 2.
+}
+\phase{devoir}{20}{%
+  Donne l'exercice à la maison.
+}{%
+  $ABC$ : $\ang A=35\dg$, $\ang B=105\dg$. \ $DEF$ : $\ang D=35\dg$, $\ang F=40\dg$. Ces triangles sont-ils semblables ?\\
+  Réponse : $\ang C=40\dg$ et $\ang E=105\dg$ : oui ($A\mapsto D$, $B\mapsto E$, $C\mapsto F$).
+}{%
+  Calculent les angles manquants, concluent.
+}{%
+  Correction en début de séance.
+}
+
+\partie{IV}{Les cas de similitude (3 h)}
+\phase{decouverte}{20}{%
+  Fait construire des triangles avec deux angles donnés ($40\dg$ et $75\dg$) et des côtés de longueurs différentes.
+}{%
+  Tous les triangles obtenus ont la même forme : le troisième angle vaut $65\dg$ dans chacun.\\
+  Deux angles égaux suffisent pour que deux triangles soient semblables.
+}{%
+  Construisent, mesurent le troisième angle, comparent les formes.
+}{%
+  Pourquoi le troisième angle est-il toujours $65\dg$ ?
+}
+\phase{institution}{30}{%
+  Énonce les cas 1 et 2, illustre chacun par un exemple.
+}{%
+  \propriete[Cas 1 de similitude]{Si deux angles d'un triangle ont respectivement la même mesure que deux angles d'un autre triangle, alors ces triangles sont semblables.}
+  \exemple{$\ang A=\ang D=40\dg$ et $\ang C=\ang F=65\dg$ : $ABC$ et $DEF$ sont semblables.}
+  \propriete[Cas 2 de similitude]{Si les longueurs des côtés d'un triangle sont proportionnelles aux longueurs des côtés d'un autre triangle, alors ces triangles sont semblables.}
+  \exemple{$ABC$ : $4$, $6$, $8$ ; \ $DEF$ : $6$, $9$, $12$. \ $\frac64=\frac96=\frac{12}8=1{,}5$ : semblables.}
+}{%
+  Recopient, vérifient les rapports de l'exemple.
+}{%
+  Les triangles de côtés $2$, $3$, $4$ et $4$, $6$, $9$ sont-ils semblables ?
+}
+\phase{institution}{25}{%
+  Énonce le cas 3 et la méthode de choix du cas.
+}{%
+  \begin{minipage}[c]{0.6\linewidth}
+  \propriete[Cas 3 de similitude]{Si deux triangles ont un angle de même mesure compris entre deux côtés de longueurs proportionnelles, alors ils sont semblables.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\linewidth}\centering
+  \begin{tikzpicture}[scale=0.22,font=\footnotesize]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (45:6);
+    \draw (A)--node[below]{$4$}(B)--(C)--node[above left,inner sep=1pt]{$6$}cycle;
+    \pic[neufang,angle radius=2mm]{angle=B--A--C};
+    \node[below left] at (A){$A$}; \node[right] at (B){$B$}; \node[above] at (C){$C$};
+    \begin{scope}[shift={(7,0)}]
+      \coordinate (D) at (0,0); \coordinate (E) at (6,0); \coordinate (F) at (45:9);
+    \end{scope}
+    \draw (D)--node[below]{$6$}(E)--(F)--node[above left,inner sep=1pt]{$9$}cycle;
+    \pic[neufang,angle radius=2mm]{angle=E--D--F};
+    \node[below left] at (D){$D$}; \node[right] at (E){$E$}; \node[above] at (F){$F$};
+  \end{tikzpicture}
+  \end{minipage}
+  \exemple{$\ang A=\ang D=45\dg$, $\frac{DE}{AB}=\frac64=1{,}5$ et $\frac{DF}{AC}=\frac96=1{,}5$ : semblables (cas 3).}
+  \remarque{Pour deux triangles rectangles, un angle aigu de même mesure suffit (cas 1).}
+}{%
+  Recopient, calculent les deux rapports.
+}{%
+  Quel cas utiliser si l'on connaît seulement des angles ?
+}
+\phase{application}{40}{%
+  Donne l'exercice, fait coder l'angle commun et les angles droits, puis corriger au tableau.
+}{%
+  \begin{minipage}[c]{0.6\linewidth}
+  \consigne{Exercice d'application.} $ABC$ est rectangle en $A$, $H$ est le pied de la hauteur issue de $A$, $AB=6$ et $AC=8$.
+  \begin{enumerate}
+    \item Calculer $BC$.
+    \item Montrer que $ABC$ et $HBA$ sont semblables.
+    \item En déduire $BH$ et $AH$.
+  \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\linewidth}\centering
+  \begin{tikzpicture}[scale=0.32,font=\footnotesize]
+    \coordinate (B) at (0,0); \coordinate (C) at (10,0); \coordinate (A) at (3.6,4.8); \coordinate (H) at (3.6,0);
+    \draw (A)--(B)--(C)--cycle; \draw (A)--(H);
+    \angledroit{B}{A}{C} \angledroit{A}{H}{C}
+    \node[left] at (B){$B$}; \node[right] at (C){$C$}; \node[above] at (A){$A$}; \node[below] at (H){$H$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  Réponses : 1) $BC^2=6^2+8^2=100$, $BC=10$. \ 2) $\ang B$ commun et $\ang{BAC}=\ang{BHA}=90\dg$ : cas 1 ($A\mapsto H$, $B\mapsto B$, $C\mapsto A$).\\
+  3) $\frac{HB}{AB}=\frac{HA}{AC}=\frac{BA}{BC}=\frac6{10}$ : $BH=\frac{6\times6}{10}=3{,}6$ ; $AH=\frac{6\times8}{10}=4{,}8$.
+}{%
+  Codent la figure, écrivent la correspondance, calculent.
+}{%
+  Erreur fréquente : associer $A$ à $A$ dans les deux triangles.
+}
+\phase{application}{20}{%
+  Propose un second exercice utilisant le cas 3, sans droites parallèles.
+}{%
+  $AB=6$, $AC=9$ ; $E\in\seg{AB}$ avec $AE=3$ et $F\in\seg{AC}$ avec $AF=2$ ; $BC=7{,}5$. Montrer que $AEF$ et $ACB$ sont semblables, puis calculer $EF$.\\
+  Réponse : $\frac{AE}{AC}=\frac39=\frac13$ et $\frac{AF}{AB}=\frac26=\frac13$, $\ang A$ commun : cas 3 ; $EF=\frac13\times7{,}5=2{,}5$.
+}{%
+  Calculent les deux rapports, repèrent l'angle commun.
+}{%
+  Pourquoi $\dte{EF}$ n'est-elle pas forcément parallèle à $\dte{BC}$ ?
+}
+\phase{evaluation}{25}{%
+  Fait reconnaître si les triangles sont semblables et par quel cas.
+}{%
+  a) $ABC$ : $\ang A=50\dg$, $\ang B=60\dg$ ; $DEF$ : $\ang D=60\dg$, $\ang E=70\dg$. \hfill oui, cas 1 ($\ang C=70\dg$)\\
+  b) côtés $3$, $5$, $6$ et $6$, $10$, $12$. \hfill oui, cas 2, $k=2$\\
+  c) côtés $2$, $3$, $4$ et $4$, $6$, $9$. \hfill non ($\frac94\neq2$)\\
+  d) $\ang A=\ang D=45\dg$, $AB=4$, $AC=6$, $DE=6$, $DF=9$. \hfill oui, cas 3, $k=1{,}5$
+}{%
+  Répondent par écrit, justifient chaque réponse.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+\phase{devoir}{20}{%
+  Donne l'exercice à la maison et annonce l'évaluation.
+}{%
+  $ABCD$ est un trapèze de bases $\seg{AB}$ et $\seg{CD}$, ses diagonales se coupent en $O$. $AB=4$, $CD=10$, $OA=3$. Montrer que $OAB$ et $OCD$ sont semblables, puis calculer $OC$.\\
+  Réponse : angles alternes-internes ($\ang{OAB}=\ang{OCD}$) et opposés par le sommet : cas 1 ; $k=\frac{10}{4}=2{,}5$, $OC=2{,}5\times3=7{,}5$.
+}{%
+  Notent le travail, tracent la figure.
+}{%
+  Correction en début de séance.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (2 h)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau comparatif des deux notions.
+}{%
+  \textbf{Isométriques} : mêmes côtés (définition) ; cas 1 : angle compris entre deux côtés égaux ; cas 2 : côté compris entre deux angles égaux. Angles homologues égaux.\\
+  \textbf{Semblables} : mêmes angles (définition) ; cas 1 : deux angles égaux ; cas 2 : côtés proportionnels ; cas 3 : angle compris entre côtés proportionnels. Côtés homologues proportionnels, rapport $k$.
+}{%
+  Complètent le tableau dans leur cahier.
+}{%
+  Questions orales rapides sur chaque cas.
+}
+\phase{application}{30}{%
+  Propose un exercice de synthèse en binômes, corrigé au tableau.
+}{%
+  \consigne{Exercice de synthèse.} $ABC$ est rectangle en $A$, $AB=9$, $AC=12$ ; $M\in\seg{AB}$ avec $AM=3$, $N\in\seg{AC}$ avec $AN=4$.
+  \begin{enumerate}
+    \item Montrer que $AMN$ et $ABC$ sont semblables et donner le rapport.
+    \item Calculer $BC$ puis $MN$.
+  \end{enumerate}
+  Réponses : 1) $\ang A$ commun, $\frac{AM}{AB}=\frac39=\frac13$ et $\frac{AN}{AC}=\frac4{12}=\frac13$ : cas 3, $k=\frac13$. \ 2) $BC=15$ ; $MN=\frac13\times15=5$.
+}{%
+  Cherchent en binômes, présentent leur rédaction.
+}{%
+  Vérifier $MN$ par Pythagore : $3^2+4^2=25$.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 20 points).}
+  \begin{enumerate}
+    \item (5 pts) $\seg{AB}$ et $\seg{CD}$ ont le même milieu $O$. Montrer que $OAC$ et $OBD$ sont isométriques ; en déduire $AC=BD$. \hfill cas 1
+    \item (5 pts) $ABC$ : $AB=4$, $BC=6$, $AC=7$ ; \ $EFG$ : $EF=8$, $FG=12$, $EG=14$. Sont-ils semblables ? \hfill oui, cas 2, $k=2$
+    \item (10 pts) $ABC$ est rectangle en $A$, $AB=9$, $AC=12$, $H$ pied de la hauteur issue de $A$. a) Calculer $BC$. b) Montrer que $ABC$ et $HBA$ sont semblables. c) Calculer $BH$, $AH$ et $HC$. \hfill $BC=15$ ; $BH=5{,}4$ ; $AH=7{,}2$ ; $HC=9{,}6$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Les triangles de côtés $5$, $7$, $8$ et $10$, $14$, $16$ sont-ils semblables ? (oui, $k=2$). Écrire la correspondance des sommets.\\
+  \consigne{Approfondissement.} Dans l'exercice 3 de l'évaluation, montrer que $HBA$ et $HAC$ sont semblables et vérifier que $AH^2=BH\times HC$ ($7{,}2^2=5{,}4\times9{,}6=51{,}84$).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

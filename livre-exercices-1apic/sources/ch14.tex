@@ -1,0 +1,565 @@
+@chapitre 14
+@titre Parallélogramme
+@semestre 2
+@domaine geo
+@objectifs
+\item Connaître la définition du parallélogramme et son vocabulaire.
+\item Utiliser les propriétés des diagonales, des côtés et des angles d'un parallélogramme.
+\item Démontrer qu'un quadrilatère est un parallélogramme à l'aide des propriétés réciproques.
+\item Construire un parallélogramme à partir de côtés, d'angles ou de diagonales.
+\item Calculer le périmètre et l'aire d'un parallélogramme à l'aide d'une hauteur.
+@essentiel
+\regle{Définition}
+Un \textbf{parallélogramme} est un quadrilatère dont les côtés opposés sont parallèles deux à deux.
+\regle{Diagonales}
+Si $ABCD$ est un parallélogramme, alors ses diagonales $\seg{AC}$ et $\seg{BD}$ ont le même milieu $O$, qui est son centre de symétrie.\\
+Réciproquement, un quadrilatère dont les diagonales ont le même milieu est un parallélogramme.
+\regle{Côtés}
+Dans un parallélogramme, les côtés opposés ont la même longueur.\\
+Réciproquement, un quadrilatère non croisé dont les côtés opposés ont la même longueur deux à deux est un parallélogramme. Un quadrilatère non croisé qui a deux côtés opposés parallèles et de même longueur est un parallélogramme.
+\regle{Angles}
+Dans un parallélogramme, les angles opposés ont la même mesure et deux angles consécutifs sont supplémentaires (leur somme est $180\dg$).\\
+Réciproquement, un quadrilatère non croisé dont les angles opposés ont la même mesure deux à deux est un parallélogramme.
+\regle{Hauteur, aire et périmètre}
+Une hauteur est la distance entre deux côtés opposés. Aire $=$ côté $\times$ hauteur relative à ce côté ;\quad périmètre de $ABCD$ $=2\times(AB+BC)$.
+@exo 1 | Reconnaître des parallélogrammes
+\begin{minipage}{\linewidth}
+Parmi ces quatre quadrilatères tracés sur un quadrillage, lesquels sont des parallélogrammes ? Justifie en comptant les carreaux.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.4cm,y=0.4cm,handle active characters in code]
+\draw[grille] (-1,-1) grid[step=1] (23,5);
+\draw[trait,remplie] (0,0)--(4,0)--(5,2)--(1,2)--cycle;
+\draw[trait,remplie] (7,0)--(11,0)--(10,2)--(8,2)--cycle;
+\draw[trait,remplie] (13,0)--(15,1)--(15,4)--(13,3)--cycle;
+\draw[trait,remplie] (18,1)--(20,0)--(22,1)--(20,4)--cycle;
+\node[below left] at (0,0) {$A$}; \node[below right] at (4,0) {$B$}; \node[above right] at (5,2) {$C$}; \node[above left] at (1,2) {$D$};
+\node[below left] at (7,0) {$E$}; \node[below right] at (11,0) {$F$}; \node[above right] at (10,2) {$G$}; \node[above left] at (8,2) {$H$};
+\node[below left] at (13,0) {$I$}; \node[right] at (15,1) {$J$}; \node[above right] at (15,4) {$K$}; \node[left] at (13,3) {$L$};
+\node[left] at (18,1) {$M$}; \node[below] at (20,0) {$N$}; \node[right] at (22,1) {$P$}; \node[above] at (20,4) {$Q$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+@sol
+Un quadrilatère est un parallélogramme si ses côtés opposés sont parallèles : sur le quadrillage, on vérifie que le trajet d'un côté est le même que celui du côté opposé.
+\begin{itemize}
+\item $ABCD$ : $\seg{AB}$ et $\seg{DC}$ : $4$ carreaux à droite ; $\seg{AD}$ et $\seg{BC}$ : $1$ à droite et $2$ vers le haut. C'est \rep{un parallélogramme}.
+\item $EFGH$ : $\dte{EF}\parallel\dte{HG}$, mais de $E$ à $H$ on fait $1$ à droite et $2$ vers le haut, alors que de $F$ à $G$ on fait $1$ à gauche et $2$ vers le haut : $\dte{EH}$ et $\dte{FG}$ ne sont pas parallèles. \rep{Ce n'est pas un parallélogramme}.
+\item $IJKL$ : de $I$ à $J$ et de $L$ à $K$ : $2$ à droite et $1$ vers le haut ; $\seg{IL}$ et $\seg{JK}$ : $3$ vers le haut. C'est \rep{un parallélogramme}.
+\item $MNPQ$ : $\dte{MN}$ et $\dte{QP}$ ne sont pas parallèles (de $M$ à $N$ : $2$ à droite, $1$ vers le bas ; de $Q$ à $P$ : $2$ à droite, $3$ vers le bas). \rep{Ce n'est pas un parallélogramme}.
+\end{itemize}
+@exo 1 | Le vocabulaire
+\begin{minipage}{\linewidth}
+$ABCD$ est un parallélogramme de centre $O$.
+\par\medskip
+\begin{minipage}[c]{0.55\linewidth}
+\begin{questions}
+\item Nomme les côtés opposés.
+\item Nomme les deux côtés consécutifs issus de $A$.
+\item Nomme les diagonales.
+\item Nomme les paires d'angles opposés.
+\item Quel est le symétrique de $A$ par rapport à $O$ ? et celui de $\seg{AB}$ ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.8,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (6.2,2.6); \coordinate (D) at (1.2,2.6);
+\coordinate (O) at ($(A)!0.5!(C)$);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[constr] (A)--(C) (B)--(D);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[below]{O}{O}
+\end{tikzpicture}
+\end{minipage}
+\end{minipage}\par
+@sol
+\begin{questions}
+\item Côtés opposés : \rep{$\seg{AB}$ et $\seg{DC}$} ; \rep{$\seg{AD}$ et $\seg{BC}$}.
+\item Côtés consécutifs issus de $A$ : \rep{$\seg{AB}$ et $\seg{AD}$}.
+\item Diagonales : \rep{$\seg{AC}$ et $\seg{BD}$}.
+\item Angles opposés : \rep{$\ang{DAB}$ et $\ang{BCD}$} ; \rep{$\ang{ABC}$ et $\ang{CDA}$}.
+\item $O$ est le milieu de $\seg{AC}$, donc le symétrique de $A$ est \rep{$C$} ; $O$ est aussi le milieu de $\seg{BD}$, donc le symétrique de $\seg{AB}$ est \rep{$\seg{CD}$}.
+\end{questions}
+@exo 1 | Longueurs dans un parallélogramme
+\begin{minipage}{\linewidth}
+$EFGH$ est un parallélogramme de centre $O$, avec $EF=4,5\U{cm}$, $FG=3,5\U{cm}$, $EG=7\U{cm}$ et $FH=4\U{cm}$.
+\par\medskip
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Calcule $GH$ et $EH$. Justifie.
+\item Calcule $OE$, $OG$, $OF$ et $OH$.
+\item Calcule le périmètre de $EFGH$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.75,handle active characters in code]
+\coordinate (E) at (0,0); \coordinate (F) at (4.5,0);
+\coordinate (O) at ({28.5/9},{sqrt(3.5^2-(28.5/9)^2)});
+\coordinate (G) at ($(E)!2!(O)$); \coordinate (H) at ($(F)!2!(O)$);
+\draw[trait] (E)--(F)--(G)--(H)--cycle;
+\draw[constr] (E)--(G) (F)--(H);
+\point[below left]{E}{E} \point[below right]{F}{F} \point[above right]{G}{G} \point[above left]{H}{H} \point[below]{O}{O}
+\end{tikzpicture}
+\end{minipage}
+\end{minipage}\par
+@sol
+\begin{questions}
+\item Les côtés opposés d'un parallélogramme ont la même longueur : $GH=EF=\rep{$4,5\U{cm}$}$ et $EH=FG=\rep{$3,5\U{cm}$}$.
+\item Les diagonales ont le même milieu $O$ : $OE=OG=7\div2=\rep{$3,5\U{cm}$}$ et $OF=OH=4\div2=\rep{$2\U{cm}$}$.
+\item $2\times(4,5+3,5)=2\times8=\rep{$16\U{cm}$}$.
+\end{questions}
+@exo 1 | Angles d'un parallélogramme
+\begin{minipage}{\linewidth}
+$ABCD$ est un parallélogramme tel que $\ang{DAB}=65\dg$.
+\par\medskip
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Calcule $\ang{BCD}$. Justifie.
+\item Calcule $\ang{ABC}$ et $\ang{CDA}$.
+\item Vérifie que la somme des quatre angles vaut $360\dg$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.75,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (D) at (65:3); \coordinate (C) at ($(B)+(D)$);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\pic[draw,angle radius=6mm,"$65\dg$",angle eccentricity=1.75] {angle=B--A--D};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D}
+\end{tikzpicture}
+\end{minipage}
+\end{minipage}\par
+@sol
+\begin{questions}
+\item Les angles opposés d'un parallélogramme ont la même mesure : $\ang{BCD}=\ang{DAB}=\rep{$65\dg$}$.
+\item Deux angles consécutifs sont supplémentaires : $\ang{ABC}=180-65=\rep{$115\dg$}$, et $\ang{CDA}=\ang{ABC}=\rep{$115\dg$}$ (angles opposés).
+\item $65+115+65+115=\rep{$360\dg$}$.
+\end{questions}
+@exo 1 | Construire avec deux côtés et un angle
+\begin{questions}
+\item Construis un parallélogramme $ABCD$ tel que $AB=5\U{cm}$, $AD=3\U{cm}$ et $\ang{BAD}=60\dg$.
+\item Donne, sans mesurer, les mesures des angles $\ang{ABC}$, $\ang{BCD}$ et $\ang{CDA}$.
+\item Calcule le périmètre de $ABCD$.
+\end{questions}
+@sol
+\begin{questions}
+\item \textbf{Construction.} On trace $\seg{AB}$, puis au rapporteur la demi-droite d'origine $A$ faisant $60\dg$ avec $\ddte{AB}$, et on place $D$ tel que $AD=3\U{cm}$. Le point $C$ est à l'intersection de l'arc de centre $D$ de rayon $5\U{cm}$ et de l'arc de centre $B$ de rayon $3\U{cm}$ (côtés opposés de même longueur).
+\begin{center}
+\begin{tikzpicture}[fig,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (D) at (60:3); \coordinate (C) at ($(B)+(D)$);
+\begin{scope}
+\clip (C) circle (0.5);
+\draw[constr] (D) circle (5) (B) circle (3);
+\end{scope}
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\pic[draw,angle radius=6mm,"$60\dg$",angle eccentricity=1.7] {angle=B--A--D};
+\node[below] at ($(A)!0.5!(B)$) {$5\U{cm}$}; \node[above left] at ($(A)!0.5!(D)$) {$3\U{cm}$};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D}
+\end{tikzpicture}
+\end{center}
+\item Angles opposés égaux et angles consécutifs supplémentaires :\\
+$\ang{ABC}=180-60=\rep{$120\dg$}$ ; \quad $\ang{BCD}=\ang{BAD}=\rep{$60\dg$}$ ; \quad $\ang{CDA}=\ang{ABC}=\rep{$120\dg$}$.
+\item $2\times(5+3)=\rep{$16\U{cm}$}$.
+\end{questions}
+@exo 1 | Construire avec les diagonales
+\begin{questions}
+\item Construis un parallélogramme $EFGH$ de centre $O$ tel que $EG=6\U{cm}$, $FH=4\U{cm}$ et $\ang{GOF}=50\dg$.
+\item Combien mesurent $OE$ et $OF$ ? Explique la construction.
+\end{questions}
+@sol
+\begin{questions}
+\item On trace $\seg{EG}$ de longueur $6\U{cm}$ et on place son milieu $O$. On trace une droite passant par $O$ faisant un angle de $50\dg$ avec $\ddte{OG}$, puis on place $F$ et $H$ sur cette droite, de part et d'autre de $O$, à $2\U{cm}$ de $O$.
+\begin{center}
+\begin{tikzpicture}[fig,handle active characters in code]
+\coordinate (O) at (0,0); \coordinate (E) at (180:3); \coordinate (G) at (0:3);
+\coordinate (F) at (50:2); \coordinate (H) at (230:2);
+\draw[trait] (E)--(F)--(G)--(H)--cycle;
+\draw[constr] (E)--(G) (F)--(H);
+\draw[code1] (E)--(O); \draw[code1] (O)--(G); \draw[code2] (F)--(O); \draw[code2] (O)--(H);
+\pic[draw,angle radius=5mm,"$50\dg$",angle eccentricity=1.8] {angle=G--O--F};
+\point[left]{E}{E} \point[above]{F}{F} \point[right]{G}{G} \point[below]{H}{H} \point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\item Les diagonales d'un parallélogramme ont le même milieu $O$ : $OE=6\div2=\rep{$3\U{cm}$}$ et $OF=4\div2=\rep{$2\U{cm}$}$. Comme $\seg{EG}$ et $\seg{FH}$ ont le même milieu, $EFGH$ est bien un parallélogramme.
+\end{questions}
+@exo 1 | Le quatrième sommet
+\begin{minipage}{\linewidth}
+Reproduis la figure, puis place le point $D$ pour que $ABCD$ soit un parallélogramme. Place aussi son centre $O$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-1,-1) grid[step=1] (6,5);
+\draw[trait] (0,0)--(4,1)--(5,4);
+\point[below left]{0,0}{A} \point[below right]{4,1}{B} \point[above right]{5,4}{C}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+@sol
+Dans le parallélogramme $ABCD$, $\seg{AD}$ et $\seg{BC}$ sont parallèles et de même longueur. De $B$ à $C$ : $1$ carreau à droite et $3$ vers le haut ; on fait le même trajet à partir de $A$ :\\ \rep{$D$ est à $1$ carreau à droite et $3$ au-dessus de $A$}.\\
+Le centre $O$ est le milieu de la diagonale $\seg{AC}$ (et aussi de $\seg{BD}$).
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm,y=0.5cm,handle active characters in code]
+\draw[grille] (-1,-1) grid[step=1] (6,5);
+\draw[trait] (0,0)--(4,1)--(5,4);
+\draw[trait,chap] (5,4)--(1,3)--(0,0);
+\draw[constr] (0,0)--(5,4) (4,1)--(1,3);
+\point[below left]{0,0}{A} \point[below right]{4,1}{B} \point[above right]{5,4}{C}
+\begin{scope}[chap]
+\point[above left]{1,3}{D} \point[below]{2.5,2}{O}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+@exo 1 | Vrai ou faux
+Dis si chaque affirmation est vraie ou fausse.
+\begin{questions}
+\item Dans un parallélogramme, les côtés opposés ont la même longueur.
+\item Dans un parallélogramme, les diagonales ont toujours la même longueur.
+\item Dans un parallélogramme, les diagonales se coupent en leur milieu.
+\item Dans un parallélogramme, deux angles consécutifs ont la même mesure.
+\item Un quadrilatère non croisé dont les angles opposés ont la même mesure deux à deux est un parallélogramme.
+\item Le point d'intersection des diagonales d'un parallélogramme est son centre de symétrie.
+\end{questions}
+@sol
+\begin{questions}
+\item \vf{Vrai} (propriété des côtés).
+\item \vf{Faux} : dans l'exercice 3, les diagonales mesurent $7\U{cm}$ et $4\U{cm}$.
+\item \vf{Vrai} : les diagonales ont le même milieu.
+\item \vf{Faux} : deux angles consécutifs sont \textbf{supplémentaires} (par exemple $65\dg$ et $115\dg$) ; ils ne sont égaux que s'ils mesurent $90\dg$.
+\item \vf{Vrai} : c'est la propriété réciproque des angles.
+\item \vf{Vrai}.
+\end{questions}
+@exo 2 | Par les diagonales
+Dans chaque cas, dis si le quadrilatère est un parallélogramme. Justifie.
+\begin{questions}
+\item Les diagonales $\seg{AC}$ et $\seg{BD}$ du quadrilatère $ABCD$ se coupent en $O$, avec $OA=OC=2,5\U{cm}$ et $OB=OD=3,4\U{cm}$.
+\item Les diagonales $\seg{EG}$ et $\seg{FH}$ du quadrilatère $EFGH$ se coupent en $I$, avec $IE=2,5\U{cm}$, $IG=2,6\U{cm}$ et $IF=IH=3\U{cm}$.
+\item Le quadrilatère $KLMN$ a pour diagonales $\seg{KM}$ et $\seg{LN}$, et le milieu de $\seg{KM}$ est aussi le milieu de $\seg{LN}$.
+\end{questions}
+@sol
+On utilise la réciproque : un quadrilatère dont les diagonales ont le même milieu est un parallélogramme.
+\begin{questions}
+\item $O$ est sur $\seg{AC}$ et $OA=OC$, donc $O$ est le milieu de $\seg{AC}$. De même, $O$ est le milieu de $\seg{BD}$. Donc \rep{$ABCD$ est un parallélogramme}.
+\item $IE\neq IG$ ($2,5\neq2,6$) : $I$ n'est pas le milieu de $\seg{EG}$. Les diagonales n'ont pas le même milieu, donc \rep{$EFGH$ n'est pas un parallélogramme}.
+\item Les diagonales ont le même milieu : \rep{$KLMN$ est un parallélogramme}.
+\end{questions}
+@exo 2 | Par les côtés ou les angles
+Les quadrilatères suivants sont non croisés. Lesquels sont des parallélogrammes ? Justifie.
+\begin{questions}
+\item $MNPQ$ avec $MN=5,2\U{cm}$, $NP=3,1\U{cm}$, $PQ=5,2\U{cm}$ et $QM=3,1\U{cm}$.
+\item $RSTU$ avec $RS=4\U{cm}$, $ST=3\U{cm}$, $TU=4\U{cm}$ et $UR=3,5\U{cm}$.
+\item $VXYZ$ avec $\ang{V}=75\dg$, $\ang{X}=105\dg$, $\ang{Y}=75\dg$ et $\ang{Z}=105\dg$.
+\end{questions}
+@sol
+\begin{questions}
+\item $MN=PQ$ et $NP=QM$.\\ Les côtés opposés ont la même longueur deux à deux, donc \rep{$MNPQ$ est un parallélogramme}.
+\item $ST\neq UR$ ($3\neq3,5$) : \rep{$RSTU$ n'est pas un parallélogramme} (dans un parallélogramme, les côtés opposés ont la même longueur).
+\item Les angles opposés $\ang{V}$ et $\ang{Y}$ mesurent $75\dg$, les angles opposés $\ang{X}$ et $\ang{Z}$ mesurent $105\dg$ : \rep{$VXYZ$ est un parallélogramme}.\\
+On vérifie : $75+105+75+105=360\dg$, et deux angles consécutifs sont bien supplémentaires ($75+105=180$).
+\end{questions}
+@exo 2 | Deux côtés parallèles et égaux
+\begin{questions}
+\item Trace un segment $\seg{AB}$ de longueur $4\U{cm}$ et place un point $D$ qui n'est pas sur la droite $\dte{AB}$. Construis le point $C$ tel que $\dte{DC}\parallel\dte{AB}$, $DC=4\U{cm}$ et $ABCD$ non croisé. Quelle est la nature de $ABCD$ ? Justifie.
+\item Le quadrilatère non croisé $EFGH$ vérifie $\dte{EF}\parallel\dte{GH}$, $EF=4\U{cm}$ et $GH=6\U{cm}$. Est-ce un parallélogramme ?
+\end{questions}
+@sol
+\begin{questions}
+\item On trace la parallèle à $\dte{AB}$ passant par $D$ et on y place $C$, du même côté que $B$, avec $DC=4\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (D) at (1.2,2.5); \coordinate (C) at (5.2,2.5);
+\draw[constr] (-0.5,2.5)--(6.5,2.5);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[code1] (A)--(B); \draw[code1] (D)--(C);
+\node[below] at (2,-0.15) {$4\U{cm}$};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D}
+\end{tikzpicture}
+\end{center}
+$ABCD$ est non croisé et ses côtés opposés $\seg{AB}$ et $\seg{DC}$ sont parallèles et de même longueur.\\ Donc \rep{$ABCD$ est un parallélogramme}.
+\item Dans un parallélogramme, les côtés opposés ont la même longueur.\\ Or $EF\neq GH$, donc \rep{$EFGH$ n'est pas un parallélogramme} (c'est un trapèze).
+\end{questions}
+@exo 2 | Angles et équations
+$ABCD$ est un parallélogramme. On note $x$ la mesure en degrés de l'angle $\ang{BAD}$.
+\begin{questions}
+\item On sait que $\ang{ABC}$ est le double de $\ang{BAD}$. Écris une équation, résous-la, puis donne les quatre angles.
+\item Dans un autre parallélogramme $ABCD$, $\ang{ABC}$ mesure $40\dg$ de plus que $\ang{BAD}$. Calcule les quatre angles.
+\end{questions}
+@sol
+Deux angles consécutifs d'un parallélogramme sont supplémentaires : $\ang{BAD}+\ang{ABC}=180\dg$.
+\begin{questions}
+\item $x+2x=180$, soit $3x=180$, donc $x=\rep{$60$}$.\\
+$\ang{BAD}=\ang{BCD}=\rep{$60\dg$}$ et $\ang{ABC}=\ang{CDA}=2\times60=\rep{$120\dg$}$.
+\item $x+(x+40)=180$, soit $2x+40=180$, donc $2x=140$ et $x=\rep{$70$}$.\\
+$\ang{BAD}=\ang{BCD}=\rep{$70\dg$}$ et $\ang{ABC}=\ang{CDA}=70+40=\rep{$110\dg$}$.
+\end{questions}
+@exo 2 | Hauteurs et aire
+\begin{minipage}{\linewidth}
+$ABCD$ est un parallélogramme avec $AB=6\U{cm}$, $AD=4\U{cm}$, et la hauteur relative au côté $\seg{AB}$ mesure $DK=3,5\U{cm}$.
+\par\medskip
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Calcule l'aire et le périmètre de $ABCD$.
+\item On trace la hauteur $\seg{BL}$ relative au côté $\seg{AD}$. Calcule $BL$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.65,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (D) at ({sqrt(16-3.5^2)},3.5); \coordinate (C) at ($(D)+(6,0)$);
+\coordinate (K) at ($(A)!(D)!(B)$);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait,dashed] (D)--(K); \angledroit{D}{K}{B}
+\node[right] at ($(D)!0.5!(K)$) {$3,5\U{cm}$};
+\node[below] at (4,0) {$6\U{cm}$}; \node[left] at ($(A)!0.6!(D)$) {$4\U{cm}$};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[below]{K}{K}
+\end{tikzpicture}
+\end{minipage}
+\end{minipage}\par
+@sol
+\begin{questions}
+\item Aire $=AB\times DK=6\times3,5=\rep{$21\U{cm^2}$}$. \quad Périmètre $=2\times(6+4)=\rep{$20\U{cm}$}$.
+\item On peut aussi calculer l'aire avec le côté $\seg{AD}$ et la hauteur $\seg{BL}$ : $AD\times BL=21$, donc $4\times BL=21$ et $BL=21\div4=\rep{$5,25\U{cm}$}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.65,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (D) at ({sqrt(16-3.5^2)},3.5); \coordinate (C) at ($(D)+(6,0)$);
+\coordinate (K) at ($(A)!(D)!(B)$); \coordinate (L) at ($(A)!(B)!(D)$);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait,dashed] (D)--(K); \angledroit{D}{K}{B}
+\draw[trait,chap] (B)--(L); \angledroit{B}{L}{D}
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[below]{K}{K} \point[left]{L}{L}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+@exo 2 | Une parcelle à Berrechid
+Un agriculteur de Berrechid possède une parcelle en forme de parallélogramme. Un côté mesure $45\U{m}$, la hauteur relative à ce côté mesure $28\U{m}$ et l'autre côté mesure $32\U{m}$.
+\begin{questions}
+\item Calcule l'aire de la parcelle.
+\item Il la vend à $350$ DH le mètre carré. Quel est le prix de vente ?
+\item Avant la vente, il l'entoure d'un grillage à $60$ DH le mètre. Calcule la longueur du grillage, puis son prix.
+\end{questions}
+@sol
+\begin{questions}
+\item Aire $=45\times28=\rep{$1\,260\U{m^2}$}$.
+\item $1\,260\times350=\rep{$441\,000$ DH}$.
+\item Le périmètre est $2\times(45+32)=2\times77=\rep{$154\U{m}$}$. Prix du grillage : $154\times60=\rep{$9\,240$ DH}$.
+\end{questions}
+@exo 2 | Angles et diagonale
+\begin{minipage}{\linewidth}
+$ABCD$ est un parallélogramme de centre $O$, avec $\ang{DAB}=70\dg$ et $\ang{CAB}=30\dg$.
+\par\medskip
+\begin{minipage}[c]{0.5\linewidth}
+\begin{questions}
+\item Calcule $\ang{DAC}$.
+\item Quel est le symétrique de l'angle $\ang{CAB}$ par rapport à $O$ ? Déduis-en $\ang{ACD}$.
+\item Calcule de même $\ang{BCA}$, puis $\ang{ABC}$.
+\item Vérifie la somme des angles du triangle $ABC$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.7,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0);
+\coordinate (D) at (70:{5*tan(30)/(sin(70)-tan(30)*cos(70))}); \coordinate (C) at ($(B)+(D)$);
+\coordinate (O) at ($(A)!0.5!(C)$);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[constr] (A)--(C) (B)--(D);
+\pic[draw,angle radius=12mm,"$30\dg$",angle eccentricity=1.3] {angle=B--A--C};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[below right]{O}{O}
+\end{tikzpicture}
+\end{minipage}
+\end{minipage}\par
+@sol
+\begin{questions}
+\item $\ang{DAC}=\ang{DAB}-\ang{CAB}=70-30=\rep{$40\dg$}$.
+\item $O$ est le centre de symétrie : le symétrique de $C$ est $A$, celui de $A$ est $C$, celui de $B$ est $D$. Le symétrique de $\ang{CAB}$ est \rep{$\ang{ACD}$}. La symétrie conserve les angles : $\ang{ACD}=\rep{$30\dg$}$.
+\item $\ang{BCA}$ est le symétrique de $\ang{DAC}$, donc $\ang{BCA}=\rep{$40\dg$}$.\\
+Angles consécutifs supplémentaires : $\ang{ABC}=180-70=\rep{$110\dg$}$.
+\item $\ang{CAB}+\ang{ABC}+\ang{BCA}=30+110+40=\rep{$180\dg$}$.
+\end{questions}
+@exo 2 | Construire puis justifier
+\begin{questions}
+\item Construis un triangle $ABC$ tel que $AB=5\U{cm}$, $BC=4\U{cm}$ et $AC=6\U{cm}$. Place le milieu $I$ de $\seg{AC}$, puis le point $D$ symétrique de $B$ par rapport à $I$.
+\item Démontre que $ABCD$ est un parallélogramme.
+\item Calcule $CD$, $AD$ et le périmètre de $ABCD$.
+\end{questions}
+@sol
+\begin{questions}
+\item \begin{minipage}[t]{0.58\linewidth}
+\textbf{Construction.} On trace $\seg{AB}$, puis $C$ avec l'arc de centre $A$ de rayon $6\U{cm}$ et l'arc de centre $B$ de rayon $4\U{cm}$. On place le milieu $I$ de $\seg{AC}$, puis $D$ sur la demi-droite $[BI)$ avec $ID=IB$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.5,baseline={([yshift=-1.6ex]current bounding box.north)},handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (4.5,{sqrt(36-4.5^2)});
+\coordinate (I) at ($(A)!0.5!(C)$); \coordinate (D) at ($(B)!2!(I)$);
+\draw[trait] (A)--(B)--(C)--cycle;
+\draw[trait,chap] (C)--(D)--(A);
+\draw[constr] (B)--(D);
+\draw[code1] (A)--(I); \draw[code1] (I)--(C); \draw[code2] (B)--(I); \draw[code2] (I)--(D);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[below]{I}{I}
+\end{tikzpicture}
+\end{minipage}
+\item $I$ est le milieu de $\seg{AC}$, et $I$ est le milieu de $\seg{BD}$ car $D$ est le symétrique de $B$ par rapport à $I$. Les diagonales $\seg{AC}$ et $\seg{BD}$ ont le même milieu, donc \rep{$ABCD$ est un parallélogramme}.
+\item Les côtés opposés ont la même longueur : $CD=AB=\rep{$5\U{cm}$}$ et $AD=BC=\rep{$4\U{cm}$}$.\\
+Périmètre : $2\times(5+4)=\rep{$18\U{cm}$}$.
+\end{questions}
+@exo 2 | Retrouver les côtés
+\begin{questions}
+\item Un parallélogramme $ABCD$ a pour périmètre $26\U{cm}$ et $AB=8\U{cm}$. Calcule $BC$.
+\item Un autre parallélogramme $EFGH$ a pour périmètre $30\U{cm}$, et $EF$ mesure $3\U{cm}$ de plus que $FG$. On note $x$ la longueur $FG$ en cm. Écris une équation et calcule $FG$ et $EF$.
+\end{questions}
+@sol
+\begin{questions}
+\item Le demi-périmètre est $AB+BC=26\div2=13\U{cm}$, donc $BC=13-8=\rep{$5\U{cm}$}$.
+\item Périmètre : $2\times(x+3+x)=30$, donc $2x+3=15$, $2x=12$ et $x=\rep{$6$}$.\\
+$FG=\rep{$6\U{cm}$}$ et $EF=6+3=\rep{$9\U{cm}$}$. Vérification : $2\times(9+6)=30$.
+\end{questions}
+@exo 3 | Trois positions possibles
+\begin{minipage}{\linewidth}
+Sur le quadrillage, on donne trois points $A$, $B$ et $C$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.45cm,y=0.45cm,handle active characters in code]
+\draw[grille] (-4,-3) grid[step=1] (6,5);
+\point[below left]{0,0}{A} \point[below right]{4,1}{B} \point[above left]{1,3}{C}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Place le point $D_1$ tel que $ABCD_1$ soit un parallélogramme.
+\item Place $D_2$ tel que $ACBD_2$ soit un parallélogramme, puis $D_3$ tel que $ABD_3C$ soit un parallélogramme.
+\item Pour chacun, nomme les diagonales et vérifie qu'elles ont le même milieu.
+\end{questions}
+@sol
+On utilise le fait que deux côtés opposés d'un parallélogramme ont le même « trajet » sur le quadrillage.
+\begin{questions}
+\item $\seg{AD_1}$ a le même trajet que $\seg{BC}$ ($3$ carreaux à gauche, $2$ vers le haut) :\\ \rep{$D_1$ est à $3$ carreaux à gauche et $2$ au-dessus de $A$}.
+\item $\seg{AD_2}$ a le même trajet que $\seg{CB}$ ($3$ à droite, $2$ vers le bas) : \rep{$D_2$ est à $3$ à droite et $2$ au-dessous de $A$}.\\
+$\seg{CD_3}$ a le même trajet que $\seg{AB}$ ($4$ à droite, $1$ vers le haut) : \rep{$D_3$ est à $4$ à droite et $1$ au-dessus de $C$}.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.45cm,y=0.45cm,handle active characters in code]
+\draw[grille] (-4,-3) grid[step=1] (6,5);
+\draw[trait] (0,0)--(4,1)--(1,3)--cycle;
+\draw[trait,chap] (1,3)--(-3,2)--(0,0) (0,0)--(3,-2)--(4,1) (4,1)--(5,4)--(1,3);
+\point[below left]{0,0}{A} \point[below right]{4,1}{B} \point[above]{1,3}{C}
+\begin{scope}[chap]
+\point[left]{-3,2}{D_1} \point[below]{3,-2}{D_2} \point[right]{5,4}{D_3}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item $ABCD_1$ : diagonales $\seg{AC}$ et $\seg{BD_1}$ ; $ACBD_2$ : diagonales $\seg{AB}$ et $\seg{CD_2}$ ; $ABD_3C$ : diagonales $\seg{AD_3}$ et $\seg{BC}$. Dans chaque cas, en comptant les carreaux, le milieu des deux diagonales est le même point (par exemple, le milieu de $\seg{AB}$ et de $\seg{CD_2}$ est à $2$ carreaux à droite et un demi-carreau au-dessus de $A$).
+\end{questions}
+@exo 3 | Deux parallélogrammes accolés
+\begin{minipage}{\linewidth}
+$ABCD$ et $ABEF$ sont deux parallélogrammes situés de part et d'autre de $\dte{AB}$, avec $AB=5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (D) at (1,2.5); \coordinate (C) at (6,2.5);
+\coordinate (F) at (1.5,-2.2); \coordinate (E) at (6.5,-2.2);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait] (A)--(B)--(E)--(F)--cycle;
+\draw[trait,dashed,chap] (D)--(F) (C)--(E);
+\point[left]{A}{A} \point[right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[below right]{E}{E} \point[below left]{F}{F}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Calcule $DC$ et $FE$.
+\item Démontre que $\dte{DC}\parallel\dte{FE}$.
+\item Déduis-en que le quadrilatère $DCEF$ est un parallélogramme.
+\end{questions}
+@sol
+\begin{questions}
+\item $ABCD$ est un parallélogramme, donc $DC=AB=\rep{$5\U{cm}$}$.\\ $ABEF$ est un parallélogramme, donc $FE=AB=\rep{$5\U{cm}$}$.
+\item Dans $ABCD$, $\dte{DC}\parallel\dte{AB}$ ; dans $ABEF$, $\dte{FE}\parallel\dte{AB}$. Deux droites parallèles à une même droite sont parallèles entre elles : \rep{$\dte{DC}\parallel\dte{FE}$}.
+\item Le quadrilatère non croisé $DCEF$ a deux côtés opposés $\seg{DC}$ et $\seg{FE}$ parallèles et de même longueur : \rep{$DCEF$ est un parallélogramme}.
+\end{questions}
+@exo 3 | Une équation dans un parallélogramme
+Dans le parallélogramme $ABCD$, on a $\ang{BAD}=(3x+10)\dg$ et $\ang{BCD}=(5x-30)\dg$, où $x$ est un nombre.
+\begin{questions}
+\item Écris une équation d'inconnue $x$ et résous-la.
+\item Calcule les mesures des quatre angles de $ABCD$.
+\end{questions}
+@sol
+\begin{questions}
+\item Les angles opposés $\ang{BAD}$ et $\ang{BCD}$ ont la même mesure : $3x+10=5x-30$.\\
+Donc $10+30=5x-3x$, soit $40=2x$ et $x=\rep{$20$}$.
+\item $\ang{BAD}=3\times20+10=\rep{$70\dg$}$ ; vérification : $\ang{BCD}=5\times20-30=70\dg$.\\
+Angles consécutifs supplémentaires : $\ang{ABC}=\ang{CDA}=180-70=\rep{$110\dg$}$.
+\end{questions}
+@exo 3 | Un point et son symétrique
+$ABCD$ est un parallélogramme de centre $O$, avec $AB=6\U{cm}$. Le point $M$ est sur $\seg{AB}$ avec $AM=2\U{cm}$, et $N$ est le symétrique de $M$ par rapport à $O$.
+\begin{questions}
+\item Démontre que $N$ est sur le segment $\seg{CD}$.
+\item Calcule $CN$ et $DN$.
+\item Démontre que $AMCN$ est un parallélogramme.
+\end{questions}
+@sol
+\begin{questions}
+\item $O$ est le centre de symétrie de $ABCD$ : le symétrique de $A$ est $C$ et celui de $B$ est $D$. Le symétrique du segment $\seg{AB}$ est donc $\seg{CD}$. Comme $M$ est sur $\seg{AB}$, son symétrique \rep{$N$ est sur $\seg{CD}$}.
+\item Le segment $\seg{CN}$ est le symétrique de $\seg{AM}$, donc $CN=AM=\rep{$2\U{cm}$}$.\\ Comme $CD=AB=6\U{cm}$, $DN=6-2=\rep{$4\U{cm}$}$.
+\item $O$ est le milieu de $\seg{AC}$ (centre du parallélogramme) et le milieu de $\seg{MN}$ (car $N$ est le symétrique de $M$). Les diagonales de $AMCN$ ont le même milieu : \rep{$AMCN$ est un parallélogramme}.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (D) at (1.5,3); \coordinate (C) at (7.5,3);
+\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (M) at (2,0); \coordinate (N) at ($(M)!2!(O)$);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait,chap,fill=chap!12] (A)--(M)--(C)--(N)--cycle;
+\draw[constr] (A)--(C) (M)--(N);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D}
+\point[below]{M}{M} \point[above]{N}{N} \point[below right]{O}{O}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+@exo 3 | La moitié de l'aire
+\begin{minipage}{\linewidth}
+$ABCD$ est un parallélogramme avec $AB=8\U{cm}$ et une hauteur relative à $\seg{AB}$ de $5\U{cm}$. Le point $M$ est un point quelconque du côté $\seg{DC}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (D) at (2,5); \coordinate (C) at (10,5);
+\coordinate (M) at (5.5,5); \coordinate (K) at (5.5,0);
+\draw[trait,fill=chap!12] (A)--(B)--(M)--cycle;
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait,dashed] (M)--(K); \angledroit{M}{K}{B}
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[above]{M}{M} \point[below]{K}{K}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Calcule l'aire du parallélogramme $ABCD$.
+\item Calcule l'aire du triangle $ABM$. Explique pourquoi le résultat ne dépend pas de la position de $M$ sur $\seg{DC}$.
+\item Déduis-en la somme des aires des triangles $AMD$ et $BCM$.
+\end{questions}
+@sol
+\begin{questions}
+\item Aire $=AB\times h=8\times5=\rep{$40\U{cm^2}$}$.
+\item La hauteur $\seg{MK}$ du triangle $ABM$ relative à $\seg{AB}$ est la distance entre les droites parallèles $\dte{AB}$ et $\dte{DC}$, c'est-à-dire la hauteur du parallélogramme : $MK=5\U{cm}$, quelle que soit la position de $M$ sur $\seg{DC}$.\\[3pt]
+Aire de $ABM=\dfrac{AB\times MK}{2}=\dfrac{8\times5}{2}=\rep{$20\U{cm^2}$}$, la moitié de l'aire du parallélogramme.
+\item Les triangles $AMD$, $ABM$ et $BCM$ recouvrent le parallélogramme, donc la somme des aires de $AMD$ et $BCM$ est $40-20=\rep{$20\U{cm^2}$}$.
+\end{questions}
+@exo 3 | Bissectrices de deux angles consécutifs
+\begin{minipage}{\linewidth}
+$ABCD$ est un parallélogramme avec $\ang{DAB}=64\dg$. Les bissectrices des angles $\ang{DAB}$ et $\ang{ABC}$ se coupent en $M$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75,handle active characters in code]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (D) at (64:3.5); \coordinate (C) at ($(B)+(D)$);
+\coordinate (A1) at (32:3); \coordinate (B1) at ($(B)+(122:3)$);
+\coordinate (M) at (intersection of A--A1 and B--B1);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait,chap] (A)--(M)--(B);
+\pic[draw,angle radius=9mm] {angle=B--A--M}; \pic[draw,angle radius=9mm] {angle=M--A--D};
+\pic[draw,angle radius=7mm] {angle=M--B--A}; \pic[draw,angle radius=8mm] {angle=M--B--A};
+\pic[draw,angle radius=7mm] {angle=C--B--M}; \pic[draw,angle radius=8mm] {angle=C--B--M};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D} \point[above]{M}{M}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+\begin{questions}
+\item Calcule $\ang{ABC}$.
+\item Calcule $\ang{MAB}$ et $\ang{MBA}$, puis $\ang{AMB}$.
+\item Démontre que, dans tout parallélogramme, les bissectrices de deux angles consécutifs sont perpendiculaires.
+\end{questions}
+@sol
+\begin{questions}
+\item Angles consécutifs supplémentaires : $\ang{ABC}=180-64=\rep{$116\dg$}$.
+\item $\ang{MAB}=64\div2=\rep{$32\dg$}$ et $\ang{MBA}=116\div2=\rep{$58\dg$}$.\\
+Dans le triangle $AMB$ : $\ang{AMB}=180-32-58=\rep{$90\dg$}$.
+\item Dans tout parallélogramme, $\ang{DAB}+\ang{ABC}=180\dg$, donc $\ang{MAB}+\ang{MBA}=180\div2=90\dg$ et $\ang{AMB}=180-90=90\dg$ : \rep{les bissectrices sont perpendiculaires}.
+\end{questions}

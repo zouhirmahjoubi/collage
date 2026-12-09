@@ -1,0 +1,392 @@
+% Fiche S2, chapitre 10 : Théorème de Pythagore (6 h)
+% Vérification des calculs et des figures : verif/f10.py
+\begin{fiche}{2}{10}{Théorème de Pythagore}{6}
+
+\cadre{%
+  \item Triangle rectangle, hypoténuse (chapitre 9).
+  \item Carré d'un nombre (chapitre 6).
+  \item Aire d'un carré, d'un triangle rectangle.
+  \item Construction d'un triangle de côtés donnés.
+  \item Valeur arrondie d'un nombre décimal.
+}{%
+  \item Connaître le théorème de Pythagore.
+  \item Calculer la longueur d'un côté d'un triangle rectangle en fonction des deux autres.
+  \item Donner une valeur approchée avec la touche $\sqrt{\ }$ de la calculatrice.
+  \item Utiliser la réciproque pour démontrer qu'un triangle est rectangle.
+}{%
+  \item Découvrir l'égalité de Pythagore par la mesure et par un puzzle d'aires.
+  \item Calculer l'hypoténuse, puis un côté de l'angle droit.
+  \item Connaître la racine carrée d'un nombre positif, arrondir un résultat.
+  \item Démontrer qu'un triangle est rectangle ou qu'il ne l'est pas.
+  \item Résoudre des problèmes concrets.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Calculatrice scientifique.
+  \item Papier cartonné, ciseaux.
+  \item Corde à 13 nœuds.
+  \item Manuel de l'élève.
+}{%
+  \item Programme et orientations pédagogiques, 2\textsuperscript{e} année du collège.
+  \item Manuel EspritMATHS 2AC, chapitre 12.
+}
+
+\ouverture{%
+  \rh{I}{Le théorème de Pythagore}{2}
+  \rh{II}{Racine carrée et calcul d'un côté}{1,5}
+  \rh{III}{La réciproque du théorème de Pythagore}{1}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Le terrain de sport du collège est un rectangle $ABCD$ de $40\U{m}$ sur $30\U{m}$. Pour aller du coin $A$ au coin opposé $C$, Salma longe les bords du terrain, Karim le traverse en diagonale.
+  \begin{enumerate}
+    \item Quelle distance parcourt Salma ? Faire un dessin à l'échelle $\frac{1}{1000}$ et mesurer la distance parcourue par Karim.
+    \item Combien de mètres Karim économise-t-il ? Peut-on trouver sa distance par un calcul, sans dessin ?
+    \item Pour retracer les lignes, le gardien tend une corde à 13 nœuds (12 intervalles égaux) en triangle de côtés 3, 4 et 5 intervalles. Pourquoi obtient-il un angle droit ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire découvrir le théorème de Pythagore pour calculer une longueur (parties I et II), puis sa réciproque, utilisée pour contrôler un angle droit (partie III).}
+}
+
+\difficultes{%
+    \item Écrire $BC=AB+AC$ : faire vérifier sur le triangle 3, 4, 5 ($3+4=7$ et non $5$).
+    \item Mal repérer l'hypoténuse quand le triangle est tourné : colorier le côté opposé à l'angle droit, c'est le plus long.
+    \item Additionner au lieu de soustraire, ou oublier la racine carrée : écrire d'abord l'égalité complète, puis «~donc $BC=\sqrt{\dots}$~».
+    \item Pour la réciproque, ne pas prendre le plus grand côté : calculer d'abord le carré du plus grand côté, puis, séparément, la somme des deux autres carrés.
+}
+
+\begin{deroulement}
+\partie{I}{Le théorème de Pythagore (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait traiter les questions 1 et 2 par binômes avec un dessin à l'échelle.
+}{%
+  \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}\raggedright
+  Salma : $40+30=70\U{m}$.\\
+  Dessin à l'échelle $\frac{1}{1000}$ : un rectangle de $4\U{cm}$ sur $3\U{cm}$ ; la diagonale mesure $5\U{cm}$, donc Karim parcourt $50\U{m}$ et économise $70-50=20\U{m}$.\\
+  Question ouverte : comment calculer la diagonale sans dessin ?
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,3); \coordinate (D) at (0,3);
+    \fill[fondvert] (A) rectangle (C);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[orangefonce,line width=1pt,dashed] (A) -- (C);
+    \angledroit{A}{B}{C}
+    \node[below left,font=\scriptsize] at (A) {$A$}; \node[below right,font=\scriptsize] at (B) {$B$};
+    \node[above right,font=\scriptsize] at (C) {$C$}; \node[above left,font=\scriptsize] at (D) {$D$};
+    \node[below,font=\scriptsize] at (2,0) {$40\U{m}$}; \node[right,font=\scriptsize] at (4,1.5) {$30\U{m}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Calculent, dessinent à l'échelle, mesurent, comparent leurs résultats.
+}{%
+  Le triangle $ABC$ est-il rectangle ? Quel est son plus long côté ?
+}
+\phase{rappel}{10}{%
+  Fait calculer quelques carrés et rappeler les formules d'aire.
+}{%
+  \rappel[Rappels]{\begin{itemize}
+    \item Carré d'un nombre : $3^2=9$ ; \ $1{,}5^2=2{,}25$ ; \ $0{,}6^2=0{,}36$.
+    \item Aire d'un carré de côté $c$ : $c^2$. Aire d'un triangle rectangle : la moitié du produit des côtés de l'angle droit.
+    \item Dans un triangle rectangle, l'\textbf{hypoténuse} est le côté opposé à l'angle droit ; c'est le plus long côté.
+  \end{itemize}}
+}{%
+  Calculent mentalement, répondent oralement.
+}{%
+  Calculer $2{,}5^2$ et l'aire d'un carré de côté $7\U{cm}$.
+}
+\phase{decouverte}{25}{%
+  Partage la classe en trois groupes ; chaque groupe construit un triangle rectangle, mesure l'hypoténuse et complète une ligne du tableau.
+}{%
+  \consigne{Activité 1 : mesurer et comparer.} $b$ et $c$ sont les côtés de l'angle droit, $a$ l'hypoténuse mesurée.\\[1mm]
+  {\centering\renewcommand{\arraystretch}{1.15}%
+  \begin{tabular}{|c|c|c|c|c|}
+  \hline
+  $b$ & $c$ & $a$ (mesurée) & $a^2$ & $b^2+c^2$\\\hline
+  $3\U{cm}$ & $4\U{cm}$ & $5\U{cm}$ & $25$ & $9+16=25$\\\hline
+  $6\U{cm}$ & $8\U{cm}$ & $10\U{cm}$ & $100$ & $36+64=100$\\\hline
+  $5\U{cm}$ & $12\U{cm}$ & $13\U{cm}$ & $169$ & $25+144=169$\\\hline
+  \end{tabular}\par}\vspace{1mm}
+  Constat : dans chaque triangle rectangle, $a^2=b^2+c^2$. En revanche $a\neq b+c$ (par exemple $5\neq3+4$).
+}{%
+  Construisent à l'équerre, mesurent, calculent les carrés, comparent les deux dernières colonnes.
+}{%
+  Le constat reste-t-il vrai pour la somme $b+c$ ?
+}
+\phase{decouverte}{20}{%
+  Distribue les quatre triangles en carton, fait réaliser les deux assemblages dans un carré de côté $7\U{cm}$ et calculer les aires.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 2 : le puzzle.} Quatre triangles rectangles identiques, de côtés $3\U{cm}$ et $4\U{cm}$ (aire $\frac{3\times4}{2}=6\U{cm^2}$ chacun) sont placés dans un carré de côté $7\U{cm}$ (aire $49\U{cm^2}$).\\
+  Figure 1 : il reste un carré de côté $a$ (l'hypoténuse) : $a^2=49-4\times6=25$.\\
+  Figure 2 : il reste deux carrés d'aires $9$ et $16$ : $49-24=25=9+16$.\\
+  Donc $a^2=3^2+4^2=25$ et $a=5\U{cm}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=2.8mm,y=2.8mm,line join=round]
+    \fill[fondsarcelle] (0,0) rectangle (7,7);
+    \fill[fondorange] (3,0) -- (7,3) -- (4,7) -- (0,4) -- cycle;
+    \draw[line width=0.5pt] (0,0) rectangle (7,7);
+    \draw[line width=0.5pt] (3,0) -- (7,3) -- (4,7) -- (0,4) -- cycle;
+    \node[font=\scriptsize] at (3.5,3.5) {$a^2$};
+    \node[below,font=\scriptsize] at (1.5,0) {$3$}; \node[below,font=\scriptsize] at (5,0) {$4$};
+    \node[above,font=\scriptsize] at (3.5,7) {Fig.\,1};
+  \end{tikzpicture}\hspace{1.5mm}%
+  \begin{tikzpicture}[x=2.8mm,y=2.8mm,line join=round]
+    \fill[fondsarcelle] (0,0) rectangle (7,7);
+    \fill[fondorange] (0,0) rectangle (3,3); \fill[fondorange] (3,3) rectangle (7,7);
+    \draw[line width=0.5pt] (0,0) rectangle (7,7) (0,0) rectangle (3,3) (3,3) rectangle (7,7);
+    \draw[line width=0.5pt] (3,0) -- (7,3) (0,3) -- (3,7);
+    \node[font=\scriptsize] at (1.5,1.5) {$9$}; \node[font=\scriptsize] at (5,5) {$16$};
+    \node[below,font=\scriptsize] at (1.5,0) {$3$}; \node[below,font=\scriptsize] at (5,0) {$4$};
+    \node[above,font=\scriptsize] at (3.5,7) {Fig.\,2};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Découpent, assemblent, calculent les aires restantes.
+}{%
+  Pourquoi l'aire restante est-elle la même dans les deux figures ?
+}
+\phase{institution}{20}{%
+  Énonce le théorème, fait colorier l'hypoténuse sur une figure tournée, introduit le vocabulaire.
+}{%
+  \propriete[Théorème de Pythagore]{%
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}\raggedright
+  Si un triangle est rectangle, alors le carré de la longueur de l'hypoténuse est égal à la somme des carrés des longueurs des deux autres côtés.\\[1mm]
+  Si $ABC$ est rectangle en $A$, alors \ $BC^2=AB^2+AC^2$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.8mm,y=5.8mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (3.2,2.4); \coordinate (C) at (-1.8,2.4);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=1.4pt] (B) -- (C);
+    \angledroit{B}{A}{C}
+    \node[below,font=\small] at (A) {$A$}; \node[right,font=\small] at (B) {$B$}; \node[left,font=\small] at (C) {$C$};
+    \node[above,font=\scriptsize,text=orangefonce] at (0.7,2.4) {hypoténuse};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque[Remarques]{\begin{itemize}
+    \item L'égalité $BC^2=AB^2+AC^2$ s'appelle l'\textbf{égalité de Pythagore}.
+    \item Le théorème ne s'applique qu'à un triangle \textbf{rectangle} ; il permet d'y calculer une longueur.
+  \end{itemize}}
+}{%
+  Recopient, colorient l'hypoténuse, écrivent l'égalité pour d'autres noms de triangles.
+}{%
+  $RST$ est rectangle en $T$ : écrire l'égalité de Pythagore.
+}
+\phase{application}{20}{%
+  Traite l'exemple au tableau, puis fait calculer la diagonale du terrain et l'exercice.
+}{%
+  \exemple{$KLM$ est rectangle en $L$, $KL=9\U{cm}$, $LM=12\U{cm}$. D'après le théorème de Pythagore : $KM^2=KL^2+LM^2=81+144=225$. Or $15^2=225$, donc $KM=15\U{cm}$.}
+  \consigne{Retour à la situation.} $ABC$ est rectangle en $B$ : $AC^2=40^2+30^2=1600+900=2500$. Or $50^2=2500$, donc $AC=50\U{m}$ : Karim parcourt $50\U{m}$, comme sur le dessin.\\
+  \consigne{Exercice 1.} $RST$ est rectangle en $T$ et $EFG$ est rectangle en $F$ : écrire les deux égalités de Pythagore.\\
+  \consigne{Exercice 2.} Un écran de télévision rectangulaire mesure $48\U{cm}$ sur $36\U{cm}$. Calculer sa diagonale.\\[1mm]
+  Réponses : 1) $RS^2=RT^2+TS^2$ ; \ $EG^2=EF^2+FG^2$. \ 2) $48^2+36^2=2304+1296=3600=60^2$ : la diagonale mesure $60\U{cm}$.
+}{%
+  Rédigent sur le modèle : «~$KLM$ est rectangle en $L$, donc d'après le théorème de Pythagore ...~».
+}{%
+  Erreur fréquente : $KM=9+12=21$.
+}
+\phase{devoir}{10}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  \consigne{Exercice.} 1) Une porte rectangulaire mesure $2{,}4\U{m}$ de haut et $0{,}7\U{m}$ de large. Calculer la longueur de sa diagonale.\\
+  2) Un triangle est rectangle ; les côtés de l'angle droit mesurent $1{,}2\U{cm}$ et $0{,}5\U{cm}$. Calculer son hypoténuse.\\[1mm]
+  Réponses : 1) $2{,}4^2+0{,}7^2=5{,}76+0{,}49=6{,}25=2{,}5^2$ : $2{,}5\U{m}$. \ 2) $1{,}44+0{,}25=1{,}69=1{,}3^2$ : $1{,}3\U{cm}$.
+}{%
+  Notent l'exercice, font un schéma codé.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Racine carrée et calcul d'un côté (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Pose le problème du carré d'aire $2\U{cm^2}$, fait chercher par essais, puis fait utiliser la touche $\sqrt{\ }$.
+}{%
+  \consigne{Activité 3.} Un carré a une aire de $49\U{cm^2}$ : son côté mesure $7\U{cm}$ car $7^2=49$.\\
+  Un carré a une aire de $2\U{cm^2}$ : on cherche $c$ positif tel que $c^2=2$.\\
+  $1{,}4^2=1{,}96$ et $1{,}5^2=2{,}25$ ; \ $1{,}41^2=1{,}9881$ et $1{,}42^2=2{,}0164$ : $c$ est entre $1{,}41$ et $1{,}42$.\\
+  La calculatrice donne $\sqrt2\approx1{,}414$.
+}{%
+  Calculent les carrés par essais successifs, encadrent $c$.
+}{%
+  Pourquoi $c$ n'est-il pas égal à $1$ ? à $1{,}5$ ?
+}
+\phase{institution}{15}{%
+  Donne la définition, les exemples et l'usage de la calculatrice ; fait arrondir.
+}{%
+  \definition[Racine carrée]{Soit $a$ un nombre positif. La \textbf{racine carrée} de $a$ est le nombre positif dont le carré est égal à $a$ ; on la note $\sqrt a$.}
+  \exemple[Exemples]{$\sqrt{49}=7$ ; \ $\sqrt{0{,}36}=0{,}6$ ; \ $\sqrt1=1$ ; \ $\sqrt0=0$ ; \ $\big(\sqrt5\big)^2=5$.\\
+  Calculatrice (touche $\sqrt{\ }$) : $\sqrt2\approx1{,}41$ (au centième) ; \ $\sqrt{52}\approx7{,}2$ (au dixième).}
+  \remarque{Un carré n'est jamais négatif : $\sqrt{-9}$ n'existe pas.}
+}{%
+  Recopient, vérifient les exemples à la calculatrice.
+}{%
+  Donner $\sqrt{64}$, $\sqrt{0{,}25}$ et une valeur arrondie de $\sqrt{10}$.
+}
+\phase{institution}{10}{%
+  Présente la méthode pour calculer chaque côté d'un triangle rectangle.
+}{%
+  \methode[Calculer une longueur dans un triangle rectangle]{$ABC$ est rectangle en $A$ : \ $BC^2=AB^2+AC^2$.\\
+  Hypoténuse : $BC=\sqrt{AB^2+AC^2}$. \ Côté de l'angle droit : $AB^2=BC^2-AC^2$, donc $AB=\sqrt{BC^2-AC^2}$.}
+  \exemple[Exemples]{1) $BC=10\U{cm}$, $AC=6\U{cm}$ : $AB^2=100-36=64$, $AB=\sqrt{64}=8\U{cm}$.\\
+  2) $EFG$ rectangle en $E$, $EF=4\U{cm}$, $EG=6\U{cm}$ : $FG^2=16+36=52$, $FG=\sqrt{52}\approx7{,}21\U{cm}$.}
+}{%
+  Recopient, refont les calculs à la calculatrice.
+}{%
+  Dans 1), pourquoi soustrait-on ?
+}
+\phase{application}{25}{%
+  Fait traiter les trois exercices, avec schéma codé et phrase de conclusion ; corrige au tableau.
+}{%
+  \begin{minipage}[t]{0.78\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice 1.} Une échelle de $4\U{m}$ est posée contre un mur vertical, son pied à $1{,}2\U{m}$ du mur. À quelle hauteur arrive-t-elle (au centième) ?\\
+  \consigne{Exercice 2.} Diagonale d'une feuille A4 de $21\U{cm}$ sur $29{,}7\U{cm}$ (au dixième) ?\\
+  \consigne{Exercice 3.} $RST$ est rectangle en $S$, $RT=6{,}5\U{cm}$ et $RS=2{,}5\U{cm}$. Calculer $ST$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.2\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round]
+    \fill[fond] (-0.4,-0.3) rectangle (1.8,0); \fill[fond] (-0.4,0) rectangle (0,4.2);
+    \draw[line width=0.5pt] (-0.4,0) -- (1.8,0) (0,0) -- (0,4.2);
+    \coordinate (O) at (0,0); \coordinate (P) at (1.2,0); \coordinate (H) at (0,3.816);
+    \draw[sarcelle,line width=1.2pt] (P) -- (H);
+    \angledroit{P}{O}{H}
+    \node[right,font=\scriptsize] at (0.65,2.1) {$4$};
+    \node[below,font=\scriptsize] at (0.6,-0.3) {$1{,}2$};
+    \node[left,font=\scriptsize] at (-0.4,1.9) {$h$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  Réponses : 1) $h^2=4^2-1{,}2^2=16-1{,}44=14{,}56$, $h=\sqrt{14{,}56}\approx3{,}82\U{m}$. \ 2) $d^2=441+882{,}09=1323{,}09$, $d\approx36{,}4\U{cm}$. \ 3) $ST^2=42{,}25-6{,}25=36$, $ST=6\U{cm}$.
+}{%
+  Repèrent l'hypoténuse, choisissent addition ou soustraction, arrondissent.
+}{%
+  Erreur fréquente : $h^2=16+1{,}44$ (l'échelle est l'hypoténuse).
+}
+\phase{evaluation}{15}{%
+  Propose le questionnaire écrit, fait corriger par échange des cahiers.
+}{%
+  \consigne{Évaluation formative.} 1) Calculer $\sqrt{81}$ et $\sqrt{0{,}25}$.\\
+  2) $MNP$ est rectangle en $M$, $MN=5\U{cm}$, $MP=7\U{cm}$ : calculer $NP$ (au dixième).\\
+  3) $XYZ$ est rectangle en $X$, $YZ=13\U{cm}$, $XY=5\U{cm}$ : calculer $XZ$.\\[1mm]
+  Réponses : 1) $9$ ; $0{,}5$. \ 2) $NP^2=25+49=74$, $NP=\sqrt{74}\approx8{,}6\U{cm}$. \ 3) $XZ^2=169-25=144$, $XZ=12\U{cm}$.
+}{%
+  Répondent individuellement, corrigent le cahier du voisin.
+}{%
+  Relever qui oublie la racine carrée.
+}
+\phase{devoir}{10}{%
+  Donne le problème de l'arbre, fait faire le schéma en classe.
+}{%
+  \consigne{Problème.} Pendant une tempête, un arbre vertical s'est brisé à $2{,}4\U{m}$ du sol ; sa cime touche le sol à $3{,}2\U{m}$ du pied de l'arbre. Quelle était la hauteur de l'arbre ?\\
+  Réponse : partie tombée : $\sqrt{2{,}4^2+3{,}2^2}=\sqrt{5{,}76+10{,}24}=\sqrt{16}=4\U{m}$ ; hauteur : $2{,}4+4=6{,}4\U{m}$.
+}{%
+  Font le schéma codé, repèrent le triangle rectangle.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{La réciproque du théorème de Pythagore (1 h)}
+\phase{decouverte}{15}{%
+  Fait construire deux triangles au compas, contrôler l'angle à l'équerre, puis comparer les carrés.
+}{%
+  \consigne{Activité 4.} Construire au compas $T_1$ de côtés $6$, $8$, $10\U{cm}$ et $T_2$ de côtés $4$, $6$, $7\U{cm}$.\\
+  $T_1$ : l'équerre montre un angle droit ; $6^2+8^2=36+64=100=10^2$.\\
+  $T_2$ : aucun angle droit ; $4^2+6^2=16+36=52$ et $7^2=49$ : $52\neq49$.\\
+  Corde du gardien : $3^2+4^2=9+16=25=5^2$.
+}{%
+  Construisent, contrôlent à l'équerre, calculent les carrés.
+}{%
+  Quelle condition sur les longueurs semble donner un angle droit ?
+}
+\phase{institution}{15}{%
+  Énonce la réciproque, compare avec le théorème direct, donne la méthode de rédaction.
+}{%
+  \propriete[Réciproque du théorème de Pythagore]{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Si, dans un triangle, le carré de la longueur du plus grand côté est égal à la somme des carrés des longueurs des deux autres côtés, alors ce triangle est rectangle ; l'angle droit est opposé au plus grand côté.\\[1mm]
+  Si $BC^2=AB^2+AC^2$, alors $ABC$ est rectangle en $A$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=2.4mm,y=2.4mm,line join=round]
+    \coordinate (R) at (0,0); \coordinate (S) at (12,0); \coordinate (T) at (0,5);
+    \draw[line width=0.6pt] (R) -- (S) -- (T) -- cycle;
+    \angledroit{S}{R}{T}
+    \node[below left,font=\small] at (R) {$R$}; \node[right,font=\small] at (S) {$S$}; \node[left,font=\small] at (T) {$T$};
+    \node[left,font=\scriptsize] at (0,2.5) {$5$}; \node[below,font=\scriptsize] at (6,0) {$12$};
+    \node[above right,font=\scriptsize,inner sep=1pt] at (6,2.5) {$13$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Si le carré du plus grand côté n'est pas égal à la somme des carrés des deux autres, le triangle n'est pas rectangle (sinon le théorème direct donnerait l'égalité).}
+  \methode{1) Repérer le plus grand côté. 2) Calculer son carré. 3) Calculer, à part, la somme des carrés des deux autres côtés. 4) Comparer et conclure.}
+}{%
+  Recopient, comparent hypothèse et conclusion des deux énoncés.
+}{%
+  $RS=12$, $RT=5$, $ST=13$ : en quel point $RST$ est-il rectangle ?
+}
+\phase{application}{20}{%
+  Fait traiter la question 3 de la situation, puis les exercices ; corrige au tableau.
+}{%
+  \consigne{Retour à la situation.} Le plus grand côté mesure 5 intervalles : $5^2=25$ et $3^2+4^2=25$. Le triangle est rectangle : le gardien obtient un angle droit.\\
+  \consigne{Exercice 1.} Ces triangles sont-ils rectangles ? \ a) $AB=9$, $BC=15$, $AC=12$ ; \ b) $DE=7$, $EF=11$, $DF=8$ ; \ c) $GH=2{,}5$, $HK=6{,}5$, $GK=6$.\\
+  \consigne{Exercice 2.} Un menuisier fabrique un cadre de $0{,}9\U{m}$ sur $1{,}2\U{m}$ ; il mesure une diagonale de $1{,}5\U{m}$. Les coins sont-ils droits ?\\[1mm]
+  Réponses : 1) a) $81+144=225=15^2$ : rectangle en $A$ ; \ b) $49+64=113$ et $11^2=121$ : non ; \ c) $6{,}25+36=42{,}25=6{,}5^2$ : rectangle en $G$. \ 2) $0{,}81+1{,}44=2{,}25=1{,}5^2$ : oui.
+}{%
+  Appliquent la méthode en quatre étapes, nomment le sommet de l'angle droit.
+}{%
+  Erreur fréquente : conclure «~rectangle en $B$~» dans a) (le sommet opposé à $[BC]$ est $A$).
+}
+\phase{evaluation}{10}{%
+  Pose la question écrite, ramasse quelques copies.
+}{%
+  \consigne{Évaluation formative.} $EF=20\U{cm}$, $FG=21\U{cm}$, $EG=29\U{cm}$. Le triangle $EFG$ est-il rectangle ?\\
+  Réponse : $29^2=841$ et $20^2+21^2=400+441=841$ : $EFG$ est rectangle en $F$.
+}{%
+  Rédigent individuellement.
+}{%
+  Le sommet de l'angle droit est-il bien nommé ?
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau «~je veux ... / j'utilise ...~».
+}{%
+  Calculer l'hypoténuse : $BC^2=AB^2+AC^2$, puis $BC=\sqrt{\dots}$.\\
+  Calculer un côté de l'angle droit : $AB^2=BC^2-AC^2$, puis $AB=\sqrt{\dots}$.\\
+  Montrer qu'un triangle est rectangle : réciproque (carré du plus grand côté = somme des deux autres carrés).\\
+  Montrer qu'il n'est pas rectangle : les deux nombres sont différents.
+}{%
+  Complètent le tableau, citent un exemple pour chaque ligne.
+}{%
+  Questions orales : «~$EF^2=ED^2+DF^2$ : rectangle en quel point ?~»
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) $RST$ est rectangle en $R$, $RS=9\U{cm}$ et $RT=12\U{cm}$. Calculer $ST$.
+    \item (3 pts) $EFG$ est rectangle en $F$, $EG=10\U{cm}$ et $EF=7\U{cm}$. Calculer $FG$ (valeur exacte, puis arrondi au dixième).
+    \item (2 pts) $KL=8\U{cm}$, $LM=15\U{cm}$, $KM=17\U{cm}$ : le triangle $KLM$ est-il rectangle ?
+    \item (2 pts) $PQ=6\U{cm}$, $QR=9\U{cm}$, $PR=11\U{cm}$ : le triangle $PQR$ est-il rectangle ?
+  \end{enumerate}
+  Réponses : 1) $ST^2=81+144=225$, $ST=15\U{cm}$. \ 2) $FG^2=100-49=51$, $FG=\sqrt{51}\approx7{,}1\U{cm}$. \ 3) $64+225=289=17^2$ : oui, en $L$. \ 4) $36+81=117\neq121$ : non.
+}{%
+  Répondent individuellement, avec la calculatrice.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} 1) Calculer la diagonale d'un carré de côté $5\U{cm}$ (au centième). 2) Le triangle de côtés $20$, $48$ et $52$ est-il rectangle ?\\
+  Réponses : 1) $d^2=25+25=50$, $d=\sqrt{50}\approx7{,}07\U{cm}$. \ 2) $400+2304=2704=52^2$ : oui.\\
+  \consigne{Approfondissement.} Calculer la hauteur d'un triangle équilatéral de côté $6\U{cm}$ (au dixième).\\
+  Réponse : la hauteur est aussi médiane ; $h^2=6^2-3^2=27$, $h=\sqrt{27}\approx5{,}2\U{cm}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

@@ -1,0 +1,872 @@
+@chapitre 7
+@titre Notions de géométrie
+@semestre 1
+@domaine geo
+@objectifs
+\item Reconnaître et nommer une droite, une demi-droite, un segment ; utiliser les symboles $\in$ et $\notin$.
+\item Reconnaître des points alignés et utiliser le milieu d'un segment pour calculer des longueurs.
+\item Reconnaître deux droites sécantes, parallèles, confondues ou perpendiculaires, et noter $\parallel$ et $\perp$.
+\item Tracer, avec la règle et l'équerre, la parallèle et la perpendiculaire à une droite passant par un point.
+\item Utiliser les propriétés du parallélisme et de la perpendicularité pour justifier une réponse.
+@essentiel
+\regle{Droite, demi-droite, segment}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+$\dte{AB}$ & la \textbf{droite} qui passe par $A$ et $B$ : elle est illimitée des deux côtés ; $\dte{AB}=\dte{BA}$.\\
+$\ddte{AB}$ & la \textbf{demi-droite} d'origine $A$ qui passe par $B$ : elle est limitée du côté de $A$.\\
+$\seg{AB}$ & le \textbf{segment} d'extrémités $A$ et $B$ ; sa \textbf{longueur} se note $AB$.\\
+\end{tabularx}
+Par un point passent une infinité de droites ; par deux points distincts passe \textbf{une seule} droite.\\
+$M\in\dte{d}$ se lit « $M$ appartient à $\dte{d}$ » ; $N\notin\dte{d}$ se lit « $N$ n'appartient pas à $\dte{d}$ ».
+\regle{Points alignés, milieu d'un segment}
+Des points sont \textbf{alignés} lorsqu'ils appartiennent à une même droite. Si $C\in\seg{AB}$, alors $AC+CB=AB$.\\
+$I$ est le \textbf{milieu} de $\seg{AB}$ lorsque $I\in\seg{AB}$ et $IA=IB$. Alors $IA=IB=AB\div2$.
+\regle{Positions de deux droites}
+Deux droites sont \textbf{sécantes} si elles ont un seul point commun, \textbf{perpendiculaires} ($\dte{d}\perp\dte{d'}$) si elles sont sécantes en formant un angle droit, \textbf{parallèles} ($\dte{d}\parallel\dte{d'}$) si elles n'ont aucun point commun ou si elles sont \textbf{confondues}.\\
+Par un point donné passe une seule parallèle et une seule perpendiculaire à une droite donnée.
+\regle{Propriétés}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{P1} & Si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles.\\
+\textbf{P2} & Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.\\
+\textbf{P3} & Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre.\\
+\end{tabularx}
+@exo 1 | Lire une figure
+Observe la figure.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1.6,0.4);
+\coordinate (C) at (3.6,0.9);
+\coordinate (E) at (5.6,1.4);
+\coordinate (D) at (2,2);
+\coordinate (F) at (4.4,-0.4);
+\draw[trait] ($(A)!-9mm!(E)$) -- ($(E)!-9mm!(A)$);
+\node[above] at ($(E)!-8mm!(A)$) {$(d)$};
+\point[below right]{A}{A} \point[below right]{B}{B} \point[below right]{C}{C} \point[below right]{E}{E}
+\point[above]{D}{D} \point[below]{F}{F}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Complète avec $\in$ ou $\notin$ : \quad $A\ldots(d)$ \quad $D\ldots(d)$ \quad $C\ldots(d)$ \quad $F\ldots(d)$ \quad $E\ldots(d)$.
+\item Cite trois points alignés de la figure.
+\item Les points $A$, $D$ et $C$ sont-ils alignés ? Justifie.
+\item Donne trois autres noms de la droite $(d)$.
+\end{questions}
+@sol
+\begin{questions}
+\item \rep{$A\in(d)$} \quad \rep{$D\notin(d)$} \quad \rep{$C\in(d)$} \quad \rep{$F\notin(d)$} \quad \rep{$E\in(d)$}.
+\item $A$, $B$ et $C$ appartiennent tous les trois à la droite $(d)$, donc \rep{$A$, $B$ et $C$ sont alignés} (on peut aussi citer $B$, $C$, $E$ ou $A$, $C$, $E$...).
+\item Une seule droite passe par $A$ et $C$ : c'est $(d)$. Or $D\notin(d)$, donc \rep{$A$, $D$ et $C$ ne sont pas alignés}.
+\item Deux points quelconques parmi $A$, $B$, $C$, $E$ suffisent pour nommer $(d)$ : par exemple \rep{$\dte{AB}$, $\dte{AC}$, $\dte{BE}$} (ou $\dte{CE}$, $\dte{AE}$, $\dte{BC}$).
+\end{questions}
+@exo 1 | Droite, demi-droite ou segment
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (E) at (0,0);
+\coordinate (F) at (2.4,0.7);
+\coordinate (G) at (3.6,0);
+\coordinate (H) at (5,0.6);
+\coordinate (K) at (7.3,0.7);
+\coordinate (L) at (8.9,0);
+\coordinate (M) at (11,0);
+\coordinate (N) at (12.5,0.6);
+\draw[trait] (E) -- (F);
+\draw[trait] (G) -- ($(H)!-9mm!(G)$);
+\draw[trait] ($(K)!-6mm!(L)$) -- ($(L)!-6mm!(K)$);
+\draw[trait] (N) -- ($(M)!-8mm!(N)$);
+\point[below]{E}{E} \point[below]{F}{F} \point[below]{G}{G} \point[below]{H}{H}
+\point[above]{K}{K} \point[above]{L}{L} \point[below]{M}{M} \point[above]{N}{N}
+\node at (1.2,-0.8) {figure 1};
+\node at (4.5,-0.8) {figure 2};
+\node at (8.1,-0.8) {figure 3};
+\node at (11.6,-0.8) {figure 4};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Pour chaque figure, dis s'il s'agit d'une droite, d'une demi-droite ou d'un segment, puis écris son nom avec la bonne notation.
+\item Lequel de ces quatre objets a une longueur ? Mesure-la avec ta règle.
+\end{questions}
+@sol
+\begin{questions}
+\item \begin{itemize}
+\item Figure 1 : limitée des deux côtés par $E$ et $F$, c'est le \rep{segment $\seg{EF}$}.
+\item Figure 2 : limitée seulement du côté de $G$, c'est la \rep{demi-droite $\ddte{GH}$}.
+\item Figure 3 : illimitée des deux côtés, c'est la \rep{droite $\dte{KL}$}.
+\item Figure 4 : limitée seulement du côté de $N$, c'est la \rep{demi-droite $\ddte{NM}$} (et non $\ddte{MN}$, car l'origine s'écrit en premier).
+\end{itemize}
+\item Seul le segment a une longueur (une droite et une demi-droite sont illimitées) : \rep{$EF=2,5\U{cm}$}.
+\end{questions}
+@exo 1 | Appartenance
+Les points $A$, $B$, $C$, $D$ et $E$ sont placés sur une droite.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1.5,0);
+\coordinate (C) at (3,0);
+\coordinate (D) at (4.5,0);
+\coordinate (E) at (6.5,0);
+\draw[trait] (-0.8,0) -- (7.3,0);
+\point{A}{A} \point{B}{B} \point{C}{C} \point{D}{D} \point{E}{E}
+\end{tikzpicture}
+\end{center}
+Complète avec $\in$ ou $\notin$.
+\begin{center}
+\begin{tabular}{lll}
+$C\ldots\seg{AE}$ & $C\ldots\seg{AB}$ & $E\ldots\ddte{BD}$\\[3pt]
+$A\ldots\ddte{BD}$ & $A\ldots\ddte{CA}$ & $D\ldots\ddte{CB}$\\[3pt]
+$B\ldots\dte{DE}$ & $B\ldots\ddte{DE}$ & $D\ldots\seg{EB}$
+\end{tabular}
+\end{center}
+@sol
+Pour une demi-droite $\ddte{OX}$, on part de l'origine $O$ et on va du côté de $X$ seulement.
+\begin{center}
+\begin{tabular}{lll}
+\rep{$C\in\seg{AE}$} & \rep{$C\notin\seg{AB}$} & \rep{$E\in\ddte{BD}$}\\[4pt]
+\rep{$A\notin\ddte{BD}$} & \rep{$A\in\ddte{CA}$} & \rep{$D\notin\ddte{CB}$}\\[4pt]
+\rep{$B\in\dte{DE}$} & \rep{$B\notin\ddte{DE}$} & \rep{$D\in\seg{EB}$}
+\end{tabular}
+\end{center}
+Par exemple, $\ddte{CB}$ part de $C$ vers la gauche : elle contient $B$ et $A$, mais pas $D$. La droite $\dte{DE}$ contient tous les points de la figure.
+@exo 1 | Points alignés sur un quadrillage
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[grille] (0,0) grid (7,4);
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,1);
+\coordinate (C) at (6,3);
+\coordinate (D) at (1,4);
+\coordinate (E) at (3,3);
+\coordinate (F) at (5,2);
+\coordinate (G) at (5,4);
+\croix[below right]{A}{A} \croix[below right]{B}{B} \croix[below right]{C}{C} \croix[below right]{D}{D}
+\croix[above]{E}{E} \croix[below right]{F}{F} \croix[above]{G}{G}
+\end{tikzpicture}
+\end{center}
+En comptant les carreaux, puis en vérifiant avec ta règle, dis si les points sont alignés.
+\begin{questions}
+\item $A$, $B$ et $C$
+\item $D$, $E$ et $F$
+\item $A$, $E$ et $G$
+\item $B$, $E$ et $D$
+\end{questions}
+@sol
+\methode{on compte le déplacement d'un point au suivant. Si les déplacements vont dans la même direction (l'un est un multiple de l'autre), les points sont alignés.}
+\begin{questions}
+\item De $A$ à $B$ : $2$ carreaux à droite et $1$ vers le haut. De $B$ à $C$ : $4$ à droite et $2$ vers le haut, c'est deux fois le même déplacement. Donc \rep{$A$, $B$, $C$ sont alignés}.
+\item De $D$ à $E$ : $2$ à droite et $1$ vers le bas ; de $E$ à $F$ : encore $2$ à droite et $1$ vers le bas. Donc \rep{$D$, $E$, $F$ sont alignés}.
+\item De $A$ à $E$ : $3$ à droite et $3$ vers le haut ; de $E$ à $G$ : $2$ à droite et $1$ vers le haut. Les directions sont différentes : \rep{$A$, $E$, $G$ ne sont pas alignés}.
+\item De $B$ à $E$ : $1$ à droite et $2$ vers le haut ; de $E$ à $D$ : $2$ à gauche et $1$ vers le haut : \rep{$B$, $E$, $D$ ne sont pas alignés}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.65]
+\draw[grille] (0,0) grid (7,4);
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,1);
+\coordinate (C) at (6,3);
+\coordinate (D) at (1,4);
+\coordinate (E) at (3,3);
+\coordinate (F) at (5,2);
+\coordinate (G) at (5,4);
+\draw[trait,chap] (A) -- (C);
+\draw[trait,chap] (D) -- (F);
+\croix[below right]{A}{A} \croix[below right]{B}{B} \croix[below right]{C}{C} \croix[below right]{D}{D}
+\croix[above]{E}{E} \croix[below right]{F}{F} \croix[above]{G}{G}
+\end{tikzpicture}
+\end{center}
+@exo 1 | Calculer avec le milieu
+\begin{questions}
+\item $I$ est le milieu du segment $\seg{AB}$ et $AB=9,4\U{cm}$. Calcule $AI$ et $IB$.
+\item $M$ est le milieu du segment $\seg{EF}$ et $ME=3,8\U{cm}$. Calcule $EF$.
+\item Le point $K$ appartient au segment $\seg{RS}$, avec $RK=2,6\U{cm}$ et $RS=5,2\U{cm}$. Le point $K$ est-il le milieu de $\seg{RS}$ ?
+\item Sur la figure ci-dessous, $PQ=QT=3\U{cm}$. Le point $Q$ est-il le milieu de $\seg{PT}$ ?
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (P) at (0,0);
+\coordinate (Q) at ({3*cos(30)},{3*sin(30)});
+\coordinate (T) at ({3*cos(30)+3*cos(-25)},{3*sin(30)+3*sin(-25)});
+\draw[trait,code1] (P) -- (Q);
+\draw[trait,code1] (Q) -- (T);
+\point[below]{P}{P} \point[above]{Q}{Q} \point[below]{T}{T}
+\end{tikzpicture}
+\end{center}
+@sol
+\begin{questions}
+\item $I$ est le milieu de $\seg{AB}$, donc $AI=IB=AB\div2=9,4\div2=\rep{$4,7\U{cm}$}$.
+\item $M$ est le milieu de $\seg{EF}$, donc $EF=2\times ME=2\times3,8=\rep{$7,6\U{cm}$}$.
+\item $K\in\seg{RS}$, donc $KS=RS-RK=5,2-2,6=2,6\U{cm}$. Ainsi $K\in\seg{RS}$ et $KR=KS$ : \rep{$K$ est le milieu de $\seg{RS}$}.
+\item On a bien $QP=QT$, mais $Q$ n'appartient pas au segment $\seg{PT}$ ($P$, $Q$ et $T$ ne sont pas alignés). Donc \rep{$Q$ n'est pas le milieu de $\seg{PT}$}.
+\end{questions}
+\remarque{pour être le milieu, il faut les deux conditions : appartenir au segment et être à égale distance des extrémités.}
+@exo 1 | Sommes de longueurs
+\begin{questions}
+\item Les points $A$, $B$ et $C$ sont alignés dans cet ordre, avec $AB=4,5\U{cm}$ et $BC=2,7\U{cm}$. Calcule $AC$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4.5,0);
+\coordinate (C) at (7.2,0);
+\draw[trait] (A) -- (C);
+\point{A}{A} \point{B}{B} \point{C}{C}
+\draw[cote] (0,0.35) -- node[above]{$4,5\U{cm}$} (4.5,0.35);
+\draw[cote] (4.5,0.35) -- node[above]{$2,7\U{cm}$} (7.2,0.35);
+\end{tikzpicture}
+\end{center}
+\item Le point $F$ appartient au segment $\seg{EG}$, avec $EG=10,4\U{cm}$ et $EF=6,8\U{cm}$. Calcule $FG$.
+\item Trois points alignés $R$, $S$ et $T$ vérifient $RS=5\U{cm}$, $ST=3\U{cm}$ et $RT=2\U{cm}$. Lequel des trois points est situé entre les deux autres ?
+\end{questions}
+@sol
+\begin{questions}
+\item $B\in\seg{AC}$, donc $AC=AB+BC=4,5+2,7=\rep{$7,2\U{cm}$}$.
+\item $F\in\seg{EG}$, donc $EF+FG=EG$ et $FG=EG-EF=10,4-6,8=\rep{$3,6\U{cm}$}$.
+\item La plus grande longueur est $RS=5\U{cm}$, et $RT+TS=2+3=5=RS$. Donc \rep{$T$ est entre $R$ et $S$} : $T\in\seg{RS}$.
+\end{questions}
+@exo 1 | Reconnaître les positions
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\draw[grille] (0,0) grid (8,5);
+\coordinate (Ua) at (0,0);
+\coordinate (Ub) at (8,4);
+\coordinate (Va) at (0,2);
+\coordinate (Vb) at (6,5);
+\coordinate (Wa) at (5,5);
+\coordinate (Wb) at (7,1);
+\coordinate (Xa) at (0,5);
+\coordinate (Xb) at (8,1);
+\begin{scope}
+\clip (-0.5,-0.5) rectangle (8.5,5.5);
+\draw[trait] ($(Ua)!-3cm!(Ub)$) -- ($(Ub)!-3cm!(Ua)$);
+\draw[trait] ($(Va)!-3cm!(Vb)$) -- ($(Vb)!-3cm!(Va)$);
+\draw[trait] ($(Wa)!-3cm!(Wb)$) -- ($(Wb)!-3cm!(Wa)$);
+\draw[trait] ($(Xa)!-3cm!(Xb)$) -- ($(Xb)!-3cm!(Xa)$);
+\end{scope}
+\node[right] at (8.5,4.25) {$(d_1)$};
+\node[above] at (7,5.5) {$(d_2)$};
+\node[above] at (4.75,5.5) {$(d_3)$};
+\node[right] at (8.5,0.75) {$(d_4)$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Donne la position des droites : $(d_1)$ et $(d_2)$ ; $(d_1)$ et $(d_3)$ ; $(d_2)$ et $(d_3)$ ; $(d_1)$ et $(d_4)$ ; $(d_3)$ et $(d_4)$. Vérifie avec ton équerre.
+\item Écris les résultats avec les symboles $\parallel$ et $\perp$ quand c'est possible.
+\end{questions}
+@sol
+On utilise le quadrillage : $(d_1)$ et $(d_2)$ montent de $1$ carreau quand on avance de $2$ ; $(d_3)$ descend de $2$ carreaux quand on avance de $1$ ; $(d_4)$ descend de $1$ carreau quand on avance de $2$.
+\begin{questions}
+\item \begin{itemize}
+\item $(d_1)$ et $(d_2)$ ont la même direction et ne se coupent pas : elles sont \rep{parallèles}.
+\item $(d_1)$ et $(d_3)$ se coupent en formant un angle droit (l'équerre le confirme) : elles sont \rep{perpendiculaires}.
+\item De même, \rep{$(d_2)$ et $(d_3)$ sont perpendiculaires}.
+\item $(d_1)$ et $(d_4)$ se coupent sans former d'angle droit : elles sont \rep{sécantes}.
+\item De même, \rep{$(d_3)$ et $(d_4)$ sont sécantes}.
+\end{itemize}
+\item \rep{$(d_1)\parallel(d_2)$}, \quad \rep{$(d_1)\perp(d_3)$}, \quad \rep{$(d_2)\perp(d_3)$}. Pour des droites sécantes non perpendiculaires, il n'y a pas de symbole.
+\end{questions}
+@exo 1 | Vrai ou faux sur les notations
+Dis si chaque phrase est vraie ou fausse. Corrige celles qui sont fausses.
+\begin{questions}
+\item $\dte{AB}$ et $\dte{BA}$ désignent la même droite.
+\item $\ddte{AB}$ et $\ddte{BA}$ désignent la même demi-droite.
+\item $\seg{AB}$ et $\seg{BA}$ désignent le même segment.
+\item « $AB=5\U{cm}$ » signifie que la droite $\dte{AB}$ mesure $5\U{cm}$.
+\item Si $M\in\seg{AB}$, alors $M\in\dte{AB}$.
+\item Si $M\in\dte{AB}$, alors $M\in\seg{AB}$.
+\item Si $I$ est le milieu de $\seg{AB}$, alors $A$, $I$ et $B$ sont alignés.
+\end{questions}
+@sol
+\begin{questions}
+\item \vf{Vrai} : une droite n'a pas de sens, $\dte{AB}=\dte{BA}$.
+\item \vf{Faux} : $\ddte{AB}$ a pour origine $A$ et $\ddte{BA}$ a pour origine $B$ ; \rep{ce sont deux demi-droites différentes}.
+\item \vf{Vrai} : un segment est déterminé par ses deux extrémités.
+\item \vf{Faux} : une droite est illimitée, elle n'a pas de longueur. \rep{$AB$ est la longueur du segment $\seg{AB}$}.
+\item \vf{Vrai} : le segment $\seg{AB}$ est une partie de la droite $\dte{AB}$.
+\item \vf{Faux} : $M$ peut être sur la droite en dehors du segment, par exemple au-delà de $B$.
+\item \vf{Vrai} : le milieu appartient au segment $\seg{AB}$, donc à la droite $\dte{AB}$.
+\end{questions}
+@exo 2 | Combien de droites
+\begin{questions}
+\item Place deux points $A$ et $B$. Combien de droites passent par $A$ ? Combien passent à la fois par $A$ et par $B$ ?
+\item Place trois points $A$, $B$, $C$ non alignés. Trace toutes les droites qui passent par deux de ces points. Combien y en a-t-il ?
+\item Recommence avec quatre points $E$, $F$, $G$, $H$ tels que trois d'entre eux ne soient jamais alignés.
+\item Sans tracer, trouve le nombre de droites pour cinq points dont trois ne sont jamais alignés. Explique ton calcul.
+\end{questions}
+@sol
+\begin{questions}
+\item Par le point $A$ passent \rep{une infinité de droites} ; par les deux points distincts $A$ et $B$ passe \rep{une seule droite}, la droite $\dte{AB}$.
+\item On trace $\dte{AB}$, $\dte{BC}$ et $\dte{AC}$ : \rep{$3$ droites}.
+\item On trace $\dte{EF}$, $\dte{EG}$, $\dte{EH}$, $\dte{FG}$, $\dte{FH}$, $\dte{GH}$ : \rep{$6$ droites}.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,0.4);
+\coordinate (C) at (1.2,2.4);
+\draw[trait] ($(A)!-5mm!(B)$) -- ($(B)!-5mm!(A)$);
+\draw[trait] ($(B)!-5mm!(C)$) -- ($(C)!-5mm!(B)$);
+\draw[trait] ($(A)!-5mm!(C)$) -- ($(C)!-5mm!(A)$);
+\point[below]{A}{A} \point[below]{B}{B} \point[right]{C}{C}
+\coordinate (E) at (5.2,0);
+\coordinate (F) at (8.2,0.3);
+\coordinate (G) at (7.8,2.6);
+\coordinate (H) at (5.6,2.2);
+\draw[trait] ($(E)!-5mm!(F)$) -- ($(F)!-5mm!(E)$);
+\draw[trait] ($(E)!-5mm!(G)$) -- ($(G)!-5mm!(E)$);
+\draw[trait] ($(E)!-5mm!(H)$) -- ($(H)!-5mm!(E)$);
+\draw[trait] ($(F)!-5mm!(G)$) -- ($(G)!-5mm!(F)$);
+\draw[trait] ($(F)!-5mm!(H)$) -- ($(H)!-5mm!(F)$);
+\draw[trait] ($(G)!-5mm!(H)$) -- ($(H)!-5mm!(G)$);
+\point[below]{E}{E} \point[below]{F}{F} \point[above right]{G}{G} \point[above left]{H}{H}
+\end{tikzpicture}
+\end{center}
+\item Chacun des $5$ points est relié aux $4$ autres : cela fait $5\times4=20$ tracés, mais chaque droite est comptée deux fois (la droite $\dte{AB}$ est aussi $\dte{BA}$). Il y a donc $20\div2=\rep{$10$ droites}$.
+\end{questions}
+@exo 2 | Tracer parallèle et perpendiculaire
+Trace une droite $(d)$ et deux points $A$ et $B$ qui n'appartiennent pas à $(d)$, de part et d'autre de $(d)$.
+\begin{questions}
+\item Trace la droite $(\Delta)$ qui passe par $A$ et qui est perpendiculaire à $(d)$. Elle coupe $(d)$ en $H$.
+\item Trace la droite $(d')$ qui passe par $B$ et qui est parallèle à $(d)$.
+\item Quelle est la position des droites $(\Delta)$ et $(d')$ ? Justifie, puis vérifie avec l'équerre.
+\item Combien de droites passant par $A$ sont perpendiculaires à $(d)$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item On place un côté de l'angle droit de l'équerre le long de $(d)$ et on fait glisser l'équerre jusqu'à ce que l'autre côté passe par $A$ ; on trace $(\Delta)$ et on nomme $H$ le point d'intersection.
+\item On trace d'abord une perpendiculaire à $(d)$ (par exemple $(\Delta)$), puis la perpendiculaire à cette droite qui passe par $B$ : c'est la parallèle $(d')$ (ou on fait glisser l'équerre le long d'une règle).
+\item On sait que $(d')\parallel(d)$ et $(\Delta)\perp(d)$. D'après la propriété P3, toute droite perpendiculaire à l'une de deux droites parallèles est perpendiculaire à l'autre, donc \rep{$(\Delta)\perp(d')$}.
+\item Par un point donné passe une seule perpendiculaire à une droite donnée : \rep{une seule droite}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\coordinate (Da) at (0,0);
+\coordinate (Db) at ({7*cos(15)},{7*sin(15)});
+\coordinate (H) at ({2.5*cos(15)},{2.5*sin(15)});
+\coordinate (A) at ({2.5*cos(15)-2.2*sin(15)},{2.5*sin(15)+2.2*cos(15)});
+\coordinate (B) at ({5.2*cos(15)+1.5*sin(15)},{5.2*sin(15)-1.5*cos(15)});
+\coordinate (Bb) at ({7*cos(15)+1.5*sin(15)},{7*sin(15)-1.5*cos(15)});
+\coordinate (K) at ({2.5*cos(15)+1.5*sin(15)},{2.5*sin(15)-1.5*cos(15)});
+\draw[trait] ($(Da)!-5mm!(Db)$) -- ($(Db)!-5mm!(Da)$);
+\draw[trait,chap] ($(A)!-5mm!(K)$) -- ($(K)!-7mm!(A)$);
+\draw[trait,chap] ($(B)!-3.6cm!(Bb)$) -- ($(Bb)!-5mm!(B)$);
+\draw[line width=0.5pt] ($(H)!2.2mm!(A)$) -- ($(H)!2.2mm!(A)+(H)!2.2mm!(Db)-(H)$) -- ($(H)!2.2mm!(Db)$);
+\draw[line width=0.5pt] ($(K)!2.2mm!(H)$) -- ($(K)!2.2mm!(H)+(K)!2.2mm!(Bb)-(K)$) -- ($(K)!2.2mm!(Bb)$);
+\point[left]{A}{A} \point[below right]{H}{H} \point[below]{B}{B} \point[below right]{K}{K}
+\node[above] at ($(Db)!-5mm!(Da)$) {$(d)$};
+\node[below] at ($(Bb)!-5mm!(B)$) {$(d')$};
+\node[left] at ($(A)!-5mm!(K)$) {$(\Delta)$};
+\end{tikzpicture}
+\end{center}
+@exo 2 | Deux droites parallèles à une troisième
+Sur la figure, $\dte{AB}\parallel\dte{CD}$ et $\dte{EF}\parallel\dte{CD}$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (C) at (0,0);
+\coordinate (D) at (5,1);
+\coordinate (A) at (0.5,1.6);
+\coordinate (B) at (3,2.1);
+\coordinate (E) at (1,-1.2);
+\coordinate (F) at (4,-0.6);
+\draw[trait] ($(C)!-6mm!(D)$) -- ($(D)!-6mm!(C)$);
+\draw[trait] ($(A)!-6mm!(B)$) -- ($(B)!-2cm!(A)$);
+\draw[trait] ($(E)!-6mm!(F)$) -- ($(F)!-1.6cm!(E)$);
+\point[below]{C}{C} \point[below]{D}{D} \point[above]{A}{A} \point[above]{B}{B} \point[below]{E}{E} \point[below]{F}{F}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Que peut-on dire des droites $\dte{AB}$ et $\dte{EF}$ ? Justifie.
+\item On place un point $G$ tel que $\dte{AG}\parallel\dte{CD}$. Montre que les points $A$, $B$ et $G$ sont alignés.
+\end{questions}
+@sol
+\begin{questions}
+\item Les droites $\dte{AB}$ et $\dte{EF}$ sont parallèles à la même droite $\dte{CD}$. D'après la propriété P1, \rep{$\dte{AB}\parallel\dte{EF}$}.
+\item Les droites $\dte{AB}$ et $\dte{AG}$ passent toutes les deux par $A$ et sont parallèles à $\dte{CD}$. Or, par le point $A$, il passe une seule parallèle à $\dte{CD}$. Donc $\dte{AB}$ et $\dte{AG}$ sont confondues : \rep{$A$, $B$ et $G$ sont alignés}.
+\end{questions}
+@exo 2 | Deux perpendiculaires à une même droite
+Sur la figure, $\dte{AB}\perp(d)$ en $H$ et $\dte{CD}\perp(d)$ en $K$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (Da) at (0,0);
+\coordinate (Db) at ({7*cos(10)},{-7*sin(10)});
+\coordinate (H) at ({1.5*cos(10)},{-1.5*sin(10)});
+\coordinate (A) at ({1.5*cos(10)+1.8*sin(10)},{-1.5*sin(10)+1.8*cos(10)});
+\coordinate (B) at ({1.5*cos(10)-1.2*sin(10)},{-1.5*sin(10)-1.2*cos(10)});
+\coordinate (K) at ({5*cos(10)},{-5*sin(10)});
+\coordinate (C) at ({5*cos(10)+2.6*sin(10)},{-5*sin(10)+2.6*cos(10)});
+\coordinate (D) at ({5*cos(10)-1.2*sin(10)},{-5*sin(10)-1.2*cos(10)});
+\draw[trait] ($(Da)!-5mm!(Db)$) -- ($(Db)!-5mm!(Da)$);
+\draw[trait] ($(A)!-4mm!(B)$) -- ($(B)!-4mm!(A)$);
+\draw[trait] ($(C)!-4mm!(D)$) -- ($(D)!-4mm!(C)$);
+\draw[line width=0.5pt] ($(H)!2.2mm!(A)$) -- ($(H)!2.2mm!(A)+(H)!2.2mm!(K)-(H)$) -- ($(H)!2.2mm!(K)$); \draw[line width=0.5pt] ($(K)!2.2mm!(C)$) -- ($(K)!2.2mm!(C)+(K)!2.2mm!(Db)-(K)$) -- ($(K)!2.2mm!(Db)$);
+\point[left]{A}{A} \point[left]{B}{B} \point[below left]{H}{H}
+\point[right]{C}{C} \point[right]{D}{D} \point[below left]{K}{K}
+\node[above] at ($(Db)!-5mm!(Da)$) {$(d)$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Montre que $\dte{AB}\parallel\dte{CD}$.
+\item La droite $(L)$ passe par $A$ et est perpendiculaire à $\dte{AB}$. Quelle est la position de $(L)$ et $(d)$ ? Justifie.
+\item Quelle est la position de $(L)$ et $\dte{CD}$ ? Justifie.
+\end{questions}
+@sol
+\begin{questions}
+\item $\dte{AB}$ et $\dte{CD}$ sont perpendiculaires à la même droite $(d)$. D'après la propriété P2, \rep{$\dte{AB}\parallel\dte{CD}$}.
+\item $(L)\perp\dte{AB}$ et $(d)\perp\dte{AB}$ : les deux droites sont perpendiculaires à la même droite $\dte{AB}$. D'après P2, \rep{$(L)\parallel(d)$}.
+\item $\dte{AB}\parallel\dte{CD}$ et $(L)\perp\dte{AB}$. D'après P3, $(L)$ est perpendiculaire à l'autre droite : \rep{$(L)\perp\dte{CD}$}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.85]
+\coordinate (Da) at (0,0);
+\coordinate (Db) at ({7*cos(10)},{-7*sin(10)});
+\coordinate (H) at ({1.5*cos(10)},{-1.5*sin(10)});
+\coordinate (A) at ({1.5*cos(10)+1.8*sin(10)},{-1.5*sin(10)+1.8*cos(10)});
+\coordinate (B) at ({1.5*cos(10)-1.2*sin(10)},{-1.5*sin(10)-1.2*cos(10)});
+\coordinate (K) at ({5*cos(10)},{-5*sin(10)});
+\coordinate (C) at ({5*cos(10)+2.6*sin(10)},{-5*sin(10)+2.6*cos(10)});
+\coordinate (D) at ({5*cos(10)-1.2*sin(10)},{-5*sin(10)-1.2*cos(10)});
+\coordinate (E) at ({5*cos(10)+1.8*sin(10)},{-5*sin(10)+1.8*cos(10)});
+\draw[trait] ($(Da)!-5mm!(Db)$) -- ($(Db)!-5mm!(Da)$);
+\draw[trait] ($(A)!-4mm!(B)$) -- ($(B)!-4mm!(A)$);
+\draw[trait] ($(C)!-4mm!(D)$) -- ($(D)!-4mm!(C)$);
+\draw[trait,chap] ($(A)!-1.4cm!(E)$) -- ($(E)!-1.4cm!(A)$);
+\draw[line width=0.5pt] ($(H)!2.2mm!(A)$) -- ($(H)!2.2mm!(A)+(H)!2.2mm!(K)-(H)$) -- ($(H)!2.2mm!(K)$); \draw[line width=0.5pt] ($(K)!2.2mm!(C)$) -- ($(K)!2.2mm!(C)+(K)!2.2mm!(Db)-(K)$) -- ($(K)!2.2mm!(Db)$); \draw[line width=0.5pt] ($(A)!2.2mm!(B)$) -- ($(A)!2.2mm!(B)+(A)!2.2mm!(E)-(A)$) -- ($(A)!2.2mm!(E)$); \draw[line width=0.5pt] ($(E)!2.2mm!(A)$) -- ($(E)!2.2mm!(A)+(E)!2.2mm!(C)-(E)$) -- ($(E)!2.2mm!(C)$);
+\point[above left]{A}{A} \point[left]{B}{B} \point[below left]{H}{H}
+\point[right]{C}{C} \point[right]{D}{D} \point[below left]{K}{K} \point[below right]{E}{E}
+\node[above] at ($(Db)!-5mm!(Da)$) {$(d)$};
+\node[above] at ($(E)!-1.2cm!(A)$) {$(L)$};
+\end{tikzpicture}
+\end{center}
+@exo 2 | Le plan d'un quartier de Fès
+Sur le plan d'un quartier de Fès, les rues $(R_1)$ et $(R_2)$ sont parallèles. Le boulevard $(B)$ est perpendiculaire à la rue $(R_1)$ et l'avenue $(V)$ est perpendiculaire au boulevard $(B)$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.85]
+\coordinate (Pa) at (0,0);
+\coordinate (Pb) at ({7*cos(20)},{7*sin(20)});
+\coordinate (Qa) at ({-2.4*sin(20)},{2.4*cos(20)});
+\coordinate (Qb) at ({7*cos(20)-2.4*sin(20)},{7*sin(20)+2.4*cos(20)});
+\coordinate (Va) at ({1.4*sin(20)},{-1.4*cos(20)});
+\coordinate (Vb) at ({7*cos(20)+1.4*sin(20)},{7*sin(20)-1.4*cos(20)});
+\coordinate (Ba) at ({4.5*cos(20)+2.2*sin(20)},{4.5*sin(20)-2.2*cos(20)});
+\coordinate (Bb) at ({4.5*cos(20)-3.2*sin(20)},{4.5*sin(20)+3.2*cos(20)});
+\coordinate (I) at ({4.5*cos(20)},{4.5*sin(20)});
+\coordinate (J) at ({4.5*cos(20)+1.4*sin(20)},{4.5*sin(20)-1.4*cos(20)});
+\draw[trait] (Pa) -- (Pb);
+\draw[trait] (Qa) -- (Qb);
+\draw[trait] (Va) -- (Vb);
+\draw[trait] (Ba) -- (Bb);
+\draw[line width=0.5pt] ($(I)!2.2mm!(Pb)$) -- ($(I)!2.2mm!(Pb)+(I)!2.2mm!(Bb)-(I)$) -- ($(I)!2.2mm!(Bb)$); \draw[line width=0.5pt] ($(J)!2.2mm!(Vb)$) -- ($(J)!2.2mm!(Vb)+(J)!2.2mm!(I)-(J)$) -- ($(J)!2.2mm!(I)$);
+\node[above left] at (Pa) {$(R_1)$};
+\node[above left] at (Qa) {$(R_2)$};
+\node[above left] at (Va) {$(V)$};
+\node[right] at (Bb) {$(B)$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Quelle est la position du boulevard $(B)$ et de la rue $(R_2)$ ? Justifie.
+\item Quelle est la position de l'avenue $(V)$ et de la rue $(R_1)$ ? Justifie.
+\item Déduis-en la position de l'avenue $(V)$ et de la rue $(R_2)$.
+\end{questions}
+@sol
+\begin{questions}
+\item $(R_1)\parallel(R_2)$ et $(B)\perp(R_1)$. D'après P3, \rep{$(B)\perp(R_2)$}.
+\item $(V)\perp(B)$ et $(R_1)\perp(B)$ : deux droites perpendiculaires à la même droite $(B)$. D'après P2, \rep{$(V)\parallel(R_1)$}.
+\item $(V)\parallel(R_1)$ et $(R_2)\parallel(R_1)$ : deux droites parallèles à la même droite $(R_1)$. D'après P1, \rep{$(V)\parallel(R_2)$}.
+\end{questions}
+\remarque{on pouvait aussi dire : $(V)\perp(B)$ et $(R_2)\perp(B)$, donc $(V)\parallel(R_2)$ d'après P2.}
+@exo 2 | Milieux sur une droite
+Les points $A$, $B$, $C$ et $D$ sont alignés dans cet ordre, avec $AB=6\U{cm}$, $BC=4\U{cm}$ et $CD=2\U{cm}$ (figure réduite).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (A) at (0,0);
+\coordinate (B) at (6,0);
+\coordinate (C) at (10,0);
+\coordinate (D) at (12,0);
+\draw[trait] (A) -- (D);
+\point{A}{A} \point{B}{B} \point{C}{C} \point{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule $AC$, $BD$ et $AD$.
+\item $I$ est le milieu de $\seg{AB}$ et $J$ le milieu de $\seg{CD}$. Calcule $AI$, $CJ$ puis $IJ$.
+\item Montre que $B$ est le milieu du segment $\seg{AD}$.
+\item $M$ est le milieu de $\seg{IJ}$. Calcule $IM$ puis $BM$.
+\end{questions}
+@sol
+\begin{questions}
+\item $AC=AB+BC=6+4=\rep{$10\U{cm}$}$ ; \quad $BD=BC+CD=4+2=\rep{$6\U{cm}$}$ ; \quad $AD=6+4+2=\rep{$12\U{cm}$}$.
+\item $AI=AB\div2=6\div2=\rep{$3\U{cm}$}$ ; \quad $CJ=CD\div2=2\div2=\rep{$1\U{cm}$}$.\\
+Les points $I$, $B$, $C$, $J$ sont dans cet ordre, donc $IJ=IB+BC+CJ=3+4+1=\rep{$8\U{cm}$}$.
+\item $B\in\seg{AD}$, $BA=6\U{cm}$ et $BD=6\U{cm}$ (question 1), donc $BA=BD$ : \rep{$B$ est le milieu de $\seg{AD}$}.
+\item $IM=IJ\div2=8\div2=\rep{$4\U{cm}$}$. Comme $IB=3\U{cm}<4\U{cm}$, le point $M$ est après $B$ : $BM=IM-IB=4-3=\rep{$1\U{cm}$}$.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (A) at (0,0);
+\coordinate (I) at (3,0);
+\coordinate (B) at (6,0);
+\coordinate (M) at (7,0);
+\coordinate (C) at (10,0);
+\coordinate (J) at (11,0);
+\coordinate (D) at (12,0);
+\draw[trait] (A) -- (D);
+\point{A}{A} \point{I}{I} \point{B}{B} \point{M}{M} \point{C}{C} \point{J}{J} \point{D}{D}
+\end{tikzpicture}
+\end{center}
+@exo 2 | Des points sur un segment
+\begin{questions}
+\item Trace un segment $\seg{EF}$ de longueur $10\U{cm}$. Place le point $G$ de $\seg{EF}$ tel que $EG=3\U{cm}$.
+\item Place le milieu $M$ de $\seg{EF}$ et le milieu $N$ de $\seg{GF}$.
+\item Calcule $EM$, $GF$, $GN$, $EN$ et $MN$.
+\item Le point $M$ appartient-il au segment $\seg{GN}$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item On trace $\seg{EF}$ à la règle, puis on place $G$ à $3\U{cm}$ de $E$.
+\item On place $M$ à $5\U{cm}$ de $E$, et $N$ au milieu de $\seg{GF}$ (calcul ci-dessous).
+\item $EM=EF\div2=10\div2=\rep{$5\U{cm}$}$ ; \quad $GF=EF-EG=10-3=\rep{$7\U{cm}$}$ ; \quad $GN=GF\div2=7\div2=\rep{$3,5\U{cm}$}$.\\
+$EN=EG+GN=3+3,5=\rep{$6,5\U{cm}$}$ ; \quad $MN=EN-EM=6,5-5=\rep{$1,5\U{cm}$}$.
+\item Sur $\seg{EF}$, $G$ est à $3\U{cm}$ de $E$, $M$ à $5\U{cm}$ et $N$ à $6,5\U{cm}$. Donc $M$ est entre $G$ et $N$ : \rep{$M\in\seg{GN}$}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (E) at (0,0);
+\coordinate (G) at (3,0);
+\coordinate (M) at (5,0);
+\coordinate (N) at (6.5,0);
+\coordinate (F) at (10,0);
+\draw[trait] (E) -- (F);
+\point{E}{E} \point{G}{G} \point{M}{M} \point{N}{N} \point{F}{F}
+\draw[cote] (0,0.45) -- node[above]{$3$} (3,0.45);
+\draw[cote] (3,0.45) -- node[above]{$3,5$} (6.5,0.45);
+\draw[cote] (6.5,0.45) -- node[above]{$3,5$} (10,0.45);
+\end{tikzpicture}
+\end{center}
+@exo 2 | Intersections sur un quadrillage
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\draw[grille] (0,0) grid (8,5);
+\coordinate (A) at (0,1);
+\coordinate (B) at (6,4);
+\coordinate (C) at (2,5);
+\coordinate (D) at (6,1);
+\coordinate (E) at (1,0);
+\coordinate (F) at (7,3);
+\coordinate (M) at (4,3);
+\coordinate (N) at (5,2);
+\coordinate (P) at (3,4);
+\coordinate (Q) at (3,1);
+\croix[left]{A}{A} \croix[above]{B}{B} \croix[above right]{C}{C} \croix[below right]{D}{D}
+\croix[below right]{E}{E} \croix[right]{F}{F}
+\croix[above]{M}{M} \croix[right]{N}{N} \croix[above right]{P}{P} \croix[below]{Q}{Q}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Reproduis la figure, puis trace la droite $\dte{AB}$, la droite $\dte{CD}$ et la demi-droite $\ddte{EF}$.
+\item Parmi les points $M$, $N$, $P$ et $Q$, lequel est le point d'intersection de $\dte{AB}$ et $\dte{CD}$ ?
+\item Les droites $\dte{AB}$ et $\dte{EF}$ sont-elles sécantes ? Explique avec le quadrillage.
+\item En lequel des points $M$, $N$, $P$, $Q$ la demi-droite $\ddte{EF}$ coupe-t-elle la droite $\dte{CD}$ ?
+\item Cite tous les points de la figure qui appartiennent à la droite $\dte{CD}$.
+\end{questions}
+@sol
+\begin{questions}
+\item Voir la figure ci-dessous.
+\item \rep{$\dte{AB}$ et $\dte{CD}$ sont sécantes en $M$}.
+\item Sur $\dte{AB}$ comme sur $\dte{EF}$, on monte de $1$ carreau quand on avance de $2$ : les deux droites ont la même direction et ne se coupent pas. \rep{Elles ne sont pas sécantes : $\dte{AB}\parallel\dte{EF}$}.
+\item \rep{$\ddte{EF}$ coupe $\dte{CD}$ en $N$} (le point $Q$ est sur $\ddte{EF}$ mais pas sur $\dte{CD}$).
+\item Sur $\dte{CD}$, on descend de $1$ carreau quand on avance de $1$ : \rep{$C$, $P$, $M$, $N$ et $D$}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.65]
+\draw[grille] (0,0) grid (8,5);
+\coordinate (A) at (0,1);
+\coordinate (B) at (6,4);
+\coordinate (C) at (2,5);
+\coordinate (D) at (6,1);
+\coordinate (E) at (1,0);
+\coordinate (F) at (7,3);
+\coordinate (M) at (4,3);
+\coordinate (N) at (5,2);
+\coordinate (P) at (3,4);
+\coordinate (Q) at (3,1);
+\begin{scope}
+\clip (-0.3,-0.3) rectangle (8.3,5.3);
+\draw[trait] ($(A)!-3cm!(B)$) -- ($(B)!-3cm!(A)$);
+\draw[trait] ($(C)!-3cm!(D)$) -- ($(D)!-3cm!(C)$);
+\draw[trait,chap] (E) -- ($(F)!-3cm!(E)$);
+\end{scope}
+\croix[left]{A}{A} \croix[above]{B}{B} \croix[above right]{C}{C} \croix[below right]{D}{D}
+\croix[below right]{E}{E} \croix[right]{F}{F}
+\croix[above]{M}{M} \croix[right]{N}{N} \croix[above right]{P}{P} \croix[below]{Q}{Q}
+\end{tikzpicture}
+\end{center}
+@exo 2 | Vrai ou faux justifié
+Dis si chaque affirmation est vraie ou fausse. Justifie par une propriété ou par une figure.
+\begin{questions}
+\item Deux droites qui ne sont pas sécantes sont parallèles.
+\item Deux droites perpendiculaires à une même droite sont perpendiculaires entre elles.
+\item Si $(d_1)\parallel(d_2)$ et $(d_2)\parallel(d_3)$, alors $(d_1)\parallel(d_3)$.
+\item Si $(d_1)\perp(d_2)$ et $(d_2)\parallel(d_3)$, alors $(d_1)\perp(d_3)$.
+\item Si $(d_1)\perp(d_2)$ et $(d_2)\perp(d_3)$, alors $(d_1)\perp(d_3)$.
+\item Deux segments qui n'ont aucun point commun sont toujours sur deux droites parallèles.
+\end{questions}
+@sol
+\begin{questions}
+\item \vf{Vrai} : deux droites sont soit sécantes, soit parallèles (strictement ou confondues).
+\item \vf{Faux} : d'après P2, \rep{elles sont parallèles}.
+\item \vf{Vrai} : $(d_1)$ et $(d_3)$ sont parallèles à la même droite $(d_2)$ (propriété P1).
+\item \vf{Vrai} : $(d_2)\parallel(d_3)$ et $(d_1)$ est perpendiculaire à l'une, donc à l'autre (propriété P3).
+\item \vf{Faux} : $(d_1)$ et $(d_3)$ sont perpendiculaires à la même droite $(d_2)$, donc \rep{$(d_1)\parallel(d_3)$} (P2).
+\item \vf{Faux} : les segments $\seg{AB}$ et $\seg{CD}$ ci-dessous n'ont aucun point commun, mais les droites $\dte{AB}$ et $\dte{CD}$ sont sécantes.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (3,0.5);
+\coordinate (D) at (3.6,2);
+\draw[trait] (A) -- (B);
+\draw[trait] (C) -- (D);
+\draw[constr,dashed] (B) -- (2.8,0);
+\draw[constr,dashed] (C) -- (2.8,0);
+\point[below]{A}{A} \point[below]{B}{B} \point[right]{C}{C} \point[right]{D}{D}
+\end{tikzpicture}
+\end{center}
+@exo 3 | Cinq points dont trois alignés
+\begin{minipage}[c]{0.6\linewidth}
+Sur la figure, les points $A$, $B$ et $C$ sont alignés ; il n'y a pas d'autre alignement de trois points.
+\begin{questions}
+\item Combien de droites passent par au moins deux de ces points ? Trace-les.
+\item On place six points : quatre sont alignés et il n'y a pas d'autre alignement de trois points. Combien de droites passent par au moins deux de ces points ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0.6);
+\coordinate (C) at (4,1.2);
+\coordinate (D) at (1.2,2.2);
+\coordinate (E) at (3.6,-1.2);
+\point[below]{A}{A} \point[below]{B}{B} \point[right]{C}{C} \point[above]{D}{D} \point[below]{E}{E}
+\end{tikzpicture}
+\end{minipage}
+\aide{compte d'abord comme si aucun point n'était aligné.}
+@sol
+\begin{questions}
+\item Si aucun alignement n'existait, il y aurait $5\times4\div2=10$ droites. Mais $\dte{AB}$, $\dte{AC}$ et $\dte{BC}$ sont une seule et même droite : on compte $1$ droite au lieu de $3$. Il y a donc $10-3+1=\rep{$8$ droites}$ :
+$\dte{AC}$, $\dte{AD}$, $\dte{AE}$, $\dte{BD}$, $\dte{BE}$, $\dte{CD}$, $\dte{CE}$, $\dte{DE}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0.6);
+\coordinate (C) at (4,1.2);
+\coordinate (D) at (1.2,2.2);
+\coordinate (E) at (3.6,-1.2);
+\begin{scope}
+\clip (-1,-1.8) rectangle (5,2.8);
+\foreach \P/\Q in {A/C,A/D,A/E,B/D,B/E,C/D,C/E,D/E}
+  \draw[trait] ($(\P)!-3mm!(\Q)$) -- ($(\Q)!-3mm!(\P)$);
+\end{scope}
+\point[below=2pt]{A}{A} \point[below=3pt]{B}{B} \point[above left=2pt]{C}{C} \point[right=3pt]{D}{D} \point[above right=2pt]{E}{E}
+\end{tikzpicture}
+\end{center}
+\item Sans alignement, six points donneraient $6\times5\div2=15$ droites. Les quatre points alignés forment $4\times3\div2=6$ paires, qui donnent une seule droite au lieu de $6$. Il y a donc $15-6+1=\rep{$10$ droites}$.
+\end{questions}
+@exo 3 | Une chaîne de déductions
+On sait que : $(d_1)\perp(d_2)$ ; \ $(d_3)\perp(d_2)$ ; \ $(d_4)\parallel(d_3)$ ; \ $(d_5)\perp(d_4)$.
+\begin{questions}
+\item Fais une figure à main levée.
+\item Quelle est la position de $(d_1)$ et $(d_3)$ ? Justifie.
+\item Quelle est la position de $(d_1)$ et $(d_4)$ ? Justifie.
+\item Quelle est la position de $(d_5)$ et $(d_1)$ ? Justifie.
+\item Quelle est la position de $(d_5)$ et $(d_2)$ ? Justifie.
+\end{questions}
+@sol
+\begin{questions}
+\item Une figure possible :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (a1) at ({0*cos(10)-0*sin(10)},{0*sin(10)+0*cos(10)});
+\coordinate (a2) at ({7.5*cos(10)-0*sin(10)},{7.5*sin(10)+0*cos(10)});
+\coordinate (b1) at ({1*cos(10)+1.4*sin(10)},{1*sin(10)-1.4*cos(10)});
+\coordinate (b2) at ({1*cos(10)-3*sin(10)},{1*sin(10)+3*cos(10)});
+\coordinate (c1) at ({3.5*cos(10)+1.4*sin(10)},{3.5*sin(10)-1.4*cos(10)});
+\coordinate (c2) at ({3.5*cos(10)-3*sin(10)},{3.5*sin(10)+3*cos(10)});
+\coordinate (e1) at ({6*cos(10)+1.4*sin(10)},{6*sin(10)-1.4*cos(10)});
+\coordinate (e2) at ({6*cos(10)-3*sin(10)},{6*sin(10)+3*cos(10)});
+\coordinate (f1) at ({0*cos(10)-1.8*sin(10)},{0*sin(10)+1.8*cos(10)});
+\coordinate (f2) at ({7.5*cos(10)-1.8*sin(10)},{7.5*sin(10)+1.8*cos(10)});
+\coordinate (I) at ({1*cos(10)},{1*sin(10)});
+\coordinate (J) at ({3.5*cos(10)},{3.5*sin(10)});
+\coordinate (K) at ({6*cos(10)-1.8*sin(10)},{6*sin(10)+1.8*cos(10)});
+\draw[trait] (a1) -- (a2); \draw[trait] (b1) -- (b2); \draw[trait] (c1) -- (c2);
+\draw[trait] (e1) -- (e2); \draw[trait,chap] (f1) -- (f2);
+\draw[line width=0.5pt] ($(I)!2.2mm!(a2)$) -- ($(I)!2.2mm!(a2)+(I)!2.2mm!(b2)-(I)$) -- ($(I)!2.2mm!(b2)$); \draw[line width=0.5pt] ($(J)!2.2mm!(a2)$) -- ($(J)!2.2mm!(a2)+(J)!2.2mm!(c2)-(J)$) -- ($(J)!2.2mm!(c2)$); \draw[line width=0.5pt] ($(K)!2.2mm!(f2)$) -- ($(K)!2.2mm!(f2)+(K)!2.2mm!(e2)-(K)$) -- ($(K)!2.2mm!(e2)$);
+\node[right] at (a2) {$(d_2)$}; \node[above] at (b2) {$(d_1)$}; \node[above] at (c2) {$(d_3)$};
+\node[above] at (e2) {$(d_4)$}; \node[right] at (f2) {$(d_5)$};
+\end{tikzpicture}
+\end{center}
+\item $(d_1)$ et $(d_3)$ sont perpendiculaires à la même droite $(d_2)$ ; d'après P2, \rep{$(d_1)\parallel(d_3)$}.
+\item $(d_1)\parallel(d_3)$ et $(d_4)\parallel(d_3)$ ; d'après P1, \rep{$(d_1)\parallel(d_4)$}.
+\item $(d_1)\parallel(d_4)$ et $(d_5)\perp(d_4)$ ; d'après P3, \rep{$(d_5)\perp(d_1)$}.
+\item $(d_5)\perp(d_1)$ et $(d_2)\perp(d_1)$ ; d'après P2, \rep{$(d_5)\parallel(d_2)$}.
+\end{questions}
+@exo 3 | Deux cas de figure
+Les points $A$, $B$ et $C$ sont alignés, avec $AB=8\U{cm}$ et $BC=6\U{cm}$. On appelle $M$ le milieu de $\seg{AB}$ et $N$ le milieu de $\seg{BC}$.
+\begin{questions}
+\item Fais une figure dans le cas où $B$ est entre $A$ et $C$, puis calcule $MN$.
+\item Fais une figure dans le cas où $C$ est entre $A$ et $B$, puis calcule $MN$.
+\item Le point $A$ peut-il être entre $B$ et $C$ ? Explique.
+\end{questions}
+@sol
+\begin{questions}
+\item $MB=AB\div2=4\U{cm}$ et $BN=BC\div2=3\U{cm}$. Les points $M$, $B$, $N$ sont dans cet ordre, donc $MN=MB+BN=4+3=\rep{$7\U{cm}$}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (A) at (0,0);
+\coordinate (M) at (4,0);
+\coordinate (B) at (8,0);
+\coordinate (N) at (11,0);
+\coordinate (C) at (14,0);
+\draw[trait] (A) -- (C);
+\point{A}{A} \point{M}{M} \point{B}{B} \point{N}{N} \point{C}{C}
+\draw[cote] (4,0.6) -- node[above]{$7\U{cm}$} (11,0.6);
+\end{tikzpicture}
+\end{center}
+\item Cette fois $C\in\seg{AB}$ : $AC=AB-BC=8-6=2\U{cm}$. Le point $M$ est à $4\U{cm}$ de $A$, et $N$ est à $AC+CN=2+3=5\U{cm}$ de $A$. Donc $MN=5-4=\rep{$1\U{cm}$}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (A) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (M) at (4,0);
+\coordinate (N) at (5,0);
+\coordinate (B) at (8,0);
+\draw[trait] (A) -- (B);
+\point{A}{A} \point{C}{C} \point{M}{M} \point{N}{N} \point{B}{B}
+\draw[cote] (4,0.6) -- node[above]{$1\U{cm}$} (5,0.6);
+\end{tikzpicture}
+\end{center}
+\item Si $A$ était entre $B$ et $C$, on aurait $BA+AC=BC$, donc $BA\leqslant BC$, c'est-à-dire $8\leqslant6$ : c'est impossible. \rep{Non, $A$ ne peut pas être entre $B$ et $C$}.
+\end{questions}
+@exo 3 | Sur une route rectiligne
+Sur une route rectiligne, quatre villages $A$, $B$, $C$ et $D$ sont situés dans cet ordre. On sait que $AD=42\U{km}$, $AB=9\U{km}$ et $CD=15\U{km}$. Un puits $P$ est situé au milieu de $\seg{BC}$ et l'école $S$ au milieu de $\seg{AD}$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1.5,0);
+\coordinate (C) at (4.5,0);
+\coordinate (D) at (7,0);
+\draw[trait] (-0.5,0) -- (7.5,0);
+\point{A}{A} \point{B}{B} \point{C}{C} \point{D}{D}
+\node[right,font=\footnotesize] at (7.6,0) {($1\U{cm}$ pour $6\U{km}$)};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule la distance $BC$.
+\item Calcule la distance $AP$ entre le village $A$ et le puits.
+\item Calcule $AS$, puis la distance $PS$ entre le puits et l'école.
+\item Imane part du village $B$, va à l'école, puis revient au puits. Quelle distance parcourt-elle ?
+\item Place $P$ et $S$ sur la figure (à l'échelle indiquée).
+\end{questions}
+@sol
+\begin{questions}
+\item $B$ et $C$ sont sur $\seg{AD}$ : $BC=AD-AB-CD=42-9-15=\rep{$18\U{km}$}$.
+\item $BP=BC\div2=9\U{km}$, donc $AP=AB+BP=9+9=\rep{$18\U{km}$}$.
+\item $AS=AD\div2=42\div2=\rep{$21\U{km}$}$. Comme $AP=18\U{km}<21\U{km}$, $P$ est entre $A$ et $S$ : $PS=AS-AP=21-18=\rep{$3\U{km}$}$.
+\item $BS=AS-AB=21-9=12\U{km}$, puis $SP=3\U{km}$ : elle parcourt $12+3=\rep{$15\U{km}$}$.
+\item À l'échelle, $AP=18\div6=3\U{cm}$ et $AS=21\div6=3,5\U{cm}$.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1.5,0);
+\coordinate (P) at (3,0);
+\coordinate (S) at (3.5,0);
+\coordinate (C) at (4.5,0);
+\coordinate (D) at (7,0);
+\draw[trait] (-0.5,0) -- (7.5,0);
+\point{A}{A} \point{B}{B} \point{C}{C} \point{D}{D}
+\point[above]{P}{P} \point[above]{S}{S}
+\end{tikzpicture}
+\end{center}
+@exo 3 | Un quadrilatère à trois angles droits
+Le quadrilatère $ABCD$ a trois angles droits, en $A$, en $B$ et en $C$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (A) at (0,0);
+\coordinate (B) at ({5*cos(20)},{5*sin(20)});
+\coordinate (D) at ({-2.8*sin(20)},{2.8*cos(20)});
+\coordinate (C) at ({5*cos(20)-2.8*sin(20)},{5*sin(20)+2.8*cos(20)});
+\draw[trait] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[line width=0.5pt] ($(A)!2.2mm!(D)$) -- ($(A)!2.2mm!(D)+(A)!2.2mm!(B)-(A)$) -- ($(A)!2.2mm!(B)$); \draw[line width=0.5pt] ($(B)!2.2mm!(A)$) -- ($(B)!2.2mm!(A)+(B)!2.2mm!(C)-(B)$) -- ($(B)!2.2mm!(C)$); \draw[line width=0.5pt] ($(C)!2.2mm!(B)$) -- ($(C)!2.2mm!(B)+(C)!2.2mm!(D)-(C)$) -- ($(C)!2.2mm!(D)$);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above right]{C}{C} \point[above left]{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Montre que $\dte{AD}\parallel\dte{BC}$.
+\item Montre que $\dte{AB}\parallel\dte{DC}$.
+\item Montre que l'angle en $D$ est aussi un angle droit.
+\end{questions}
+@sol
+\begin{questions}
+\item $\dte{AD}\perp\dte{AB}$ (angle droit en $A$) et $\dte{BC}\perp\dte{AB}$ (angle droit en $B$). Ces deux droites sont perpendiculaires à la même droite $\dte{AB}$, donc d'après P2, \rep{$\dte{AD}\parallel\dte{BC}$}.
+\item $\dte{AB}\perp\dte{BC}$ (en $B$) et $\dte{DC}\perp\dte{BC}$ (en $C$). D'après P2, \rep{$\dte{AB}\parallel\dte{DC}$}.
+\item $\dte{AD}\parallel\dte{BC}$ (question 1) et $\dte{DC}\perp\dte{BC}$. D'après P3, $\dte{DC}$ est aussi perpendiculaire à $\dte{AD}$ : \rep{l'angle en $D$ est droit}.
+\end{questions}
+\conclusion{un quadrilatère qui a trois angles droits a quatre angles droits : c'est un rectangle.}
+@exo 3 | Points d'intersection de droites
+\begin{questions}
+\item On trace trois droites distinctes. Combien de points d'intersection peut-il y avoir ? Fais une figure pour chaque cas possible.
+\item On trace quatre droites distinctes. Quel est le plus grand nombre possible de points d'intersection ? Fais une figure.
+\item Trace quatre droites qui ont exactement $5$ points d'intersection.
+\end{questions}
+@sol
+\begin{questions}
+\item Il y a \rep{$0$, $1$, $2$ ou $3$ points d'intersection} : trois droites parallèles ($0$) ; trois droites qui passent par un même point ($1$) ; deux droites parallèles coupées par la troisième ($2$) ; trois droites sécantes deux à deux en trois points différents ($3$).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (La) at (0,0); \coordinate (Lb) at (2.6,0.6);
+\coordinate (Ma) at (0,0.7); \coordinate (Mb) at (2.6,1.3);
+\coordinate (Na) at (0,1.4); \coordinate (Nb) at (2.6,2);
+\draw[trait] (La) -- (Lb); \draw[trait] (Ma) -- (Mb); \draw[trait] (Na) -- (Nb);
+\node at (1.3,-0.6) {$0$ point};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (La) at (0,0.6); \coordinate (Lb) at (2.6,1.2);
+\coordinate (Ma) at (0.6,-0.2); \coordinate (Mb) at (2,2);
+\coordinate (Na) at (2.2,0); \coordinate (Nb) at (0.4,1.8);
+\draw[trait] (La) -- (Lb); \draw[trait] (Ma) -- (Mb); \draw[trait] (Na) -- (Nb);
+\node at (1.3,-0.6) {$1$ point};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (La) at (0,0.2); \coordinate (Lb) at (2.6,0.6);
+\coordinate (Ma) at (0,1.3); \coordinate (Mb) at (2.6,1.7);
+\coordinate (Na) at (0.7,-0.2); \coordinate (Nb) at (1.9,2.1);
+\draw[trait] (La) -- (Lb); \draw[trait] (Ma) -- (Mb); \draw[trait] (Na) -- (Nb);
+\node at (1.3,-0.6) {$2$ points};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (La) at (0,0.2); \coordinate (Lb) at (2.6,0.4);
+\coordinate (Ma) at (0.3,-0.2); \coordinate (Mb) at (1.6,2.1);
+\coordinate (Na) at (2.5,-0.2); \coordinate (Nb) at (0.9,2.1);
+\draw[trait] (La) -- (Lb); \draw[trait] (Ma) -- (Mb); \draw[trait] (Na) -- (Nb);
+\node at (1.3,-0.6) {$3$ points};
+\end{tikzpicture}
+\end{center}
+\item Chaque droite coupe au plus les $3$ autres : $4\times3=12$, et chaque point est compté deux fois. Le maximum est $12\div2=\rep{$6$ points}$ (aucune paire de droites parallèles, jamais trois droites par un même point).
+\item On prend deux droites parallèles et deux autres droites sécantes entre elles qui coupent les deux premières : $2\times2+1=\rep{$5$ points}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (La) at (-0.2,0); \coordinate (Lb) at (3.8,0.4);
+\coordinate (Ma) at (-0.2,2); \coordinate (Mb) at (3.8,0);
+\coordinate (Na) at (0.2,-0.6); \coordinate (Nb) at (2.2,2.6);
+\coordinate (Oa) at (3.4,-0.6); \coordinate (Ob) at (1,2.6);
+\draw[trait] (La) -- (Lb); \draw[trait] (Ma) -- (Mb); \draw[trait] (Na) -- (Nb); \draw[trait] (Oa) -- (Ob);
+\node at (1.8,-1.1) {$6$ points};
+\end{tikzpicture}\hspace{15mm}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (La) at (0,0); \coordinate (Lb) at (3.6,0.4);
+\coordinate (Ma) at (0,1.4); \coordinate (Mb) at (3.6,1.8);
+\coordinate (Na) at (0.4,-0.6); \coordinate (Nb) at (2.6,2.6);
+\coordinate (Oa) at (3.4,-0.6); \coordinate (Ob) at (0.6,2.6);
+\draw[trait] (La) -- (Lb); \draw[trait] (Ma) -- (Mb); \draw[trait] (Na) -- (Nb); \draw[trait] (Oa) -- (Ob);
+\node at (1.8,-1.1) {$5$ points};
+\end{tikzpicture}
+\end{center}
+\end{questions}

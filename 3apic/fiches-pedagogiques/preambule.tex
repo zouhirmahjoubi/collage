@@ -1,0 +1,419 @@
+% =====================================================================
+%  Fiches pédagogiques, Mathématiques, 3e année APIC (2026/2027)
+%  Préambule commun : recueil complet et tirages de test d'une fiche
+%  Compilation : pdflatex (A4 paysage)
+% =====================================================================
+\usepackage[a4paper,landscape,top=11mm,bottom=15mm,left=11mm,right=11mm,
+            headheight=0pt,headsep=0pt,footskip=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{XCharter}
+\usepackage[charter,vvarbb]{newtxmath}
+\usepackage[scale=0.92,lining]{FiraSans}
+\usepackage{icomma}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,arrows.meta,patterns,shapes.geometric,
+                decorations.markings,decorations.pathreplacing,intersections,
+                positioning,3d,backgrounds,shadows,babel}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fontawesome5}
+\usepackage{varwidth}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{refcount}
+\usepackage{xparse}
+\usepackage{etoolbox}
+\usepackage[hidelinks,unicode,pdfusetitle]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{pdftitle={Fiches pédagogiques, Mathématiques, 3e année APIC},
+            pdfauthor={Zouhir Mahjoubi}}
+
+% ---------------------------------------------------------------------
+%  Couleurs : texte toujours foncé (L* <= 50), teintes claires = fonds
+% ---------------------------------------------------------------------
+\definecolor{encre}{gray}{0}
+\definecolor{marine}{HTML}{1C3A6B}
+\definecolor{sarcelle}{HTML}{0B5A5F}
+\definecolor{prune}{HTML}{5A2A6C}
+\definecolor{orange}{HTML}{F5821F}      % formes seulement, jamais du texte
+\definecolor{orangefonce}{HTML}{A84A06}
+\definecolor{vert}{HTML}{2E6B30}
+\definecolor{rouge}{HTML}{A82222}
+\definecolor{gris}{HTML}{3B414B}
+\definecolor{grisclair}{HTML}{59606C}
+\definecolor{filet}{HTML}{A7AEB8}
+\definecolor{fond}{HTML}{EEF2F7}
+\definecolor{fondorange}{HTML}{FFF1DC}
+\definecolor{fondvert}{HTML}{E8F3E8}
+\definecolor{fondprune}{HTML}{F3ECF6}
+\definecolor{fondsarcelle}{HTML}{E4F1F1}
+\definecolor{marinefonce}{HTML}{14294D}   % panneau sur le bandeau
+\definecolor{marineclair}{HTML}{274A82}   % motif du bandeau
+\definecolor{bandelabel}{HTML}{B8C6DE}    % étiquettes sur fond foncé
+\color{encre}
+
+% ---------------------------------------------------------------------
+%  Texte
+% ---------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\frenchsetup{StandardItemLabels=true}
+\newcommand{\sans}{\fontfamily{FiraSans-TLF}\selectfont}
+\setlist{nosep}
+\setlist[itemize]{leftmargin=3.6mm,label={\color{marine}\scriptsize$\blacktriangleright$}}
+% numéros cerclés (modèle Structure-2)
+\newcommand{\pastille}[1]{\tikz[baseline=(n.base)]\node[draw=orange,line width=0.6pt,circle,fill=seashell,
+  inner sep=0.5pt,minimum size=3.6mm,font=\sans\scriptsize\bfseries,text=oxfordblue](n){#1};}
+\setlist[enumerate]{leftmargin=5.6mm,labelsep=1.2mm,label=\protect\pastille{\arabic*}}
+
+% Mathématiques
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\U}[1]{\,\mathrm{#1}}               % unité, en mode math : 5\U{cm}, 50\U{m^2}
+\newcommand{\dg}{^\circ}
+\newcommand{\ang}[1]{\widehat{#1}}
+\newcommand{\seg}[1]{[#1]}
+\newcommand{\dte}[1]{(#1)}
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+\newcommand{\coord}[2]{(#1\,;\,#2)}
+\newcommand{\angledroit}[3]{% sommet en #2
+  \draw[line width=0.5pt] ($(#2)!2.2mm!(#1)$) -- ($(#2)!2.2mm!(#1)+(#2)!2.2mm!(#3)-(#2)$) -- ($(#2)!2.2mm!(#3)$);}
+
+% ---------------------------------------------------------------------
+%  Blocs de contenu (colonne « Contenu de la leçon »)
+% ---------------------------------------------------------------------
+% Style des blocs repris du modèle Structure-2 du professeur (titres en étiquette,
+% couleurs crimson, skobeloff, raspberry, liver, goldenyellow), adapté aux cellules étroites.
+\definecolor{crimson}{rgb}{0.86,0.08,0.24}
+\definecolor{coralred}{rgb}{1.0,0.25,0.25}
+\definecolor{skobeloff}{rgb}{0.0,0.48,0.45}
+\definecolor{darkraspberry}{rgb}{0.53,0.15,0.34}
+\definecolor{liver}{rgb}{0.33,0.29,0.31}
+\definecolor{goldenyellow}{rgb}{1.0,0.87,0.0}
+\definecolor{pinegreen}{rgb}{0.0,0.47,0.44}
+\definecolor{oxfordblue}{rgb}{0.0,0.13,0.28}
+\definecolor{seashell}{rgb}{1.0,0.96,0.93}
+\definecolor{remarquebord}{rgb}{0.48,0.42,0.0}
+\tcbset{blocbase/.style={enhanced,fontupper=\small,left=2mm,right=2mm,bottom=1.4mm,
+        fonttitle=\sans\bfseries\footnotesize,coltitle=white,
+        before upper={\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3.5pt}\raggedright}}}
+% Définition : étiquette en flèche, filet gauche épais
+\newtcolorbox{blocdef}[1]{blocbase,before skip=1.6mm,after skip=1.6mm,top=1mm,
+  colframe=crimson,colback=coralred!4,boxrule=0.2mm,arc=0mm,leftrule=1.6mm,
+  attach boxed title to top left={xshift=0mm,yshift*=0mm-\tcboxedtitleheight},
+  varwidth boxed title*=-3cm,
+  boxed title style={left=1mm,right=1mm,top=0.5mm,bottom=0.5mm,frame code={
+      \coordinate (A) at (frame.north east);\coordinate (B) at (frame.south east);
+      \path[fill=coralred!92!black](frame.north east)--([xshift=-1.6mm]frame.north west)--([xshift=-1.6mm]frame.south west)
+        --(frame.south east)--([xshift=2.4mm]$(A)!0.5!(B)$)--cycle;
+      \draw[white,line width=1.2pt]([xshift=-1.4mm]frame.north east)--([xshift=0.8mm]$(A)!0.5!(B)$)--([xshift=-1.4mm]frame.south east);},
+    interior engine=empty},
+  title={\faBookmark\ #1}}
+% Propriété : étiquette posée sur le cadre
+\newtcolorbox{blocprop}[1]{blocbase,before skip=3.2mm,after skip=1.6mm,top=2.6mm,
+  colback=skobeloff!5,colframe=skobeloff,boxrule=0.5pt,arc=1mm,
+  attach boxed title to top left={yshift=-\tcboxedtitleheight/2,xshift=3mm},
+  boxed title style={size=small,colback=skobeloff,boxrule=0pt,arc=0.8mm},
+  title={\faCheckCircle[regular]\ #1}}
+% Règle : onglet ombré façon « Theorem »
+\newtcolorbox{blocregle}[1]{blocbase,before skip=4.2mm,after skip=1.6mm,blanker,
+  top=3.6mm,left=2.6mm,right=2mm,bottom=1.6mm,detach title,
+  overlay={\scoped[on background layer]{\fill[darkraspberry!4](interior.north west) rectangle (interior.south east);
+      \draw[darkraspberry,line width=0.6pt](interior.north west)|-(interior.south east);}
+    \node[anchor=west,above right,fill=darkraspberry,text=white,font=\sans\bfseries\footnotesize,
+      inner xsep=1.6mm,inner ysep=0.8mm,xshift=-1.4mm,yshift=-1.6mm,drop shadow={opacity=0.35}] at (interior.north west){\faGavel\ #1};}}
+% Méthode : style « Way »
+\newtcolorbox{blocmeth}[1]{blocbase,before skip=3.2mm,after skip=1.6mm,top=2.6mm,
+  colback=liver!5,colframe=liver,boxrule=0.5pt,arc=1mm,
+  attach boxed title to top left={yshift=-\tcboxedtitleheight/2,xshift=3mm},
+  boxed title style={size=small,colback=liver,boxrule=0pt,arc=0.8mm},
+  title={\faCogs\ #1}}
+% Rappel : style « Review »
+\newtcolorbox{blocrappel}[1]{blocbase,before skip=3.2mm,after skip=1.6mm,top=2.6mm,
+  colback=goldenyellow!7,colframe=goldenyellow!80!black,boxrule=0.5pt,arc=1mm,coltitle=black,
+  attach boxed title to top left={yshift=-\tcboxedtitleheight/2,xshift=3mm},
+  boxed title style={size=small,colback=goldenyellow,boxrule=0pt,arc=0.8mm},
+  title={\faLightbulb[regular]\ #1}}
+% Remarque : coin replié et bande « ! »
+\newtcolorbox{blocrem}{blocbase,before skip=1.6mm,after skip=1.6mm,top=1mm,bottom=1mm,
+  boxrule=0.4pt,left=6mm,right=2mm,colback=yellow!12,colframe=remarquebord,
+  sharp corners,rounded corners=southeast,arc is angular,arc=2.4mm,
+  underlay={\path[fill=remarquebord!60] ([yshift=2.4mm]interior.south east)--++(-0.3,-0.08)--++(0.08,-0.16);
+    \path[fill=remarquebord,draw=none] (interior.south west) rectangle node[white]{\sans\bfseries !} ([xshift=4mm]interior.north west);}}
+
+% \definition[Titre]{texte}, \propriete[Titre]{texte}, \regle[Titre]{texte}, \methode[Titre]{texte}, \rappel[Titre]{texte}
+\NewDocumentCommand{\definition}{O{Définition}+m}{\begin{blocdef}{#1}#2\end{blocdef}}
+\NewDocumentCommand{\propriete}{O{Propriété}+m}{\begin{blocprop}{#1}#2\end{blocprop}}
+\NewDocumentCommand{\regle}{O{Règle}+m}{\begin{blocregle}{#1}#2\end{blocregle}}
+\NewDocumentCommand{\methode}{O{Méthode}+m}{\begin{blocmeth}{#1}#2\end{blocmeth}}
+\NewDocumentCommand{\rappel}{O{Rappel}+m}{\begin{blocrappel}{#1}#2\end{blocrappel}}
+% \exemple{texte}, \remarque{texte} (encadrée), \consigne{texte}, \reponse{maths}
+\NewDocumentCommand{\exemple}{O{Exemple}+m}{\par\vspace{0.8mm}{\sans\bfseries\small\color{pinegreen}\faPen\ #1 :}~#2\par}
+\NewDocumentCommand{\remarque}{O{Remarque}+m}{\begin{blocrem}{\sans\bfseries\color{remarquebord!80!black}#1 :}~#2\end{blocrem}}
+\newcommand{\consigne}[1]{{\sans\bfseries\small\color{oxfordblue}\faEdit[regular]\ #1}}
+\newcommand{\reponse}[1]{\colorbox{fondorange}{\strut$#1$}}
+
+% ---------------------------------------------------------------------
+%  Fiche : en-tête, cadre, ouverture, déroulement, bilan
+% ---------------------------------------------------------------------
+\newcounter{ficheglobale}
+\newcounter{minutes}
+\makeatletter
+\def\fiche@heures{0}
+\def\fiche@titre{}
+\def\fiche@sem{}
+\def\fiche@num{}
+\def\fiche@debut{1}
+
+\newcommand{\infohaut}[2]{{\sans\scriptsize\color{grisclair}#1}\par{\sans\small\bfseries\color{marine}#2}}
+
+% \begin{fiche}{semestre}{numéro dans le semestre}{titre}{heures}
+\NewDocumentEnvironment{fiche}{m m m m}{%
+  \clearpage
+  \stepcounter{ficheglobale}\setcounter{minutes}{0}%
+  \gdef\fiche@sem{#1}\gdef\fiche@num{#2}\gdef\fiche@titre{#3}\gdef\fiche@heures{#4}%
+  \xdef\fiche@debut{\the\value{page}}%
+  \hypertarget{fiche-\the\value{ficheglobale}}{}%
+  \pdfbookmark[0]{S#1, chapitre #2 : #3}{bm-fiche-\the\value{ficheglobale}}%
+  \addtocontents{fic}{\protect\lignefiche{#1}{#2}{#3}{#4}{\thepage}{fiche-\the\value{ficheglobale}}}%
+  \enteteFiche
+}{%
+  \label{fin-fiche-\the\value{ficheglobale}}%
+  \ifnum\value{minutes}=\numexpr\fiche@heures*60\relax\else
+    \PackageWarningNoLine{fiches}{Fiche S\fiche@sem-\fiche@num: total \the\value{minutes} min,
+      attendu \the\numexpr\fiche@heures*60\relax\space min}%
+  \fi
+}
+
+% Étiquette et valeur sur le bandeau foncé
+\newcommand{\infobande}[2]{{\sans\scriptsize\color{bandelabel}#1}\par\vspace{0.3mm}{\sans\small\bfseries\color{white}#2}}
+\newcommand{\enteteFiche}{%
+  \par\noindent\includegraphics[width=\linewidth]{images/entete-officiel.pdf}\par\vspace{2mm}%
+  \noindent\begin{tikzpicture}
+    \path[use as bounding box] (0,0) rectangle (\linewidth,24mm);
+    \fill[marine,rounded corners=2.2mm] (0,0) rectangle (\linewidth,24mm);
+    % motif discret dans le coin droit
+    \begin{scope}
+      \clip[rounded corners=2.2mm] (0,0) rectangle (\linewidth,24mm);
+      \foreach \k in {0,...,9} \draw[marineclair,line width=0.5pt] ($(\linewidth,0)+(-118mm+\k*3.2mm,0)$) -- ++(24mm,24mm);
+    \end{scope}
+    \fill[orange] (0,4mm) rectangle (1.6mm,20mm);
+    \node[anchor=north west,inner sep=0,font=\sans\scriptsize\bfseries,text=white] at (6mm,20.2mm)
+      {\textls[160]{FICHE PÉDAGOGIQUE}\enspace{\color{orange}\rule[0.35ex]{7mm}{0.6pt}}\enspace
+       \textls[60]{SEMESTRE \fiche@sem\enspace$\cdot$\enspace CHAPITRE \fiche@num}};
+    \node[anchor=north west,inner sep=0,text width=\linewidth-132mm,align=left,
+          font=\sans\LARGE\bfseries,text=white] at (6mm,15.6mm)
+      {{\hyphenchar\font=-1 \fiche@titre}};
+    % panneau d'informations
+    \fill[marinefonce,rounded corners=1.6mm] ($(\linewidth,0)+(-112mm,2.5mm)$) rectangle ($(\linewidth,0)+(-2.5mm,21.5mm)$);
+    \node[anchor=north west,inner sep=0,text width=34mm] at ($(\linewidth,0)+(-108mm,19mm)$)
+      {\infobande{\faBook\ Matière}{Mathématiques}\par\vspace{1.6mm}\infobande{\faUserTie\ Professeur}{Zouhir Mahjoubi}};
+    \node[anchor=north west,inner sep=0,text width=32mm] at ($(\linewidth,0)+(-72mm,19mm)$)
+      {\infobande{\faGraduationCap\ Niveau}{3\textsuperscript{e} année APIC}\par\vspace{1.6mm}\infobande{\faClock[regular]\ Durée}{\fiche@heures\ heures}};
+    \node[anchor=north west,inner sep=0,text width=30mm] at ($(\linewidth,0)+(-37mm,19mm)$)
+      {\infobande{\faCalendar*[regular]\ Année scolaire}{2026/2027}\par\vspace{1.6mm}\infobande{\faUsers\ Classes}{3APIC1, 3APIC2}};
+  \end{tikzpicture}\par\vspace{3mm}}
+
+% Cellule de tableau : minipage alignée en haut (les \\ y sont des retours à la ligne)
+\newcommand{\cel}[1]{\begin{minipage}[t]{\linewidth}\vspace{1.3mm}\raggedright\small
+  \setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3.5pt}#1\par\vspace{1.5mm}\end{minipage}}
+
+% Titre de rubrique
+\newcommand{\rubrique}[1]{\leavevmode{\sans\bfseries\small\color{marine}\MakeUppercase{#1}}}
+
+% \cadre{prérequis}{capacités attendues}{objectifs}{outils didactiques}{références}
+% (chaque argument : une suite de \item ...)
+\newlength{\cadreL}
+\newcommand{\cadre}[5]{%
+  \par\noindent
+  {\setlength{\tabcolsep}{2mm}\arrayrulecolor{filet}%
+  \setlength{\cadreL}{\dimexpr\linewidth-20mm-6\arrayrulewidth\relax}%
+  \begin{tabular}{|p{0.19\cadreL}|p{0.26\cadreL}|p{0.26\cadreL}|p{0.15\cadreL}|p{0.14\cadreL}|}
+  \hline
+  \rowcolor{fond}\cel{\rubrique{Prérequis}} & \cel{\rubrique{Capacités attendues}} & \cel{\rubrique{Objectifs de la leçon}}
+    & \cel{\rubrique{Outils didactiques}} & \cel{\rubrique{Références}}\\\hline
+  \cel{\begin{itemize}#1\end{itemize}} & \cel{\begin{itemize}#2\end{itemize}} & \cel{\begin{itemize}#3\end{itemize}}
+  & \cel{\begin{itemize}#4\end{itemize}} & \cel{\begin{itemize}#5\end{itemize}}\\\hline
+  \end{tabular}}\par\vspace{2.5mm}}
+
+% \ouverture{ \rh{I}{titre}{heures} ... }{situation-problème}  : côte à côte
+\newcommand{\rh}[3]{\textbf{\color{marine}#1.} & #2 & \textbf{#3\,h}\\}
+\NewDocumentCommand{\ouverture}{+m +m}{%
+  \par\noindent
+  \begin{tcolorbox}[enhanced,width=0.42\linewidth,nobeforeafter,box align=top,arc=1.5mm,
+     boxrule=0.6pt,colframe=filet,colback=white,left=2.2mm,right=2.2mm,top=1.6mm,bottom=1.6mm,
+     title={\sans\bfseries\small\MakeUppercase{Répartition horaire}},coltitle=marine,colbacktitle=fond,
+     toptitle=0.8mm,bottomtitle=0.8mm,titlerule=0.4pt,fontupper=\small]
+     {\renewcommand{\arraystretch}{1.18}\arrayrulecolor{filet}%
+      \begin{tabularx}{\linewidth}{@{}l@{\hspace{1.6mm}}>{\raggedright\arraybackslash}X@{\hspace{2mm}}r@{}}
+      #1
+      \hline
+      & \textbf{Total} & \textbf{\fiche@heures\,h}\\
+     \end{tabularx}}
+  \end{tcolorbox}\hfill
+  \begin{tcolorbox}[enhanced,width=0.565\linewidth,nobeforeafter,box align=top,arc=1.5mm,
+     boxrule=0pt,frame hidden,colback=fondorange,borderline west={2.5pt}{0pt}{orange},
+     left=3mm,right=3mm,top=1.6mm,bottom=1.8mm,fontupper=\small,
+     before upper={\raggedright\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3.5pt}}]
+     {\sans\bfseries\small\color{orangefonce}\MakeUppercase{Situation-problème de départ}}\par\vspace{1mm}
+     #2
+  \end{tcolorbox}\par\vspace{3mm}}
+
+% ---------------------------------------------------------------------
+%  Déroulement (longtable)
+%  colonnes : étape | activités du professeur | contenu | activités des élèves | évaluation
+% ---------------------------------------------------------------------
+\newlength{\colA}\setlength{\colA}{22mm}
+\newlength{\colB}\setlength{\colB}{50mm}
+\newlength{\colC}\setlength{\colC}{104mm}
+\newlength{\colD}\setlength{\colD}{47mm}
+\newlength{\colE}\setlength{\colE}{33.9mm}
+\newcolumntype{P}[1]{p{#1}}
+
+\newcommand{\entetecol}[1]{\cel{\leavevmode{\color{white}\sans\bfseries\footnotesize #1}}}
+\newcommand{\ligneentete}{%
+  \rowcolor{marine}\entetecol{Étape, durée} & \entetecol{Activités du professeur} &
+    \entetecol{Contenu de la leçon (trace écrite)} & \entetecol{Activités des élèves} & \entetecol{Évaluation}\\}
+\newenvironment{deroulement}{%
+  \clearpage
+  \setlength{\tabcolsep}{1.6mm}\arrayrulecolor{filet}\setlength{\arrayrulewidth}{0.4pt}%
+  \setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}%
+  \begin{longtable}{|P{\colA}|P{\colB}|P{\colC}|P{\colD}|P{\colE}|}
+  \hline\ligneentete\hline\endfirsthead
+  \hline\ligneentete\hline\endhead
+}{%
+  \rowcolor{fond}\multicolumn{5}{|r|}{\rule{0pt}{4.2mm}\sans\small\bfseries\color{marine}%
+     Durée totale prévue : \fmtduree{\value{minutes}}\ifnum\value{minutes}=\numexpr\fiche@heures*60\relax\else
+     \ {\color{rouge}(attendu : \fiche@heures\ h)}\fi\rule[-1.6mm]{0pt}{0pt}}\\\hline
+  \end{longtable}\par}
+
+% \partie{I}{titre}
+\newcommand{\partie}[2]{%
+  \rowcolor{fond}\multicolumn{5}{|l|}{\rule{0pt}{4.6mm}\sans\bfseries\color{marine}#1.\enspace{\color{encre}#2}\rule[-1.8mm]{0pt}{0pt}}\\*%
+  \noalign{\nobreak{\color{filet}\hrule height\arrayrulewidth}\nobreak}}
+
+% Durées : 20 -> 20 min ; 90 -> 1 h 30 min
+\newcommand{\fmtduree}[1]{%
+  \begingroup\count@=\numexpr(#1-30)/60\relax\@tempcnta=\numexpr#1-60*\count@\relax
+  \ifnum\count@>0 \the\count@\,h\ifnum\@tempcnta>0\ \fi\fi
+  \ifnum\@tempcnta>0 \the\@tempcnta\,min\fi\endgroup}
+
+% Étapes : type -> libellé et couleur
+\newcommand{\etiq}[4]{\leavevmode{\sans\bfseries\footnotesize\color{#1}#2}\par\vspace{1.2mm}%
+  \tikz[baseline=(t.base)]\node[fill=#3,rounded corners=1.2mm,inner xsep=1.6mm,inner ysep=0.8mm,
+     font=\sans\footnotesize\bfseries,text=encre](t){\fmtduree{#4}};}
+\newcommand{\etiquette}[2]{%
+  \ifstrequal{#1}{situation}{\etiq{orangefonce}{Situation de départ}{fondorange}{#2}}{%
+  \ifstrequal{#1}{rappel}{\etiq{gris}{Rappel des prérequis}{fond}{#2}}{%
+  \ifstrequal{#1}{decouverte}{\etiq{sarcelle}{Activité de découverte}{fondsarcelle}{#2}}{%
+  \ifstrequal{#1}{institution}{\etiq{marine}{Institution\-nalisation}{fond}{#2}}{%
+  \ifstrequal{#1}{application}{\etiq{prune}{Application}{fondprune}{#2}}{%
+  \ifstrequal{#1}{evaluation}{\etiq{rouge}{Évaluation formative}{fondorange}{#2}}{%
+  \ifstrequal{#1}{soutien}{\etiq{vert}{Soutien et remédiation}{fondvert}{#2}}{%
+  \ifstrequal{#1}{synthese}{\etiq{marine}{Synthèse}{fond}{#2}}{%
+  \ifstrequal{#1}{devoir}{\etiq{gris}{Travail à la maison}{fond}{#2}}{%
+  \ifstrequal{#1}{sommative}{\etiq{rouge}{Évaluation sommative}{fondorange}{#2}}{%
+    \PackageError{fiches}{Type d'étape inconnu : #1}{}}}}}}}}}}}}
+
+% \phase{type}{minutes}{professeur}{contenu}{élèves}{évaluation}
+\NewDocumentCommand{\phase}{m m +m +m +m +m}{%
+  \addtocounter{minutes}{#2}%
+  \cel{\etiquette{#1}{#2}} & \cel{#3} & \cel{#4} & \cel{#5} & \cel{#6}\\\hline}
+
+% Page 1 : difficultés prévues (erreurs fréquentes) et remédiation, sur deux colonnes
+\NewDocumentCommand{\difficultes}{+m}{%
+  \par\noindent
+  \begin{tcolorbox}[enhanced,arc=1.5mm,
+     boxrule=0pt,frame hidden,colback=fondvert,borderline west={2.5pt}{0pt}{vert},
+     left=3mm,right=3mm,top=1.6mm,bottom=1.8mm,fontupper=\small,before skip=0pt,after skip=0pt,
+     before upper={\raggedright\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3.5pt}}]
+     {\sans\bfseries\small\color{vert}\MakeUppercase{Difficultés prévues et remédiation}}\par\vspace{1mm}
+     {\setlength{\multicolsep}{0pt}\begin{multicols}{2}\raggedright\begin{itemize}#1\end{itemize}\end{multicols}}
+  \end{tcolorbox}\par}
+
+% Fin de fiche : bilan libre pour le professeur
+% 4 lignes pointillées (cadre d'environ 47 mm). S'il reste moins de place sur la page,
+% version resserrée à 3 ou 2 lignes plutôt qu'une page avec le seul bilan.
+% Hauteur mesurée du cadre : 9,5 mm + n x (pas + 3,8 mm).
+\newcount\bilan@lignes
+\newdimen\bilan@pas
+\newcommand{\bilan}{%
+  \par
+  \bilan@lignes=4 \bilan@pas=5.6mm
+  \ifdim\pagegoal<\maxdimen
+    \dimen@=\pagegoal\advance\dimen@-\pagetotal
+    \ifdim\dimen@<51mm
+      \ifdim\dimen@>37mm \bilan@lignes=3 \bilan@pas=4mm
+      \else\ifdim\dimen@>27mm \bilan@lignes=2 \bilan@pas=4mm \fi\fi
+    \fi
+  \fi
+  \ifnum\bilan@lignes<4 \vspace{1.5mm}\else\vspace{3mm}\fi
+  \needspace{\dimexpr 10mm+\bilan@lignes\dimexpr\bilan@pas+3.8mm\relax\relax}\noindent
+  \begin{tcolorbox}[enhanced,arc=1.5mm,
+     boxrule=0.6pt,colframe=filet,colback=white,left=3mm,right=3mm,top=1.6mm,bottom=2mm,fontupper=\small]
+     {\sans\bfseries\small\color{marine}\MakeUppercase{Bilan de la leçon et remarques (à remplir par le professeur)}}\par
+     {\color{grisclair}\foreach \k in {1,...,\the\bilan@lignes}{\par\vspace{\bilan@pas}\noindent\hbox to\linewidth{\dotfill}}}
+  \end{tcolorbox}\par}
+
+% ---------------------------------------------------------------------
+%  Pied de page : page k / n de la fiche
+% ---------------------------------------------------------------------
+\newcommand{\pagesfiche}{%
+  \ifnum\value{ficheglobale}>0
+    \the\numexpr\value{page}-\fiche@debut+1\relax\,/\,%
+    \IfRefUndefinedExpandable{fin-fiche-\the\value{ficheglobale}}{?}{%
+      \the\numexpr\getpagerefnumber{fin-fiche-\the\value{ficheglobale}}-\fiche@debut+1\relax}%
+  \else\thepage\fi}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+% pied de page façon Structure-2 : filet de couleur, pastille de page au centre
+\renewcommand{\footrulewidth}{0.8pt}
+\renewcommand{\footrule}{{\color{marine}\hrule width\headwidth height\footrulewidth}\vskip 1.2mm}
+\fancyfoot[L]{\sans\scriptsize\color{grisclair}\faChalkboardTeacher\ Fiche pédagogique\enspace$\cdot$\enspace 3\textsuperscript{e} année APIC%
+  \ifnum\value{ficheglobale}>0 \enspace$\cdot$\enspace Semestre \fiche@sem, chapitre \fiche@num\fi}
+\fancyfoot[C]{\tikz[baseline=(p.base)]\node[fill=fond,draw=marine,line width=0.5pt,rounded corners=1.4mm,
+   inner xsep=3mm,inner ysep=1mm,font=\sans\scriptsize\bfseries,text=marine](p)
+   {\ifnum\value{ficheglobale}>0 Page \pagesfiche\else Page \thepage\fi};}
+\fancyfoot[R]{\sans\scriptsize\color{grisclair}Zouhir Mahjoubi\enspace$\cdot$\enspace Lycée Collégial Ibno Sina\enspace$\cdot$\enspace 2026/2027}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+
+% Sommaire des fiches : les lignes du fichier .fic remplissent deux registres (S1, S2),
+% puis \tableausemestre{1} ou {2} les composent en tableau
+\newtoks\lignesficS
+\newtoks\lignesficT
+\newcommand{\lignefiche}[6]{%
+  \ifnum#1=1
+    \global\lignesficS\expandafter{\the\lignesficS
+      \hyperlink{#6}{\textbf{\color{marine}#2}} & \hyperlink{#6}{#3} & #4\,h & \hyperlink{#6}{#5}\\\hline}%
+  \else
+    \global\lignesficT\expandafter{\the\lignesficT
+      \hyperlink{#6}{\textbf{\color{marine}#2}} & \hyperlink{#6}{#3} & #4\,h & \hyperlink{#6}{#5}\\\hline}%
+  \fi}
+\newcommand{\lirefiches}{\@starttoc{fic}}
+\newcommand{\tableausemestre}[2]{% {1 ou 2}{total d'heures}
+  {\renewcommand{\arraystretch}{1.45}\arrayrulecolor{filet}\small
+  \begin{tabular}{@{}>{\centering\arraybackslash}p{8mm}>{\raggedright\arraybackslash}p{78mm}>{\raggedleft\arraybackslash}p{11mm}>{\raggedleft\arraybackslash}p{10mm}@{}}
+  \rowcolor{marine}\leavevmode{\color{white}\sans\bfseries\footnotesize Nº} & \leavevmode{\color{white}\sans\bfseries\footnotesize Chapitre}
+    & \leavevmode{\color{white}\sans\bfseries\footnotesize Durée} & \leavevmode{\color{white}\sans\bfseries\footnotesize Page}\\
+  \ifnum#1=1 \the\lignesficS\else\the\lignesficT\fi
+  \rowcolor{fond} & \textbf{Total du semestre} & \textbf{#2\,h} & \\
+  \end{tabular}}}
+\makeatother

@@ -1,0 +1,1498 @@
+{
+ "chapitres": [
+  {
+   "semestre": 2,
+   "numero": 1,
+   "titre": "Équations et inéquations",
+   "pages": [
+    42,
+    46
+   ],
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Équations du premier degré à une inconnue"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Résolution d'une équation du premier degré à une inconnue"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Cas et techniques de résolution"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 1 : Équation de type ax + b = c"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 2 : Équation de type (ax + b)(cx + d) = 0"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété : Le produit nul"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 3 : Équations fractionnaires"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 4 : Équations de type x² = a"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété : Les solutions de l'équation x² = a"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 5 : Équations avec factorisation si on a facteur commun ou avec identités remarquables"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 6 : Résolution d'une équation avec développement si on a les parenthèses et pas de facteur commun"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Résolution des problèmes"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Mise en équation de problèmes"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Inéquations du premier degré à une inconnue"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Représentation des solutions d'une inéquation sur une droite graduée"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Résolution des inéquations"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 1 : Si a > 0"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 2 : Si a < 0"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 3 : Inéquations n'admettant pas de solutions"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 4 : Inéquations admettant infinité de solutions"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Problème et inéquations"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Règle"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "autre",
+     "titre": "Suite : Équations Cas 5"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 2,
+   "titre": "Vecteurs et translation",
+   "pages": [
+    47,
+    53
+   ],
+   "plan": [
+    {
+     "type": "autre",
+     "titre": "Partie 1 : Les vecteurs"
+    },
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Le vecteur"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Caractéristiques d'un vecteur non nul"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Vecteur nul"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "L'opposé d'un vecteur"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Égalité de deux vecteurs"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Propriétés importantes"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Somme de deux vecteurs"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "resume",
+     "titre": "Récapitulatif d'un parallélogramme"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Relation de Chasles"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Figure"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Produit d'un vecteur par un nombre réel"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Vecteurs et milieu"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Propriétés importantes"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Exercices d'application"
+    },
+    {
+     "type": "exercice",
+     "titre": "Exercice 1"
+    },
+    {
+     "type": "exercice",
+     "titre": "Exercice 2"
+    },
+    {
+     "type": "autre",
+     "titre": "Partie II : La translation"
+    },
+    {
+     "type": "section",
+     "num": "V",
+     "titre": "La translation"
+    },
+    {
+     "type": "activite"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Propriété caractéristique"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "num": "VI",
+     "titre": "L'image de quelques figures par une translation"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "L'image d'une droite"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Figure géométrique"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "d",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Image d'une demi-droite"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Figure géométrique"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Image d'un segment"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Figure géométrique"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Image d'un angle"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 5"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Figure géométrique"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Image d'un cercle"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 6"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Figure géométrique"
+    },
+    {
+     "type": "sous-section",
+     "num": "6",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 3,
+   "titre": "Le repère dans le plan",
+   "pages": [
+    54,
+    57
+   ],
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Les coordonnées d'un point"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Repère orthonormé du plan"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Les coordonnées d'un point"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Les coordonnées du milieu d'un segment"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Les coordonnées d'un vecteur"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Les coordonnées d'un vecteur"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Égalité de deux vecteurs"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Coordonnées de la somme et différence de deux vecteurs"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Les coordonnées du produit d'un vecteur par un nombre réel"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "La distance entre deux points"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque importante"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 1 : Propriété 4"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 2 : passage par le vecteur EF"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 4,
+   "titre": "Équation d'une droite",
+   "pages": [
+    58,
+    61
+   ],
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "L'équation réduite d'une droite"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exemple 3 : construction d'une droite définie par son équation réduite"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Cas particuliers"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Détermination de l'équation d'une droite"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Pente d'une droite définie par deux points"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Détermination de l'équation réduite d'une droite définie par deux points"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Détermination de l'équation réduite d'une droite définie par sa pente et un point"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 1 : Vérification"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode 2 : Calcul"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Parallélisme et orthogonalité de deux droites"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Condition de parallélisme de deux droites"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Condition d'orthogonalité de deux droites"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 5,
+   "titre": "Systèmes de deux équations du premier degré à deux inconnues",
+   "pages": [
+    62,
+    65
+   ],
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Système de deux équations du premier degré à deux inconnues"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "La résolution des systèmes"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "La résolution algébrique d'un système"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Méthode de substitution"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Méthode de combinaison linéaire"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "methode",
+     "titre": "Technique 2"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "La résolution graphique"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 3"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Propriété récapitulative"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Systèmes et problèmes"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemple"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 6,
+   "titre": "Fonction linéaire et fonction affine",
+   "pages": [
+    66,
+    69
+   ],
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Fonction linéaire"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Propriété : Coefficient d'une fonction linéaire"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Représentation graphique d'une fonction linéaire"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Fonction affine"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemples"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Propriété : Coefficient de la fonction affine"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Représentation graphique d'une fonction affine"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 4"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "application",
+     "titre": "Exercice d'application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 7,
+   "titre": "Statistiques",
+   "pages": [
+    70,
+    75
+   ],
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Rappel"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Étude statistique"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Population statistique"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Caractère"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Caractère quantitatif"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Caractère qualitatif"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Effectif"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Effectif total"
+    },
+    {
+     "type": "sous-section",
+     "num": "6",
+     "titre": "Effectif cumulé"
+    },
+    {
+     "type": "sous-section",
+     "num": "7",
+     "titre": "Fréquence"
+    },
+    {
+     "type": "sous-section",
+     "num": "8",
+     "titre": "Fréquence cumulée"
+    },
+    {
+     "type": "sous-section",
+     "num": "9",
+     "titre": "Pourcentage"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Tableau des effectifs, des effectifs cumulés, des fréquences et des fréquences cumulées"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Série statistique discrète : en valeurs"
+    },
+    {
+     "type": "application",
+     "titre": "Application 1"
+    },
+    {
+     "type": "autre",
+     "titre": "Représentation graphique"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Diagramme en bâtons"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Diagramme à ligne brisée (Courbe polygonale)"
+    },
+    {
+     "type": "application",
+     "titre": "Application 2"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Série statistique en classes"
+    },
+    {
+     "type": "application",
+     "titre": "Application 3"
+    },
+    {
+     "type": "autre",
+     "titre": "Diagramme circulaire"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Les paramètres de position"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Le mode"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "autre",
+     "titre": "Série en valeurs"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 3"
+    },
+    {
+     "type": "autre",
+     "titre": "Série en classes"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarques"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "La moyenne arithmétique"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Définition"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "autre",
+     "titre": "Série en valeurs"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 1"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple 2"
+    },
+    {
+     "type": "autre",
+     "titre": "Série en classes"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "La médiane"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "autre",
+     "titre": "Série en valeurs"
+    },
+    {
+     "type": "autre",
+     "titre": "Série en classes"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "definition",
+     "titre": "Autre définition : médiane"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 1 : effectif total N est impair"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "autre",
+     "titre": "Cas 2 : N est pair"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "La dispersion"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Exemple"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 8,
+   "titre": "Géométrie dans l'espace",
+   "pages": [
+    76,
+    80
+   ],
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Orthogonalité d'une droite et d'un plan"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Propriété 1",
+     "incertain": true
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 1"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Théorème de Pythagore dans l'espace"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Théorème de Pythagore direct"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Théorème de Pythagore réciproque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Parallélisme d'une droite et d'un plan"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 2"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemples"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Exercice d'application"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Théorème de Thalès dans l'espace"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété directe"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Propriété réciproque"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Agrandissement et réduction"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Définition"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Remarques importantes"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "L'influence de l'agrandissement ou la réduction sur les aires et les volumes"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Propriété 3"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Exemples"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Exercice d'application"
+    }
+   ]
+  }
+ ]
+}

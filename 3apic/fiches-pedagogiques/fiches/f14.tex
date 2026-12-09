@@ -1,0 +1,412 @@
+% Fiche S2, chapitre 5 : Systèmes de deux équations du premier degré à deux inconnues (10 h)
+% Vérification des calculs : verif/f14.py
+\begin{fiche}{2}{5}{Systèmes de deux équations du premier degré à deux inconnues}{10}
+% repère quadrillé local à la fiche : \repereXIV{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repereXIV}[4]{%
+  \draw[filet!80,line width=0.15pt,step=1] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (#1,0) -- (#2+0.5,0);
+  \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (0,#3) -- (0,#4+0.5);
+  \node[font=\tiny,below left,inner sep=0.8pt] at (0,0) {$O$};
+  \node[font=\tiny,below,inner sep=1pt] at (1,0) {$1$};
+  \node[font=\tiny,left,inner sep=1pt] at (0,1) {$1$};}
+
+\cadre{%
+  \item Équations du premier degré à une inconnue (chapitre 1).
+  \item Développement, réduction d'expressions littérales.
+  \item Équation réduite d'une droite, pente (chapitre 4).
+  \item Repère, coordonnées d'un point.
+}{%
+  \item Reconnaître un système de deux équations du premier degré à deux inconnues.
+  \item Vérifier qu'un couple est solution d'un système.
+  \item Résoudre un système par substitution ou par combinaison linéaire.
+  \item Résoudre graphiquement un système.
+  \item Mettre en équation un problème et le résoudre.
+}{%
+  \item Savoir qu'un couple solution vérifie les deux équations.
+  \item Choisir la méthode algébrique adaptée aux coefficients.
+  \item Interpréter la solution comme le point d'intersection de deux droites.
+  \item Traduire un énoncé en système, vérifier et conclure.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Papier quadrillé, règle.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,62 à 65.
+}
+
+\ouverture{%
+  \rh{I}{Système de deux équations à deux inconnues}{1,5}
+  \rh{II}{Résolution algébrique : substitution}{2}
+  \rh{III}{Résolution algébrique : combinaison linéaire}{2}
+  \rh{IV}{Résolution graphique}{1,5}
+  \rh{V}{Systèmes et problèmes}{1,5}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  À la coopérative du village, Salma paie $31\U{DH}$ pour $2\U{kg}$ de pommes et $1\U{kg}$ de bananes. Yassine paie $38\U{DH}$ pour $1\U{kg}$ de pommes et $3\U{kg}$ de bananes.
+  \begin{enumerate}
+    \item Les prix $10\U{DH}$ le kilogramme de pommes et $11\U{DH}$ le kilogramme de bananes conviennent-ils pour Salma ? pour Yassine ?
+    \item On note $x$ le prix d'un kilogramme de pommes et $y$ celui d'un kilogramme de bananes. Traduire les deux achats par deux égalités.
+    \item Comment trouver les deux prix à la fois ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : introduire le système $2x+y=31$ et $x+3y=38$, puis le résoudre (partie II) : $x=11$ et $y=9$.}
+}
+
+\difficultes{%
+    \item Vérifier une seule équation : un couple solution doit vérifier les deux équations ; faire remplacer dans chacune.
+    \item Inverser l'ordre du couple, écrire $\coord{y}{x}$ : toujours écrire $\coord{x}{y}$ et conclure par $S=\{\coord{x}{y}\}$.
+    \item Combinaison : multiplier un seul membre ou oublier le second membre. Écrire la multiplication sur toute la ligne.
+    \item Substitution : oublier les parenthèses, $3x-2\times5-2x$ au lieu de $3x-2(5-2x)$. Faire encadrer l'expression substituée.
+}
+
+\begin{deroulement}
+\partie{I}{Système de deux équations du premier degré à deux inconnues (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, laisse chercher par binômes, recueille les propositions.
+}{%
+  Salma : $2\times10+11=31$ : convient. \ Yassine : $10+3\times11=43\neq38$ : ne convient pas.\\
+  Les deux achats donnent : \ $2x+y=31$ \ et \ $x+3y=38$.\\
+  Il faut un couple $\coord{x}{y}$ qui vérifie les deux égalités à la fois.
+}{%
+  Testent les prix proposés, écrivent les deux égalités.
+}{%
+  Les prix $\coord{12}{7}$ conviennent-ils pour Salma ?
+}
+\phase{decouverte}{15}{%
+  Fait chercher plusieurs couples qui vérifient la première égalité seulement.
+}{%
+  $2x+y=31$ : $\coord{10}{11}$, $\coord{11}{9}$, $\coord{12}{7}$, $\coord{15}{1}$ conviennent.\\
+  Une telle équation a une infinité de solutions ; seul $\coord{11}{9}$ vérifie aussi $x+3y=38$.
+}{%
+  Proposent des couples, les testent dans la seconde égalité.
+}{%
+  Trouver deux couples solutions de $x+y=5$.
+}
+\phase{institution}{25}{%
+  Dicte les définitions, fait identifier les coefficients et vérifier les exemples.
+}{%
+  \definition{Une \textbf{équation du premier degré à deux inconnues} $x$ et $y$ s'écrit $ax+by=c$ ($a$, $b$, $c$ réels, $a$ et $b$ non tous deux nuls). Un couple $\coord{x_0}{y_0}$ est solution si $ax_0+by_0=c$.\\
+  Un \textbf{système} de deux équations à deux inconnues s'écrit \ $\begin{cases}ax+by=c\\a'x+b'y=c'\end{cases}$\\
+  Un couple est \textbf{solution du système} s'il vérifie les deux équations.}
+  \exemple[Exemples]{$\begin{cases}x+y=3\\2x-y=3\end{cases}$ : \ $\coord{2}{1}$ : $2+1=3$ et $4-1=3$, solution. \ $\coord{3}{0}$ : $3+0=3$ mais $6-0=6\neq3$, pas solution.}
+}{%
+  Recopient, testent les couples dans chaque équation.
+}{%
+  Pourquoi $\coord{3}{0}$ n'est-il pas solution ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.} Parmi les couples $\coord{1}{3}$, $\coord{0}{-1}$ et $\coord{2}{0}$, lequel est solution du système $\begin{cases}3x+y=6\\x-2y=2\end{cases}$ ?\\
+  Réponses : $\coord{1}{3}$ vérifie la 1\textsuperscript{re} équation seulement ($1-6=-5$) ; $\coord{0}{-1}$ vérifie la 2\textsuperscript{e} seulement ($-1\neq6$) ; $\coord{2}{0}$ est solution ($6$ et $2$).
+}{%
+  Calculent pour chaque couple les deux membres de gauche.
+}{%
+  Erreur fréquente : s'arrêter à la première équation.
+}
+\phase{evaluation}{15}{%
+  Pose une question flash, corrige aussitôt.
+}{%
+  $\coord{4}{-1}$ est-il solution de $\begin{cases}x+2y=2\\3x-y=13\end{cases}$ ?\\
+  Réponse : $4-2=2$ et $12+1=13$ : oui.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les élèves qui ne testent qu'une équation.
+}
+
+\pagebreak
+\partie{II}{Résolution algébrique : méthode de substitution (2 h)}
+\phase{decouverte}{20}{%
+  Revient à la situation : fait exprimer $y$ en fonction de $x$ dans la première égalité, puis remplacer dans la seconde.
+}{%
+  $2x+y=31$ donne $y=31-2x$. \ Dans $x+3y=38$ : $x+3(31-2x)=38$, \ $x+93-6x=38$, \ $-5x=-55$, \ $x=11$.\\
+  Puis $y=31-2\times11=9$. Le kilogramme de pommes coûte $11\U{DH}$, celui de bananes $9\U{DH}$.
+}{%
+  Suivent les étapes, vérifient : $22+9=31$ et $11+27=38$.
+}{%
+  Pourquoi a-t-on isolé $y$ et pas $x$ dans la première équation ?
+}
+\phase{institution}{30}{%
+  Définit la résolution d'un système, présente la méthode de substitution étape par étape.
+}{%
+  \definition{\textbf{Résoudre un système}, c'est trouver tous ses couples solutions. On note $S$ l'ensemble des solutions.}
+  \methode[Méthode de substitution]{1) Dans une équation, exprimer une inconnue en fonction de l'autre.\\
+  2) Remplacer (substituer) cette expression dans l'autre équation.\\
+  3) Résoudre l'équation à une inconnue obtenue, puis calculer l'autre inconnue.\\
+  4) Vérifier et conclure.}
+  \remarque{on isole de préférence une inconnue de coefficient $1$ ou $-1$.}
+  \exemple{$\begin{cases}x-2y=1\\3x+y=10\end{cases}$ : \ $x=1+2y$ ; \ $3(1+2y)+y=10$, \ $7y=7$, \ $y=1$ ; \ $x=3$. \ $S=\{\coord{3}{1}\}$.}
+}{%
+  Recopient la méthode, numérotent les étapes dans l'exemple.
+}{%
+  Quelle inconnue isoler dans $\begin{cases}4x+y=9\\3x-5y=1\end{cases}$ ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait passer trois élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Résoudre par substitution :\\[0.5mm]
+  $(S_1)\ \begin{cases}x+y=7\\2x-y=5\end{cases}$ \quad $(S_2)\ \begin{cases}2x+y=4\\3x-2y=13\end{cases}$ \quad $(S_3)\ \begin{cases}x-3y=-5\\4x+y=6\end{cases}$\\[0.5mm]
+  Réponses : $(S_1)$ : $S=\{\coord{4}{3}\}$ ; \ $(S_2)$ : $y=4-2x$, $7x=21$, $S=\{\coord{3}{-2}\}$ ; \ $(S_3)$ : $x=3y-5$, $13y=26$, $S=\{\coord{1}{2}\}$.
+}{%
+  Isolent une inconnue, substituent avec des parenthèses, vérifient.
+}{%
+  Erreur fréquente : $3x-2\times4-2x$ au lieu de $3x-2(4-2x)$.
+}
+\phase{evaluation}{20}{%
+  Propose un système déjà « préparé », corrige collectivement.
+}{%
+  Résoudre $\begin{cases}y=2x-1\\x+y=5\end{cases}$. \ Réponse : $x+2x-1=5$, $x=2$, $y=3$ ; \ $S=\{\coord{2}{3}\}$.
+}{%
+  Résolvent seuls sur une feuille.
+}{%
+  Vérifier le couple dans les deux équations.
+}
+\phase{devoir}{20}{%
+  Donne le travail à la maison, précise qu'il faut toujours vérifier.
+}{%
+  Résoudre $\begin{cases}3x+y=1\\5x+2y=3\end{cases}$ et $\begin{cases}x+4y=0\\2x-y=9\end{cases}$.\\
+  Réponses : $S=\{\coord{-1}{4}\}$ ; \ $S=\{\coord{4}{-1}\}$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Résolution algébrique : méthode de combinaison linéaire (2 h)}
+\phase{decouverte}{15}{%
+  Propose un système où les coefficients de $y$ sont opposés, fait additionner les deux équations.
+}{%
+  $\begin{cases}x+y=10\\x-y=4\end{cases}$ \ En additionnant membre à membre : $2x=14$, $x=7$ ; puis $y=10-7=3$. \ $S=\{\coord{7}{3}\}$.
+}{%
+  Additionnent, constatent que $y$ disparaît.
+}{%
+  Que se passe-t-il si l'on soustrait les deux équations ?
+}
+\phase{institution}{30}{%
+  Présente la méthode et la définition d'une combinaison linéaire, traite l'exemple en couleur.
+}{%
+  \definition{Multiplier chaque équation par un nombre non nul puis additionner membre à membre, c'est faire une \textbf{combinaison linéaire} des deux équations.}
+  \methode[Méthode de combinaison linéaire]{On choisit les multiplicateurs pour que les coefficients d'une inconnue deviennent opposés ; on additionne : cette inconnue disparaît. On résout, puis on calcule l'autre inconnue. Méthode commode quand aucun coefficient n'est égal à $1$ ou $-1$.}
+  \exemple{$\begin{cases}3x+2y=7\ \ (\times3)\\5x-3y=-1\ \ (\times2)\end{cases}$ donne $\begin{cases}9x+6y=21\\10x-6y=-2\end{cases}$, \ $19x=19$, \ $x=1$ ; \ $3+2y=7$, \ $y=2$. \ $S=\{\coord{1}{2}\}$.}
+}{%
+  Recopient, écrivent les multiplicateurs à droite de chaque ligne.
+}{%
+  Par quels nombres multiplier pour éliminer $x$ dans l'exemple ?
+}
+\phase{institution}{20}{%
+  Montre la technique 2 : deux combinaisons, l'une pour $x$, l'autre pour $y$.
+}{%
+  \methode[Technique 2]{On élimine $y$ pour trouver $x$, puis on élimine $x$ pour trouver $y$ (pas de substitution).\\
+  $\begin{cases}2x+3y=4\\3x+4y=5\end{cases}$ \ Pour $y$ : $(\times4)$ et $(\times(-3))$ : $8x-9x=16-15$, $x=-1$.\\
+  Pour $x$ : $(\times3)$ et $(\times(-2))$ : $9y-8y=12-10$, $y=2$. \ $S=\{\coord{-1}{2}\}$.}
+  \remarque{on choisit la méthode la plus simple selon les coefficients ; on vérifie toujours le résultat.}
+}{%
+  Effectuent les deux combinaisons, comparent avec la substitution.
+}{%
+  Vérifier $\coord{-1}{2}$ dans les deux équations.
+}
+\phase{application}{30}{%
+  Distribue l'exercice d'application, laisse choisir la technique, organise la correction.
+}{%
+  \consigne{Exercice d'application.} Résoudre par combinaison linéaire :\\[0.5mm]
+  $(S_1)\ \begin{cases}2x+3y=12\\2x-y=4\end{cases}$ \quad $(S_2)\ \begin{cases}4x+3y=5\\3x+2y=4\end{cases}$ \quad $(S_3)\ \begin{cases}5x-2y=11\\3x+4y=4\end{cases}$\\[0.5mm]
+  Réponses : $(S_1)$ : $4y=8$, $S=\{\coord{3}{2}\}$ ; \ $(S_2)$ : $S=\{\coord{2}{-1}\}$ ; \ $(S_3)$ : $13x=26$, $S=\left\{\coord{2}{-\frac12}\right\}$.
+}{%
+  Choisissent les multiplicateurs, calculent, vérifient.
+}{%
+  Erreur fréquente : oublier de multiplier le second membre.
+}
+\phase{evaluation}{25}{%
+  Petit test écrit, corrigé aussitôt.
+}{%
+  1) Résoudre $\begin{cases}3x-y=5\\2x+y=10\end{cases}$. \quad 2) Résoudre $\begin{cases}2x+5y=9\\x+2y=4\end{cases}$.\\
+  Réponses : 1) $5x=15$, $S=\{\coord{3}{4}\}$. \quad 2) $(\times(-2))$ sur la 2\textsuperscript{e} : $y=1$, $S=\{\coord{2}{1}\}$.
+}{%
+  Répondent seuls puis s'autocorrigent.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{IV}{Résolution graphique (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait écrire chaque équation sous la forme $y=mx+p$, tracer les deux droites et lire leur point commun.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}
+  $\begin{cases}x+y=4\\2x-y=2\end{cases}$ \ équivaut à \ $\begin{cases}y=-x+4\\y=2x-2\end{cases}$\\[0.6mm]
+  Les droites $\dte{D_1}$ et $\dte{D_2}$ se coupent en $I\coord{2}{2}$.\\
+  Vérification : $2+2=4$ et $4-2=2$. \ $S=\{\coord{2}{2}\}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.6mm,y=3.6mm]
+    \repereXIV{-1}{5}{-2}{5}
+    \draw[marine,line width=0.7pt,domain=-0.5:4.5,samples=2] plot (\x,{-\x+4}) node[font=\tiny,below,inner sep=1.5pt] {$D_1$};
+    \draw[rouge,line width=0.7pt,domain=0:3.25,samples=2] plot (\x,{2*\x-2}) node[font=\tiny,right,inner sep=1pt] {$D_2$};
+    \draw[densely dashed,line width=0.4pt] (2,0) -- (2,2) -- (0,2);
+    \fill (2,2) circle (1pt) node[font=\tiny,right,inner sep=2pt] {$I$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Transforment les équations, tracent les droites, lisent les coordonnées de $I$.
+}{%
+  Le point $I$ appartient-il aux deux droites ?
+}
+\phase{institution}{20}{%
+  Énonce la définition de la résolution graphique, fait le lien avec le chapitre « Équation d'une droite ».
+}{%
+  \definition{Si $b\neq0$, l'équation $ax+by=c$ s'écrit $y=-\frac abx+\frac cb$ : c'est l'équation d'une droite. \textbf{Résoudre graphiquement} un système, c'est tracer les deux droites et lire les coordonnées de leurs points communs.}
+  \exemple[Exemple 1]{Le système de la découverte : droites sécantes en $I\coord{2}{2}$, une seule solution.}
+  \remarque{la lecture graphique est parfois approchée : on vérifie par le calcul.}
+}{%
+  Recopient, refont le tracé avec soin.
+}{%
+  Écrire $3x+y=5$ sous la forme $y=mx+p$.
+}
+\phase{institution}{20}{%
+  Présente les deux autres cas, fait comparer les pentes, puis énonce la propriété récapitulative.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}
+  \exemple[Exemple 2]{$\begin{cases}y=2x+1\\2x-y=3\end{cases}$ : $\dte{D}$ : $y=2x+1$ et $\dte{D'}$ : $y=2x-3$, droites parallèles distinctes : pas de solution.}
+  \exemple[Exemple 3]{$\begin{cases}x+y=2\\2x+2y=4\end{cases}$ : une seule droite $y=-x+2$ : une infinité de solutions.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm]
+    \repereXIV{-2}{3}{-3}{4}
+    \draw[marine,line width=0.7pt,domain=-2:1.5,samples=2] plot (\x,{2*\x+1}) node[font=\tiny,right,inner sep=1pt] {$D$};
+    \draw[rouge,line width=0.7pt,domain=0:3,samples=2] plot (\x,{2*\x-3}) node[font=\tiny,right,inner sep=1pt] {$D'$};
+  \end{tikzpicture}
+  \end{minipage}
+  \propriete[Propriété récapitulative]{$\dte{D}$ : $y=mx+p$ et $\dte{D'}$ : $y=m'x+p'$.\\
+  $m\neq m'$ : droites sécantes, une seule solution. \ $m=m'$ et $p\neq p'$ : parallèles distinctes, aucune solution. \ $m=m'$ et $p=p'$ : confondues, une infinité de solutions.}
+}{%
+  Comparent les pentes, complètent le tableau des trois cas.
+}{%
+  Combien de solutions si les pentes sont différentes ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice, circule et contrôle la précision des tracés.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Résoudre graphiquement $\begin{cases}x-y=1\\x+2y=7\end{cases}$, puis vérifier par le calcul.
+    \item Sans tracer, donner le nombre de solutions de $\begin{cases}3x-y=2\\6x-2y=1\end{cases}$.
+  \end{enumerate}
+  Réponses : 1) $y=x-1$ et $y=-\frac12x+\frac72$ se coupent en $\coord{3}{2}$ ; $3-2=1$ et $3+4=7$. \ 2) $y=3x-2$ et $y=3x-\frac12$ : parallèles distinctes, aucune solution.
+}{%
+  Tracent avec deux points par droite, lisent puis vérifient.
+}{%
+  Erreur fréquente : mal isoler $y$ dans $x+2y=7$.
+}
+\phase{evaluation}{10}{%
+  Pose une question rapide avec un tracé.
+}{%
+  Résoudre graphiquement $\begin{cases}y=x+1\\y=-2x+4\end{cases}$. \ Réponse : $S=\{\coord{1}{2}\}$.
+}{%
+  Tracent les deux droites sur papier quadrillé.
+}{%
+  Vérifier : $1+1=2$ et $-2+4=2$.
+}
+
+\partie{V}{Systèmes et problèmes (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Pose un problème simple de la classe, fait choisir les inconnues.
+}{%
+  La classe compte 36 élèves ; il y a 8 filles de plus que de garçons. \ $x$ : filles, $y$ : garçons.\\
+  $\begin{cases}x+y=36\\x-y=8\end{cases}$ \ $2x=44$, \ $x=22$, \ $y=14$ : 22 filles et 14 garçons.
+}{%
+  Choisissent les inconnues, écrivent les deux équations.
+}{%
+  Vérifier : $22+14=36$ et $22-14=8$.
+}
+\phase{institution}{20}{%
+  Énonce la règle de résolution d'un problème, l'applique sur un exemple.
+}{%
+  \regle{1) Choisir les inconnues (préciser leur sens et leur unité).\\
+  2) Traduire l'énoncé par un système.\\
+  3) Résoudre le système.\\
+  4) Vérifier les résultats dans l'énoncé et conclure par une phrase.}
+  \exemple{Au parc, 2 adultes et 3 enfants paient $70\U{DH}$ ; 1 adulte et 4 enfants paient $60\U{DH}$.\\
+  $\begin{cases}2x+3y=70\\x+4y=60\end{cases}$ \ $x=60-4y$ ; \ $120-5y=70$, \ $y=10$, \ $x=20$.\\
+  L'entrée coûte $20\U{DH}$ pour un adulte et $10\U{DH}$ pour un enfant.}
+}{%
+  Recopient la règle, rédigent la conclusion.
+}{%
+  Quelle étape oublie-t-on souvent ?
+}
+\phase{application}{30}{%
+  Distribue deux problèmes, fait travailler en binômes puis corrige au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Un parking contient 25 véhicules (voitures et motos) et l'on compte 80 roues. Combien y a-t-il de voitures et de motos ?
+    \item Le périmètre d'un rectangle est $34\U{cm}$ ; sa longueur dépasse sa largeur de $5\U{cm}$. Calculer ses dimensions.
+  \end{enumerate}
+  Réponses : 1) $x+y=25$ et $4x+2y=80$ : 15 voitures et 10 motos. \ 2) $L+\ell=17$ et $L-\ell=5$ : $L=11\U{cm}$, $\ell=6\U{cm}$.
+}{%
+  Choisissent les inconnues, écrivent et résolvent le système.
+}{%
+  Erreur fréquente : $L+\ell=34$ au lieu de $2(L+\ell)=34$.
+}
+\phase{evaluation}{10}{%
+  Pose une question flash de mise en équation.
+}{%
+  La somme de deux nombres est 50 et leur différence est 12. Trouver ces nombres.\\
+  Réponse : $x+y=50$, $x-y=12$ : $31$ et $19$.
+}{%
+  Écrivent le système sur l'ardoise.
+}{%
+  Vérifier la conclusion dans l'énoncé.
+}
+\phase{devoir}{15}{%
+  Donne le problème à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  Une ferme compte des poules et des lapins : 30 têtes et 84 pattes. Combien y a-t-il de poules et de lapins ?\\
+  Réponse : $x+y=30$, $2x+4y=84$ : 18 poules et 12 lapins.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale des méthodes de résolution.
+}{%
+  Couple solution : vérifie les deux équations. \ Substitution : isoler une inconnue de coefficient $\pm1$. \ Combinaison : coefficients opposés puis addition. \ Graphique : point d'intersection de deux droites (sécantes : une solution ; parallèles : aucune ; confondues : une infinité). \ Problème : inconnues, système, résolution, vérification.
+}{%
+  Complètent la carte mentale dans leur cahier.
+}{%
+  Questions orales : quelle méthode pour quel système ?
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $\coord{2}{-1}$ est-il solution de $\begin{cases}3x+2y=4\\x-y=3\end{cases}$ ? \hfill oui
+    \item (2,5 pts) Résoudre par substitution $\begin{cases}x+2y=8\\3x-y=3\end{cases}$. \hfill $S=\{\coord{2}{3}\}$
+    \item (2,5 pts) Résoudre par combinaison $\begin{cases}2x+5y=1\\3x-2y=11\end{cases}$. \hfill $S=\{\coord{3}{-1}\}$
+    \item (3 pts) 3 tickets adultes et 2 tickets enfants coûtent $170\U{DH}$ ; 2 adultes et 4 enfants coûtent $180\U{DH}$. Prix de chaque ticket ? \hfill $40\U{DH}$ et $25\U{DH}$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Résoudre $\begin{cases}x+y=5\\x-y=1\end{cases}$ par les deux méthodes ($S=\{\coord{3}{2}\}$).\\
+  \consigne{Approfondissement.} Résoudre $\begin{cases}\frac x2+\frac y3=2\\x-y=-1\end{cases}$ (multiplier la 1\textsuperscript{re} équation par 6 : $3x+2y=12$ ; $S=\{\coord{2}{3}\}$).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

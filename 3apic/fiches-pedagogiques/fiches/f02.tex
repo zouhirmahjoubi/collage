@@ -1,0 +1,293 @@
+% Fiche S1, chapitre 2 : Développement, factorisation et identités remarquables (6 h)
+% Vérification des calculs : verif/f02.py
+\begin{fiche}{1}{2}{Développement, factorisation et identités remarquables}{6}
+
+\cadre{%
+  \item Calcul littéral de 2\textsuperscript{e} année : réduire, développer $k(a+b)$.
+  \item Règles des signes, priorités opératoires.
+  \item Puissances d'exposant 2 : $(2x)^2=4x^2$.
+  \item Racines carrées : $(\sqrt a)^2=a$ (chapitre 1).
+  \item Aire du carré et du rectangle.
+}{%
+  \item Reconnaître une expression numérique, une expression algébrique, une somme algébrique.
+  \item Réduire une expression algébrique.
+  \item Développer et factoriser une expression algébrique.
+  \item Utiliser les identités remarquables pour développer, factoriser et calculer.
+}{%
+  \item Réduire une somme algébrique en regroupant les termes semblables.
+  \item Développer avec $k(a+b)=ka+kb$ et $(a+b)(c+d)=ac+ad+bc+bd$.
+  \item Factoriser avec un facteur commun, apparent ou à faire apparaître.
+  \item Connaître et utiliser les trois identités remarquables dans les deux sens.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Papier quadrillé, découpages de carrés et rectangles.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,5 à 8.
+}
+
+\ouverture{%
+  \rh{I}{Rappel : vocabulaire}{1}
+  \rh{II}{Développement et factorisation}{1,5}
+  \rh{III}{Identités remarquables}{2}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Le jardin du collège est un carré de côté $x$ mètres. Pour planter des rosiers, on agrandit chaque côté de $2\U{m}$.
+  \begin{enumerate}
+    \item Exprimer l'aire du nouveau jardin de deux façons : avec un seul carré, puis en découpant la figure en quatre morceaux.
+    \item Calculer cette aire pour $x=10$.
+    \item Ahmed affirme : « l'aire augmente de $4\U{m^2}$ ». A-t-il raison ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : écrire une même aire de deux façons, puis découvrir l'identité $(x+2)^2=x^2+4x+4$ (partie III).}
+}
+
+\difficultes{%
+    \item Écrire $(a+b)^2=a^2+b^2$ : contre-exemple $(3+2)^2=25$ alors que $3^2+2^2=13$.
+    \item Oublier de changer les signes : $-(2x-3)=-2x-3$. Faire écrire $-1\times(2x-3)$ avant de développer.
+    \item Oublier le double produit : $(2x+3)^2=4x^2+6x+9$. Écrire $a^2$, $2ab$, $b^2$ avec $a=2x$, $b=3$.
+    \item Factoriser à moitié : $6x^2+9x=3(2x^2+3x)$. Chercher le plus grand facteur commun ($3x$), vérifier en développant.
+}
+
+\begin{deroulement}
+\partie{I}{Rappel : vocabulaire (1 h)}
+\phase{situation}{10}{%
+  Présente la situation-problème, fait dessiner le nouveau jardin et chercher son aire par binômes.
+}{%
+  Côté du nouveau carré : $x+2$, donc aire $=(x+2)\times(x+2)$.\\
+  Découpage : un carré $x^2$, deux rectangles $2x$ et un carré $4$ : aire $=x^2+2x+2x+4$.\\
+  Pour $x=10$ : $12^2=144$ et $100+20+20+4=144$.
+}{%
+  Dessinent la figure, écrivent les deux expressions et les testent pour $x=10$.
+}{%
+  Les deux écritures donnent-elles le même résultat pour $x=5$ ?
+}
+\phase{institution}{20}{%
+  Rappelle le vocabulaire à partir des écritures trouvées, fait classer des expressions.
+}{%
+  \definition[Vocabulaire]{\begin{itemize}
+    \item Une \textbf{expression numérique} ne contient que des nombres : $2\times5-7$.
+    \item Une \textbf{expression algébrique} contient une ou plusieurs lettres (variables) : $3x+5$ ; \ $x^2-2xy$.
+    \item Une \textbf{somme algébrique} est une suite d'additions et de soustractions ; ses termes sont précédés de leur signe : dans $5x^2-3x+4$, les termes sont $5x^2$, $-3x$ et $4$.
+    \item \textbf{Réduire} une expression algébrique, c'est regrouper les termes semblables (même partie littérale) et les additionner.
+  \end{itemize}}
+  \exemple[Exemples]{$A=3x^2-5x+2x^2+7x-4=5x^2+2x-4$ ; \ $x^2+2x+2x+4=x^2+4x+4$.}
+}{%
+  Classent les expressions, soulignent de la même couleur les termes semblables.
+}{%
+  $3x$ et $3x^2$ sont-ils des termes semblables ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, rappelle la règle de suppression des parenthèses, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.} Réduire :\\
+  $B=7a-3+2a-5$ ; \ $C=x^2-4x+3x^2+x-1$ ; \ $D=(3x-2)-(5x-4)$ ;\\
+  puis calculer $A=5x^2+2x-4$ pour $x=-1$.\\[1mm]
+  Réponses : $B=9a-8$ ; \ $C=4x^2-3x-1$ ; \ $D=-2x+2$ ; \ $A=-1$.
+}{%
+  Regroupent les termes semblables, remplacent $x$ par $-1$ avec des parenthèses.
+}{%
+  Erreur fréquente : $-(5x-4)=-5x-4$.
+}
+\phase{evaluation}{10}{%
+  Pose deux questions flash sur l'ardoise, corrige aussitôt.
+}{%
+  1) $E=2y+6-y-9=y-3$. \quad 2) Pour $x=10$ : $x^2+4x+4=144$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs de signe.
+}
+
+\partie{II}{Développement et factorisation (1 h 30 min)}
+\phase{decouverte}{10}{%
+  Fait calculer de deux façons l'aire d'un rectangle de côtés $5$ et $x+3$, puis d'un rectangle de côtés $a+b$ et $c+d$.
+}{%
+  $5(x+3)=5x+15$ \ (deux rectangles).\\
+  $(a+b)(c+d)=ac+ad+bc+bd$ \ (quatre rectangles).
+}{%
+  Découpent les rectangles, écrivent l'aire comme un produit puis comme une somme.
+}{%
+  Écrire l'aire d'un rectangle de côtés $4$ et $x+1$ de deux façons.
+}
+\phase{institution}{20}{%
+  Définit le développement, énonce les deux règles, fait développer les exemples au tableau.
+}{%
+  \definition[Développer]{Développer un produit, c'est l'écrire sous la forme d'une somme algébrique.}
+  \regle[Règle 1]{Pour tous nombres réels $k$, $a$ et $b$ : \quad $k(a+b)=ka+kb$ \quad et \quad $k(a-b)=ka-kb$.}
+  \exemple[Exemples]{$3(2x-5)=6x-15$ ; \ $-2(x-4)=-2x+8$.}
+  \regle[Règle 2]{Pour tous nombres réels $a$, $b$, $c$ et $d$ : \quad $(a+b)(c+d)=ac+ad+bc+bd$.}
+  \exemple[Exemples]{$(x+3)(2x-1)=2x^2-x+6x-3=2x^2+5x-3$ ;\\ $(\sqrt2+1)(\sqrt2-3)=2-3\sqrt2+\sqrt2-3=-1-2\sqrt2$.}
+}{%
+  Recopient, relient chaque terme du premier facteur à chaque terme du second par des flèches.
+}{%
+  Développer $(x-2)(x+5)$.
+}
+\phase{institution}{20}{%
+  Définit la factorisation comme l'opération inverse, présente les trois cas.
+}{%
+  \definition[Factoriser]{Factoriser une somme algébrique, c'est l'écrire sous la forme d'un produit.}
+  \regle{Pour tous nombres réels $k$, $a$ et $b$ : \quad $ka+kb=k(a+b)$ \quad et \quad $ka-kb=k(a-b)$.}
+  \remarque[Remarque importante]{On cherche d'abord le facteur commun $k$ à tous les termes ; on vérifie en développant.}
+  \exemple[Exemples]{\textbf{Cas 1} (facteur commun sans parenthèses) : $6x+9=3(2x+3)$ ; \ $5x^2-10x=5x(x-2)$.\\
+  \textbf{Cas 2} (facteur commun entre parenthèses) : $(x+1)(2x-3)+(x+1)(x+5)=(x+1)(3x+2)$.\\
+  \textbf{Cas 3} (factorisation double) : $(2x+4)(x-1)-(x+2)(3x+1)=2(x+2)(x-1)-(x+2)(3x+1)$\\
+  $=(x+2)\big[2(x-1)-(3x+1)\big]=(x+2)(-x-3)$.}
+}{%
+  Entourent le facteur commun, écrivent le crochet puis réduisent.
+}{%
+  Quel est le facteur commun de $4x^2+6x$ ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait passer quatre élèves au tableau, fait vérifier chaque factorisation en développant.
+}{%
+  \consigne{Exercice d'application.}\\
+  Développer et réduire : $A=4(3x-2)$ ; \ $B=(x-5)(2x+3)$.\\
+  Factoriser : $C=14x-21$ ; \ $D=(x-2)(x+4)+(x-2)(3x-1)$ ;\\ $E=(3x-6)(x+1)-(x-2)(2x+5)$.\\[1mm]
+  Réponses : $A=12x-8$ ; \ $B=2x^2-7x-15$ ; \ $C=7(2x-3)$ ; \ $D=(x-2)(4x+3)$ ;\\ $E=(x-2)\big[3(x+1)-(2x+5)\big]=(x-2)(x-2)=(x-2)^2$.
+}{%
+  Travaillent individuellement, comparent avec leur voisin.
+}{%
+  Erreur fréquente dans $E$ : $-(2x+5)=-2x+5$.
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison, explique la consigne de vérification.
+}{%
+  Développer $(2x-1)(x+4)$. Factoriser $9x^2-12x$ et $(x+3)(2x-1)-(x+3)(x-4)$.\\
+  Réponses : $2x^2+7x-4$ ; \ $3x(3x-4)$ ; \ $(x+3)(x+3)=(x+3)^2$.
+}{%
+  Notent le travail demandé dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Identités remarquables (2 h)}
+\phase{decouverte}{20}{%
+  Fait découper un carré de côté $a+b$ en quatre morceaux, puis développer $(a-b)^2$ et $(a+b)(a-b)$ avec la règle 2.
+}{%
+  \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}
+  Aire du grand carré : $(a+b)^2$.\\
+  Somme des morceaux : $a^2+ab+ab+b^2=a^2+2ab+b^2$.\\[1mm]
+  $(a-b)^2=(a-b)(a-b)=a^2-2ab+b^2$.\\
+  $(a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.3\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[scale=0.62,font=\footnotesize]
+    \fill[fond] (0,0) rectangle (2,2);
+    \fill[fondorange] (2,0) rectangle (3.2,2);
+    \fill[fondorange] (0,2) rectangle (2,3.2);
+    \fill[fondvert] (2,2) rectangle (3.2,3.2);
+    \draw (0,0) rectangle (3.2,3.2);
+    \draw (2,0) -- (2,3.2) (0,2) -- (3.2,2);
+    \node at (1,1) {$a^2$}; \node at (2.6,1) {$ab$}; \node at (1,2.6) {$ab$}; \node at (2.6,2.6) {$b^2$};
+    \node[below] at (1,0) {$a$}; \node[below] at (2.6,0) {$b$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Découpent, comparent les aires, développent les deux autres produits.
+}{%
+  Pourquoi $(a+b)^2\neq a^2+b^2$ ? Montrer le morceau oublié.
+}
+\phase{institution}{20}{%
+  Énonce les trois identités, fait retrouver chaque terme, revient à la situation-problème.
+}{%
+  \propriete[Propriétés : identités remarquables]{Pour tous nombres réels $a$ et $b$ :\\
+  $(a+b)^2=a^2+2ab+b^2$ \qquad $(a-b)^2=a^2-2ab+b^2$ \qquad $(a+b)(a-b)=a^2-b^2$}
+  \exemple[Exemples]{$(x+3)^2=x^2+6x+9$ ; \ $(2x-5)^2=4x^2-20x+25$ ; \ $(3x+1)(3x-1)=9x^2-1$ ; \ $(\sqrt3+1)^2=4+2\sqrt3$.}
+  Retour à la situation : $(x+2)^2=x^2+4x+4$ ; l'aire augmente de $4x+4$, soit $44\U{m^2}$ pour $x=10$ : Ahmed a tort.
+}{%
+  Recopient, identifient $a$ et $b$ dans chaque exemple.
+}{%
+  Développer $(x-1)^2$.
+}
+\phase{application}{25}{%
+  Donne l'exercice de développement et de calcul mental, fait justifier l'identité utilisée.
+}{%
+  \consigne{Exercice d'application (identités et développement).}\\
+  Développer : $A=(x+4)^2$ ; \ $B=(3x-2)^2$ ; \ $C=(5-2x)(5+2x)$ ; \ $D=(\sqrt5-2)^2$.\\
+  Calculer sans calculatrice : $101^2$ ; \ $99^2$ ; \ $98\times102$.\\[1mm]
+  Réponses : $A=x^2+8x+16$ ; \ $B=9x^2-12x+4$ ; \ $C=25-4x^2$ ; \ $D=9-4\sqrt5$ ;\\
+  $(100+1)^2=10\,201$ ; \ $(100-1)^2=9\,801$ ; \ $(100-2)(100+2)=9\,996$.
+}{%
+  Développent, puis cherchent la bonne identité pour le calcul mental.
+}{%
+  Erreur fréquente : $(3x-2)^2=9x^2+4$.
+}
+\phase{institution}{15}{%
+  Montre comment reconnaître une identité dans une somme pour factoriser.
+}{%
+  \methode[Identités remarquables et factorisation]{On lit les identités de droite à gauche :\\
+  $a^2+2ab+b^2=(a+b)^2$ \quad $a^2-2ab+b^2=(a-b)^2$ \quad $a^2-b^2=(a-b)(a+b)$.\\
+  Exemples : $x^2+10x+25=(x+5)^2$ ; \ $4x^2-12x+9=(2x-3)^2$ ; \ $9x^2-16=(3x-4)(3x+4)$.}
+}{%
+  Repèrent les carrés $a^2$ et $b^2$, vérifient le double produit $2ab$.
+}{%
+  Factoriser $x^2-36$.
+}
+\phase{application}{25}{%
+  Distribue l'exercice, insiste sur la double factorisation (identité puis facteur commun).
+}{%
+  \consigne{Exercice d'application (identités et factorisation).} Factoriser :\\
+  $E=x^2-6x+9$ ; \ $F=16x^2+8x+1$ ; \ $G=x^2-49$ ; \ $H=(x+1)^2-9$ ;\\
+  $K=x^2-4+(x+2)(3x-1)$ \ (double factorisation).\\[1mm]
+  Réponses : $E=(x-3)^2$ ; \ $F=(4x+1)^2$ ; \ $G=(x-7)(x+7)$ ; \ $H=(x+1-3)(x+1+3)=(x-2)(x+4)$ ;\\
+  $K=(x-2)(x+2)+(x+2)(3x-1)=(x+2)(4x-3)$.
+}{%
+  Reconnaissent l'identité, factorisent, vérifient en développant.
+}{%
+  Dans $H$ : $a=x+1$ et $b=3$.
+}
+\phase{evaluation}{15}{%
+  Propose un test flash de trois questions, corrigé aussitôt.
+}{%
+  1) $(x-7)^2=x^2-14x+49$ \quad 2) $25x^2-1=(5x-1)(5x+1)$\\ 3) $x^2+2x+1=(x+1)^2$
+}{%
+  Répondent seuls puis s'autocorrigent.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau récapitulatif : développer (produit vers somme), factoriser (somme vers produit).
+}{%
+  Développer : $k(a+b)=ka+kb$ ; \ $(a+b)(c+d)=ac+ad+bc+bd$.\\
+  Factoriser : facteur commun $ka+kb=k(a+b)$, apparent ou à faire apparaître.\\
+  Identités : $(a+b)^2=a^2+2ab+b^2$ ; \ $(a-b)^2=a^2-2ab+b^2$ ; \ $(a+b)(a-b)=a^2-b^2$.
+}{%
+  Complètent le tableau dans leur cahier.
+}{%
+  Questions orales : développer ou factoriser ?
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Réduire $A=3x^2-2x+5-x^2+7x-8$. \hfill $A=2x^2+5x-3$
+    \item (3 pts) Développer $B=(2x+3)(x-4)$ et $C=(3x-1)^2$. \hfill $B=2x^2-5x-12$ ; \ $C=9x^2-6x+1$
+    \item (3 pts) Factoriser $D=4x^2-25$ et $E=(x-1)(2x+3)-(x-1)(x-2)$. \hfill $D=(2x-5)(2x+5)$ ; \ $E=(x-1)(x+5)$
+    \item (2 pts) Calculer astucieusement $1001^2$ et $49\times51$. \hfill $1\,002\,001$ ; \ $2\,499$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Développer $(x+5)^2$ ($=x^2+10x+25$) ; factoriser $7x^2+14x$ ($=7x(x+2)$).\\
+  \consigne{Approfondissement.} Factoriser $F=(x-3)^2-(x-3)(2x+1)$. \ Réponse : $F=(x-3)(-x-4)$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

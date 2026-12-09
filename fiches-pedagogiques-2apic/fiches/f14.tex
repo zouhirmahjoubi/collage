@@ -1,0 +1,453 @@
+% Fiche S2, chapitre 14 : Proportionnalité (8 h)
+% Vérification des calculs, des graphiques et des réponses : verif/f14.py
+\begin{fiche}{2}{14}{Proportionnalité}{8}
+\newcommand{\tabp}[2]{{\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|#1|}\hline #2\\\hline\end{tabular}}}
+
+\cadre{%
+  \item Proportionnalité (1\textsuperscript{re} année).
+  \item Calculs sur les nombres rationnels.
+  \item Repère : placer et lire un point.
+  \item Équation $a\times x=b$ (chapitre 12).
+  \item Conversions de longueurs et de durées.
+}{%
+  \item Reconnaître et traiter des situations de proportionnalité (vitesse moyenne et autres).
+  \item Représenter graphiquement une situation de proportionnalité.
+  \item Relier la proportionnalité à l'alignement avec l'origine ; lire un graphique.
+  \item Utiliser pourcentages et échelles ; analyser tableaux et graphiques.
+}{%
+  \item Reconnaître un tableau de proportionnalité, calculer son coefficient.
+  \item Calculer une quatrième proportionnelle.
+  \item Reconnaître le graphique d'une situation de proportionnalité.
+  \item Calculer une vitesse moyenne, une distance, une durée.
+  \item Appliquer un pourcentage, une hausse, une baisse, une échelle.
+}{%
+  \item Tableau, craies de couleur.
+  \item Papier millimétré, règle.
+  \item Calculatrice.
+  \item Carte routière, plan de la classe.
+}{%
+  \item Programme et orientations pédagogiques, cycle collégial.
+  \item Manuel EspritMATHS 2AC, chapitre 15.
+}
+
+\ouverture{%
+  \rh{I}{Tableau de proportionnalité et quatrième proportionnelle}{2}
+  \rh{II}{Représentation graphique}{1,5}
+  \rh{III}{Vitesse moyenne}{1}
+  \rh{IV}{Pourcentages}{1}
+  \rh{V}{Échelles}{1}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  La classe prépare une sortie en car de Marrakech à Essaouira.
+  \begin{enumerate}
+    \item Le car roule à vitesse régulière : $36\U{km}$ en $30\U{min}$, $72\U{km}$ en $1\U{h}$. Quelle distance parcourt-il en $2\U{h}\,30\U{min}$ ? Quelle est sa vitesse moyenne ?
+    \item Sur une carte à l'échelle $\frac{1}{2\,000\,000}$, les deux villes sont à $8\U{cm}$ l'une de l'autre. Distance réelle à vol d'oiseau ?
+    \item La location du car coûte $3\,200$ dirhams ; l'agence accorde une remise de $15\,\%$. Combien la classe paie-t-elle ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : reconnaître trois situations de proportionnalité et les traiter avec un coefficient : vitesse (partie III), pourcentage (partie IV), échelle (partie V).}
+}
+
+\difficultes{%
+    \item Croire que deux grandeurs qui augmentent ensemble sont proportionnelles (course de taxi) : calculer les quotients.
+    \item Inverser le quotient ou le produit en croix : écrire le tableau, entourer les deux nombres de chaque diagonale.
+    \item Lire $1\U{h}\,30\U{min}$ comme $1{,}3\U{h}$ : convertir les minutes en fraction d'heure ($30\U{min}=0{,}5\U{h}$).
+    \item Échelle calculée avec deux unités différentes : tout convertir dans la même unité. Baisse de $p\,\%$ ajoutée au prix : multiplier par $1-\frac{p}{100}$.
+}
+
+\begin{deroulement}
+\partie{I}{Tableau de proportionnalité et quatrième proportionnelle (2 h)}
+\phase{situation}{10}{%
+  Présente la situation-problème, laisse les élèves proposer des réponses sans les corriger.
+}{%
+  Trois couples de grandeurs liées : distance et durée, longueur sur la carte et longueur réelle, remise et prix. Les réponses proposées restent au tableau ; elles seront validées dans les parties III, IV et V.
+}{%
+  Lisent la situation, proposent des réponses, expliquent leur raisonnement.
+}{%
+  En deux fois plus de temps, le car parcourt-il deux fois plus de distance ?
+}
+\phase{rappel}{10}{%
+  Fait rappeler le vocabulaire de 1\textsuperscript{re} année sur un exemple oral.
+}{%
+  \rappel[Rappel (1\textsuperscript{re} année)]{Deux grandeurs sont proportionnelles quand on passe de l'une à l'autre en multipliant toujours par le même nombre : $1\U{kg}$ de pommes coûte $12$ dirhams, $3\U{kg}$ coûtent $3\times12=36$ dirhams, $0{,}5\U{kg}$ coûte $6$ dirhams.}
+}{%
+  Répondent oralement, calculent mentalement.
+}{%
+  Prix de $2{,}5\U{kg}$ de pommes ? ($30$ dirhams)
+}
+\phase{decouverte}{20}{%
+  Distribue l'activité, fait calculer les quotients « prix $\div$ quantité » colonne par colonne, puis fait comparer les deux tableaux.
+}{%
+  \consigne{Activité 1.} Huile d'olive de la coopérative (à gauche), course de taxi en ville (à droite) :\\[0.6mm]
+  \tabp{c|c|c|c}{Volume (L) & $2$ & $3$ & $5$ & $0{,}5$\\\hline Prix (dh) & $140$ & $210$ & $350$ & $35$}\hfill
+  \tabp{c|c|c}{Distance (km) & $2$ & $4$ & $6$\\\hline Prix (dh) & $11$ & $17$ & $23$}\\[0.6mm]
+  Pour chaque tableau, calculer les quotients « prix $\div$ quantité ». Que remarque-t-on ?\\
+  Réponses : huile : $70$ ; $70$ ; $70$ ; $70$ (prix d'un litre). Taxi : $5{,}5$ ; $4{,}25$ ; $23\div6\approx3{,}83$ : les quotients ne sont pas égaux (le compteur part de $5$ dirhams).
+}{%
+  Calculent les quotients par binômes, comparent, cherchent pourquoi le taxi est différent.
+}{%
+  Le prix de la course double-t-il quand la distance double ?
+}
+\phase{institution}{20}{%
+  Dicte la définition et la propriété, les illustre avec les deux tableaux de l'activité.
+}{%
+  \definition{Deux grandeurs $x$ et $y$ sont \textbf{proportionnelles} si l'on obtient chaque valeur de $y$ en multipliant la valeur correspondante de $x$ par un même nombre $k$ : \ $y=k\times x$. \ $k$ est le \textbf{coefficient de proportionnalité} ; le tableau est un \textbf{tableau de proportionnalité}.}
+  \propriete[Reconnaître un tableau de proportionnalité]{Un tableau est un tableau de proportionnalité si les quotients $\frac{y}{x}$ (deuxième ligne divisée par la première, $x\neq0$) sont tous égaux. Ce quotient commun est le coefficient $k$ (un rationnel quelconque, même négatif).}
+  \exemple{Huile : $\frac{140}{2}=\frac{210}{3}=\frac{350}{5}=\frac{35}{0{,}5}=70$, donc $k=70$. \ Taxi : $\frac{11}{2}\neq\frac{17}{4}$ : pas de proportionnalité.}
+}{%
+  Recopient, vérifient la propriété sur l'activité.
+}{%
+  Pourquoi le tableau du taxi n'est-il pas un tableau de proportionnalité ?
+}
+\phase{application}{20}{%
+  Donne l'exercice, fait justifier chaque réponse par le calcul des quotients.
+}{%
+  \consigne{Exercice d'application.} Ces tableaux sont-ils des tableaux de proportionnalité ? Si oui, donner le coefficient.\\[0.6mm]
+  a) \tabp{c|c|c}{$x$ & $4$ & $6$ & $10$\\\hline $y$ & $10$ & $15$ & $25$} \quad
+  b) \tabp{c|c|c}{$x$ & $3$ & $5$ & $8$\\\hline $y$ & $7{,}5$ & $12{,}5$ & $19{,}2$}\\[1mm]
+  c) \tabp{c|c|c}{$x$ & $-2$ & $3$ & $-0{,}5$\\\hline $y$ & $1{,}2$ & $-1{,}8$ & $0{,}3$} \quad
+  d) \tabp{c|c|c}{$x$ & $6$ & $9$ & $15$\\\hline $y$ & $4$ & $6$ & $10$}\\[1mm]
+  Réponses : a) oui, $k=2{,}5$ ; \ b) non : $2{,}5$ ; $2{,}5$ ; $2{,}4$ ; \ c) oui, $k=-0{,}6$ ; \ d) oui, $k=\frac{4}{6}=\frac{2}{3}$.
+}{%
+  Calculent les quotients, concluent, comparent leurs réponses.
+}{%
+  Erreur fréquente : conclure « oui » au b) après les deux premiers quotients seulement.
+}
+\phase{institution}{20}{%
+  Pose le problème des amandes, fait trouver le prix par plusieurs méthodes, puis dicte la propriété du produit en croix.
+}{%
+  \propriete[Produit en croix]{Si le tableau \ {\renewcommand{\arraystretch}{1.1}$\begin{array}{|c|c|}\hline a & c\\\hline b & d\\\hline\end{array}$} \ est un tableau de proportionnalité ($a$ et $c$ non nuls), alors les produits en croix sont égaux : \ $a\times d=b\times c$.}
+  \definition[Quatrième proportionnelle]{Connaissant $a$, $b$ et $c$, le nombre $d$ qui rend le tableau proportionnel est la \textbf{quatrième proportionnelle} : \ $d=\frac{b\times c}{a}$.}
+  \exemple{$400\U{g}$ d'amandes coûtent $34$ dirhams. Prix $x$ de $600\U{g}$ ? \ $400\times x=34\times600$, \ donc $x=\frac{34\times600}{400}=51$ dirhams.\\
+  Autre méthode : $600\U{g}=400\U{g}+200\U{g}$, donc $x=34+17=51$ dirhams.}
+}{%
+  Proposent leurs méthodes (passage par $200\U{g}$, coefficient), recopient la propriété.
+}{%
+  Écrire le produit en croix pour le tableau $\begin{array}{|c|c|}\hline 5 & 8\\\hline 3 & x\\\hline\end{array}$.
+}
+\phase{application}{15}{%
+  Fait compléter les tableaux puis résoudre les deux problèmes, corrige au tableau.
+}{%
+  \consigne{Exercice d'application.} Les tableaux sont des tableaux de proportionnalité ; calculer $x$.\\[0.6mm]
+  1) \tabp{c|c}{$3$ & $8$\\\hline $7{,}5$ & $x$} \quad 2) \tabp{c|c}{$12$ & $x$\\\hline $18$ & $27$}\\[0.6mm]
+  3) Une recette de msemen pour $6$ personnes demande $450\U{g}$ de farine. Quelle masse pour $10$ personnes ?\\
+  4) $5$ cahiers coûtent $42{,}5$ dirhams. Combien de cahiers achète-t-on avec $76{,}5$ dirhams ?\\[0.6mm]
+  Réponses : 1) $x=\frac{7{,}5\times8}{3}=20$ ; \ 2) $x=\frac{12\times27}{18}=18$ ; \ 3) $\frac{450\times10}{6}=750\U{g}$ ; \ 4) $\frac{5\times76{,}5}{42{,}5}=9$ cahiers.
+}{%
+  Écrivent le tableau, le produit en croix, puis calculent.
+}{%
+  Erreur fréquente : $x=\frac{3\times8}{7{,}5}$ (mauvaise diagonale).
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Au marché, $2{,}5\U{kg}$ de tomates coûtent $17{,}5$ dirhams ; le prix est proportionnel à la masse. Calculer le coefficient, le prix de $4\U{kg}$ et la masse achetée avec $49$ dirhams.\\
+  Réponses : $k=17{,}5\div2{,}5=7$ (dirhams par kg) ; \ $4\times7=28$ dirhams ; \ $49\div7=7\U{kg}$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Représentation graphique (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait placer dans deux repères les points des deux tableaux de l'activité 1, puis fait observer leur position.
+}{%
+  \consigne{Activité 2.} 1) Huile : placer les points de coordonnées (volume ; prix) : $\coord{0{,}5}{35}$, $\coord{2}{140}$, $\coord{3}{210}$, $\coord{5}{350}$ (abscisses : $1\U{cm}$ pour $1\U{L}$ ; ordonnées : $1\U{cm}$ pour $70$ dirhams).\\
+  2) Taxi : placer $\coord{2}{11}$, $\coord{4}{17}$, $\coord{6}{23}$ (abscisses : $1\U{cm}$ pour $1\U{km}$ ; ordonnées : $1\U{cm}$ pour $5$ dirhams).\\
+  Constats : les points de l'huile sont alignés sur une droite qui passe par l'origine $O$. Les points du taxi sont alignés, mais leur droite coupe l'axe des ordonnées au point $\coord{0}{5}$, pas en $O$.
+}{%
+  Placent les points sur papier millimétré, tracent les droites à la règle.
+}{%
+  Où la droite du taxi coupe-t-elle l'axe des ordonnées ? Que représente ce nombre ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété et sa réciproque sur le graphique de l'huile, puis commente le cas du taxi.
+}{%
+  \propriete[Représentation graphique]{%
+  \begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\raggedright
+  Dans un repère, les points qui représentent une situation de proportionnalité sont \textbf{alignés avec l'origine} du repère : ils sont sur une droite qui passe par $O$.\\
+  Réciproquement, si des points sont sur une droite qui passe par l'origine, leurs coordonnées $(x\,;\,y)$ forment un tableau de proportionnalité.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=6.2mm,y=4.6mm,font=\scriptsize]
+    \draw[filet,line width=0.3pt,step=1] (0,0) grid (5.5,5.5);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (5.9,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (0,6);
+    \foreach \k in {1,...,5}{\node[below,inner sep=1pt] at (\k,0) {$\k$};}
+    \foreach \k/\p in {1/70,2/140,3/210,4/280,5/350}{\node[left,inner sep=1pt] at (0,\k) {$\p$};}
+    \node[below left,inner sep=1pt] at (0,0) {$O$};
+    \draw[sarcelle,line width=0.8pt] (0,0) -- (5.5,5.5);
+    \foreach \x in {0.5,2,3,5}{\fill[orangefonce] (\x,\x) circle (1.5pt);}
+    \node[anchor=north east,inner sep=1pt] at (5.9,-0.45) {L};
+    \node[anchor=south west,inner sep=1pt] at (0.1,5.9) {dirhams};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Pour tracer la droite d'une situation de proportionnalité de coefficient $k$, il suffit de l'origine et d'un point, par exemple $\coord{1}{k}$. \ Taxi : points alignés, mais la droite ne passe pas par $O$ : ce n'est pas une situation de proportionnalité.}
+}{%
+  Recopient, comparent avec leurs deux graphiques.
+}{%
+  Des points alignés représentent-ils toujours une situation de proportionnalité ?
+}
+\phase{application}{25}{%
+  Projette le graphique, fait lire les valeurs avec l'équerre, puis fait retrouver les réponses par le calcul.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} Au port d'Essaouira, le graphique donne le prix des sardines en fonction de la masse achetée.\\
+  1) Le prix est-il proportionnel à la masse ? Justifier.\\
+  2) Lire le prix de $2\U{kg}$, puis de $3\U{kg}$.\\
+  3) Lire la masse achetée avec $75$ dirhams.\\
+  4) Calculer le coefficient de proportionnalité.\\[0.6mm]
+  Réponses : 1) oui : droite passant par $O$ ; \ 2) $30$ et $45$ dirhams ; \ 3) $5\U{kg}$ ; \ 4) $k=\frac{30}{2}=15$ dirhams par kg (contrôle : $3\times15=45$, $5\times15=75$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=6.4mm,y=3.6mm,font=\scriptsize]
+    \draw[filet,line width=0.3pt,step=1] (0,0) grid (5.5,8.5);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (5.9,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (0,9);
+    \foreach \k in {1,...,5}{\node[below,inner sep=1pt] at (\k,0) {$\k$};}
+    \foreach \k in {1,...,8}{\node[left,inner sep=1pt] at (0,\k) {$\k0$};}
+    \node[below left,inner sep=1pt] at (0,0) {$O$};
+    \draw[sarcelle,line width=0.8pt] (0,0) -- (5.5,8.25);
+    \node[anchor=north east,inner sep=1pt] at (5.9,-0.7) {kg};
+    \node[anchor=south west,inner sep=1pt] at (0.1,8.9) {dirhams};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Lisent les valeurs sur les axes, contrôlent par le calcul.
+}{%
+  Erreur fréquente : lire $40$ dirhams pour $3\U{kg}$ (mauvaise ligne du quadrillage).
+}
+\phase{evaluation}{20}{%
+  Propose les trois graphiques, fait justifier chaque choix, puis fait tracer la droite du tableau.
+}{%
+  \consigne{Évaluation formative.} 1) Quel graphique représente une situation de proportionnalité ?\\[0.6mm]
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm,font=\scriptsize,baseline=0pt]
+    \draw[line width=0.5pt,-{Stealth[length=1.2mm]}] (0,0) -- (6.4,0); \draw[line width=0.5pt,-{Stealth[length=1.2mm]}] (0,0) -- (0,5.4);
+    \draw[sarcelle,line width=0.8pt] (0,0) -- (6,4.5); \node[below left,inner sep=1pt] at (0,0) {$O$}; \node at (3,-1) {\textbf{A}};
+  \end{tikzpicture}\hspace{5mm}
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm,font=\scriptsize,baseline=0pt]
+    \draw[line width=0.5pt,-{Stealth[length=1.2mm]}] (0,0) -- (6.4,0); \draw[line width=0.5pt,-{Stealth[length=1.2mm]}] (0,0) -- (0,5.4);
+    \draw[sarcelle,line width=0.8pt] (0,1.5) -- (6,5); \node[below left,inner sep=1pt] at (0,0) {$O$}; \node at (3,-1) {\textbf{B}};
+  \end{tikzpicture}\hspace{5mm}
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm,font=\scriptsize,baseline=0pt]
+    \draw[line width=0.5pt,-{Stealth[length=1.2mm]}] (0,0) -- (6.4,0); \draw[line width=0.5pt,-{Stealth[length=1.2mm]}] (0,0) -- (0,5.4);
+    \draw[sarcelle,line width=0.8pt] plot[smooth] coordinates {(0,0) (1,0.5) (2,2) (3,4.5)};
+    \node[below left,inner sep=1pt] at (0,0) {$O$}; \node at (3,-1) {\textbf{C}};
+  \end{tikzpicture}\\[1mm]
+  2) Représenter le tableau \tabp{c|c|c}{$x$ & $1$ & $2$ & $4$\\\hline $y$ & $1{,}5$ & $3$ & $6$} dans un repère.\\[0.6mm]
+  Réponses : 1) A seulement (B : la droite ne passe pas par $O$ ; C : la ligne n'est pas droite). \ 2) Quotients égaux à $1{,}5$ : les trois points sont sur la droite passant par $O$ et $\coord{2}{3}$.
+}{%
+  Répondent sur l'ardoise, justifient à l'oral, tracent la droite.
+}{%
+  Relever les élèves qui retiennent B (« c'est une droite ») pour le soutien.
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Un robinet débite $12\U{L}$ par minute. Compléter le tableau (durée en min : $1$ ; $2$ ; $5$ ; $10$), représenter la situation, puis lire la durée pour remplir $90\U{L}$.\\
+  Réponses : $12$ ; $24$ ; $60$ ; $120\U{L}$ ; \ $90\div12=7{,}5\U{min}$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Vitesse moyenne (1 h)}
+\phase{decouverte}{15}{%
+  Revient à la question 1 de la situation-problème, fait dresser le tableau durée et distance et calculer les quotients.
+}{%
+  \consigne{Activité 3.} \tabp{c|c|c}{Durée (h) & $0{,}5$ & $1$ & $2{,}5$\\\hline Distance (km) & $36$ & $72$ & $\dots$}\\[0.6mm]
+  $\frac{36}{0{,}5}=\frac{72}{1}=72$ : la distance est proportionnelle à la durée, de coefficient $72$.\\
+  En $2\U{h}\,30\U{min}=2{,}5\U{h}$, le car parcourt $72\times2{,}5=180\U{km}$. Le car fait $72\U{km}$ en une heure : sa vitesse moyenne est $72\U{km/h}$.
+}{%
+  Complètent le tableau, convertissent $2\U{h}\,30\U{min}$ en heures, calculent.
+}{%
+  Quelle distance en $15\U{min}$ ? ($18\U{km}$)
+}
+\phase{institution}{15}{%
+  Dicte la définition et les trois formules, insiste sur les unités et la conversion des durées.
+}{%
+  \definition[Vitesse moyenne]{Un mobile parcourt une distance $d$ pendant une durée $t$. Sa \textbf{vitesse moyenne} est \ $v=\frac{d}{t}$.\\
+  Si la vitesse est constante, la distance est proportionnelle à la durée, de coefficient $v$. On en déduit : \ $d=v\times t$ \ et \ $t=\frac{d}{v}$.}
+  \remarque{Unités : $\mathrm{km/h}$ (distance en km, durée en h) ou $\mathrm{m/s}$. Convertir les durées : $15\U{min}=0{,}25\U{h}$ ; $1\U{h}\,12\U{min}=1{,}2\U{h}$.\\
+  $72\U{km/h}=\frac{72\,000\U{m}}{3\,600\U{s}}=20\U{m/s}$.}
+}{%
+  Recopient, retrouvent les formules à partir du tableau de proportionnalité.
+}{%
+  Combien de minutes dans $0{,}75\U{h}$ ? ($45\U{min}$)
+}
+\phase{application}{25}{%
+  Donne les quatre problèmes, fait choisir la formule adaptée et convertir les durées avant le calcul.
+}{%
+  \consigne{Exercice d'application.}
+  1) Un cycliste parcourt $45\U{km}$ en $1\U{h}\,30\U{min}$. Calculer sa vitesse moyenne.\\
+  2) Un train roule à $160\U{km/h}$ de moyenne pendant $2\U{h}\,15\U{min}$. Quelle distance parcourt-il ?\\
+  3) Salma marche à $5\U{km/h}$ ; elle habite à $2\U{km}$ du collège. Combien de minutes met-elle ?\\
+  4) Un guépard court $300\U{m}$ en $10\U{s}$. Calculer sa vitesse en $\mathrm{m/s}$, puis en $\mathrm{km/h}$.\\[0.6mm]
+  Réponses : 1) $v=\frac{45}{1{,}5}=30\U{km/h}$ ; \ 2) $d=160\times2{,}25=360\U{km}$ ; \ 3) $t=\frac{2}{5}=0{,}4\U{h}=24\U{min}$ ; \ 4) $30\U{m/s}$, soit $\frac{30\times3\,600}{1\,000}=108\U{km/h}$.
+}{%
+  Identifient les données, convertissent, calculent, vérifient l'ordre de grandeur.
+}{%
+  Erreur fréquente : $45\div1{,}3$ au 1) ou $160\times2{,}15$ au 2).
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Un car parcourt $255\U{km}$ en $3\U{h}$. Calculer sa vitesse moyenne, puis la distance parcourue en $1\U{h}\,24\U{min}$ à la même vitesse.\\
+  Réponses : $v=\frac{255}{3}=85\U{km/h}$ ; \ $1\U{h}\,24\U{min}=1{,}4\U{h}$, \ $d=85\times1{,}4=119\U{km}$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Pourcentages (1 h)}
+\phase{decouverte}{15}{%
+  Présente la remise du souk et l'effectif des filles de la classe, fait compléter les deux tableaux de proportionnalité.
+}{%
+  \consigne{Activité 4.} 1) Pendant les soldes, une djellaba affichée $400$ dirhams bénéficie d'une remise de $20\,\%$ : on retire $20$ dirhams pour $100$ dirhams.\\
+  \tabp{c|c}{Prix affiché & $100$ & $400$\\\hline Remise & $20$ & $\dots$} \ Remise : $400\times\frac{20}{100}=80$ dirhams ; prix payé : $400-80=320$ dirhams.\\[0.6mm]
+  2) Dans une classe de $35$ élèves, il y a $14$ filles. Quel pourcentage de filles ?\\
+  \tabp{c|c}{Effectif & $35$ & $100$\\\hline Filles & $14$ & $\dots$} \ $\frac{14\times100}{35}=40$ : il y a $40\,\%$ de filles.
+}{%
+  Complètent les tableaux avec le produit en croix.
+}{%
+  Que signifie « $20\,\%$ » en une phrase ? ($20$ pour $100$)
+}
+\phase{institution}{15}{%
+  Dicte la définition, puis la règle de hausse et de baisse, en reliant le prix payé de l'activité à $400\times0{,}8$.
+}{%
+  \definition[Pourcentage]{Un pourcentage $p\,\%$ est un coefficient de proportionnalité écrit sous la forme d'une fraction de dénominateur $100$ : \ $p\,\%=\frac{p}{100}$.\\
+  Prendre $p\,\%$ d'une quantité $Q$, c'est calculer \ $Q\times\frac{p}{100}$.}
+  \regle[Hausse et baisse]{Augmenter une quantité de $p\,\%$, c'est la multiplier par $1+\frac{p}{100}$.\\
+  Diminuer une quantité de $p\,\%$, c'est la multiplier par $1-\frac{p}{100}$.}
+  \exemple{Remise de $20\,\%$ : $400\times(1-0{,}2)=400\times0{,}8=320$ dirhams. \ Hausse de $15\,\%$ : on multiplie par $1{,}15$.}
+}{%
+  Recopient, vérifient l'exemple de la djellaba avec la règle.
+}{%
+  Par quel nombre multiplie-t-on un prix qui baisse de $30\,\%$ ? ($0{,}7$)
+}
+\phase{application}{25}{%
+  Donne les cinq calculs ; fait résoudre la question 3 de la situation-problème.
+}{%
+  \consigne{Exercice d'application.}
+  1) Calculer $35\,\%$ de $260$ dirhams.\\
+  2) Un collège compte $840$ élèves dont $378$ filles. Quel pourcentage de filles ?\\
+  3) Un vélo à $1\,200$ dirhams augmente de $8\,\%$. Quel est son nouveau prix ?\\
+  4) Situation-problème : prix de la location du car après la remise de $15\,\%$.\\
+  5) Après une remise de $25\,\%$, un cartable coûte $135$ dirhams. Quel était son prix ?\\[0.6mm]
+  Réponses : 1) $260\times0{,}35=91$ dirhams ; \ 2) $\frac{378}{840}=0{,}45=45\,\%$ ; \ 3) $1\,200\times1{,}08=1\,296$ dirhams ; \ 4) $3\,200\times0{,}85=2\,720$ dirhams ; \ 5) $135\div0{,}75=180$ dirhams.
+}{%
+  Calculent, écrivent le coefficient multiplicateur avant chaque calcul.
+}{%
+  Erreur fréquente au 5) : $135+25\,\%$ de $135$ ($168{,}75$ dirhams).
+}
+\phase{devoir}{5}{%
+  Donne le problème à chercher à la maison.
+}{%
+  Un téléphone coûte $1\,500$ dirhams. Son prix augmente de $10\,\%$, puis le nouveau prix baisse de $10\,\%$. Revient-il à $1\,500$ dirhams ?\\
+  Réponse : $1\,500\times1{,}1=1\,650$, puis $1\,650\times0{,}9=1\,485$ dirhams : non, il baisse de $15$ dirhams.
+}{%
+  Notent le problème, font une prévision.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{V}{Échelles (1 h)}
+\phase{decouverte}{15}{%
+  Montre le plan de la salle de classe, fait comparer longueurs dessinées et longueurs réelles, puis revient à la question 2 de la situation.
+}{%
+  \consigne{Activité 5.} Sur le plan de la salle, la longueur réelle $8\U{m}$ est dessinée par $16\U{cm}$, la largeur réelle $6\U{m}$ par $12\U{cm}$.\\
+  $\frac{16}{800}=\frac{12}{600}=\frac{1}{50}$ : les longueurs du plan sont proportionnelles aux longueurs réelles (en cm), de coefficient $\frac{1}{50}$.\\
+  Carte au $\frac{1}{2\,000\,000}$ : $8\U{cm}$ représentent $8\times2\,000\,000=16\,000\,000\U{cm}=160\U{km}$.
+}{%
+  Convertissent en cm, calculent les quotients, répondent à la question 2.
+}{%
+  Pourquoi faut-il écrire $8\U{m}=800\U{cm}$ ?
+}
+\phase{institution}{15}{%
+  Dicte la définition de l'échelle et les deux formules, distingue réduction et agrandissement.
+}{%
+  \definition[Échelle]{Sur un plan ou une carte, les longueurs dessinées sont proportionnelles aux longueurs réelles. Le coefficient de proportionnalité est l'\textbf{échelle} :\\
+  $e=\frac{\text{longueur sur le plan}}{\text{longueur réelle}}$ \ (les deux longueurs dans la même unité).\\
+  On en déduit : \ longueur sur le plan $=e\times$ longueur réelle ; \ longueur réelle $=\frac{\text{longueur sur le plan}}{e}$.}
+  \remarque{À l'échelle $\frac{1}{50}$, $1\U{cm}$ sur le plan représente $50\U{cm}$ en réalité. Si $e<1$, c'est une réduction (plan, carte) ; si $e>1$, c'est un agrandissement (dessin d'un insecte).}
+}{%
+  Recopient, traduisent l'échelle de la carte par une phrase.
+}{%
+  À l'échelle $\frac{1}{100}$, que représente $1\U{cm}$ ? ($1\U{m}$)
+}
+\phase{application}{25}{%
+  Donne les quatre problèmes, fait poser un tableau de proportionnalité pour chacun.
+}{%
+  \consigne{Exercice d'application.}
+  1) Plan au $\frac{1}{100}$ : un salon mesure $5{,}2\U{cm}$ sur $4\U{cm}$. Dimensions réelles ?\\
+  2) Un terrain de football de $105\U{m}$ sur $68\U{m}$ est dessiné au $\frac{1}{1\,000}$. Dimensions sur le dessin ?\\
+  3) Une maquette de la tour Hassan (hauteur réelle $44\U{m}$) mesure $8{,}8\U{cm}$. Échelle ?\\
+  4) Une fourmi de $6\U{mm}$ est dessinée longue de $4{,}2\U{cm}$. Échelle ?\\[0.6mm]
+  Réponses : 1) $520\U{cm}=5{,}2\U{m}$ et $400\U{cm}=4\U{m}$ ; \ 2) $10{,}5\U{cm}$ et $6{,}8\U{cm}$ ; \ 3) $\frac{8{,}8}{4\,400}=\frac{1}{500}$ ; \ 4) $\frac{42}{6}=7$ (agrandissement).
+}{%
+  Convertissent dans la même unité, posent les tableaux, calculent.
+}{%
+  Erreur fréquente au 3) : $\frac{8{,}8}{44}$ sans convertir les mètres en centimètres.
+}
+\phase{evaluation}{5}{%
+  Pose la question flash, fait répondre sur l'ardoise.
+}{%
+  \consigne{Évaluation formative.} Sur une carte au $\frac{1}{25\,000}$, quelle distance réelle représentent $4\U{cm}$ ?\\
+  Réponse : $4\times25\,000=100\,000\U{cm}=1\U{km}$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs de conversion.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une fiche-résumé : une ligne par notion, avec un exemple.
+}{%
+  Proportionnalité : $y=k\times x$ ; quotients $\frac{y}{x}$ tous égaux à $k$.\\
+  Quatrième proportionnelle : produits en croix égaux, $a\times d=b\times c$.\\
+  Graphique : points alignés avec l'origine du repère.\\
+  Vitesse moyenne : $v=\frac{d}{t}$, $d=v\times t$, $t=\frac{d}{v}$.\\
+  Pourcentage : $Q\times\frac{p}{100}$ ; hausse : $\times\big(1+\frac{p}{100}\big)$ ; baisse : $\times\big(1-\frac{p}{100}\big)$.\\
+  Échelle : $e=\frac{\text{longueur sur le plan}}{\text{longueur réelle}}$ (même unité).
+}{%
+  Complètent la fiche-résumé, proposent un exemple pour chaque ligne.
+}{%
+  Questions orales : « $50\,\%$ de $86$ ? », « $90\U{km}$ en $1\U{h}\,30\U{min}$ ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 20 points).}
+  \begin{enumerate}
+    \item (4 pts) \tabp{c|c|c}{$x$ & $2$ & $5$ & $7$\\\hline $y$ & $9$ & $22{,}5$ & $31{,}5$} \ Est-ce un tableau de proportionnalité ? Calculer $y$ pour $x=12$.
+    \item (4 pts) Les points $A\coord{2}{5}$, $B\coord{4}{10}$ et $C\coord{6}{14}$ sont-ils alignés avec l'origine du repère ?
+    \item (4 pts) Un automobiliste parcourt $210\U{km}$ en $2\U{h}\,20\U{min}$. Calculer sa vitesse moyenne, puis la distance parcourue en $40\U{min}$ à cette vitesse.
+    \item (4 pts) Un pantalon à $250$ dirhams est soldé à $-30\,\%$ : prix payé ? Dans une classe de $36$ élèves, $27$ ont la moyenne : quel pourcentage ?
+    \item (4 pts) Sur une carte au $\frac{1}{250\,000}$, deux villages sont à $6{,}4\U{cm}$ : distance réelle ? Sur un plan, $12\U{m}$ sont représentés par $6\U{cm}$ : échelle ?
+  \end{enumerate}
+  Réponses : 1) oui, $k=4{,}5$ ; $y=54$. \ 2) non : $\frac52=\frac{10}{4}=2{,}5$ mais $\frac{14}{6}\neq2{,}5$. \ 3) $\frac73\U{h}$ ; $v=90\U{km/h}$ ; $60\U{km}$. \ 4) $175$ dirhams ; $75\,\%$. \ 5) $16\U{km}$ ; $\frac{6}{1\,200}=\frac{1}{200}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Compléter le tableau de proportionnalité \tabp{c|c|c}{Masse (kg) & $3$ & $\dots$ & $7$\\\hline Prix (dirhams) & $24$ & $40$ & $\dots$} \ puis donner le coefficient.\\
+  Réponses : $k=\frac{24}{3}=8$ ; $40\div8=5\U{kg}$ ; $7\times8=56$ dirhams.\\
+  \consigne{Approfondissement.} Hamid fait l'aller de $60\U{km}$ à $60\U{km/h}$ et le retour à $30\U{km/h}$. Sa vitesse moyenne sur l'aller-retour est-elle $45\U{km/h}$ ?\\
+  Réponse : aller $1\U{h}$, retour $2\U{h}$ ; $v=\frac{120}{3}=40\U{km/h}$ : non.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

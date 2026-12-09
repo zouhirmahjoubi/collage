@@ -1,0 +1,350 @@
+@chapitre 6
+@titre Puissances d'un nombre relatif
+@semestre 1
+@domaine num
+@objectifs
+\item Écrire un produit de facteurs égaux sous forme de puissance et calculer une puissance.
+\item Trouver le signe d'une puissance et distinguer $(-a)^n$ et $-a^n$.
+\item Utiliser les règles de calcul sur les puissances (même base, même exposant, puissance d'une puissance).
+\item Calculer avec les puissances de $10$.
+\item Donner l'écriture scientifique d'un nombre décimal.
+@essentiel
+\regle{Puissance d'un nombre relatif}
+Pour $n\geqslant2$, $a^n=a\times a\times\dots\times a$ ($n$ facteurs) ; $a$ est la \textbf{base}, $n$ l'\textbf{exposant}. De plus $a^1=a$ et $a^0=1$ pour $a\neq0$.\\
+$a^2$ se lit \og $a$ au carré \fg{}, $a^3$ \og $a$ au cube \fg{}. Les puissances sont prioritaires sur $\times$ et $\div$ : $2\times3^2=2\times9=18$.
+\regle{Signe d'une puissance}
+$a^n$ est \textbf{négative} si la base $a$ est négative et l'exposant $n$ impair ; elle est positive dans les autres cas.\\
+Attention : $(-3)^2=(-3)\times(-3)=9$ mais $-3^2=-(3\times3)=-9$.
+\regle{Opérations sur les puissances} ($a$, $b$ non nuls ; $m$, $n$ entiers naturels)
+\begin{center}
+\begin{tabular}{lll}
+$a^m\times a^n=a^{m+n}$ & $\dfrac{a^m}{a^n}=a^{m-n}$ (si $m\geqslant n$) & $(a^m)^n=a^{m\times n}$\\[12pt]
+$a^n\times b^n=(a\times b)^n$ & $\dfrac{a^n}{b^n}=\Big(\dfrac{a}{b}\Big)^n$ &
+\end{tabular}
+\end{center}
+\regle{Puissances de 10}
+$10^n$ s'écrit avec le chiffre $1$ suivi de $n$ zéros : $10^3=1\,000$, \ $10^6=1\,000\,000$, \ $10^0=1$.\\
+On note aussi $10^{-n}=0,0\dots01$ avec $n$ chiffres après la virgule : $10^{-3}=0,001$.
+\regle{Écriture scientifique}
+L'écriture scientifique d'un nombre décimal positif est $a\times10^n$ avec $1\leqslant a<10$.\\
+$912\,000=9,12\times10^5$ \qquad $38\times10^4=3,8\times10\times10^4=3,8\times10^5$.
+@exo 1 | Écrire et lire une puissance
+\begin{questions}
+\item Écris sous la forme d'une puissance, puis donne la base et l'exposant.
+\begin{souspoints}
+\item $7\times7\times7\times7$
+\item $(-2)\times(-2)\times(-2)\times(-2)\times(-2)$
+\item $0,3\times0,3$
+\item $(-1,5)\times(-1,5)\times(-1,5)$
+\end{souspoints}
+\item Écris chaque puissance sous la forme d'un produit, puis calcule-la : $4^3$ ; \quad $(-6)^2$ ; \quad $1,2^2$.
+\end{questions}
+@sol
+\begin{questions}
+\item \begin{souspoints}
+\item $\rep{$7^4$}$ : base $7$, exposant $4$.
+\item $\rep{$(-2)^5$}$ : base $-2$, exposant $5$.
+\item $\rep{$0,3^2$}$ : base $0,3$, exposant $2$ (on lit \og $0,3$ au carré \fg{}).
+\item $\rep{$(-1,5)^3$}$ : base $-1,5$, exposant $3$ (\og $-1,5$ au cube \fg{}).
+\end{souspoints}
+\item $4^3=4\times4\times4=\rep{$64$}$ ; \quad $(-6)^2=(-6)\times(-6)=\rep{$36$}$ ; \quad $1,2^2=1,2\times1,2=\rep{$1,44$}$.
+\end{questions}
+@exo 1 | Calculer des puissances
+Calcule sans calculatrice.
+\begin{center}
+\begin{tabular}{*{5}{C{18mm}}}
+$2^4$ & $3^3$ & $(-5)^2$ & $(-2)^5$ & $(-10)^4$\\[6pt]
+$0,2^3$ & $(-1)^{13}$ & $7^1$ & $(-8,6)^0$ & $0^6$\\[6pt]
+$\Big(\dfrac{2}{3}\Big)^2$ & $1^{50}$ & $(-0,1)^2$ & &
+\end{tabular}
+\end{center}
+@sol
+\begin{itemize}
+\item $2^4=2\times2\times2\times2=\rep{$16$}$ \qquad $3^3=\rep{$27$}$ \qquad $(-5)^2=\rep{$25$}$
+\item $(-2)^5=(-2)\times(-2)\times(-2)\times(-2)\times(-2)=\rep{$-32$}$ \qquad $(-10)^4=\rep{$10\,000$}$
+\item $0,2^3=0,2\times0,2\times0,2=\rep{$0,008$}$ \qquad $(-1)^{13}=\rep{$-1$}$ (exposant impair) \qquad $7^1=\rep{$7$}$
+\item $(-8,6)^0=\rep{$1$}$ (base non nulle) \qquad $0^6=\rep{$0$}$ \qquad $\Big(\dfrac{2}{3}\Big)^2=\dfrac{2\times2}{3\times3}=\rep{$\dfrac{4}{9}$}$
+\item $1^{50}=\rep{$1$}$ \qquad $(-0,1)^2=(-0,1)\times(-0,1)=\rep{$0,01$}$
+\end{itemize}
+@exo 1 | Avec ou sans parenthèses
+Calcule chaque nombre, puis compare les nombres de chaque ligne.
+\begin{center}
+\begin{tabular}{lll}
+$(-4)^2$ & et & $-4^2$\\[3pt]
+$(-2)^3$ & et & $-2^3$\\[3pt]
+$(-3)^4$ & et & $-3^4$\\[3pt]
+$(-5)^2$ & et & $-(-5)^2$
+\end{tabular}
+\end{center}
+@sol
+Sans parenthèses, la puissance porte seulement sur le nombre positif : $-4^2=-(4^2)$.
+\begin{itemize}
+\item $(-4)^2=(-4)\times(-4)=\rep{$16$}$ \quad et \quad $-4^2=-(4\times4)=\rep{$-16$}$ : ils sont opposés.
+\item $(-2)^3=\rep{$-8$}$ \quad et \quad $-2^3=-(2\times2\times2)=\rep{$-8$}$ : ils sont égaux (exposant impair).
+\item $(-3)^4=\rep{$81$}$ \quad et \quad $-3^4=\rep{$-81$}$ : ils sont opposés.
+\item $(-5)^2=\rep{$25$}$ \quad et \quad $-(-5)^2=-25$, soit \rep{$-25$} : ils sont opposés.
+\end{itemize}
+@exo 1 | Le signe d'une puissance
+Sans calculer, donne le signe de chaque nombre. Justifie.
+\begin{center}
+\begin{tabular}{llll}
+$A=(-7)^{12}$ & $B=(-3,1)^9$ & $C=2,5^7$ & $D=-6^4$\\[3pt]
+$E=(-1)^{2027}$ & $F=-(-4)^6$ & $G=(-0,5)^0$ &
+\end{tabular}
+\end{center}
+@sol
+\begin{itemize}
+\item $A$ : base négative, exposant $12$ pair : \rep{positif}. \quad $B$ : base négative, exposant $9$ impair : \rep{négatif}.
+\item $C$ : base positive : \rep{positif}. \quad $D$ est l'opposé de $6^4$ qui est positif : \rep{négatif}.
+\item $E$ : base négative, exposant $2\,027$ impair : \rep{négatif} (en fait $E=-1$).
+\item $F$ est l'opposé de $(-4)^6$, positif (exposant pair) : \rep{négatif}.
+\item $G=1$ : \rep{positif}.
+\end{itemize}
+@exo 1 | Produits de même base
+Écris sous la forme d'une seule puissance ($a$ est un nombre non nul).
+\begin{center}
+\begin{tabular}{lll}
+$A=5^3\times5^4$ & $B=(-2)^6\times(-2)^5$ & $C=7\times7^8$\\[3pt]
+$D=0,4^2\times0,4^3\times0,4^5$ & $E=(-9)^{10}\times(-9)$ & $F=a^4\times a^7$
+\end{tabular}
+\end{center}
+@sol
+On garde la base et on additionne les exposants : $a^m\times a^n=a^{m+n}$.
+\begin{itemize}
+\item $A=5^{3+4}=\rep{$5^7$}$ \qquad $B=(-2)^{6+5}=\rep{$(-2)^{11}$}$ \qquad $C=7^{1+8}=\rep{$7^9$}$ (car $7=7^1$)
+\item $D=0,4^{2+3+5}=\rep{$0,4^{10}$}$ \qquad $E=(-9)^{10+1}=\rep{$(-9)^{11}$}$ \qquad $F=a^{4+7}=\rep{$a^{11}$}$
+\end{itemize}
+@exo 1 | Quotients de même base
+Écris sous la forme d'une seule puissance, puis calcule quand c'est simple.
+\[A=\frac{6^9}{6^4}\qquad B=\frac{(-3)^{12}}{(-3)^5}\qquad C=\frac{10^8}{10^3}\qquad D=\frac{2,5^7}{2,5^6}\qquad E=\frac{(-4)^5}{(-4)^5}\]
+@sol
+On garde la base et on soustrait les exposants : $\dfrac{a^m}{a^n}=a^{m-n}$.
+\begin{itemize}
+\item $A=6^{9-4}=\rep{$6^5$}$ \qquad $B=(-3)^{12-5}=\rep{$(-3)^7$}$ \qquad $C=10^{8-3}=\rep{$10^5$}$, soit $100\,000$.
+\item $D=2,5^{7-6}=2,5^1=\rep{$2,5$}$ \qquad $E=(-4)^{5-5}=(-4)^0=\rep{$1$}$ (un nombre non nul divisé par lui-même).
+\end{itemize}
+@exo 1 | Même exposant
+Écris sous la forme d'une seule puissance.
+\begin{center}
+\begin{tabular}{lll}
+$A=2^5\times5^5$ & $B=(-3)^4\times4^4$ & $C=0,5^3\times8^3$\\[6pt]
+$D=\dfrac{15^6}{5^6}$ & $E=\dfrac{(-21)^3}{7^3}$ & $F=\dfrac{8^4}{(-2)^4}$
+\end{tabular}
+\end{center}
+@sol
+On garde l'exposant et on multiplie (ou on divise) les bases.
+\begin{itemize}
+\item $A=(2\times5)^5=\rep{$10^5$}$ \qquad $B=[\,(-3)\times4\,]^4=\rep{$(-12)^4$}$ \qquad $C=(0,5\times8)^3=\rep{$4^3$}$, soit $64$.
+\item $D=\Big(\dfrac{15}{5}\Big)^6=\rep{$3^6$}$ \qquad $E=\Big(\dfrac{-21}{7}\Big)^3=\rep{$(-3)^3$}$ \qquad $F=\Big(\dfrac{8}{-2}\Big)^4=\rep{$(-4)^4$}$
+\end{itemize}
+@exo 1 | Puissance d'une puissance
+Écris sous la forme d'une seule puissance ($a$ est un nombre non nul).
+\[A=(3^4)^2\qquad B=\big[(-2)^3\big]^5\qquad C=(10^2)^6\qquad D=\big[(-7)^5\big]^0\qquad E=(a^3)^4\]
+@sol
+On garde la base et on multiplie les exposants : $(a^m)^n=a^{m\times n}$.
+\begin{itemize}
+\item $A=3^{4\times2}=\rep{$3^8$}$ \qquad $B=(-2)^{3\times5}=\rep{$(-2)^{15}$}$ \qquad $C=10^{2\times6}=\rep{$10^{12}$}$
+\item $D=(-7)^{5\times0}=(-7)^0=\rep{$1$}$ \qquad $E=a^{3\times4}=\rep{$a^{12}$}$
+\end{itemize}
+@exo 2 | Puissances et priorités
+Calcule en respectant les priorités (les puissances d'abord).
+\begin{center}
+\begin{tabular}{lll}
+$A=3\times2^4$ & $B=(3\times2)^4$ & $C=5^2+(-3)^3$\\[3pt]
+$D=-2^4+(-2)^4$ & $E=(-1)^5\times4^2-10$ & $F=(7-9)^3\div(-4)$
+\end{tabular}
+\end{center}
+@sol
+\begin{itemize}
+\item $A=3\times16=\rep{$48$}$ \qquad $B=6^4=\rep{$1\,296$}$ \qquad $C=25+(-27)=\rep{$-2$}$
+\item $D=-16+16=\rep{$0$}$ \qquad $E=(-1)\times16-10=-16-10=\rep{$-26$}$
+\item $F=(-2)^3\div(-4)=(-8)\div(-4)=\rep{$2$}$
+\end{itemize}
+@exo 2 | Puissances de 10
+\begin{questions}
+\item Écris sous la forme d'une puissance de $10$ : \quad $100\,000$ ; \quad $1\,000\,000\,000$ ; \quad $10$ ; \quad $1$.
+\item Écris sous la forme d'une seule puissance de $10$ :
+\[A=10^3\times10^4\qquad B=(10^2)^5\qquad C=\frac{10^9}{10^4}\qquad D=1\,000^2\times100\qquad E=\frac{10^5\times10^7}{(10^3)^2}\]
+\end{questions}
+@sol
+\begin{questions}
+\item $100\,000=\rep{$10^5$}$ ($5$ zéros) ; \ $1\,000\,000\,000=\rep{$10^9$}$ ; \ $10=\rep{$10^1$}$ ; \ $1=\rep{$10^0$}$.
+\item $A=10^{3+4}=\rep{$10^7$}$ \qquad $B=10^{2\times5}=\rep{$10^{10}$}$ \qquad $C=10^{9-4}=\rep{$10^5$}$\\
+$D=(10^3)^2\times10^2=10^6\times10^2=\rep{$10^8$}$ \qquad $E=\dfrac{10^{12}}{10^6}=\rep{$10^6$}$
+\end{questions}
+@exo 2 | Multiplier par une puissance de 10
+Écris chaque nombre sans puissance.
+\begin{center}
+\begin{tabular}{llll}
+$A=3,7\times10^4$ & $B=0,52\times10^3$ & $C=45\times10^6$ & $D=2,08\times10^2$\\[3pt]
+$E=-6,1\times10^5$ & $F=10^3\times10^2\times7,5$ & &
+\end{tabular}
+\end{center}
+@sol
+Multiplier par $10^n$ décale la virgule de $n$ rangs vers la droite.
+\begin{itemize}
+\item $A=\rep{$37\,000$}$ \qquad $B=\rep{$520$}$ \qquad $C=\rep{$45\,000\,000$}$ \qquad $D=\rep{$208$}$
+\item $E=\rep{$-610\,000$}$ \qquad $F=10^5\times7,5=\rep{$750\,000$}$
+\end{itemize}
+@exo 2 | Écriture scientifique
+Donne l'écriture scientifique de chaque nombre.
+\begin{center}
+\begin{tabular}{*{4}{C{26mm}}}
+$45\,000$ & $912\,000\,000$ & $7$ & $380$\\[3pt]
+$64,5\times10^5$ & $0,3\times10^7$ & $0,0072$ &
+\end{tabular}
+\end{center}
+@sol
+On place la virgule après le premier chiffre non nul, puis on compte de combien de rangs elle a bougé.
+\begin{itemize}
+\item $45\,000=\rep{$4,5\times10^4$}$ \qquad $912\,000\,000=\rep{$9,12\times10^8$}$ \qquad $7=\rep{$7\times10^0$}$
+\item $380=\rep{$3,8\times10^2$}$ \qquad $64,5\times10^5=6,45\times10\times10^5=\rep{$6,45\times10^6$}$
+\item $0,3\times10^7=\rep{$3\times10^6$}$ \qquad $0,0072=7,2\times0,001=\rep{$7,2\times10^{-3}$}$ (car $10^{-3}=0,001$).
+\end{itemize}
+@exo 2 | Réduire puis calculer
+Écris chaque nombre sous la forme d'une seule puissance, puis calcule-le.
+\[A=\frac{2^3\times2^5}{2^4}\qquad B=\frac{(5^2)^3\times5}{5^6}\qquad C=\frac{(-3)^4\times(-3)^3}{\big[(-3)^2\big]^3}\qquad D=\frac{6^5}{2^5\times3^5}\]
+@sol
+\begin{itemize}
+\item $A=\dfrac{2^8}{2^4}=2^4=\rep{$16$}$.
+\item $B=\dfrac{5^6\times5}{5^6}=\dfrac{5^7}{5^6}=5^1=\rep{$5$}$.
+\item $C=\dfrac{(-3)^7}{(-3)^6}=(-3)^1=\rep{$-3$}$.
+\item $D=\dfrac{6^5}{(2\times3)^5}=\dfrac{6^5}{6^5}=6^0=\rep{$1$}$.
+\end{itemize}
+@exo 2 | Vrai ou faux
+Dis si chaque égalité est vraie ou fausse. Corrige celles qui sont fausses.
+\begin{center}
+\begin{tabular}{*{3}{C{40mm}}}
+\textsf{\bfseries\color{chap}1.} $2^3\times2^4=2^{12}$ & \textsf{\bfseries\color{chap}2.} $3^2+3^3=3^5$ & \textsf{\bfseries\color{chap}3.} $(-5)^2=-25$\\[4pt]
+\textsf{\bfseries\color{chap}4.} $2^5\times5^5=10^5$ & \textsf{\bfseries\color{chap}5.} $(2^3)^2=2^9$ & \textsf{\bfseries\color{chap}6.} $4^0=0$
+\end{tabular}
+\end{center}
+@sol
+\begin{questions}
+\item \vf{Faux} : on additionne les exposants, $2^3\times2^4=\rep{$2^7$}$.
+\item \vf{Faux} : il n'y a pas de règle pour une somme ; $3^2+3^3=9+27=\rep{$36$}$ alors que $3^5=243$.
+\item \vf{Faux} : $(-5)^2=(-5)\times(-5)=\rep{$25$}$.
+\item \vf{Vrai} : $2^5\times5^5=(2\times5)^5=10^5$.
+\item \vf{Faux} : on multiplie les exposants, $(2^3)^2=\rep{$2^6$}$.
+\item \vf{Faux} : $4^0=\rep{$1$}$.
+\end{questions}
+@exo 2 | Comparer des puissances
+Compare les deux nombres de chaque ligne en les calculant.
+\begin{center}
+\begin{tabular}{lll}
+$2^{10}$ et $10^3$ & $(-3)^5$ et $(-2)^5$ & $3^4$ et $4^3$\\[3pt]
+$(-1)^{100}$ et $(-1)^{101}$ & $0,5^2$ et $0,5^3$ &
+\end{tabular}
+\end{center}
+@sol
+\begin{itemize}
+\item $2^{10}=1\,024$ et $10^3=1\,000$, donc \rep{$2^{10}>10^3$}.
+\item $(-3)^5=-243$ et $(-2)^5=-32$, donc \rep{$(-3)^5<(-2)^5$}.
+\item $3^4=81$ et $4^3=64$, donc \rep{$3^4>4^3$}.
+\item $(-1)^{100}=1$ et $(-1)^{101}=-1$, donc \rep{$(-1)^{100}>(-1)^{101}$}.
+\item $0,5^2=0,25$ et $0,5^3=0,125$, donc \rep{$0,5^2>0,5^3$} : multiplier par $0,5$ diminue un nombre positif.
+\end{itemize}
+@exo 2 | Puissances et lettres
+$a$ est un nombre relatif non nul. Écris le plus simplement possible.
+\begin{center}
+\begin{tabular}{lll}
+$A=a^5\times a^3$ & $B=(a^2)^4\times a$ & $C=3a^2\times4a^5$\\[6pt]
+$D=(2a)^3$ & $E=\dfrac{a^4\times a^2}{a^3}$ & $F=(-a)^4$
+\end{tabular}
+\end{center}
+@sol
+\begin{itemize}
+\item $A=\rep{$a^8$}$ \qquad $B=a^8\times a^1=\rep{$a^9$}$ \qquad $C=(3\times4)\times(a^2\times a^5)=\rep{$12a^7$}$
+\item $D=2^3\times a^3=\rep{$8a^3$}$ \qquad $E=\dfrac{a^6}{a^3}=\rep{$a^3$}$ \qquad $F=\rep{$a^4$}$ (exposant pair : $(-a)^4=a^4$).
+\end{itemize}
+@exo 2 | La vitesse de la lumière
+La lumière parcourt environ $300\,000\U{km}$ en une seconde. La distance moyenne de la Terre au Soleil est environ $150\,000\,000\U{km}$.
+\begin{questions}
+\item Donne l'écriture scientifique de ces deux distances.
+\item Quelle distance la lumière parcourt-elle en une minute ? Donne le résultat en écriture scientifique.
+\item Combien de temps la lumière du Soleil met-elle pour arriver sur la Terre ? Donne la réponse en secondes, puis en minutes et secondes.
+\end{questions}
+@sol
+\begin{questions}
+\item $300\,000=\rep{$3\times10^5$}\U{km}$ et $150\,000\,000=\rep{$1,5\times10^8$}\U{km}$.
+\item En $60$ secondes : $3\times10^5\times60=180\times10^5=1,8\times10^2\times10^5=\rep{$1,8\times10^7\U{km}$}$.
+\item Durée en secondes : $\dfrac{1,5\times10^8}{3\times10^5}=\dfrac{1,5}{3}\times\dfrac{10^8}{10^5}=0,5\times10^3=\rep{$500\U{s}$}$.\\
+Comme $500=8\times60+20$, la lumière met \rep{$8$ min $20$ s}.
+\end{questions}
+@exo 3 | Le dernier chiffre
+\begin{questions}
+\item Calcule $3^1$, $3^2$, $3^3$, $3^4$, $3^5$, $3^6$, $3^7$, $3^8$.
+\item Que remarques-tu pour le chiffre des unités ?
+\item Déduis-en le chiffre des unités de $3^{20}$, puis celui de $3^{2027}$.
+\end{questions}
+@sol
+\begin{questions}
+\item $3$ ; $9$ ; $27$ ; $81$ ; $243$ ; $729$ ; $2\,187$ ; $6\,561$.
+\item Les chiffres des unités se répètent par groupes de quatre : $3$, $9$, $7$, $1$, puis à nouveau $3$, $9$, $7$, $1$. En effet, on obtient chaque chiffre des unités en multipliant le précédent par $3$ et en gardant les unités.
+\item $20=4\times5$ : comme pour $3^4$ et $3^8$, le chiffre des unités de $3^{20}$ est \rep{$1$}.\\
+$2\,027=4\times506+3$ : le chiffre des unités de $3^{2027}$ est le même que celui de $3^3=27$, c'est \rep{$7$}.
+\end{questions}
+@exo 3 | Les grains de riz
+On pose $1$ grain de riz sur la première case d'un échiquier, $2$ sur la deuxième, $4$ sur la troisième, et ainsi de suite en doublant à chaque case.
+\begin{questions}
+\item Écris le nombre de grains des cases $1$ à $6$ sous forme de puissances de $2$. Combien y a-t-il de grains sur la case $n$ ?
+\item Combien de grains y a-t-il sur la case $20$ ?
+\item Calcule le nombre total de grains sur les $3$ premières cases, puis sur les $5$ premières, puis sur les $8$ premières. Compare chaque total à une puissance de $2$.
+\item Sachant que $2^{10}=1\,024$, donne un ordre de grandeur de $2^{20}$ à l'aide d'une puissance de $10$.
+\end{questions}
+@sol
+\begin{questions}
+\item Cases $1$ à $6$ : $2^0$, $2^1$, $2^2$, $2^3$, $2^4$, $2^5$ (soit $1$, $2$, $4$, $8$, $16$, $32$). Sur la case $n$, il y a \rep{$2^{n-1}$} grains.
+\item Case $20$ : $2^{19}=\rep{$524\,288$ grains}$.
+\item $1+2+4=\rep{$7$}=2^3-1$ ; \quad $1+2+4+8+16=\rep{$31$}=2^5-1$ ;\\
+$1+2+4+8+16+32+64+128=\rep{$255$}=2^8-1$. Le total des $n$ premières cases est $2^n-1$.
+\item $2^{20}=(2^{10})^2=1\,024^2\approx1\,000^2=(10^3)^2=\rep{$10^6$}$. (Valeur exacte : $1\,048\,576$.)
+\end{questions}
+@exo 3 | Plusieurs règles à la fois
+Écris chaque nombre sous la forme la plus simple possible.
+\[A=(2^3)^4\times5^{12}\qquad B=\frac{(-6)^7}{3^7}\qquad C=\frac{4^5\times25^5}{10^8}\qquad D=0,2^{15}\times5^{15}\qquad E=\frac{9^4}{3^6}\]
+@sol
+\begin{itemize}
+\item $A=2^{12}\times5^{12}=(2\times5)^{12}=\rep{$10^{12}$}$.
+\item $B=\Big(\dfrac{-6}{3}\Big)^7=(-2)^7=\rep{$-128$}$.
+\item $C=\dfrac{(4\times25)^5}{10^8}=\dfrac{100^5}{10^8}=\dfrac{(10^2)^5}{10^8}=\dfrac{10^{10}}{10^8}=10^2=\rep{$100$}$.
+\item $D=(0,2\times5)^{15}=1^{15}=\rep{$1$}$.
+\item $E=\dfrac{(3^2)^4}{3^6}=\dfrac{3^8}{3^6}=3^2=\rep{$9$}$.
+\end{itemize}
+@exo 3 | Calculer en écriture scientifique
+Calcule et donne le résultat en écriture scientifique.
+\[A=3\times10^4\times5\times10^6\qquad B=\frac{8\times10^9}{4\times10^3}\qquad C=7\times10^5+4\times10^4\qquad D=(2\times10^3)^4\]
+@sol
+\begin{itemize}
+\item $A=(3\times5)\times(10^4\times10^6)=15\times10^{10}=1,5\times10\times10^{10}=\rep{$1,5\times10^{11}$}$.
+\item $B=\dfrac{8}{4}\times\dfrac{10^9}{10^3}=\rep{$2\times10^6$}$.
+\item $C=700\,000+40\,000=740\,000=\rep{$7,4\times10^5$}$.
+\item $D=2^4\times(10^3)^4=16\times10^{12}=\rep{$1,6\times10^{13}$}$.
+\end{itemize}
+@exo 3 | Trouver l'exposant
+Trouve l'entier naturel $n$ dans chaque cas. Justifie.
+\begin{center}
+\begin{tabular}{*{3}{C{34mm}}}
+$2^n=256$ & $(-3)^n=-243$ & $10^n=1\,000\,000$\\[3pt]
+$(-2)^n=64$ & $5^n=1$ & $4^n=2^{10}$
+\end{tabular}
+\end{center}
+@sol
+\begin{itemize}
+\item $2^8=256$, donc \rep{$n=8$}. \qquad $3^5=243$ et l'exposant doit être impair pour obtenir un nombre négatif : $(-3)^5=-243$, \rep{$n=5$}.
+\item $1\,000\,000$ s'écrit avec $6$ zéros : \rep{$n=6$}. \qquad $2^6=64$ et $6$ est pair : $(-2)^6=64$, \rep{$n=6$}.
+\item $5^0=1$ : \rep{$n=0$}. \qquad $4^n=(2^2)^n=2^{2\times n}$ ; il faut $2\times n=10$, donc \rep{$n=5$}.
+\end{itemize}
+@exo 3 | Les battements du cœur
+Le cœur d'un adulte au repos bat environ $70$ fois par minute.
+\begin{questions}
+\item Combien de fois bat-il en une heure ? en un jour ? Donne ce dernier résultat en écriture scientifique.
+\item Mehdi a $12$ ans. En comptant $365$ jours par an, combien de fois son cœur a-t-il battu depuis sa naissance ? Donne l'écriture scientifique du résultat, puis son arrondi sous la forme $a\times10^n$ avec un seul chiffre après la virgule.
+\item Pour une vie de $80$ ans, le nombre de battements dépasse-t-il $10^9$ (un milliard) ?
+\end{questions}
+@sol
+\begin{questions}
+\item En une heure : $70\times60=\rep{$4\,200$}$ battements. En un jour : $4\,200\times24=100\,800=\rep{$1,008\times10^5$}$ battements.
+\item En $12$ ans : $100\,800\times365\times12=36\,792\,000\times12=441\,504\,000$ battements, soit \rep{$4,41504\times10^8$}, environ \rep{$4,4\times10^8$}.
+\item En $80$ ans : $36\,792\,000\times80=2\,943\,360\,000\approx2,9\times10^9$. C'est \rep{plus que $10^9$} : près de trois milliards de battements.
+\end{questions}

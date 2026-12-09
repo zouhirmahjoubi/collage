@@ -1,0 +1,131 @@
+/* Serie d'exercices : s'ajoute a style.css (meme charte que le devoir surveille). */
+
+:root { --font-head: "Baloo 2", sans-serif; }
+
+.sheet { break-after: page; }
+.sheet:last-of-type { break-after: auto; }
+
+/* En-tete */
+.band.key { padding-bottom: 1mm; }
+.band.key .mascot { top: -1.5mm; transform: rotate(8deg); }
+.topic {
+  margin: 1.2mm 0 0;
+  text-align: center;
+  font: 800 13.4pt/1.2 "Baloo 2", sans-serif;
+}
+.topic span { font-weight: 600; color: var(--soft); }
+
+/* Empilement des exercices */
+.stack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 5.6mm;
+  padding-top: 5.4mm;
+}
+.stack .spaced { margin-top: 1.7mm; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+.pair.p78 { grid-template-columns: 104mm 1fr; }
+.p78 > .ex { display: flex; flex-direction: column; }
+.p78 .tw { flex: 1; display: flex; flex-direction: column; }
+.p78 .tbl { flex: 1; }
+
+.ex { --line: color-mix(in srgb, var(--c) 38%, white); padding-bottom: 3mm; }
+.ex-head .tag {
+  background: var(--paper);
+  border: .55mm solid var(--c);
+  border-radius: 5mm;
+  padding: 0 2.6mm;
+  font: 700 9.4pt/1.5 "Baloo 2", sans-serif;
+  color: var(--soft);
+}
+.ex-head .tag var { font-weight: 700; }
+
+/* Mots cles */
+mark {
+  color: inherit;
+  background: color-mix(in srgb, var(--pencil) 70%, var(--paper));
+  border-radius: 1mm;
+  padding: 0 .7mm;
+}
+
+/* Listes de nombres */
+.nums {
+  margin: .8mm 0 0;
+  padding: .6mm 3mm;
+  background: var(--t);
+  border-radius: 2.6mm;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.nums b { font-weight: 800; white-space: nowrap; }
+.nums b:not(:last-child)::after { content: "\202F;"; margin-right: 2mm; color: var(--soft); font-weight: 700; }
+sub { font-size: .68em; line-height: 0; vertical-align: -.3em; }
+
+/* Tableaux */
+.tw { margin-top: 1.2mm; border: .45mm solid var(--c); border-radius: 2.8mm; overflow: hidden; }
+.tbl { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.tbl th, .tbl td {
+  height: 7mm;
+  padding: 0 1mm;
+  border: .3mm solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-weight: 800;
+}
+.tbl th { background: var(--t); text-align: left; padding: 0 2.4mm; }
+.tbl tr:first-child > * { border-top: 0; }
+.tbl tr:last-child > * { border-bottom: 0; }
+.tbl tr > :first-child { border-left: 0; }
+.tbl tr > :last-child { border-right: 0; }
+.tbl .sg { font-size: 1.2em; }
+
+/* Droite graduee */
+.axis { display: block; width: 168mm; height: 19mm; margin: .6mm auto 1mm; overflow: visible; }
+.axis .grid { fill: none; stroke: var(--line); stroke-width: .3; }
+.axis .line, .axis .ticks { fill: none; stroke: var(--ink); stroke-width: .45; }
+.axis .arrow { fill: var(--ink); }
+.axis text { font-family: var(--font-head); font-weight: 800; text-anchor: middle; }
+/* ds-allow-hardcode: SVG user units, the axis viewBox is drawn at 1 unit = 1 mm. */
+.axis .pts text { font-size: 4.4px; fill: var(--ink); } /* ds-allow-hardcode */
+.axis .nb text { font-size: 4px; fill: color-mix(in srgb, var(--rose-d) 78%, var(--ink)); } /* ds-allow-hardcode */
+
+/* Mots et phrases a completer */
+.bank { display: inline-flex; flex-wrap: wrap; gap: 1.4mm; margin-left: 2mm; vertical-align: middle; }
+.bank span { background: var(--t); border-radius: 4mm; padding: 0 2.6mm; font-weight: 800; line-height: 1.45; }
+.fills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; margin-top: .4mm; }
+.fills.uneven { grid-template-columns: .9fr 1.1fr; }
+.fills .wide { grid-column: 1 / -1; }
+.fill { margin: 0; padding-left: 6.6mm; text-indent: -6.6mm; line-height: 7.2mm; }
+.k {
+  display: inline-block;
+  width: 5mm;
+  height: 5mm;
+  margin-right: 1.6mm;
+  border-radius: 50%;
+  background: var(--t);
+  text-indent: 0;
+  text-align: center;
+  font: 800 9pt/5.2mm "Baloo 2", sans-serif;
+}
+.bl { display: inline-block; width: 19mm; border-bottom: .35mm dotted var(--dots); }
+
+/* Comparaisons */
+.cmp3 { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 1.4mm; margin-top: 1.2mm; }
+.cmp3 > span { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font-weight: 800; }
+.cmp3 b:first-child { text-align: right; }
+.cmp3 .round { margin: 0 1.6mm; }
+
+.chains { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 6mm; margin-top: 1.2mm; }
+.chains p { margin: 0; display: flex; align-items: center; gap: 1.1mm; white-space: nowrap; font-weight: 800; }
+.chains .k { margin-right: .6mm; }
+.chains .blank { width: 11.5mm; height: 5.4mm; }
+
+/* Pied de page */
+.foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 2.6mm; min-height: 6mm; }
+.foot .bye { margin: 0; }
+.foot .pg { justify-self: end; font: 700 9pt/1 "Baloo 2", sans-serif; color: var(--soft); }

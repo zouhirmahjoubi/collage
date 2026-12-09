@@ -1,0 +1,390 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+%
+% Devoir à domicile nº 2 : Ordre et opérations, Théorème de Thalès, Théorème de Pythagore (3 APIC)
+% Lycée Collégial Ibno Sina, année scolaire 2026/2027
+%
+% Exercices 1 et 2 : « Devoir à domicile nº 2, modèle nº 2 » (Collection Yoomaths 3AC, p. 129 à 131).
+% Exercice 3 : même collection, série nº 1 de Pythagore (p. 95) et devoir nº 3 (p. 133).
+%
+% Deux formats à partir de ce seul fichier :
+%   A4, deux pages :
+%     pdflatex -aux-directory=build devoir-domicile-2-3apic.tex
+%   Deux pages par feuille (A4 paysage en deux colonnes de format A5, texte en corps 9) :
+%     pdflatex -aux-directory=build devoir-domicile-2-3apic-2en1.tex
+%   Ce second fichier définit \modedeuxenun puis lit celui-ci : les exercices ne s'écrivent qu'ici.
+
+\newif\ifdeuxenun
+\ifdefined\modedeuxenun \deuxenuntrue \fi
+
+\ifdeuxenun
+  \documentclass[10pt,twocolumn]{extarticle}
+\else
+  \documentclass[11pt,a4paper]{article}
+\fi
+
+% ---------------------------------------------------------------- Numéro du devoir
+\newcommand{\numdevoir}{2}
+
+% ---------------------------------------------------------------- Page
+\ifdeuxenun
+  \usepackage[a4paper, landscape, top=7mm, bottom=12mm, left=8mm, right=8mm,
+              columnsep=16mm, footskip=6mm]{geometry}
+  \newcommand{\fac}{0.74}   % espacements du format A4 réduits pour la demi-feuille
+\else
+  \usepackage[a4paper, top=12mm, bottom=18mm, left=17mm, right=17mm, footskip=9mm]{geometry}
+  \newcommand{\fac}{1}
+\fi
+\raggedbottom
+
+% ---------------------------------------------------------------- Langue et polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage{amsmath}
+\usepackage{XCharter}                      % lettres et chiffres des formules
+\usepackage[xcharter,vvarbb]{newtxmath}
+\usepackage[lining]{nunito}                % texte : Nunito, ronde et lisible
+\renewcommand*{\familydefault}{Nunito-TLF} % nom fixe : XCharter remet \rmdefault à la fin du préambule
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- Outils
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc, babel}
+\usepackage[skins]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle   = {Devoir à domicile nº \numdevoir{} : Ordre et opérations, Thalès, Pythagore (3 APIC)},
+  pdfauthor  = {Zouhir Mahjoubi},
+  pdfsubject = {Mathématiques, 3 APIC, Lycée Collégial Ibno Sina},
+}
+
+% ---------------------------------------------------------------- Mesures
+% Valeurs du format A4, multipliées par \fac pour la demi-feuille.
+\newcommand{\mesure}[2]{\newlength{#1}#1=\fac\dimexpr #2\relax}
+\mesure{\cartePad}{5mm}      \mesure{\carteHaut}{5.8mm}  \mesure{\carteBas}{4.8mm}
+\mesure{\carteAvant}{8.4mm}  \mesure{\carteArc}{3.5mm}   \mesure{\carteOmbre}{1.2mm}
+\mesure{\pilleArc}{3mm}      \mesure{\pilleG}{3mm}       \mesure{\pilleV}{0.9mm}
+\mesure{\numTaille}{5.2mm}   \mesure{\numEsp}{2.2mm}
+\mesure{\tagArc}{2.8mm}      \mesure{\tagSep}{3.2mm}     \mesure{\tagHaut}{6mm}     \mesure{\tagDecal}{6mm}
+\mesure{\qTaille}{4.6mm}     \mesure{\qMarge}{7.4mm}     \mesure{\qSep}{2.8mm}      \mesure{\qItem}{2.8mm}
+\mesure{\qTop}{2mm}
+\mesure{\sTaille}{4.4mm}     \mesure{\sMarge}{7mm}       \mesure{\sSep}{2.6mm}      \mesure{\sItem}{1.8mm}
+\mesure{\sTop}{1.8mm}
+\mesure{\grilleAvant}{2.6mm} \mesure{\grilleLigne}{3.2mm}
+\mesure{\bandArc}{5mm}       \mesure{\bandG}{8mm}        \mesure{\bandV}{5.5mm}
+\mesure{\espA}{4.5mm}        \mesure{\espB}{2.4mm}       \mesure{\espC}{4.4mm}      \mesure{\espD}{4.2mm}
+\mesure{\espChip}{1.4mm}     \mesure{\espPart}{3mm}      \mesure{\espPyth}{1.4mm}   \mesure{\espFin}{8mm}
+% Mesures propres à chaque format
+\newlength{\bandD} \newlength{\blankNom} \newlength{\blankClasse} \newlength{\blankDate}
+\ifdeuxenun
+  \setlength{\bandD}{30mm}
+  \setlength{\blankNom}{34mm} \setlength{\blankClasse}{10mm} \setlength{\blankDate}{16mm}
+  \newcommand{\tailleTitre}{18.5} \newcommand{\interTitre}{22}
+  \newcommand{\echEmbleme}{0.6}   \newcommand{\embX}{-15.5mm}
+  \newcommand{\echFigA}{0.4}      \newcommand{\echFigB}{0.48}    \newcommand{\echFigC}{1.35}
+  \newcommand{\policeChip}{\scriptsize} \newcommand{\hautChip}{\rule[-2pt]{0pt}{8pt}}
+  \newcommand{\largPythTexte}{0.78}     \newcommand{\largPythFig}{0.2}
+\else
+  \setlength{\bandD}{56mm}
+  \setlength{\blankNom}{56mm} \setlength{\blankClasse}{18mm} \setlength{\blankDate}{26mm}
+  \newcommand{\tailleTitre}{25}   \newcommand{\interTitre}{29}
+  \newcommand{\echEmbleme}{1}     \newcommand{\embX}{-30mm}
+  \newcommand{\echFigA}{0.5}      \newcommand{\echFigB}{0.62}    \newcommand{\echFigC}{1.75}
+  \newcommand{\policeChip}{\footnotesize} \newcommand{\hautChip}{\rule[-2.4pt]{0pt}{9.2pt}}
+  \newcommand{\largPythTexte}{0.7}        \newcommand{\largPythFig}{0.26}
+\fi
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{ink}{HTML}{25263D}     % texte et titres
+\definecolor{muted}{HTML}{6B6F85}   % texte secondaire
+\definecolor{hair}{HTML}{DDE0EA}    % filets
+\definecolor{cream}{HTML}{FBF7F1}   % fond du bandeau de titre
+% Une couleur par leçon : D foncée (texte), M moyenne (cadres), L claire (fonds)
+\definecolor{lilaD}{HTML}{5644B0}  \definecolor{lilaM}{HTML}{C8BEF2}  \definecolor{lilaL}{HTML}{EEEAFF}  % ordre
+\definecolor{mintD}{HTML}{1B765D}  \definecolor{mintM}{HTML}{A3D9C5}  \definecolor{mintL}{HTML}{E2F4ED}  % Thalès
+\definecolor{peachD}{HTML}{A6471F} \definecolor{peachM}{HTML}{F4C2AA} \definecolor{peachL}{HTML}{FFEBE2} % Pythagore
+\newcommand{\theme}[1]{\colorlet{tD}{#1D}\colorlet{tM}{#1M}\colorlet{tL}{#1L}}
+\theme{lila}
+
+% ---------------------------------------------------------------- Réglages
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\relpenalty=10000   % pas de coupure de ligne dans une inégalité
+\binoppenalty=10000
+\linespread{1.05}
+\AtBeginDocument{\raggedright}
+
+% ---------------------------------------------------------------- Pied de page
+\newcommand{\pastille}[1][hair]{\tikz[baseline=-0.55ex]\fill[#1] (0,0) circle (0.55mm);}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize\color{muted}%
+  3 APIC\hspace{2.2mm}\pastille\hspace{2.2mm}Devoir à domicile n\textsuperscript{o}\,\numdevoir\hspace{2.2mm}\pastille\hspace{2.2mm}Semestre 01}
+\ifdeuxenun\else
+  \fancyfoot[R]{\scriptsize\color{muted}\thepage\,/\,\pageref{LastPage}}
+\fi
+
+% ---------------------------------------------------------------- Étiquettes
+\newtcbox{\chip}[1][]{on line, enhanced, arc=5.4pt, boxrule=0.6pt,
+  colframe=hair, colback=white, coltext=muted,
+  left=6pt, right=6pt, top=1.8pt, bottom=1.8pt, boxsep=0pt,
+  fontupper=\policeChip, before upper={\hautChip}, #1}
+\newcommand{\chipcolor}[2]{\chip[colback=#1L, colframe=#1M, coltext=#1D]{\bfseries #2}}
+
+% ---------------------------------------------------------------- Dessins
+\tikzset{
+  sparkle/.pic = {\fill (0,1) .. controls (0.16,0.16) .. (1,0) .. controls (0.16,-0.16) .. (0,-1)
+                   .. controls (-0.16,-0.16) .. (-1,0) .. controls (-0.16,0.16) .. (0,1) -- cycle;},
+  seg/.style  = {draw=ink, line width=0.75pt, line join=round, line cap=round},
+  pt/.style   = {font=\small, text=ink, inner sep=2pt},
+}
+% Emblème : un triangle rectangle (Pythagore), une parallèle (Thalès) et « ≤ » (ordre)
+\newcommand{\embleme}{%
+\begin{tikzpicture}[x=1mm, y=1mm, line cap=round, line join=round]
+  \fill[peachL] (0,0) -- (31,0) -- (0,23) -- cycle;
+  \draw[peachD, line width=0.7pt] (3.2,0) -- (3.2,3.2) -- (0,3.2);
+  \draw[mintD, line width=1.1pt] (0,10) -- (13.48,0);
+  \draw[ink, line width=1.3pt] (0,0) -- (31,0) -- (0,23) -- cycle;
+  \node[fill=lilaL, draw=lilaD, line width=0.8pt, rounded corners=1.6pt, minimum size=7.4mm,
+    inner sep=0pt, text=lilaD] at (27,21) {$\boldsymbol{\le}$};
+  \pic[color=lilaM, scale=1.7] at (-6,25) {sparkle};
+  \pic[color=mintM, scale=1.2] at (37,10) {sparkle};
+  \pic[color=peachM, scale=1.0] at (18,28) {sparkle};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- En-tête
+\newcommand{\entete}{%
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textcolor{ink}{\bfseries Lycée Collégial Ibno Sina} &
+    \textcolor{ink}{Niveau : \textbf{3 APIC}}\\[0.6mm]
+    \textcolor{muted}{\small Année scolaire : 2026/2027} &
+    \textcolor{muted}{\small Prof : Zouhir Mahjoubi}
+  \end{tabular*}\par
+  \vspace{\espA}
+  \begin{tcolorbox}[enhanced, frame hidden, boxrule=0pt, arc=\bandArc, colback=cream,
+      left=\bandG, right=\bandD, top=\bandV, bottom=\bandV, boxsep=0pt, before skip=0pt, after skip=0pt,
+      overlay={%
+        \begin{tcbclipinterior}
+          \fill[mintL] ([xshift=-10mm*\fac, yshift=6mm*\fac]frame.north east) circle (16mm*\fac);
+          \fill[lilaL] ([xshift=-2mm*\fac, yshift=-5mm*\fac]frame.south east) circle (10mm*\fac);
+        \end{tcbclipinterior}
+        \node at ([xshift=\embX, yshift=-1mm*\fac]frame.east) {\scalebox{\echEmbleme}{\embleme}};}]
+    {\footnotesize\bfseries\color{lilaD}\textls[170]{MATHÉMATIQUES}\hspace{2.6mm}\pastille[lilaM]\hspace{2.6mm}\textls[170]{SEMESTRE 01}}\par
+    \vspace{\espB}
+    {\fontseries{eb}\fontsize{\tailleTitre}{\interTitre}\selectfont\color{ink}Devoir à domicile n\textsuperscript{o}\,\numdevoir}\par
+    \vspace{\espC}
+    \chipcolor{lila}{Ordre et opérations}\hspace{\espChip}\chipcolor{mint}{Théorème de Thalès}\hspace{\espChip}\chipcolor{peach}{Théorème de Pythagore}
+  \end{tcolorbox}\par
+  \vspace{\espD}
+  {\small\color{ink}%
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{}}
+    Nom et prénom : \blank[\blankNom] & Classe : \blank[\blankClasse] & À rendre le : \blank[\blankDate]
+  \end{tabular*}}\par
+}
+
+% ---------------------------------------------------------------- Exercices
+\newcounter{exo}
+\NewDocumentCommand{\exonum}{m}{%
+  \tikz[baseline=(n.base)]\node[circle, fill=white, text=tD, font=\bfseries\footnotesize,
+    inner sep=0pt, minimum size=\numTaille] (n) {#1};}
+\newtcolorbox{exobox}[2]{enhanced,
+  colback=white, colframe=tM, boxrule=0.8pt, arc=\carteArc,
+  left=\cartePad, right=\cartePad, top=\carteHaut, bottom=\carteBas, boxsep=0pt,
+  before skip=\carteAvant, after skip=0pt,
+  shadow={\carteOmbre}{-\carteOmbre}{0mm}{fill=tL, opacity=1},
+  attach boxed title to top left={xshift=\cartePad, yshift*=-\tcboxedtitleheight/2},
+  boxed title style={enhanced, colback=tL, colframe=tM, boxrule=0.8pt, arc=\pilleArc, boxsep=0pt,
+    left=\pilleG, right=\pilleV, top=\pilleV, bottom=\pilleV},
+  coltitle=tD, fonttitle=\bfseries\small,
+  title={Exercice\hspace{\numEsp}\exonum{#1}},
+  overlay={\node[anchor=east, fill=white, draw=tM, line width=0.8pt, rounded corners=\tagArc,
+    text=tD, font=\footnotesize, inner xsep=\tagSep, minimum height=\tagHaut]
+    at ([xshift=-\tagDecal]frame.north east) {#2};},
+  before upper=\raggedright,
+}
+% \begin{exo}{couleur}{leçon}
+\newenvironment{exo}[2]{\theme{#1}\refstepcounter{exo}\begin{exobox}{\theexo}{#2}}{\end{exobox}}
+
+% Numéros des questions et des sous-questions
+\NewDocumentCommand{\qnum}{m}{%
+  \tikz[baseline=(q.base)]\node[circle, draw=tD, line width=0.6pt, text=tD,
+    font=\bfseries\scriptsize, inner sep=0pt, minimum size=\qTaille] (q) {#1};}
+\NewDocumentCommand{\snum}{m}{%
+  \tikz[baseline=(s.base)]\node[rounded corners=1.3pt, fill=tL, text=tD,
+    font=\bfseries\scriptsize, inner sep=0pt, minimum size=\sTaille] (s) {#1};}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\qnum{\arabic*}, ref=\arabic*, align=left, labelindent=0pt,
+  labelwidth=\qTaille, leftmargin=\qMarge, labelsep=\qSep,
+  itemsep=\qItem, topsep=\qTop, parsep=0pt, partopsep=0pt}
+\newlist{sous}{enumerate}{1}
+\setlist[sous]{label=\snum{\alph*}, ref=\alph*, align=left, labelindent=0pt,
+  labelwidth=\sTaille, leftmargin=\sMarge, labelsep=\sSep,
+  itemsep=\sItem, topsep=\sTop, parsep=0pt, partopsep=0pt}
+
+% Grilles d'items : \scell{a}{...}
+\newcommand{\scell}[2]{\makebox[\sTaille][l]{\snum{#1}}\hspace{\sSep}#2}
+\newenvironment{grille}[1]{\par\vspace{\grilleAvant}\tabularx{\linewidth}{@{}#1@{}}}{\endtabularx\par}
+
+\newcommand{\blank}[1][11mm]{\makebox[#1]{\color{muted}\dotfill}}
+
+% =================================================================
+\begin{document}
+
+\entete
+
+% ------------------------------------------------------------ Exercice 1 : ordre et opérations
+\begin{exo}{lila}{Ordre et opérations}
+\begin{questions}[topsep=0pt]
+  \item $x$ et $y$ sont deux nombres réels tels que $-x + y = 9\sqrt{7}$. Comparer $x$ et $y$.
+  \item On considère les nombres réels $a = -8\sqrt{2}$ et $b = -7\sqrt{3}$. Calculer $a^2$ et $b^2$.
+  \item Comparer $a$ et $b$.
+  \item En déduire la comparaison des nombres suivants.
+        \begin{grille}{XX}
+          \scell{a}{$28\sqrt{3}$ et $24\sqrt{2}$} &
+          \scell{b}{$\dfrac{7}{5} + 28\sqrt{3}$ et $24\sqrt{2} + \dfrac{3}{5}$} \\[\grilleLigne]
+          \scell{c}{$\sqrt{24\sqrt{2} + \dfrac{3}{5}}$ et $\sqrt{\dfrac{7}{5} + 28\sqrt{3}}$} &
+          \scell{d}{$\dfrac{-1}{8\sqrt{2}}$ et $\dfrac{-1}{7\sqrt{3}}$}
+        \end{grille}
+  \item $x$, $y$ et $z$ sont des nombres réels tels que $3 \le x \le 7$, $-4 \le y \le -2$ et
+        $5 \le z \le 7$.\par Donner un encadrement de :
+        \begin{grille}{XXXX}
+          \scell{a}{$x + y$} & \scell{b}{$x - y$} & \scell{c}{$xy$} & \scell{d}{$\dfrac{x}{z}$} \\[\grilleLigne]
+          \scell{e}{$y^2$} & \scell{f}{$\dfrac{1}{x^2}$} & \scell{g}{$-2x - 8y$} &
+          \scell{h}{$\dfrac{z}{-2x - 8y}$}
+        \end{grille}
+  \item $c$ est un nombre réel tel que $-5 \le \dfrac{-5c - 10}{3} \le 5$. Montrer que $-5 \le c \le 1$.
+  \item $a$, $b$ et $c$ sont trois nombres réels positifs.
+        \begin{sous}
+          \item Montrer que $a + 2 \ge 2\sqrt{2a}$.
+          \item En déduire que $(a + 2)(b + 2)(c + 2) \ge 2^4\sqrt{2abc}$.
+        \end{sous}
+\end{questions}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 2 : Thalès
+\begin{exo}{mint}{Théorème de Thalès}
+\begin{minipage}[t]{0.46\linewidth}\raggedright
+\begin{questions}[topsep=0pt]
+  \item Sur la figure ci-contre, les droites $(AM)$ et $(OB)$ sont parallèles, ainsi que les
+        droites $(BN)$ et $(OA)$. On donne $OI = 3$, $IA = 2$, $OJ = 6$ et $JB = 4$.
+        \begin{sous}
+          \item Calculer $NB$.
+          \item Calculer $AM$.
+          \item Montrer que les droites $(IJ)$ et $(AB)$ sont parallèles.
+        \end{sous}
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}
+\centering
+\begin{tikzpicture}[scale=\echFigA, baseline={([yshift=-1.5ex]current bounding box.north)}]
+  \coordinate (O) at (0,-2.9);
+  \coordinate (I) at (-0.76811,0);
+  \coordinate (J) at (5.25262,0);
+  \coordinate (A) at (-1.28018,1.93333);
+  \coordinate (B) at (8.75437,1.93333);
+  \coordinate (M) at (-4.78193,0);
+  \coordinate (N) at (9.26644,0);
+  \fill[mintL] (A) -- (M) -- (I) -- cycle;
+  \fill[mintL] (B) -- (J) -- (N) -- cycle;
+  \draw[seg] (M) -- (N);
+  \draw[seg] (M) -- (A) -- (O) -- (B) -- (N);
+  \foreach \p in {O,I,J,A,B,M,N} \fill[ink] (\p) circle (1.6pt);
+  \node[pt, above]       at (A) {$A$};
+  \node[pt, above]       at (B) {$B$};
+  \node[pt, left]        at (M) {$M$};
+  \node[pt, right]       at (N) {$N$};
+  \node[pt, below left]  at (I) {$I$};
+  \node[pt, below right] at (J) {$J$};
+  \node[pt, below]       at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{\espPart}
+\begin{minipage}[t]{0.6\linewidth}\raggedright
+\begin{questions}[start=2, topsep=0pt]
+  \item Sur la figure ci-contre, les droites $(IJ)$ et $(EF)$ sont parallèles, ainsi que les
+        droites $(IK)$ et $(EG)$.\par
+        Montrer que les droites $(JK)$ et $(FG)$ sont parallèles.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=\echFigB, baseline={([yshift=-1.5ex]current bounding box.north)}]
+  \coordinate (O) at (0,0);
+  \coordinate (E) at (6,0);
+  \coordinate (F) at (5.2,2.3);
+  \coordinate (G) at (4.6,-2.5);
+  \coordinate (I) at (3.3,0);
+  \coordinate (J) at (2.86,1.265);
+  \coordinate (K) at (2.53,-1.375);
+  \draw[seg] (O) -- (6.5,2.875);
+  \draw[seg] (O) -- (7.2,0);
+  \draw[seg] (O) -- (5.75,-3.125);
+  \draw[seg, draw=mintD] (J) -- (I) -- (K);
+  \draw[seg, draw=mintD] (F) -- (E) -- (G);
+  \foreach \p in {O,E,F,G,I,J,K} \fill[ink] (\p) circle (1.6pt);
+  \node[pt, left]        at (O) {$O$};
+  \node[pt, above right] at (E) {$E$};
+  \node[pt, above]       at (F) {$F$};
+  \node[pt, below]       at (G) {$G$};
+  \node[pt, above right] at (I) {$I$};
+  \node[pt, above]       at (J) {$J$};
+  \node[pt, below]       at (K) {$K$};
+\end{tikzpicture}
+\end{minipage}
+\end{exo}
+
+% ------------------------------------------------------------ Exercice 3 : Pythagore
+\begin{exo}{peach}{Théorème de Pythagore}
+\begin{minipage}[t]{\largPythTexte\linewidth}\raggedright
+\begin{questions}[topsep=0pt]
+  \item Les triangles suivants sont-ils rectangles ? Justifier.
+        \begin{sous}
+          \item $MNP$ tel que $MN = 20$~cm, $MP = 12$~cm et $NP = 16$~cm.
+          \item $RST$ tel que $ST = 6$~cm, $RS = 4$~cm et $RT = 4{,}5$~cm.
+        \end{sous}
+  \item $ABC$ est un triangle rectangle en $B$ tel que $AB = \sqrt{3}$ et $AC = 2$ (voir la figure).
+        \begin{sous}
+          \item Calculer $BC$.
+          \item $H$ est le point de $[AC]$ tel que $AH = \dfrac{3}{2}$ et $BH = \dfrac{\sqrt{3}}{2}$.\par\vspace{\espPyth}
+                Montrer que le triangle $ABH$ est rectangle en $H$.
+        \end{sous}
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[t]{\largPythFig\linewidth}
+\centering
+\begin{tikzpicture}[scale=\echFigC, baseline={([yshift=-1.5ex]current bounding box.north)}]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (0,1.73205);
+  \coordinate (C) at (1,0);
+  \coordinate (H) at (0.75,0.43301);
+  \fill[peachL] (A) -- (B) -- (C) -- cycle;
+  \draw[peachD, line width=0.6pt] (0.13,0) -- (0.13,0.13) -- (0,0.13);
+  \draw[seg] (A) -- (B) -- (C) -- cycle;
+  \draw[seg] (B) -- (H);
+  \node[pt, above]       at (A) {$A$};
+  \node[pt, below left]  at (B) {$B$};
+  \node[pt, below right] at (C) {$C$};
+  \node[pt, right]       at (H) {$H$};
+  \node[left, font=\footnotesize, text=muted]        at (0,0.866) {$\sqrt{3}$};
+  \node[above right, font=\footnotesize, text=muted] at (0.5,0.95) {$2$};
+\end{tikzpicture}
+\end{minipage}
+\end{exo}
+
+\par\vspace{\espFin}
+\begin{center}
+  \pastille[lilaM]\hspace{2.4mm}\pastille[mintM]\hspace{2.4mm}\pastille[peachM]
+\end{center}
+
+\end{document}

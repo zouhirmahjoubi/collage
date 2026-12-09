@@ -1,0 +1,567 @@
+% Fichier généré par generer.py depuis sources/ch19.tex : ne pas modifier
+\debutchapitre{19}{Le repère}{2}{prune}{Graphiques et statistiques}
+\begin{objectifs}
+\begin{itemize}
+\item Lire et placer un point d'abscisse donnée sur une droite graduée.
+\item Calculer la distance entre deux points d'une droite graduée et l'abscisse du milieu d'un segment.
+\item Connaître le vocabulaire du repère : origine, axes, abscisse, ordonnée, coordonnées.
+\item Lire et placer des points de coordonnées décimales relatives dans un repère orthonormé.
+\item Utiliser les coordonnées pour étudier des figures simples et des symétries.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Droite graduée}
+Une droite graduée a une \textbf{origine} $O$ d'abscisse $0$, un sens et une unité reportée régulièrement. Chaque point a une \textbf{abscisse} : positive à droite de $O$, négative à gauche. On note $A(-2,5)$ : le point $A$ d'abscisse $-2,5$.
+\regle{Distance et milieu sur une droite graduée}
+La distance $AB$ est la plus grande abscisse moins la plus petite. Exemple : $A(-3)$ et $B(2)$ donnent $AB=2-(-3)=5$.\\
+L'abscisse du milieu de $\seg{AB}$ est la moitié de la somme des abscisses : $\big((-3)+2\big)\div2=-0,5$.
+\regle{Repère orthonormé du plan}
+Deux droites graduées perpendiculaires, de même origine $O$ et de même unité : l'\textbf{axe des abscisses} (horizontal) et l'\textbf{axe des ordonnées} (vertical).\\
+Un point $M$ est repéré par ses \textbf{coordonnées} $M(x\,;\,y)$ : $x$ est son \textbf{abscisse} (lue sur l'axe horizontal), $y$ est son \textbf{ordonnée} (lue sur l'axe vertical). On donne toujours l'abscisse en premier. L'origine est $O(0\,;\,0)$.
+\regle{Points particuliers}
+Un point de l'axe des abscisses a une ordonnée nulle : $(x\,;\,0)$. Un point de l'axe des ordonnées a une abscisse nulle : $(0\,;\,y)$.\\
+Le symétrique de $M(x\,;\,y)$ par rapport à l'axe des abscisses est $(x\,;\,-y)$, par rapport à l'axe des ordonnées $(-x\,;\,y)$, et par rapport à l'origine $(-x\,;\,-y)$.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{19}{1}{1}{Lire des abscisses}
+Lis l'abscisse de chacun des points $A$, $B$, $C$, $D$ et $E$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=1]
+\draw[axe] (-4.6,0)--(4.7,0);
+\foreach \x in {-4,...,4} \draw[line width=0.6pt] (\x,-0.12)--(\x,0.12);
+\foreach \x in {-3.5,-2.5,...,3.5} \draw (\x,-0.07)--(\x,0.07);
+\node[below,font=\footnotesize] at (0,-0.12) {$0$}; \node[below,font=\footnotesize] at (1,-0.12) {$1$};
+\point[above]{-3,0}{A} \point[above]{-1.5,0}{B} \point[above]{0.5,0}{C} \point[above]{2,0}{D} \point[above]{3.5,0}{E}
+\end{tikzpicture}
+\end{center}
+Quels points ont une abscisse négative ?
+\end{exercice}
+\begin{exercice}{19}{2}{1}{Placer des points}
+Trace une droite graduée d'origine $O$ et d'unité $1\U{cm}$, puis place les points
+\[A(2,5)\qquad B(-3)\qquad C(-0,5)\qquad D(4)\qquad E(-1,5).\]
+\end{exercice}
+\begin{exercice}{19}{3}{1}{Une graduation en dixièmes}
+Sur cette droite graduée, l'unité est partagée en dix. Lis l'abscisse des points $F$, $G$, $H$ et $K$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.4]
+\draw[axe] (-11,0)--(11.5,0);
+\foreach \x in {-10,...,10} \draw (\x,-0.18)--(\x,0.18);
+\foreach \x in {-10,-5,0,5,10} \draw[line width=0.7pt] (\x,-0.32)--(\x,0.32);
+\node[below,font=\footnotesize] at (-10,-0.32) {$-1$}; \node[below,font=\footnotesize] at (0,-0.32) {$0$}; \node[below,font=\footnotesize] at (10,-0.32) {$1$};
+\point[above]{-7,0}{F} \point[above]{-2,0}{G} \point[above]{4,0}{H} \point[above]{9,0}{K}
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+\begin{exercice}{19}{4}{1}{Distance entre deux points}
+Sur une droite graduée, calcule la distance entre les deux points.
+\begin{center}
+\begin{tabular}{ll}
+$A(-3)$ et $B(5)$ & $C(-2,5)$ et $D(-0,5)$\\[2pt]
+$E(1,2)$ et $F(-3,4)$ & $G(0)$ et $H(-7,5)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{19}{5}{1}{Lire des coordonnées}
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}
+Lis les coordonnées des points $A$, $B$, $C$, $D$, $E$ et $F$ dans le repère orthonormé ci-contre.
+
+\medskip
+\aide{pour chaque point, trace mentalement la verticale jusqu'à l'axe des abscisses, puis l'horizontale jusqu'à l'axe des ordonnées.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[fig,scale=0.6]
+\draw[grille] (-5,-5) grid (5,5);
+\draw[axe] (-5.3,0)--(5.5,0); \draw[axe] (0,-5.3)--(0,5.5);
+\foreach \k in {-5,...,-1,1,2,...,5} {\node[below,font=\scriptsize,inner sep=1.5pt] at (\k,0) {$\k$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,\k) {$\k$};}
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\point[above right]{3,2}{A} \point[above right]{-2,4}{B} \point[above left]{-4,-3}{C} \point[below right]{2,-1}{D} \point[above right]{0,3}{E} \point[above left]{-3,0}{F}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{19}{6}{1}{Placer des points dans un repère}
+Trace un repère orthonormé d'origine $O$ (unité : $1\U{cm}$, de $-5$ à $5$ sur chaque axe) et place les points :
+\[A(4\,;\,1)\quad B(-3\,;\,2)\quad C(-1\,;\,-4)\quad D(0\,;\,-2)\quad E(-4\,;\,0)\quad F(2,5\,;\,-1,5).\]
+\end{exercice}
+\begin{exercice}{19}{7}{1}{Abscisse, ordonnée et axes}
+On considère les points $M(-2\,;\,5)$, $N(0\,;\,-3)$, $P(4\,;\,0)$, $Q(-1,5\,;\,-1,5)$ et $R(5\,;\,-2)$.
+\begin{questions}
+\item Donne l'abscisse de $M$ et l'ordonnée de $R$.
+\item Sans placer les points, dis lequel est sur l'axe des abscisses et lequel est sur l'axe des ordonnées.
+\item Quel point a une abscisse égale à son ordonnée ?
+\item Vrai ou faux : « Les points $R$ et $S(-2\,;\,5)$ sont confondus. »
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{8}{1}{Ranger des points}
+Sur une droite graduée d'origine $O$, on a placé les points $A(-2,7)$, $B(1,5)$, $C(-0,8)$, $D(3)$ et $E(-3,1)$.
+\begin{questions}
+\item Range ces points de la gauche vers la droite.
+\item Quel point est le plus proche de l'origine ? Lequel en est le plus éloigné ?
+\end{questions}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{19}{9}{2}{Le milieu d'un segment}
+Sur une droite graduée, calcule l'abscisse du milieu $I$ du segment $\seg{AB}$, puis vérifie que $IA=IB$.
+\begin{questions}
+\item $A(-3)$ et $B(5)$
+\item $A(-4,5)$ et $B(-1,5)$
+\item $A(-2,4)$ et $B(1,6)$
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{10}{2}{Retrouver la graduation}
+Sur la droite ci-dessous, les traits sont régulièrement espacés, mais seules deux abscisses sont écrites.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[axe] (-0.5,0)--(10.3,0);
+\foreach \k in {0,...,12} \draw (0.8*\k,-0.1)--(0.8*\k,0.1);
+\node[below,font=\footnotesize] at (1.6,-0.1) {$-1$}; \node[below,font=\footnotesize] at (6.4,-0.1) {$2$};
+\point[above]{0,0}{D} \point[above]{0.8,0}{A} \point[above]{4,0}{B} \point[above]{8.8,0}{C}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Combien vaut l'intervalle entre deux traits voisins ?
+\item Donne l'abscisse des points $A$, $B$, $C$ et $D$.
+\item Où se trouve l'origine $O$ ? Reproduis la droite et place $O$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{11}{2}{Points à une distance donnée}
+Sur une droite graduée d'origine $O$ :
+\begin{questions}
+\item Trouve les abscisses des deux points situés à $3$ unités du point $A(-1)$.
+\item Trouve les abscisses des deux points situés à $4$ unités du point $B(2,5)$.
+\item Trouve les abscisses des points $M$ tels que $OM=2,5$. Que remarques-tu ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{12}{2}{Températures du matin}
+Un matin de janvier, on a relevé ces températures.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+Ville & Ifrane & Midelt & Fès & Marrakech & Agadir\\\hline
+Température & $-6\U{^\circ C}$ & $-2,5\U{^\circ C}$ & $3\U{^\circ C}$ & $7,5\U{^\circ C}$ & $12\U{^\circ C}$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Représente ces températures par des points sur une droite graduée ($1$ unité pour $1\U{^\circ C}$).
+\item Calcule l'écart de température entre Ifrane et Agadir, puis entre Midelt et Fès.
+\item L'après-midi, la température d'Ifrane a augmenté de $9\U{^\circ C}$. Quelle est-elle ? Quelle ville avait cette température le matin ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{13}{2}{Un rectangle dans un repère}
+Dans un repère orthonormé d'unité $1\U{cm}$, place les points $A(-3\,;\,-2)$, $B(3\,;\,-2)$, $C(3\,;\,2)$ et $D(-3\,;\,2)$.
+\begin{questions}
+\item Quelle est la nature du quadrilatère $ABCD$ ? Justifie.
+\item Calcule les longueurs $AB$ et $BC$, puis le périmètre et l'aire de $ABCD$.
+\item Quelles sont les coordonnées du point d'intersection des diagonales ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{14}{2}{Symétriques et repère}
+Dans un repère orthonormé, on considère $A(3\,;\,2)$ et $B(-4\,;\,1)$.
+\begin{questions}
+\item Donne les coordonnées de $A_1$, $A_2$, $A_3$, symétriques de $A$ par rapport à l'axe des abscisses, à l'axe des ordonnées et à l'origine $O$.
+\item Fais de même pour $B$ : $B_1$, $B_2$, $B_3$.
+\item Place tous ces points. Quelle est la nature du quadrilatère $AA_2A_3A_1$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{15}{2}{Le quatrième sommet}
+\begin{questions}
+\item $ABCD$ est un rectangle avec $A(-2\,;\,1)$, $B(3\,;\,1)$ et $C(3\,;\,4)$. Trouve les coordonnées de $D$.
+\item $EFGH$ est un carré avec $E(-1\,;\,-1)$, $F(2\,;\,-1)$ et $G(2\,;\,-4)$. Trouve les coordonnées de $H$, puis vérifie que $EF=FG$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{16}{2}{Le dessin mystère}
+Dans un repère orthonormé, place les points suivants.
+\begin{center}
+\begin{tabular}{llll}
+$A(-4\,;\,-1)$ & $B(4\,;\,-1)$ & $C(3\,;\,-3)$ & $D(-3\,;\,-3)$\\[2pt]
+$E(0\,;\,-1)$ & $F(0\,;\,5)$ & $G(3\,;\,-1)$ & \\[2pt]
+$H(-2,5\,;\,0)$ & $K(0\,;\,0)$ & &
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Relie dans l'ordre : $A$, $B$, $C$, $D$, $A$ ; puis $E$, $F$, $G$ ; puis $F$, $H$, $K$. Quel dessin obtiens-tu ?
+\item Quels points de la liste sont sur l'axe des ordonnées ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{17}{2}{Segments horizontaux et verticaux}
+Dans un repère orthonormé d'unité $1\U{cm}$, on donne $A(-4\,;\,3)$, $B(2,5\,;\,3)$, $C(1\,;\,-2)$ et $D(1\,;\,3,5)$.
+\begin{questions}
+\item Explique pourquoi $\seg{AB}$ est horizontal et $\seg{CD}$ est vertical.
+\item Calcule les longueurs $AB$ et $CD$.
+\item Donne les coordonnées du milieu $I$ de $\seg{AB}$ et du milieu $J$ de $\seg{CD}$.
+\end{questions}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{19}{18}{3}{La chasse au trésor}
+Sur la carte d'une île, munie d'un repère orthonormé (unité : $100\U{m}$), on voit un puits $W(-4\,;\,3)$ et un palmier $P(-3\,;\,-2)$. Voici les consignes de Karim :
+\begin{itemize}
+\item pars du palmier, avance de $6$ unités vers la droite, puis de $5$ unités vers le haut : tu arrives au rocher $R$ ;
+\item le premier coffre $T$ est au milieu du segment qui joint le puits au rocher ;
+\item le second coffre $S$ est le symétrique de $T$ par rapport à l'axe des abscisses.
+\end{itemize}
+\begin{questions}
+\item Donne les coordonnées du rocher $R$.
+\item Donne les coordonnées de $T$, puis de $S$. Place tous les points.
+\item Quelle distance réelle sépare les deux coffres ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{19}{3}{Les points mystères}
+Trouve les coordonnées de chaque point.
+\begin{questions}
+\item Je suis sur l'axe des abscisses et mon abscisse est $-3$.
+\item Je suis sur l'axe des ordonnées, à $4$ unités de l'origine, en dessous de l'axe des abscisses.
+\item Mon abscisse est $-1,5$ et mon ordonnée est le double de mon abscisse.
+\item Je suis le symétrique de $M(2\,;\,-5)$ par rapport à l'origine.
+\item Mes coordonnées sont deux nombres opposés, mon abscisse est négative et je suis à $3$ unités de l'axe des ordonnées.
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{20}{3}{Prolonger et partager un segment}
+Sur une droite graduée, on donne $A(-2,4)$ et $B(3,6)$.
+\begin{questions}
+\item Calcule $AB$ et l'abscisse du milieu de $\seg{AB}$.
+\item Trouve l'abscisse du point $C$ tel que $B$ soit le milieu de $\seg{AC}$.
+\item Les points $M$ et $N$ partagent $\seg{AB}$ en trois segments de même longueur ($A$, $M$, $N$, $B$ dans cet ordre). Trouve leurs abscisses.
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{21}{3}{Un rectangle centré sur l'origine}
+$ABCD$ est un rectangle dont les côtés sont parallèles aux axes et dont le centre est l'origine $O$ d'un repère orthonormé d'unité $1\U{cm}$. On sait que $A(-4\,;\,2,5)$ et que $B$ a la même ordonnée que $A$.
+\begin{questions}
+\item Explique pourquoi $C$ est le symétrique de $A$ par rapport à $O$. Donne ses coordonnées.
+\item Donne les coordonnées de $B$ et de $D$ en utilisant les symétries par rapport aux axes.
+\item Calcule le périmètre et l'aire du rectangle.
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{22}{3}{L'aire d'un triangle}
+Dans un repère orthonormé d'unité $1\U{cm}$, on donne $A(-3\,;\,-1)$, $B(5\,;\,-1)$ et $C(1\,;\,4)$.
+\begin{questions}
+\item Place les points. Calcule la longueur $AB$.
+\item Soit $H$ le pied de la hauteur issue de $C$ dans le triangle $ABC$. Donne les coordonnées de $H$ et calcule $CH$.
+\item Calcule l'aire du triangle $ABC$.
+\item Montre que $H$ est le milieu de $\seg{AB}$. Que peux-tu en déduire pour le triangle $ABC$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{19}{23}{3}{Le robot sur la droite graduée}
+Un robot se déplace sur une droite graduée. Il part du point d'abscisse $-1,5$ et effectue dans l'ordre : $4$ unités vers la droite, $6,5$ unités vers la gauche, $2,3$ unités vers la droite, puis $1,8$ unités vers la gauche.
+\begin{questions}
+\item Donne l'abscisse du robot après chaque déplacement.
+\item Quelle est la distance entre son point de départ et son point d'arrivée ?
+\item Quelle distance totale a-t-il parcourue ?
+\item Après ces déplacements, le robot veut revenir à l'origine. De combien d'unités, et dans quel sens, doit-il se déplacer ?
+\end{questions}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{19}{1}{1}{Lire des abscisses}
+L'unité est partagée en deux : chaque petit trait correspond à $0,5$.
+\begin{center}
+\begin{tabular}{lllll}
+$A(\rep{$-3$})$ & $B(\rep{$-1,5$})$ & $C(\rep{$0,5$})$ & $D(\rep{$2$})$ & $E(\rep{$3,5$})$
+\end{tabular}
+\end{center}
+Les points d'abscisse négative sont ceux situés à gauche de l'origine : \rep{$A$ et $B$}.
+\end{corrige}
+\begin{corrige}{19}{2}{1}{Placer des points}
+On part de l'origine $O$ : vers la droite pour une abscisse positive, vers la gauche pour une abscisse négative.
+\begin{center}
+\begin{tikzpicture}[fig,scale=1]
+\draw[axe] (-4.6,0)--(4.7,0);
+\foreach \x in {-4,...,4} {\draw[line width=0.6pt] (\x,-0.12)--(\x,0.12); \node[below,font=\footnotesize] at (\x,-0.12) {$\x$};}
+\foreach \x in {-3.5,-2.5,...,3.5} \draw (\x,-0.07)--(\x,0.07);
+\point[above]{2.5,0}{A} \point[above]{-3,0}{B} \point[above]{-0.5,0}{C} \point[above]{4,0}{D} \point[above]{-1.5,0}{E}
+\node[above] at (0,0.05) {$O$};
+\end{tikzpicture}
+\end{center}
+Par exemple, $B$ est à $3\U{cm}$ à gauche de $O$ et $A$ est à $2,5\U{cm}$ à droite de $O$.
+\end{corrige}
+\begin{corrige}{19}{3}{1}{Une graduation en dixièmes}
+Entre $0$ et $1$ il y a dix intervalles : chaque petit trait correspond à $0,1$.
+\begin{center}
+\begin{tabular}{llll}
+$F(\rep{$-0,7$})$ & $G(\rep{$-0,2$})$ & $H(\rep{$0,4$})$ & $K(\rep{$0,9$})$
+\end{tabular}
+\end{center}
+Par exemple, $F$ est à $7$ petits traits à gauche de l'origine, donc son abscisse est $-0,7$.
+\end{corrige}
+\begin{corrige}{19}{4}{1}{Distance entre deux points}
+La distance est la plus grande abscisse moins la plus petite.
+\begin{itemize}
+\item $AB=5-(-3)=5+3=\rep{$8$}$.
+\item $CD=-0,5-(-2,5)=-0,5+2,5=\rep{$2$}$.
+\item $EF=1,2-(-3,4)=1,2+3,4=\rep{$4,6$}$.
+\item $GH=0-(-7,5)=\rep{$7,5$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{19}{5}{1}{Lire des coordonnées}
+On lit d'abord l'abscisse sur l'axe horizontal, puis l'ordonnée sur l'axe vertical.
+\begin{center}
+\begin{tabular}{lll}
+$A(\rep{$3\,;\,2$})$ & $B(\rep{$-2\,;\,4$})$ & $C(\rep{$-4\,;\,-3$})$\\[3pt]
+$D(\rep{$2\,;\,-1$})$ & $E(\rep{$0\,;\,3$})$ & $F(\rep{$-3\,;\,0$})$
+\end{tabular}
+\end{center}
+$E$ est sur l'axe des ordonnées (abscisse nulle) et $F$ sur l'axe des abscisses (ordonnée nulle).
+\end{corrige}
+\begin{corrige}{19}{6}{1}{Placer des points dans un repère}
+Pour placer $C(-1\,;\,-4)$, on part de $O$, on va de $1$ unité vers la gauche, puis de $4$ unités vers le bas (figure réduite).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55]
+\draw[grille] (-5,-5) grid (5,5);
+\draw[axe] (-5.3,0)--(5.5,0); \draw[axe] (0,-5.3)--(0,5.5);
+\foreach \k in {-5,...,-1,1,2,...,5} {\node[below,font=\scriptsize,inner sep=1.5pt] at (\k,0) {$\k$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,\k) {$\k$};}
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\draw[constr,dashed] (-1,0)--(-1,-4)--(0,-4) (2.5,0)--(2.5,-1.5)--(0,-1.5);
+\point[above right]{4,1}{A} \point[above left]{-3,2}{B} \point[below left]{-1,-4}{C} \point[right]{0,-2}{D} \point[above left]{-4,0}{E} \point[below right]{2.5,-1.5}{F}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{19}{7}{1}{Abscisse, ordonnée et axes}
+\begin{questions}
+\item L'abscisse de $M$ est \rep{$-2$} ; l'ordonnée de $R$ est \rep{$-2$}.
+\item $P(4\,;\,0)$ a une ordonnée nulle : il est sur \rep{l'axe des abscisses}. $N(0\,;\,-3)$ a une abscisse nulle : il est sur \rep{l'axe des ordonnées}.
+\item C'est \rep{$Q$} : son abscisse et son ordonnée valent toutes les deux $-1,5$.
+\item \vf{Faux} : $R(5\,;\,-2)$ et $S(-2\,;\,5)$ n'ont pas la même abscisse. L'ordre des coordonnées compte ; $S$ est d'ailleurs confondu avec $M$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{8}{1}{Ranger des points}
+\begin{questions}
+\item Plus l'abscisse est petite, plus le point est à gauche. Or $-3,1<-2,7<-0,8<1,5<3$, donc l'ordre est \rep{$E$, $A$, $C$, $B$, $D$}.
+\item La distance à l'origine est la distance à zéro de l'abscisse : $OA=2,7$, $OB=1,5$, $OC=0,8$, $OD=3$, $OE=3,1$.\\
+Le plus proche est \rep{$C$} ($OC=0,8$) et le plus éloigné est \rep{$E$} ($OE=3,1$).
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{9}{2}{Le milieu d'un segment}
+Méthode : on calcule la moitié de la somme des abscisses (on peut aussi ajouter la moitié de $AB$ à la plus petite abscisse).
+\begin{questions}
+\item $\big((-3)+5\big)\div2=2\div2=\rep{$1$}$. Vérification : $IA=1-(-3)=4$ et $IB=5-1=4$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[axe] (-4.6,0)--(6,0);
+\foreach \x in {-4,...,5} {\draw (\x,-0.1)--(\x,0.1); \node[below,font=\footnotesize] at (\x,-0.1) {$\x$};}
+\point[above]{-3,0}{A} \point[above]{5,0}{B} \point[above]{1,0}{I}
+\draw[code1] (-3,0)--(1,0); \draw[code1] (1,0)--(5,0);
+\end{tikzpicture}
+\end{center}
+\item $\big((-4,5)+(-1,5)\big)\div2=(-6)\div2=\rep{$-3$}$. Vérification : $IA=-3-(-4,5)=1,5$ et $IB=-1,5-(-3)=1,5$.
+\item $\big((-2,4)+1,6\big)\div2=(-0,8)\div2=\rep{$-0,4$}$. Vérification : $IA=-0,4-(-2,4)=2$ et $IB=1,6-(-0,4)=2$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{10}{2}{Retrouver la graduation}
+\begin{questions}
+\item Entre le trait $-1$ et le trait $2$, il y a $6$ intervalles pour $2-(-1)=3$ unités. Un intervalle vaut donc $3\div6=\rep{$0,5$}$.
+\item En comptant les intervalles à partir du trait $-1$ :\\
+$D$ est $2$ intervalles à gauche : $-1-1=\rep{$-2$}$ ; \quad $A$ est $1$ intervalle à gauche : $\rep{$-1,5$}$ ;\\
+$B$ est $3$ intervalles à droite : $-1+1,5=\rep{$0,5$}$ ; \quad $C$ est $3$ intervalles à droite du trait $2$ : $2+1,5=\rep{$3,5$}$.
+\item $O$ a pour abscisse $0$ : il est \rep{$2$ intervalles à droite du trait $-1$}, c'est-à-dire juste à gauche de $B$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\draw[axe] (-0.5,0)--(10.3,0);
+\foreach \k in {0,...,12} \draw (0.8*\k,-0.1)--(0.8*\k,0.1);
+\node[below,font=\footnotesize] at (1.6,-0.1) {$-1$}; \node[below,font=\footnotesize] at (6.4,-0.1) {$2$};
+\point[above]{0,0}{D} \point[above]{0.8,0}{A} \point[above]{4,0}{B} \point[above]{8.8,0}{C} \point[above]{3.2,0}{O}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{11}{2}{Points à une distance donnée}
+Il y a toujours deux points : l'un à droite (on ajoute la distance), l'autre à gauche (on la retranche).
+\begin{questions}
+\item $-1+3=\rep{$2$}$ et $-1-3=\rep{$-4$}$.
+\item $2,5+4=\rep{$6,5$}$ et $2,5-4=\rep{$-1,5$}$.
+\item $0+2,5=\rep{$2,5$}$ et $0-2,5=\rep{$-2,5$}$. Ces deux abscisses sont des nombres \textbf{opposés} : les deux points sont symétriques par rapport à $O$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{12}{2}{Températures du matin}
+\begin{questions}
+\item On note $I$, $M$, $F$, $K$ et $G$ les points d'Ifrane, Midelt, Fès, Marrakech et Agadir (figure réduite).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.42]
+\draw[axe] (-7.5,0)--(13.8,0);
+\foreach \x in {-7,...,13} \draw (\x,-0.15)--(\x,0.15);
+\foreach \x in {-6,-4,...,12} \node[below,font=\scriptsize] at (\x,-0.15) {$\x$};
+\point[above]{-6,0}{I} \point[above]{-2.5,0}{M} \point[above]{3,0}{F} \point[above]{7.5,0}{K} \point[above]{12,0}{G}
+\end{tikzpicture}
+\end{center}
+\item L'écart est la distance entre les deux points : Ifrane et Agadir : $12-(-6)=\rep{$18\U{^\circ C}$}$ ;\\
+Midelt et Fès : $3-(-2,5)=\rep{$5,5\U{^\circ C}$}$.
+\item $-6+9=\rep{$3\U{^\circ C}$}$ : c'est la température qu'il faisait à \rep{Fès} le matin.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{13}{2}{Un rectangle dans un repère}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[grille] (-4,-3) grid (4,3);
+\draw[axe] (-4.3,0)--(4.5,0); \draw[axe] (0,-3.3)--(0,3.5);
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\node[below,font=\scriptsize,inner sep=1.5pt] at (1,0) {$1$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,1) {$1$};
+\draw[trait,fill=chap!12,fill opacity=0.6] (-3,-2)--(3,-2)--(3,2)--(-3,2)--cycle;
+\draw[constr] (-3,-2)--(3,2) (3,-2)--(-3,2);
+\point[below left]{-3,-2}{A} \point[below right]{3,-2}{B} \point[above right]{3,2}{C} \point[above left]{-3,2}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item $A$ et $B$ ont la même ordonnée $-2$ : $\seg{AB}$ est horizontal. $B$ et $C$ ont la même abscisse $3$ : $\seg{BC}$ est vertical. De même $\seg{CD}$ est horizontal et $\seg{DA}$ vertical. Les côtés consécutifs sont perpendiculaires : $ABCD$ est un \rep{rectangle}.
+\item $AB=3-(-3)=\rep{$6\U{cm}$}$ et $BC=2-(-2)=\rep{$4\U{cm}$}$.\\
+Périmètre : $2\times(6+4)=\rep{$20\U{cm}$}$ ; aire : $6\times4=\rep{$24\U{cm^2}$}$.
+\item Les diagonales se coupent en leur milieu. Le milieu de $\seg{AC}$ a pour abscisse $\big((-3)+3\big)\div2=0$ et pour ordonnée $\big((-2)+2\big)\div2=0$ : c'est l'origine \rep{$O(0\,;\,0)$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{14}{2}{Symétriques et repère}
+On utilise les règles : par rapport à l'axe des abscisses, on change le signe de l'ordonnée ; par rapport à l'axe des ordonnées, celui de l'abscisse ; par rapport à $O$, les deux.
+\begin{questions}
+\item $A_1(\rep{$3\,;\,-2$})$, \quad $A_2(\rep{$-3\,;\,2$})$, \quad $A_3(\rep{$-3\,;\,-2$})$.
+\item $B_1(\rep{$-4\,;\,-1$})$, \quad $B_2(\rep{$4\,;\,1$})$, \quad $B_3(\rep{$4\,;\,-1$})$.
+\item $AA_2A_3A_1$ a ses côtés horizontaux et verticaux : c'est un \rep{rectangle} de longueur $3-(-3)=6$ et de largeur $2-(-2)=4$, centré en $O$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[grille] (-5,-3) grid (5,3);
+\draw[axe] (-5.3,0)--(5.5,0); \draw[axe] (0,-3.3)--(0,3.5);
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\node[below,font=\scriptsize,inner sep=1.5pt] at (1,0) {$1$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,1) {$1$};
+\draw[trait] (3,2)--(-3,2)--(-3,-2)--(3,-2)--cycle;
+\point[above right]{3,2}{A} \point[below right]{3,-2}{A_1} \point[above left]{-3,2}{A_2} \point[below left]{-3,-2}{A_3}
+\point[above]{-4,1}{B} \point[below]{-4,-1}{B_1} \point[above]{4,1}{B_2} \point[below]{4,-1}{B_3}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{15}{2}{Le quatrième sommet}
+\begin{questions}
+\item $\seg{AB}$ est horizontal (même ordonnée $1$) et $\seg{BC}$ est vertical (même abscisse $3$). $D$ doit être à la verticale de $A$ et à la hauteur de $C$ : même abscisse que $A$, même ordonnée que $C$. Donc \rep{$D(-2\,;\,4)$}.
+\item De même, $H$ a l'abscisse de $E$ et l'ordonnée de $G$ : \rep{$H(-1\,;\,-4)$}.\\
+$EF=2-(-1)=3$ et $FG=-1-(-4)=3$ : on a bien $EF=FG=\rep{$3$}$.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[grille] (-3,-5) grid (4,5);
+\draw[axe] (-3.3,0)--(4.5,0); \draw[axe] (0,-5.3)--(0,5.5);
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\node[below,font=\scriptsize,inner sep=1.5pt] at (1,0) {$1$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,1) {$1$};
+\draw[trait,fill=chap!12,fill opacity=0.6] (-2,1)--(3,1)--(3,4)--(-2,4)--cycle (-1,-1)--(2,-1)--(2,-4)--(-1,-4)--cycle;
+\point[below left]{-2,1}{A} \point[below right]{3,1}{B} \point[above right]{3,4}{C} \point[above left]{-2,4}{D}
+\point[above left]{-1,-1}{E} \point[above right]{2,-1}{F} \point[below right]{2,-4}{G} \point[below left]{-1,-4}{H}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{19}{16}{2}{Le dessin mystère}
+\begin{questions}
+\item On obtient un \rep{bateau à voiles} : la coque $ABCD$, le mât $\seg{EF}$ et deux voiles triangulaires.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[grille] (-5,-4) grid (5,6);
+\draw[axe] (-5.3,0)--(5.5,0); \draw[axe] (0,-4.3)--(0,6.5);
+\node[below,font=\scriptsize,inner sep=1.5pt] at (1,0) {$1$}; \node[right,font=\scriptsize,inner sep=1.5pt] at (0,1) {$1$};
+\draw[trait,fill=chap!12] (-4,-1)--(4,-1)--(3,-3)--(-3,-3)--cycle;
+\draw[trait,fill=chap!12] (0,-1)--(0,5)--(3,-1) (0,5)--(-2.5,0)--(0,0);
+\point[left]{-4,-1}{A} \point[right]{4,-1}{B} \point[below right]{3,-3}{C} \point[below left]{-3,-3}{D}
+\point[below right]{0,-1}{E} \point[above right]{0,5}{F} \point[above right]{3,-1}{G} \point[left]{-2.5,0}{H} \point[below right]{0,0}{K}
+\end{tikzpicture}
+\end{center}
+\item Les points d'abscisse nulle : \rep{$E$, $F$ et $K$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{17}{2}{Segments horizontaux et verticaux}
+\begin{questions}
+\item $A$ et $B$ ont la même ordonnée $3$ : $\seg{AB}$ est parallèle à l'axe des abscisses, donc horizontal. $C$ et $D$ ont la même abscisse $1$ : $\seg{CD}$ est parallèle à l'axe des ordonnées, donc vertical.
+\item Sur un segment horizontal, on fait la différence des abscisses : $AB=2,5-(-4)=\rep{$6,5\U{cm}$}$.\\
+Sur un segment vertical, on fait la différence des ordonnées : $CD=3,5-(-2)=\rep{$5,5\U{cm}$}$.
+\item $I$ a l'ordonnée $3$ et l'abscisse $\big((-4)+2,5\big)\div2=(-1,5)\div2=-0,75$ : \rep{$I(-0,75\,;\,3)$}.\\
+$J$ a l'abscisse $1$ et l'ordonnée $\big((-2)+3,5\big)\div2=1,5\div2=0,75$ : \rep{$J(1\,;\,0,75)$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{18}{3}{La chasse au trésor}
+\begin{questions}
+\item Vers la droite, l'abscisse augmente : $-3+6=3$ ; vers le haut, l'ordonnée augmente : $-2+5=3$. Donc \rep{$R(3\,;\,3)$}.
+\item $W$ et $R$ ont la même ordonnée $3$, donc $T$ aussi. L'abscisse de $T$ est $\big((-4)+3\big)\div2=-0,5$ : \rep{$T(-0,5\,;\,3)$}.\\
+Par rapport à l'axe des abscisses, on change le signe de l'ordonnée : \rep{$S(-0,5\,;\,-3)$}.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[grille] (-5,-4) grid (5,4);
+\draw[axe] (-5.3,0)--(5.5,0); \draw[axe] (0,-4.3)--(0,4.5);
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\node[below,font=\scriptsize,inner sep=1.5pt] at (1,0) {$1$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,1) {$1$};
+\draw[constr,->] (-3,-2)--(3,-2)--(3,3);
+\draw[constr,dashed] (-4,3)--(3,3) (-0.5,3)--(-0.5,-3);
+\point[above]{-4,3}{W} \point[below left]{-3,-2}{P} \point[above right]{3,3}{R} \croix[above]{-0.5,3}{T} \croix[below]{-0.5,-3}{S}
+\end{tikzpicture}
+\end{center}
+\item $T$ et $S$ ont la même abscisse : $TS=3-(-3)=6$ unités, soit $6\times100=\rep{$600\U{m}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{19}{3}{Les points mystères}
+\begin{questions}
+\item Sur l'axe des abscisses, l'ordonnée est nulle : \rep{$(-3\,;\,0)$}.
+\item Sur l'axe des ordonnées, l'abscisse est nulle ; en dessous, l'ordonnée est négative : \rep{$(0\,;\,-4)$}.
+\item L'ordonnée est $2\times(-1,5)=-3$ : \rep{$(-1,5\,;\,-3)$}.
+\item Par rapport à l'origine, on change les deux signes : \rep{$(-2\,;\,5)$}.
+\item À $3$ unités de l'axe des ordonnées, l'abscisse est $3$ ou $-3$ ; elle est négative, donc c'est $-3$. L'ordonnée est son opposé $3$ : \rep{$(-3\,;\,3)$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{20}{3}{Prolonger et partager un segment}
+\begin{questions}
+\item $AB=3,6-(-2,4)=\rep{$6$}$. Milieu : $\big((-2,4)+3,6\big)\div2=1,2\div2=\rep{$0,6$}$.
+\item $B$ est le milieu de $\seg{AC}$, donc $BC=AB=6$ et $C$ est à droite de $B$ : $3,6+6=\rep{$9,6$}$.\\
+Vérification : $\big((-2,4)+9,6\big)\div2=7,2\div2=3,6$.
+\item Chaque segment mesure $6\div3=2$. Donc $M$ a pour abscisse $-2,4+2=\rep{$-0,4$}$ et $N$ a pour abscisse $-0,4+2=\rep{$1,6$}$ (et $1,6+2=3,6$ : on retrouve $B$).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.65]
+\draw[axe] (-3.4,0)--(10.4,0);
+\foreach \x in {-3,...,10} \draw (\x,-0.1)--(\x,0.1);
+\foreach \x in {-3,0,3,6,9} \node[below,font=\footnotesize] at (\x,-0.1) {$\x$};
+\point[above]{-2.4,0}{A} \point[above]{-0.4,0}{M} \point[above]{1.6,0}{N} \point[above]{3.6,0}{B} \point[above]{9.6,0}{C}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{21}{3}{Un rectangle centré sur l'origine}
+\begin{questions}
+\item Les diagonales d'un rectangle se coupent en leur milieu. Le centre $O$ est donc le milieu de $\seg{AC}$ : $C$ est le symétrique de $A$ par rapport à $O$, d'où \rep{$C(4\,;\,-2,5)$}.
+\item Le rectangle est symétrique par rapport aux deux axes. $B$ a la même ordonnée que $A$ : c'est le symétrique de $A$ par rapport à l'axe des ordonnées, \rep{$B(4\,;\,2,5)$}. $D$ est le symétrique de $A$ par rapport à l'axe des abscisses : \rep{$D(-4\,;\,-2,5)$}.
+\item $AB=4-(-4)=8\U{cm}$ et $BC=2,5-(-2,5)=5\U{cm}$.\\
+Périmètre : $2\times(8+5)=\rep{$26\U{cm}$}$ ; aire : $8\times5=\rep{$40\U{cm^2}$}$.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[grille] (-5,-3) grid (5,3);
+\draw[axe] (-5.3,0)--(5.5,0); \draw[axe] (0,-3.3)--(0,3.5);
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\node[below,font=\scriptsize,inner sep=1.5pt] at (1,0) {$1$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,1) {$1$};
+\draw[trait,fill=chap!12,fill opacity=0.6] (-4,2.5)--(4,2.5)--(4,-2.5)--(-4,-2.5)--cycle;
+\draw[constr] (-4,2.5)--(4,-2.5) (4,2.5)--(-4,-2.5);
+\point[above left]{-4,2.5}{A} \point[above right]{4,2.5}{B} \point[below right]{4,-2.5}{C} \point[below left]{-4,-2.5}{D}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{19}{22}{3}{L'aire d'un triangle}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\draw[grille] (-4,-2) grid (6,5);
+\draw[axe] (-4.3,0)--(6.5,0); \draw[axe] (0,-2.3)--(0,5.5);
+\node[below left,font=\scriptsize,inner sep=1.5pt] at (0,0) {$O$};
+\node[below right,font=\scriptsize,inner sep=1.5pt] at (1,0) {$1$}; \node[left,font=\scriptsize,inner sep=1.5pt] at (0,1) {$1$};
+\coordinate (A) at (-3,-1); \coordinate (B) at (5,-1); \coordinate (C) at (1,4); \coordinate (H) at (1,-1);
+\draw[trait,fill=chap!12,fill opacity=0.6] (A)--(B)--(C)--cycle;
+\draw[constr,dashed] (C)--(H);
+\draw[line width=0.5pt] (1.3,-1)--(1.3,-0.7)--(1,-0.7);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above]{C}{C} \point[below]{H}{H}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item $A$ et $B$ ont la même ordonnée : $\seg{AB}$ est horizontal et $AB=5-(-3)=\rep{$8\U{cm}$}$.
+\item La hauteur issue de $C$ est perpendiculaire à $\seg{AB}$, donc verticale : $H$ a l'abscisse de $C$ et l'ordonnée de $\seg{AB}$, \rep{$H(1\,;\,-1)$}. Alors $CH=4-(-1)=\rep{$5\U{cm}$}$.
+\item Aire $=\dfrac{\text{base}\times\text{hauteur}}{2}=\dfrac{8\times5}{2}=\rep{$20\U{cm^2}$}$.
+\item L'abscisse du milieu de $\seg{AB}$ est $\big((-3)+5\big)\div2=1$ : c'est bien $H(1\,;\,-1)$. La droite $\dte{CH}$ est perpendiculaire à $\seg{AB}$ en son milieu : c'est la médiatrice de $\seg{AB}$. Le point $C$ est sur cette médiatrice, donc $CA=CB$ : le triangle $ABC$ est \rep{isocèle en $C$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{19}{23}{3}{Le robot sur la droite graduée}
+\begin{questions}
+\item Vers la droite on ajoute, vers la gauche on retranche :
+\begin{center}
+\begin{tabular}{ll}
+$-1,5+4=\rep{$2,5$}$ & $2,5-6,5=\rep{$-4$}$\\[3pt]
+$-4+2,3=\rep{$-1,7$}$ & $-1,7-1,8=\rep{$-3,5$}$
+\end{tabular}
+\end{center}
+\item Départ $-1,5$, arrivée $-3,5$ : la distance est $-1,5-(-3,5)=\rep{$2$}$ unités.
+\item $4+6,5+2,3+1,8=\rep{$14,6$}$ unités.
+\item Il est à l'abscisse $-3,5$, donc à $3,5$ unités à gauche de l'origine : il doit avancer de \rep{$3,5$ unités vers la droite}.
+\end{questions}
+\end{corrige}

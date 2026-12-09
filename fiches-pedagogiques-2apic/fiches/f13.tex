@@ -1,0 +1,468 @@
+% Fiche S2, chapitre 13 : Vecteurs et translation (8 h)
+% Vérification des calculs et des figures : verif/f13.py
+\begin{fiche}{2}{13}{Vecteurs et translation}{8}
+
+\cadre{%
+  \item Droites parallèles, points alignés.
+  \item Parallélogramme : côtés opposés, diagonales de même milieu.
+  \item Milieu d'un segment, symétrie centrale.
+  \item Déplacements sur un quadrillage.
+}{%
+  \item Déterminer un vecteur par sa direction, son sens et sa norme.
+  \item Lier l'égalité de deux vecteurs au parallélogramme.
+  \item Construire un vecteur d'origine donnée égal à un vecteur donné.
+  \item Utiliser la relation de Chasles.
+  \item Reconnaître la translation qui transforme $A$ en $B$ et construire l'image d'un point.
+}{%
+  \item Distinguer droite, segment, distance et vecteur.
+  \item Reconnaître des vecteurs égaux ou opposés.
+  \item Construire l'image d'un point, d'un segment, d'une figure par une translation.
+  \item Construire la somme de deux vecteurs.
+  \item Simplifier une somme avec la relation de Chasles.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Papier quadrillé, papier calque.
+  \item Manuel de l'élève.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques, 2\textsuperscript{e} année du collège.
+  \item Manuel EspritMATHS 2AC, chapitre 13.
+}
+
+\ouverture{%
+  \rh{I}{Notion de vecteur}{1,5}
+  \rh{II}{Vecteurs égaux, vecteurs opposés}{1,5}
+  \rh{III}{La translation}{1,5}
+  \rh{IV}{Somme de vecteurs, relation de Chasles}{2}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Dans un jeu vidéo, le personnage d'Amine est dessiné sur un quadrillage. La touche «~saut~» fait glisser tout le dessin : chaque point avance de 4 carreaux vers la droite et de 2 carreaux vers le haut.
+  \begin{enumerate}
+    \item Où arrivent le pied $P$, la tête $T$ et la main $M$ ? Que remarque-t-on sur les flèches du départ à l'arrivée ?
+    \item Après le saut, le personnage a-t-il changé de forme ou de taille ?
+    \item Puis il glisse de 2 carreaux vers la droite et de 3 vers le bas. Quel mouvement unique remplace les deux ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire émerger la notion de vecteur (direction, sens, longueur) et de translation (questions 1 et 2), puis la somme de deux vecteurs et la relation de Chasles (question 3).}
+}
+
+\difficultes{%
+    \item Confondre le vecteur $\vect{AB}$ et la longueur $AB$, ou écrire $\vect{AB}=\vect{BA}$ : faire citer direction, sens et norme.
+    \item Mal ordonner les lettres : $\vect{AB}=\vect{CD}$ donne $ABDC$, pas $ABCD$ ; dessiner les flèches avant de nommer.
+    \item Image construite dans le mauvais sens : la flèche de $M$ vers $M'$ doit avoir le sens de $A$ vers $B$.
+    \item Chasles mal utilisé : l'extrémité du premier vecteur est l'origine du second ; avec les longueurs, $AB+BC\neq AC$ en général.
+}
+
+\begin{deroulement}
+\partie{I}{Notion de vecteur (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème sur un quadrillage projeté, fait traiter les questions 1 et 2 par binômes.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  1) $P$ arrive en $P'$, $T$ en $T'$, $M$ en $M'$. Les trois flèches sont parallèles, vont dans le même sens et ont la même longueur : elles représentent le même déplacement.\\
+  2) Le personnage n'a changé ni de forme ni de taille : il a seulement glissé ($P'T'=PT$, ...).\\
+  On dira que ce déplacement est un \textbf{vecteur}, et que le saut est une \textbf{translation}.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4.2mm,y=4.2mm,line join=round]
+    \draw[filet,line width=0.25pt] (0,0) grid[step=1] (7,6);
+    \draw[line width=0.6pt,fill=fondsarcelle] (0,1) -- (1,4) -- (2,2) -- cycle;
+    \draw[line width=0.6pt,fill=fondorange] (4,3) -- (5,6) -- (6,4) -- cycle;
+    \draw[-{Stealth[length=1.6mm]},orangefonce,line width=0.6pt] (0,1) -- (4,3);
+    \draw[-{Stealth[length=1.6mm]},orangefonce,line width=0.6pt] (1,4) -- (5,6);
+    \draw[-{Stealth[length=1.6mm]},orangefonce,line width=0.6pt] (2,2) -- (6,4);
+    \node[left,font=\scriptsize] at (0,1) {$P$}; \node[left,font=\scriptsize] at (1,4) {$T$};
+    \node[below,font=\scriptsize] at (2,2) {$M$}; \node[right,font=\scriptsize] at (4,3) {$P'$};
+    \node[above,font=\scriptsize] at (5,6) {$T'$}; \node[right,font=\scriptsize] at (6,4) {$M'$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Comptent les carreaux, tracent les flèches, comparent les deux dessins (calque).
+}{%
+  Les trois flèches ont-elles la même longueur ? le même sens ?
+}
+\phase{decouverte}{15}{%
+  Fait comparer les flèches du quadrillage de l'activité 1 selon trois critères.
+}{%
+  \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 1.} Comparer chaque flèche à la flèche de $A$ vers $B$ :\\
+  même direction (supports parallèles) : $C\to D$, $E\to F$, $G\to H$ ;\\
+  même direction et même sens : $C\to D$, $G\to H$ ;\\
+  même longueur : $C\to D$, $E\to F$ ($G\to H$ est deux fois plus longue).\\
+  Seule la flèche de $C$ vers $D$ a les trois en commun ; $K\to L$ n'a pas la même direction.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.44\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=4mm,y=4mm,line join=round]
+    \draw[filet,line width=0.25pt] (0,0) grid[step=1] (10,5);
+    \draw[-{Stealth[length=1.6mm]},line width=0.7pt] (0,0) -- (3,1);
+    \draw[-{Stealth[length=1.6mm]},sarcelle,line width=0.7pt] (4,2) -- (7,3);
+    \draw[-{Stealth[length=1.6mm]},sarcelle,line width=0.7pt] (10,1) -- (7,0);
+    \draw[-{Stealth[length=1.6mm]},sarcelle,line width=0.7pt] (0,3) -- (6,5);
+    \draw[-{Stealth[length=1.6mm]},prune,line width=0.7pt] (8,3) -- (9,5);
+    \node[below,font=\scriptsize] at (0,0) {$A$}; \node[above,font=\scriptsize] at (3,1) {$B$};
+    \node[below,font=\scriptsize] at (4,2) {$C$}; \node[above,font=\scriptsize] at (7,3) {$D$};
+    \node[above,font=\scriptsize] at (10,1) {$E$}; \node[below,font=\scriptsize] at (7,0) {$F$};
+    \node[below,font=\scriptsize] at (0,3) {$G$}; \node[above,font=\scriptsize] at (6,5) {$H$};
+    \node[below,font=\scriptsize] at (8,3) {$K$}; \node[above,font=\scriptsize] at (9,5) {$L$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Classent les flèches, justifient avec le quadrillage (carreaux comptés).
+}{%
+  Deux flèches de même longueur sont-elles forcément «~pareilles~» ?
+}
+\phase{institution}{20}{%
+  Définit le vecteur, introduit le vocabulaire et la notation, insiste sur les différences entre droite, segment, distance et vecteur.
+}{%
+  \definition[Vecteur]{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  $A$ et $B$ sont deux points distincts. Le \textbf{vecteur} $\vect{AB}$ est déterminé par :\\
+  sa \textbf{direction} : celle de la droite $(AB)$ ;\\
+  son \textbf{sens} : de $A$ vers $B$ ;\\
+  sa \textbf{norme} : la distance $AB$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \draw[grisclair,dashed,line width=0.5pt] (-0.6,-0.2) -- (3.9,1.3);
+    \draw[-{Stealth[length=2mm]},line width=0.8pt] (0,0) -- (3,1);
+    \node[below,font=\small] at (0,0) {$A$}; \node[below,font=\small] at (3,1) {$B$};
+    \node[above,font=\small] at (1.5,0.5) {$\vect{AB}$};
+    \node[right,font=\scriptsize] at (3.9,1.3) {$(AB)$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque[Vocabulaire]{\begin{itemize}
+    \item $A$ est l'\textbf{origine} et $B$ l'\textbf{extrémité} du vecteur $\vect{AB}$.
+    \item Le vecteur $\vect{AA}$ est le \textbf{vecteur nul}, noté $\vec0$.
+    \item $\vect{AB}$ et $\vect{BA}$ ont la même direction et la même norme, mais des sens contraires.
+    \item Ne pas confondre la droite $(AB)$, le segment $[AB]$, la distance $AB$ et le vecteur $\vect{AB}$.
+  \end{itemize}}
+}{%
+  Recopient, illustrent chaque mot sur la figure.
+}{%
+  Quelle est la norme du vecteur $\vect{AB}$ si $AB=5\U{cm}$ ?
+}
+\phase{application}{25}{%
+  Fait traiter les exercices sur une figure tracée au tableau ; corrige oralement.
+}{%
+  \consigne{Exercice 1.} $ABCD$ est un parallélogramme de centre $O$.\\
+  1) Citer trois vecteurs, autres que $\vect{AB}$, qui ont la même direction que $\vect{AB}$.\\
+  2) Lequel a aussi le même sens que $\vect{AB}$ ?\\
+  3) Citer deux vecteurs de même direction et de même norme que $\vect{AB}$, mais de sens contraire.\\
+  \consigne{Exercice 2.} $MNP$ est un triangle équilatéral de côté $4\U{cm}$. Les vecteurs $\vect{MN}$ et $\vect{MP}$ ont-ils la même norme ? la même direction ?\\[1mm]
+  Réponses : 1) $\vect{DC}$, $\vect{CD}$, $\vect{BA}$ (les supports $(AB)$ et $(DC)$ sont parallèles). \ 2) $\vect{DC}$. \ 3) $\vect{BA}$ et $\vect{CD}$. \ Exercice 2 : même norme ($4\U{cm}$), mais pas la même direction ($(MN)$ et $(MP)$ sont sécantes).
+}{%
+  Repèrent supports, sens et longueurs sur la figure.
+}{%
+  Erreur fréquente : oublier $\vect{BA}$ dans la question 1.
+}
+\phase{evaluation}{15}{%
+  Propose un vrai-faux écrit, fait justifier chaque réponse.
+}{%
+  \consigne{Évaluation formative.} Vrai ou faux ? \ 1) $\vect{AB}$ et $\vect{BA}$ ont la même direction. \ 2) $\vect{AB}$ et $\vect{BA}$ ont le même sens. \ 3) La norme de $\vect{AB}$ est $AB$. \ 4) Si $AB=CD$, alors les vecteurs $\vect{AB}$ et $\vect{CD}$ ont la même direction.\\
+  Réponses : 1) vrai ; 2) faux ; 3) vrai ; 4) faux (même longueur seulement).
+}{%
+  Répondent sur l'ardoise, justifient à l'oral.
+}{%
+  Relever les confusions entre longueur et vecteur.
+}
+
+\partie{II}{Vecteurs égaux, vecteurs opposés (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait construire $D$ tel que la flèche de $C$ vers $D$ reproduise celle de $A$ vers $B$, puis fait étudier le quadrilatère obtenu.
+}{%
+  \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 2.} Sur le quadrillage, $A$ et $B$ sont donnés, ainsi qu'un point $C$ hors de $(AB)$. On place $D$ à 3 carreaux à droite et 1 vers le haut de $C$, comme $B$ par rapport à $A$.\\
+  Les flèches de $A$ vers $B$ et de $C$ vers $D$ ont même direction, même sens et même longueur.\\
+  Les diagonales $[AD]$ et $[BC]$ ont le même milieu $I$ : $ABDC$ est un parallélogramme.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \draw[filet,line width=0.25pt] (0,0) grid[step=1] (4,3);
+    \draw[grisclair,dashed,line width=0.5pt] (0,0) -- (1,2) (3,1) -- (4,3) (0,0) -- (4,3) (3,1) -- (1,2);
+    \draw[-{Stealth[length=1.8mm]},sarcelle,line width=0.8pt] (0,0) -- (3,1);
+    \draw[-{Stealth[length=1.8mm]},sarcelle,line width=0.8pt] (1,2) -- (4,3);
+    \fill (2,1.5) circle (1.1pt);
+    \node[below left,font=\scriptsize] at (0,0) {$A$}; \node[below right,font=\scriptsize] at (3,1) {$B$};
+    \node[above left,font=\scriptsize] at (1,2) {$C$}; \node[above right,font=\scriptsize] at (4,3) {$D$};
+    \node[below,font=\scriptsize] at (2,1.45) {$I$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Placent $D$, tracent les diagonales, vérifient leur milieu commun.
+}{%
+  Dans quel ordre faut-il lire les sommets du parallélogramme ?
+}
+\phase{institution}{20}{%
+  Définit l'égalité de deux vecteurs, énonce la propriété du parallélogramme et la méthode de construction.
+}{%
+  \definition[Vecteurs égaux]{Deux vecteurs sont \textbf{égaux} s'ils ont la même direction, le même sens et la même norme.}
+  \propriete[Égalité et parallélogramme]{$A$, $B$, $C$, $D$ sont quatre points. \ $\vect{AB}=\vect{CD}$ \ signifie que \ $ABDC$ est un parallélogramme (éventuellement aplati, si les quatre points sont alignés).\\
+  Autrement dit : $\vect{AB}=\vect{CD}$ signifie que $[AD]$ et $[BC]$ ont le même milieu.}
+  \methode[Construire $D$ tel que $\vect{CD}=\vect{AB}$]{On construit le parallélogramme $ABDC$ : arc de centre $C$ et de rayon $AB$, arc de centre $B$ et de rayon $AC$ ; ils se coupent en $D$ (du bon côté). Sur quadrillage, on reproduit le déplacement de $A$ à $B$ à partir de $C$.}
+}{%
+  Recopient, construisent un exemple au compas.
+}{%
+  $\vect{EF}=\vect{GH}$ : quel est le parallélogramme ?
+}
+\phase{institution}{15}{%
+  Introduit le vecteur opposé et la caractérisation du milieu.
+}{%
+  \definition[Vecteur opposé]{Le vecteur $\vect{BA}$ est l'\textbf{opposé} du vecteur $\vect{AB}$ ; on écrit $\vect{BA}=-\vect{AB}$. Deux vecteurs opposés ont la même direction, la même norme et des sens contraires.}
+  \propriete[Milieu d'un segment]{$I$ est le milieu de $[AB]$ \ signifie que \ $\vect{AI}=\vect{IB}$.}
+  \exemple{$ABCD$ est un parallélogramme de centre $O$ : $\vect{AO}=\vect{OC}$ et $\vect{BO}=\vect{OD}$ ; \ $\vect{CD}=-\vect{AB}$.}
+}{%
+  Recopient, illustrent sur un parallélogramme.
+}{%
+  Si $\vect{AI}=\vect{IB}$, où est le point $I$ ?
+}
+\phase{application}{25}{%
+  Fait traiter les exercices ; demande de nommer chaque fois le parallélogramme utilisé.
+}{%
+  \consigne{Exercice 1.} $ABCD$ est un parallélogramme de centre $O$. Compléter : \ $\vect{AB}=\vect{D\dots}$ ; \ $\vect{AD}=\vect{\dots C}$ ; \ $\vect{AO}=\vect{O\dots}$ ; \ $\vect{OB}=\vect{\dots O}$ ; \ $\vect{BA}=\vect{C\dots}$.\\
+  \consigne{Exercice 2.} $A$, $B$, $C$ sont trois points non alignés. Construire $D$ tel que $\vect{BD}=\vect{AC}$, puis $E$ tel que $\vect{CE}=\vect{AB}$. Que remarque-t-on ?\\[1mm]
+  Réponses : 1) $\vect{DC}$ ; $\vect{BC}$ ; $\vect{OC}$ ; $\vect{DO}$ ; $\vect{CD}$. \ 2) $ACDB$ et $ABEC$ sont des parallélogrammes de côtés $[AB]$ et $[AC]$ : $D$ et $E$ sont tous deux le sommet opposé à $A$, donc $E=D$.
+}{%
+  Complètent, construisent au compas, comparent $D$ et $E$.
+}{%
+  Erreur fréquente : $\vect{AB}=\vect{CD}$ dans l'exercice 1.
+}
+\phase{evaluation}{10}{%
+  Pose la question, fait justifier par la propriété.
+}{%
+  \consigne{Évaluation formative.} $M$, $N$, $P$, $Q$ sont quatre points non alignés tels que $\vect{MN}=\vect{QP}$. Quelle est la nature de $MNPQ$ ?\\
+  Réponse : $\vect{MN}=\vect{QP}$ signifie que $MNPQ$ est un parallélogramme.
+}{%
+  Répondent individuellement, dessinent à main levée.
+}{%
+  Ordre des lettres respecté ?
+}
+
+\partie{III}{La translation (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Revient au saut du personnage : chaque point $X$ va en $X'$ avec la même flèche ; fait nommer les parallélogrammes.
+}{%
+  \consigne{Activité 3.} Dans le saut, $\vect{PP'}=\vect{TT'}=\vect{MM'}$ : tous les points glissent selon le même vecteur.\\
+  Donc $PP'T'T$, $PP'M'M$ et $TT'M'M$ sont des parallélogrammes ; en particulier $P'T'=PT$, $P'M'=PM$, $T'M'=TM$ : le personnage garde sa forme et sa taille.
+}{%
+  Écrivent les égalités de vecteurs, nomment les parallélogrammes.
+}{%
+  Le point $P'$ suffit-il pour construire toutes les images ?
+}
+\phase{institution}{20}{%
+  Définit la translation et l'image d'un point, présente les deux cas de construction.
+}{%
+  \definition[Translation]{%
+  \begin{minipage}[t]{0.54\linewidth}\vspace{0pt}\raggedright
+  $A$ et $B$ sont deux points. La \textbf{translation qui transforme $A$ en $B$} (ou translation de vecteur $\vect{AB}$) associe à tout point $M$ le point $M'$ tel que \ $\vect{MM'}=\vect{AB}$.\\
+  $M'$ est l'\textbf{image} de $M$ par cette translation.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.44\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \draw[grisclair,dashed,line width=0.5pt] (-0.4,-0.2) -- (5.6,2.8);
+    \draw[grisclair,dashed,line width=0.5pt] (0,0) -- (0.5,2.2) (2,1) -- (2.5,3.2);
+    \draw[-{Stealth[length=1.8mm]},line width=0.8pt] (0,0) -- (2,1);
+    \draw[-{Stealth[length=1.8mm]},sarcelle,line width=0.8pt] (0.5,2.2) -- (2.5,3.2);
+    \draw[-{Stealth[length=1.8mm]},orangefonce,line width=0.8pt] (3,1.5) -- (5,2.5);
+    \node[below right,font=\scriptsize] at (0,0) {$A$}; \node[below right,font=\scriptsize] at (2,1) {$B$};
+    \node[left,font=\scriptsize] at (0.5,2.2) {$M$}; \node[right,font=\scriptsize] at (2.5,3.2) {$M'$};
+    \node[below right,font=\scriptsize] at (3,1.5) {$N$}; \node[below right,font=\scriptsize] at (5,2.5) {$N'$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \methode[Construire l'image $M'$ d'un point $M$]{Si $M$ n'est pas sur $(AB)$ : on construit le parallélogramme $ABM'M$.\\
+  Si $N$ est sur $(AB)$ : on reporte la longueur $AB$ sur $(AB)$ à partir de $N$, dans le sens de $A$ vers $B$.}
+}{%
+  Recopient, construisent les deux cas au compas.
+}{%
+  Quelle est l'image de $A$ par la translation qui transforme $A$ en $B$ ?
+}
+\phase{institution}{10}{%
+  Énonce les propriétés de conservation, en lien avec l'activité 3.
+}{%
+  \propriete[Propriétés de la translation]{\begin{itemize}
+    \item L'image d'un segment est un segment de même longueur.
+    \item L'image d'une droite est une droite parallèle.
+    \item L'image d'un cercle de centre $O$ est un cercle de même rayon, de centre l'image de $O$.
+    \item La translation conserve les distances, les angles et l'alignement.
+  \end{itemize}}
+}{%
+  Recopient, vérifient une propriété sur le dessin du personnage.
+}{%
+  L'image d'un triangle est-elle un triangle de même périmètre ?
+}
+\phase{application}{30}{%
+  Fait traiter les trois exercices ; les élèves construisent au compas puis justifient.
+}{%
+  \consigne{Exercice 1.} $ABC$ est un triangle et $t$ la translation qui transforme $A$ en $B$. Construire $D$ l'image de $C$ et $E$ l'image de $B$ par $t$. Quelle est la nature de $ABDC$ ? Que représente $B$ pour le segment $[AE]$ ?\\
+  \consigne{Exercice 2.} Sur quadrillage, $RST$ est un triangle et $R'$ est à 5 carreaux à droite et 1 vers le haut de $R$. Construire l'image $R'S'T'$ de $RST$ par la translation qui transforme $R$ en $R'$.\\
+  \consigne{Exercice 3.} $(\mathcal{C})$ est un cercle de centre $O$ et de rayon $2\U{cm}$, $A$ un point. Construire l'image de $(\mathcal{C})$ par la translation qui transforme $O$ en $A$.\\[1mm]
+  Réponses : 1) $\vect{CD}=\vect{AB}$ : $ABDC$ est un parallélogramme ; $\vect{BE}=\vect{AB}$, donc $B$ est le milieu de $[AE]$. \ 2) on refait le même déplacement à partir de $S$ et de $T$ ; $R'S'T'$ a les mêmes côtés que $RST$. \ 3) le cercle de centre $A$ et de rayon $2\U{cm}$.
+}{%
+  Construisent, nomment les parallélogrammes, contrôlent les longueurs au compas.
+}{%
+  Erreur fréquente : placer $E$ en $A$ (sens inversé).
+}
+\phase{evaluation}{15}{%
+  Pose les trois questions, fait corriger par échange des cahiers.
+}{%
+  \consigne{Évaluation formative.} $t$ est la translation qui transforme $R$ en $S$.\\
+  1) Quelle est l'image de $R$ ? \ 2) Construire $U$, l'image de $S$ : que représente $S$ pour $[RU]$ ? \ 3) Quel point a pour image $S$ ?\\
+  Réponses : 1) $S$. \ 2) $\vect{SU}=\vect{RS}$ : $S$ est le milieu de $[RU]$. \ 3) $R$ (car $\vect{RS}=\vect{RS}$).
+}{%
+  Répondent individuellement, avec une figure.
+}{%
+  Le sens de la translation est-il respecté ?
+}
+
+\partie{IV}{Somme de vecteurs, relation de Chasles (2 h)}
+\phase{decouverte}{20}{%
+  Revient à la question 3 de la situation : deux mouvements successifs, puis un seul mouvement.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 4.} Le pied va de $P$ à $P'$ (4 à droite, 2 vers le haut), puis de $P'$ à $P''$ (2 à droite, 3 vers le bas).\\
+  Au total, il va de $P$ à $P''$ : 6 carreaux à droite et 1 vers le bas.\\
+  Le déplacement $\vect{PP''}$ remplace les deux : on écrit $\vect{PP'}+\vect{P'P''}=\vect{PP''}$.\\
+  Attention : $PP'+P'P''\neq PP''$ (le chemin direct est plus court).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4mm,y=4mm,line join=round]
+    \draw[filet,line width=0.25pt] (0,0) grid[step=1] (6,3);
+    \draw[-{Stealth[length=1.6mm]},sarcelle,line width=0.8pt] (0,1) -- (4,3);
+    \draw[-{Stealth[length=1.6mm]},sarcelle,line width=0.8pt] (4,3) -- (6,0);
+    \draw[-{Stealth[length=1.6mm]},orangefonce,line width=0.8pt] (0,1) -- (6,0);
+    \node[left,font=\scriptsize] at (0,1) {$P$}; \node[above,font=\scriptsize] at (4,3) {$P'$};
+    \node[right,font=\scriptsize] at (6,0) {$P''$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Tracent les trois flèches, comptent les carreaux.
+}{%
+  Le pied a-t-il parcouru la même distance dans les deux cas ?
+}
+\phase{institution}{20}{%
+  Énonce la relation de Chasles, puis ses conséquences.
+}{%
+  \propriete[Relation de Chasles]{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Pour tous points $A$, $B$, $C$ : \ $\vect{AB}+\vect{BC}=\vect{AC}$.\\[1mm]
+  La somme de deux vecteurs «~qui se suivent~» (l'extrémité du premier est l'origine du second) va de la première origine à la dernière extrémité.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \draw[-{Stealth[length=1.8mm]},sarcelle,line width=0.8pt] (0,0) -- (3,2);
+    \draw[-{Stealth[length=1.8mm]},sarcelle,line width=0.8pt] (3,2) -- (5,0);
+    \draw[-{Stealth[length=1.8mm]},orangefonce,line width=0.8pt] (0,0) -- (5,0);
+    \node[left,font=\small] at (0,0) {$A$}; \node[above,font=\small] at (3,2) {$B$}; \node[right,font=\small] at (5,0) {$C$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque[Remarques]{\begin{itemize}
+    \item $\vect{AB}+\vect{BA}=\vect{AA}=\vec0$ : deux vecteurs opposés ont une somme nulle.
+    \item On peut décomposer un vecteur en passant par un point : $\vect{AC}=\vect{AM}+\vect{MC}$ pour tout point $M$.
+  \end{itemize}}
+}{%
+  Recopient, vérifient la relation sur la figure de l'activité 4.
+}{%
+  Compléter : $\vect{EF}+\vect{F\dots}=\vect{EG}$.
+}
+\phase{institution}{15}{%
+  Montre comment additionner deux vecteurs de même origine, puis deux vecteurs quelconques.
+}{%
+  \begin{minipage}[t]{0.68\linewidth}\vspace{0pt}\raggedright
+  \propriete[Règle du parallélogramme]{Si $ABCD$ est un parallélogramme, alors \ $\vect{AB}+\vect{AD}=\vect{AC}$.\\
+  En effet, $\vect{AD}=\vect{BC}$, donc $\vect{AB}+\vect{AD}=\vect{AB}+\vect{BC}=\vect{AC}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.3\linewidth}\vspace{3mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \draw[grisclair,dashed,line width=0.5pt] (3,0) -- (4,2) -- (1,2);
+    \draw[-{Stealth[length=1.8mm]},sarcelle,line width=0.8pt] (0,0) -- (3,0);
+    \draw[-{Stealth[length=1.8mm]},sarcelle,line width=0.8pt] (0,0) -- (1,2);
+    \draw[-{Stealth[length=1.8mm]},orangefonce,line width=0.8pt] (0,0) -- (4,2);
+    \node[below left,font=\small] at (0,0) {$A$}; \node[below,font=\small] at (3,0) {$B$};
+    \node[above,font=\small] at (1,2) {$D$}; \node[above right,font=\small] at (4,2) {$C$};
+  \end{tikzpicture}
+  \end{minipage}
+  \methode[Construire la somme $\vect{AB}+\vect{EF}$]{On construit le point $G$ tel que $\vect{BG}=\vect{EF}$ (le second vecteur placé au bout du premier) ; alors $\vect{AB}+\vect{EF}=\vect{AB}+\vect{BG}=\vect{AG}$.}
+}{%
+  Recopient, construisent une somme au compas.
+}{%
+  Pourquoi place-t-on le second vecteur au bout du premier ?
+}
+\phase{application}{30}{%
+  Fait traiter les exercices de calcul vectoriel ; exige de citer la relation utilisée.
+}{%
+  \consigne{Exercice 1.} Simplifier : \ a) $\vect{MN}+\vect{NP}$ ; \ b) $\vect{AB}+\vect{BC}+\vect{CD}$ ; \ c) $\vect{RS}+\vect{TR}$ ; \ d) $\vect{EF}+\vect{FG}+\vect{GE}$.\\
+  \consigne{Exercice 2.} Compléter : \ $\vect{AC}=\vect{AB}+\vect{\dots C}$ ; \ $\vect{KL}=\vect{K\dots}+\vect{ML}$ ; \ $\vect{UV}=\vect{UW}+\vect{\dots}$.\\
+  \consigne{Exercice 3.} $ABCD$ est un parallélogramme de centre $O$. Simplifier : \ $\vect{AB}+\vect{AD}$ ; \ $\vect{BA}+\vect{BC}$ ; \ $\vect{OA}+\vect{OC}$.\\[1mm]
+  Réponses : 1) a) $\vect{MP}$ ; b) $\vect{AD}$ ; c) $\vect{RS}+\vect{TR}=\vect{TR}+\vect{RS}=\vect{TS}$ ; d) $\vect{EE}=\vec0$. \ 2) $\vect{BC}$ ; $\vect{KM}$ ; $\vect{WV}$. \ 3) $\vect{AC}$ ; $\vect{BD}$ ; $\vect{OA}+\vect{OC}=\vect{OA}+\vect{AO}=\vec0$ (car $\vect{OC}=\vect{AO}$).
+}{%
+  Repèrent les vecteurs «~qui se suivent~», changent l'ordre si besoin.
+}{%
+  Erreur fréquente : $\vect{RS}+\vect{TR}=\vect{RR}$.
+}
+\phase{application}{20}{%
+  Fait construire une somme sur quadrillage, puis traiter le problème ; corrige au tableau.
+}{%
+  \consigne{Exercice 4.} Sur quadrillage, $\vect{u}$ : 3 carreaux à droite et 1 vers le haut ; $\vect{v}$ : 1 carreau à gauche et 3 vers le haut. À partir d'un point $O$, construire un représentant de $\vect{u}+\vect{v}$.\\
+  \consigne{Exercice 5.} $ABCD$ est un parallélogramme et $E$ le point tel que $\vect{CE}=\vect{BC}$. Montrer que $\vect{AD}=\vect{CE}$, puis que $ADEC$ est un parallélogramme et que $\vect{AC}+\vect{CE}=\vect{AE}$.\\[1mm]
+  Réponses : 4) $\vect{u}+\vect{v}$ : 2 carreaux à droite et 4 vers le haut. \ 5) $\vect{AD}=\vect{BC}$ ($ABCD$ parallélogramme) et $\vect{BC}=\vect{CE}$, donc $\vect{AD}=\vect{CE}$ : $ADEC$ est un parallélogramme ; $\vect{AC}+\vect{CE}=\vect{AE}$ (Chasles).
+}{%
+  Construisent sur quadrillage, rédigent la démonstration en citant les propriétés.
+}{%
+  Le représentant de $\vect{v}$ part-il bien de l'extrémité de $\vect{u}$ ?
+}
+\phase{evaluation}{15}{%
+  Propose le questionnaire écrit, ramasse quelques copies.
+}{%
+  \consigne{Évaluation formative.} 1) Simplifier $\vect{IJ}+\vect{JK}+\vect{KL}$ et $\vect{AB}+\vect{CA}$. \ 2) Écrire $\vect{MN}$ comme somme de deux vecteurs en passant par le point $P$.\\
+  Réponses : 1) $\vect{IL}$ ; $\vect{CB}$. \ 2) $\vect{MN}=\vect{MP}+\vect{PN}$.
+}{%
+  Répondent individuellement.
+}{%
+  Relever qui additionne des longueurs.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe la carte mentale du chapitre.
+}{%
+  Vecteur $\vect{AB}$ : direction $(AB)$, sens de $A$ vers $B$, norme $AB$.\\
+  $\vect{AB}=\vect{CD}$ \ $\Longleftrightarrow$ \ $ABDC$ parallélogramme ; \ $I$ milieu de $[AB]$ \ $\Longleftrightarrow$ \ $\vect{AI}=\vect{IB}$.\\
+  Translation qui transforme $A$ en $B$ : $M\mapsto M'$ avec $\vect{MM'}=\vect{AB}$ ; elle conserve longueurs, angles, alignement.\\
+  Chasles : $\vect{AB}+\vect{BC}=\vect{AC}$ ; \ parallélogramme : $\vect{AB}+\vect{AD}=\vect{AC}$.
+}{%
+  Complètent la carte mentale, donnent un exemple pour chaque branche.
+}{%
+  Questions orales : «~$\vect{EF}=\vect{GH}$ : quel parallélogramme ?~»
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $ABCD$ est un parallélogramme. Compléter : $\vect{AB}=\vect{D\dots}$ ; \ $\vect{BC}=\vect{A\dots}$ ; \ $\vect{CD}=-\vect{A\dots}$.
+    \item (3 pts) Simplifier : $\vect{MN}+\vect{NP}$ ; \ $\vect{AB}+\vect{BC}+\vect{CA}$ ; \ $\vect{RS}+\vect{TR}$.
+    \item (3 pts) $EFG$ est un triangle et $t$ la translation qui transforme $E$ en $F$. Construire $H$ l'image de $G$ et $K$ l'image de $F$. Nature de $EFHG$ ? Que représente $F$ pour $[EK]$ ?
+    \item (2 pts) $ABCD$ est un parallélogramme de centre $O$. Montrer que $\vect{AB}+\vect{AD}=\vect{AC}$ et que $\vect{OA}+\vect{OC}=\vec0$.
+  \end{enumerate}
+  Réponses : 1) $\vect{DC}$ ; $\vect{AD}$ ; $\vect{AB}$. \ 2) $\vect{MP}$ ; $\vec0$ ; $\vect{TS}$. \ 3) $\vect{GH}=\vect{EF}$ : $EFHG$ est un parallélogramme ; $\vect{FK}=\vect{EF}$ : $F$ est le milieu de $[EK]$. \ 4) $\vect{AD}=\vect{BC}$ puis Chasles ; $\vect{OC}=\vect{AO}$, donc $\vect{OA}+\vect{AO}=\vect{OO}=\vec0$.
+}{%
+  Répondent individuellement, avec les instruments.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Sur quadrillage, $A$ et $B$ sont tels que $B$ est à 2 carreaux à droite et 3 vers le haut de $A$. Placer trois points $C$, $D$, $E$, puis leurs images par la translation qui transforme $A$ en $B$ ; nommer un parallélogramme.\\
+  Réponse : chaque image s'obtient par le même déplacement (2 à droite, 3 vers le haut) ; par exemple $ABC'C$ est un parallélogramme.\\[1mm]
+  \consigne{Approfondissement.} $A$, $B$, $C$, $D$ sont quatre points. Montrer que $\vect{AB}+\vect{CD}=\vect{AD}+\vect{CB}$.\\
+  Réponse : $\vect{AB}+\vect{CD}=\vect{AD}+\vect{DB}+\vect{CB}+\vect{BD}=\vect{AD}+\vect{CB}+\vec0$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

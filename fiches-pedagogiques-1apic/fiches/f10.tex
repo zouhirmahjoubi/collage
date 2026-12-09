@@ -1,0 +1,453 @@
+% Fiche S2, chapitre 10 : Droites remarquables dans un triangle (7 h)
+% Vérification des calculs et des figures : verif/f10.py
+\begin{fiche}{2}{10}{Droites remarquables dans un triangle}{7}
+
+\cadre{%
+  \item Milieu d'un segment, droites perpendiculaires (chapitre 7).
+  \item Angles, rapporteur, somme des angles d'un triangle (chapitre 9).
+  \item Triangles isocèle et rectangle (chapitre 9).
+  \item Aire d'un triangle (chapitre 8).
+  \item Tracer un cercle de centre et de rayon donnés.
+}{%
+  \item Construire la médiatrice d'un segment à la règle et au compas.
+  \item Utiliser l'équidistance pour montrer qu'un point est (ou n'est pas) sur une médiatrice.
+  \item Construire les médiatrices, les hauteurs et les bissectrices d'un triangle.
+  \item Construire le cercle circonscrit et le cercle inscrit d'un triangle.
+}{%
+  \item Définir la médiatrice d'un segment, connaître sa propriété et sa réciproque.
+  \item Savoir que les médiatrices, les hauteurs et les bissectrices d'un triangle sont concourantes.
+  \item Tracer une hauteur dont le pied est hors du côté (triangle obtus).
+  \item Définir la bissectrice d'un angle et utiliser l'équidistance aux côtés.
+  \item Calculer des angles à l'aide d'une bissectrice.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas, rapporteur.
+  \item Feuilles blanches (pliage).
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,91 à 101.
+}
+
+\ouverture{%
+  \rh{I}{Médiatrice d'un segment}{1,5}
+  \rh{II}{Médiatrices d'un triangle}{1}
+  \rh{III}{Hauteurs d'un triangle}{1}
+  \rh{IV}{Bissectrice d'un angle}{1}
+  \rh{V}{Bissectrices d'un triangle}{1}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Près de Taroudant, trois douars sont représentés sur un plan par les points $A$, $B$ et $C$, avec $AB=6\U{cm}$, $BC=7\U{cm}$ et $AC=5\U{cm}$. Sur ce plan, $1\U{cm}$ représente $500\U{m}$. La commune veut creuser un puits $P$ à la même distance des trois douars.
+  \begin{enumerate}
+    \item Placer plusieurs points à la même distance de $A$ et de $B$. Que remarque-t-on ?
+    \item Comment placer le puits $P$, à la même distance de $A$, de $B$ et de $C$ ?
+    \item Mesurer $PA$ sur le plan, puis donner la distance réelle entre le puits et chaque douar.
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire découvrir la médiatrice comme la droite des points équidistants de deux points (partie I), puis le point de concours des médiatrices, centre du cercle circonscrit (partie II).}
+}
+
+\difficultes{%
+    \item Tracer une droite perpendiculaire à $[AB]$ qui ne passe pas par le milieu, ou une droite par le milieu non perpendiculaire : exiger les deux codages (angle droit et milieu).
+    \item Écarter le compas de moins de la moitié de $AB$ : les arcs ne se coupent pas. Faire choisir un écartement plus grand que $\frac{AB}{2}$.
+    \item Confondre hauteur et médiatrice, ou ne pas prolonger le côté dans un triangle obtus : rappeler que la hauteur passe par un sommet, faire prolonger le côté en pointillés.
+    \item Mesurer la distance d'un point à un côté en oblique : rappeler que la distance à une droite se mesure sur la perpendiculaire.
+}
+
+\begin{deroulement}
+\partie{I}{Médiatrice d'un segment (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait reproduire $[AB]$ ($6\U{cm}$) et chercher la question 1 au compas, par binômes.
+}{%
+  Points à égale distance de $A$ et de $B$ : avec un écartement de $4\U{cm}$, puis $5\U{cm}$, puis $6\U{cm}$, on trace un arc de centre $A$ et un arc de centre $B$ ; leurs points d'intersection $M_1$, $M_2$, $M_3$, ... vérifient $M_1A=M_1B$, $M_2A=M_2B$, ...\\
+  Constat : ces points semblent alignés, sur une droite qui coupe $[AB]$ en son milieu $I$ ($AI=IB=3\U{cm}$).
+}{%
+  Tracent les arcs, placent au moins quatre points, les relient à la règle.
+}{%
+  Le milieu $I$ de $[AB]$ est-il à la même distance de $A$ et de $B$ ?
+}
+\phase{decouverte}{15}{%
+  Fait tracer la droite $(d)$ qui passe par les points trouvés, puis la fait contrôler à l'équerre et à la règle graduée.
+}{%
+  \consigne{Activité 1.} Les triangles $AM_1B$, $AM_2B$, $AM_3B$ sont isocèles en $M_1$, $M_2$, $M_3$.\\
+  La droite $(d)$ qui passe par ces sommets :\\
+  \quad est perpendiculaire à $[AB]$ (contrôle à l'équerre) ;\\
+  \quad passe par le milieu $I$ de $[AB]$ (contrôle à la règle).\\
+  Cette droite s'appelle la \textbf{médiatrice} du segment $[AB]$.
+}{%
+  Contrôlent l'angle droit et le milieu, complètent la phrase « $(d)$ est ... à $[AB]$ et passe par ... ».
+}{%
+  Proposer une définition de la médiatrice avec ses deux conditions.
+}
+\phase{institution}{20}{%
+  Dicte la définition et les deux propriétés, fait coder la figure (angle droit, milieu, longueurs égales).
+}{%
+  \definition{La \textbf{médiatrice} d'un segment est la droite perpendiculaire à ce segment en son milieu.}
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété directe]{Si un point est sur la médiatrice d'un segment, alors il est à égale distance des extrémités de ce segment.}
+  \propriete[Propriété réciproque]{Si un point est à égale distance des extrémités d'un segment, alors il est sur la médiatrice de ce segment.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=6.3mm,y=6.3mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (I) at (2,0); \coordinate (M) at (2,2.6);
+    \draw[sarcelle,line width=0.9pt] (2,-0.9) -- (2,3.3) node[right,font=\small] {$(d)$};
+    \draw[line width=0.6pt] (A) -- (B);
+    \draw[dashed,line width=0.5pt] (A) -- (M) -- (B);
+    \angledroit{B}{I}{M}
+    \draw[line width=0.5pt] (1,-0.13) -- (1,0.13); \draw[line width=0.5pt] (3,-0.13) -- (3,0.13);
+    \fill (M) circle (1.3pt);
+    \node[left,font=\small] at (A) {$A$}; \node[right,font=\small] at (B) {$B$};
+    \node[below left,font=\small] at (I) {$I$}; \node[above left,font=\small] at (M) {$M$};
+  \end{tikzpicture}\\[1mm]
+  {\footnotesize $M\in(d)$ : $MA=MB$}
+  \end{minipage}
+}{%
+  Recopient, codent la figure, distinguent la propriété (« si ... alors ... ») et sa réciproque.
+}{%
+  $(d)$ est la médiatrice de $[EF]$ et $K\in(d)$ : que peut-on dire de $KE$ et $KF$ ?
+}
+\phase{institution}{10}{%
+  Montre au tableau la construction à la règle et au compas, la fait refaire sur un segment de $6\U{cm}$.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \methode[Construire la médiatrice d'un segment]{%
+  1) On prend un écartement de compas plus grand que la moitié de $AB$.\\
+  2) On trace deux arcs de centre $A$, de part et d'autre de $[AB]$, puis deux arcs de centre $B$ avec le même écartement : ils se coupent en $M$ et $N$.\\
+  3) La droite $(MN)$ est la médiatrice de $[AB]$ ($MA=MB$ et $NA=NB$).}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=7.5mm,y=7.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (M) at (2,2.236); \coordinate (N) at (2,-2.236);
+    \draw[grisclair,line width=0.4pt] (2.364,1.847) arc[start angle=38,end angle=58,radius=3];
+    \draw[grisclair,line width=0.4pt] (1.590,-2.544) arc[start angle=-58,end angle=-38,radius=3];
+    \draw[grisclair,line width=0.4pt] (2.410,2.544) arc[start angle=122,end angle=142,radius=3];
+    \draw[grisclair,line width=0.4pt] (1.636,-1.847) arc[start angle=-142,end angle=-122,radius=3];
+    \draw[sarcelle,line width=0.9pt] (2,-2.8) -- (2,2.8);
+    \draw[line width=0.6pt] (A) -- (B);
+    \node[left,font=\small] at (A) {$A$}; \node[right,font=\small] at (B) {$B$};
+    \node[right,font=\small] at (M) {$M$}; \node[right,font=\small] at (N) {$N$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent la médiatrice, contrôlent le résultat à l'équerre.
+}{%
+  Pourquoi un écartement de $2\U{cm}$ ne convient-il pas pour $AB=6\U{cm}$ ?
+}
+\phase{application}{20}{%
+  Distribue les deux exercices, fait justifier chaque réponse par la propriété utilisée.
+}{%
+  \consigne{Exercice 1.} $(d)$ est la médiatrice de $[EF]$, $EF=6\U{cm}$ ; elle coupe $[EF]$ en $J$. Les points $K$ et $L$ sont sur $(d)$, avec $KE=5{,}2\U{cm}$ et $LF=3{,}7\U{cm}$. Calculer $KF$, $LE$, $EJ$ et le périmètre du triangle $KEF$.\\
+  Réponses : $KF=KE=5{,}2\U{cm}$ ; $LE=LF=3{,}7\U{cm}$ ; $EJ=6\div2=3\U{cm}$ ; périmètre $5{,}2+5{,}2+6=16{,}4\U{cm}$.\\[1mm]
+  \consigne{Exercice 2.} $AB=7\U{cm}$. Ces points sont-ils sur la médiatrice de $[AB]$ ?\\
+  $P$ : $PA=PB=4{,}5\U{cm}$ ; \ $Q$ : $QA=5\U{cm}$, $QB=5{,}2\U{cm}$ ; \ $R\in[AB]$, $RA=3{,}5\U{cm}$ ; \ $T\in[AB]$, $TA=3\U{cm}$.\\
+  Réponses : $P$ oui ; $Q$ non ($5\neq5{,}2$) ; $R$ oui ($RB=7-3{,}5=3{,}5$) ; $T$ non ($TB=4$).
+}{%
+  Citent la propriété directe pour l'exercice 1, la réciproque pour l'exercice 2.
+}{%
+  Erreur fréquente : conclure « $Q$ est sur la médiatrice » parce que $QA$ et $QB$ sont proches.
+}
+\phase{evaluation}{10}{%
+  Donne l'application du cours, corrige collectivement.
+}{%
+  $EF=5\U{cm}$. Construire la médiatrice $(D)$ de $[EF]$ et placer un point $G$ sur $(D)$. Quelle est la nature du triangle $GEF$ ?\\
+  Réponse : $G\in(D)$, donc $GE=GF$ : le triangle $GEF$ est isocèle en $G$.
+}{%
+  Construisent et rédigent la justification sur le cahier.
+}{%
+  Relever les élèves qui ne codent pas la figure.
+}
+
+\partie{II}{Médiatrices d'un triangle (1 h)}
+\phase{decouverte}{15}{%
+  Fait construire le triangle et deux médiatrices, puis fait démontrer que le point obtenu est sur la troisième.
+}{%
+  \consigne{Activité 2.} Triangle $ABC$ : $AB=6\U{cm}$, $BC=5\U{cm}$, $AC=4\U{cm}$. Les médiatrices de $[AB]$ et de $[AC]$ se coupent en $O$.\\
+  $O$ est sur les médiatrices de $[AB]$ et de $[AC]$, donc $OA=OB$ et $OA=OC$. Ainsi $OB=OC$ : d'après la réciproque, $O$ est aussi sur la médiatrice de $[BC]$. Le cercle de centre $O$ qui passe par $A$ passe par $B$ et $C$.
+}{%
+  Construisent, tracent la troisième médiatrice pour contrôler, tracent le cercle.
+}{%
+  Quelle propriété permet d'écrire $OA=OB$ ? Et $OB=OC\Rightarrow$ ... ?
+}
+\phase{institution}{20}{%
+  Énonce la définition et la propriété, montre les trois positions possibles du centre.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \definition{Les \textbf{médiatrices d'un triangle} sont les médiatrices de ses trois côtés.}
+  \propriete{Les trois médiatrices d'un triangle sont \textbf{concourantes} en un point $O$, avec $OA=OB=OC$.\\
+  $O$ est le centre du cercle qui passe par les trois sommets : le \textbf{cercle circonscrit} au triangle.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5.2mm,y=5.2mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4); \coordinate (O) at (3,1);
+    \draw[orangefonce,line width=0.8pt] (O) circle[radius=3.1623];
+    \draw[sarcelle,line width=0.5pt] (3,-1.6) -- (3,3.6);
+    \draw[sarcelle,line width=0.5pt] (2.2,0.2) -- (5.2,3.2);
+    \draw[sarcelle,line width=0.5pt] (-0.4,2.7) -- (4.6,0.2);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \fill (O) circle (1.3pt);
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above,font=\small] at (2,4.1) {$C$}; \node[below right,font=\small] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{$O$ est à l'intérieur du triangle (trois angles aigus), à l'extérieur (un angle obtus) ou au milieu de l'hypoténuse (triangle rectangle).}
+}{%
+  Recopient, colorient les trois médiatrices et le cercle circonscrit.
+}{%
+  Combien faut-il tracer de médiatrices, au minimum, pour trouver $O$ ?
+}
+\phase{application}{25}{%
+  Fait résoudre la situation-problème, puis les deux exercices ; insiste sur la position du centre.
+}{%
+  \consigne{Retour à la situation.} $PA=PB$ et $PB=PC$ : $P$ est le point de concours des médiatrices du triangle $ABC$ (centre du cercle circonscrit). On mesure $PA\approx3{,}6\U{cm}$, soit $3{,}6\times500=1\,800\U{m}$ environ.\\[1mm]
+  \consigne{Exercice 3.} $ABC$ est rectangle en $A$, $AB=3\U{cm}$, $AC=4\U{cm}$ (on mesure $BC=5\U{cm}$). Construire le cercle circonscrit. Où est son centre ? Quel est son rayon ?\\
+  Réponse : le centre est le milieu $O$ de $[BC]$ ; rayon $OB=5\div2=2{,}5\U{cm}$.\\[1mm]
+  \consigne{Exercice 4.} $MN=5\U{cm}$, $MP=6\U{cm}$, $NP=3\U{cm}$ : construire le triangle $MNP$ et son cercle circonscrit.\\
+  Réponse : l'angle $\ang{MNP}$ est obtus, le centre est à l'extérieur du triangle.
+}{%
+  Construisent sur le plan à l'échelle, mesurent, convertissent avec l'échelle.
+}{%
+  Erreur fréquente : oublier l'échelle et répondre « $3{,}6\U{m}$ ».
+}
+
+\partie{III}{Hauteurs d'un triangle (1 h)}
+\phase{decouverte}{15}{%
+  Fait tracer deux hauteurs à l'équerre, nommer leur point commun $H$, puis conjecturer pour la troisième.
+}{%
+  \consigne{Activité 3.} Triangle $ABC$ : $AB=6\U{cm}$, $BC=5\U{cm}$, $AC=4\U{cm}$.\\
+  On trace la droite qui passe par $A$ et qui est perpendiculaire à $(BC)$, puis la droite qui passe par $B$ et qui est perpendiculaire à $(AC)$ ; elles se coupent en $H$.\\
+  Conjecture : la droite $(CH)$ est perpendiculaire à $(AB)$.
+}{%
+  Placent l'équerre le long du côté, font passer le trait par le sommet opposé.
+}{%
+  La droite tracée passe-t-elle par le milieu de $[BC]$ ? (non, en général)
+}
+\phase{institution}{20}{%
+  Dicte la définition et la propriété, puis les deux cas particuliers.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \definition{Une \textbf{hauteur} d'un triangle est une droite qui passe par un sommet et qui est perpendiculaire au côté opposé à ce sommet.}
+  \propriete{Les trois hauteurs d'un triangle sont concourantes en un point $H$ appelé \textbf{orthocentre} du triangle.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5.0mm,y=5.0mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4);
+    \coordinate (Ha) at (3,3); \coordinate (Hb) at (1.2,2.4); \coordinate (Hc) at (2,0); \coordinate (H) at (2,2);
+    \draw[sarcelle,line width=0.7pt] (A) -- (Ha); \draw[sarcelle,line width=0.7pt] (B) -- (Hb); \draw[sarcelle,line width=0.7pt] (C) -- (Hc);
+    \angledroit{A}{Ha}{C} \angledroit{B}{Hb}{C} \angledroit{C}{Hc}{B}
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \fill (H) circle (1.3pt);
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above,font=\small] at (C) {$C$}; \node[font=\small] at (1.36,1.89) {$H$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque[Remarques]{\begin{itemize}
+    \item Si le triangle a un angle obtus, on prolonge les côtés : deux hauteurs coupent les côtés prolongés et $H$ est à l'extérieur du triangle.
+    \item Dans un triangle rectangle, l'orthocentre est le sommet de l'angle droit.
+  \end{itemize}}
+}{%
+  Recopient, tracent les hauteurs en couleur avec le codage de l'angle droit.
+}{%
+  Quelle est la hauteur issue de $C$ sur la figure ?
+}
+\phase{application}{15}{%
+  Traite l'exemple du triangle obtus au tableau, puis donne l'exercice.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \exemple{Dans le triangle $ABC$ ci-contre, l'angle $\ang{ABC}$ est obtus : on prolonge $[BC]$ et $[AB]$. Les hauteurs se coupent en $H$, à l'extérieur du triangle.}
+  \consigne{Exercice 5.} $EFG$ est rectangle en $E$ : $EF=4\U{cm}$, $EG=3\U{cm}$, $FG=5\U{cm}$. Quelles sont les hauteurs issues de $F$ et de $G$ ? Où est l'orthocentre ? Calculer l'aire de $EFG$, puis $EK$ ($K$ pied de la hauteur issue de $E$).\\
+  Réponses : $(FE)$ et $(GE)$ ; l'orthocentre est $E$ ; aire $\frac{4\times3}{2}=6\U{cm^2}$ ; $\frac{5\times EK}{2}=6$, $EK=12\div5=2{,}4\U{cm}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5.2mm,y=5.2mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (4,0); \coordinate (A) at (-1,2); \coordinate (H) at (-1,-2.5);
+    \coordinate (Ka) at (-1,0); \coordinate (Kc) at (0.8,-1.6); \coordinate (Kb) at (0.5517,1.3793);
+    \draw[grisclair,dashed,line width=0.5pt] (B) -- (-1.4,0); \draw[grisclair,dashed,line width=0.5pt] (B) -- (1.0,-2.0);
+    \draw[sarcelle,line width=0.7pt] (A) -- (H); \draw[sarcelle,line width=0.7pt] (C) -- (H); \draw[sarcelle,line width=0.7pt] (Kb) -- (H);
+    \angledroit{A}{Ka}{C} \angledroit{C}{Kc}{B} \angledroit{B}{Kb}{C}
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \fill (H) circle (1.3pt);
+    \node[left,font=\small] at (A) {$A$}; \node[font=\small] at (-0.02,0.55) {$B$};
+    \node[right,font=\small] at (C) {$C$}; \node[left,font=\small] at (H) {$H$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Prolongent les côtés en pointillés, tracent les hauteurs, rédigent la justification.
+}{%
+  Erreur fréquente : arrêter la hauteur sur le côté sans le prolonger.
+}
+\phase{evaluation}{10}{%
+  Pose une question flash, corrige aussitôt.
+}{%
+  $BC=6\U{cm}$, $\ang{ABC}=50\dg$, $\ang{ACB}=65\dg$. Calculer $\ang{BAC}$, donner la nature du triangle, puis tracer ses trois hauteurs.\\
+  Réponse : $\ang{BAC}=180\dg-50\dg-65\dg=65\dg$ ; $\ang{BAC}=\ang{ACB}$, donc $ABC$ est isocèle en $B$.
+}{%
+  Répondent sur l'ardoise, construisent au rapporteur.
+}{%
+  Les trois hauteurs passent-elles par un même point ?
+}
+
+\partie{IV}{Bissectrice d'un angle (1 h)}
+\phase{decouverte}{15}{%
+  Distribue des feuilles blanches, fait tracer un angle puis plier la feuille pour superposer ses deux côtés.
+}{%
+  \consigne{Activité 4.} On trace un angle $\ang{ABC}$ et on plie la feuille de façon que $[BA)$ vienne sur $[BC)$. Le pli est une demi-droite $[BD)$ issue de $B$.\\
+  Le pli forme deux angles $\ang{ABD}$ et $\ang{DBC}$ qui se superposent : ils ont la même mesure (contrôle au rapporteur).
+}{%
+  Plient, repassent le pli en couleur, mesurent les deux angles.
+}{%
+  Si $\ang{ABC}=80\dg$, combien mesure $\ang{ABD}$ ?
+}
+\phase{institution}{10}{%
+  Dicte la définition, montre la construction au compas au tableau.
+}{%
+  \definition{La \textbf{bissectrice} d'un angle est la demi-droite issue du sommet qui partage cet angle en deux angles adjacents de même mesure.}
+  \methode[Construction au compas]{Un arc de centre $O$ coupe $[Ox)$ en $E$ et $[Oy)$ en $F$. Deux arcs de même rayon, de centres $E$ et $F$, se coupent en $P$ : $[OP)$ est la bissectrice de $\ang{xOy}$.}
+}{%
+  Construisent la bissectrice d'un angle de leur choix, contrôlent au rapporteur.
+}{%
+  Pourquoi les arcs de centres $E$ et $F$ ont-ils le même rayon ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété et sa réciproque, fait tracer les distances aux deux côtés.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété et réciproque]{Si un point est sur la bissectrice d'un angle, alors il est à égale distance des deux côtés de l'angle.\\
+  Si un point est à égale distance des deux côtés d'un angle, alors il est sur sa bissectrice.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6.2mm,y=6.2mm,line join=round]
+    \coordinate (O) at (0,0); \coordinate (M) at (4,2); \coordinate (H) at (4,0); \coordinate (K) at (2.4,3.2);
+    \draw[line width=0.6pt] (5,0) -- (O) -- (3.3,4.4);
+    \draw[sarcelle,line width=0.9pt] (O) -- (5,2.5) node[right,font=\small] {$z$};
+    \draw[line width=0.5pt] (1,0) arc[start angle=0,end angle=53.13,radius=1];
+    \draw[line width=0.5pt] (0.759,0.179) -- (0.993,0.234); \draw[line width=0.5pt] (0.599,0.500) -- (0.783,0.654);
+    \draw[dashed,line width=0.5pt] (H) -- (M) -- (K);
+    \angledroit{O}{H}{M} \angledroit{O}{K}{M}
+    \fill (M) circle (1.3pt);
+    \node[right,font=\small] at (5,0) {$x$}; \node[above,font=\small] at (3.3,4.4) {$y$};
+    \node[below left,font=\small] at (O) {$O$}; \node[below right,font=\small] at (M) {$M$};
+    \node[below,font=\small] at (H) {$H$}; \node[above left,font=\small] at (K) {$K$};
+  \end{tikzpicture}\\[0.5mm]
+  {\footnotesize $M\in[Oz)$ : $MH=MK$}
+  \end{minipage}
+}{%
+  Placent un point $M$ sur la bissectrice, tracent les perpendiculaires à l'équerre, comparent $MH$ et $MK$.
+}{%
+  Comment mesure-t-on la distance du point $M$ à la demi-droite $[Ox)$ ?
+}
+\phase{application}{20}{%
+  Fait traiter l'application du cours, puis l'exercice d'équidistance.
+}{%
+  \consigne{Exercice 6.} Construire un angle $\ang{KLM}$ de $84\dg$ et sa bissectrice $[LP)$. Calculer $\ang{PLM}$.\\
+  Réponse : $\ang{PLM}=84\dg\div2=42\dg$.\\[1mm]
+  \consigne{Exercice 7.} $\ang{xOy}=60\dg$ et $[Oz)$ est sa bissectrice. $M\in[Oz)$ ; $H$ et $K$ sont les pieds des perpendiculaires menées de $M$ à $[Ox)$ et à $[Oy)$ ; $MH=2\U{cm}$. Calculer $MK$, $\ang{xOz}$ et $\ang{OMH}$.\\
+  Réponses : $M$ est sur la bissectrice, donc $MK=MH=2\U{cm}$ ; $\ang{xOz}=60\dg\div2=30\dg$ ; le triangle $OHM$ est rectangle en $H$, donc $\ang{OMH}=90\dg-30\dg=60\dg$.
+}{%
+  Construisent, calculent, rédigent avec « donc ».
+}{%
+  Erreur fréquente : mesurer $MK$ en oblique au lieu de la perpendiculaire.
+}
+
+\partie{V}{Bissectrices d'un triangle (1 h)}
+\phase{decouverte}{15}{%
+  Fait tracer les trois bissectrices d'un triangle au compas, puis le cercle de centre $I$ qui touche un côté.
+}{%
+  \consigne{Activité 5.} Les bissectrices des angles $\ang{A}$ et $\ang{B}$ d'un triangle $ABC$ se coupent en $I$ ; celle de $\ang{C}$ passe aussi par $I$. La perpendiculaire à $[BC]$ passant par $I$ coupe $[BC]$ en $F$ : le cercle de centre $I$ et de rayon $IF$ touche les trois côtés.
+}{%
+  Construisent, contrôlent que le cercle touche les trois côtés sans les traverser.
+}{%
+  Pourquoi $I$ est-il à la même distance des trois côtés ?
+}
+\phase{institution}{15}{%
+  Énonce la définition et la propriété, insiste sur la construction du rayon.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \definition{Les \textbf{bissectrices d'un triangle} sont les bissectrices de ses trois angles.}
+  \propriete{Les trois bissectrices d'un triangle sont concourantes en un point $I$, centre du \textbf{cercle inscrit} : ce cercle touche les trois côtés, son rayon est la distance de $I$ à un côté.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=2.15mm,y=2.15mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (14,0); \coordinate (A) at (5,12); \coordinate (I) at (6,4); \coordinate (F) at (6,0);
+    \draw[grisclair,line width=0.5pt] (A) -- (I) (B) -- (I) (C) -- (I);
+    \draw[orangefonce,line width=0.8pt] (I) circle[radius=4];
+    \draw[dashed,line width=0.5pt] (I) -- (F); \angledroit{I}{F}{C}
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \fill (I) circle (1.3pt);
+    \node[above,font=\small] at (A) {$A$}; \node[below left,font=\small] at (B) {$B$};
+    \node[below right,font=\small] at (C) {$C$}; \node[above right,font=\small] at (I) {$I$};
+    \node[below,font=\small] at (F) {$F$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, tracent le cercle inscrit en couleur.
+}{%
+  Quelle différence entre cercle inscrit et cercle circonscrit ?
+}
+\phase{application}{20}{%
+  Fait faire la construction du cours, puis le calcul d'angles avec une bissectrice.
+}{%
+  \consigne{Exercice 8.} $AB=5\U{cm}$, $AC=6\U{cm}$, $BC=3\U{cm}$ : construire le triangle $ABC$ et son cercle inscrit (deux bissectrices suffisent, puis le rayon à l'équerre).\\[1mm]
+  \consigne{Exercice 9.} Dans le triangle $ABC$, $\ang{ABC}=70\dg$ et $\ang{ACB}=40\dg$. La bissectrice de $\ang{BAC}$ coupe $[BC]$ en $D$. Calculer $\ang{BAC}$, $\ang{BAD}$, $\ang{ADB}$, puis $\ang{ADC}$.\\
+  Réponses : $\ang{BAC}=180\dg-70\dg-40\dg=70\dg$ ; $\ang{BAD}=70\dg\div2=35\dg$ ;\\
+  $\ang{ADB}=180\dg-70\dg-35\dg=75\dg$ ; $\ang{ADC}=180\dg-75\dg=105\dg$ (angles supplémentaires).
+}{%
+  Construisent, calculent dans les triangles $ABD$ puis $ADC$.
+}{%
+  Vérifier $\ang{ADC}$ dans le triangle $ADC$ : $180-35-40=105$.
+}
+\phase{devoir}{10}{%
+  Donne le problème de synthèse à faire à la maison.
+}{%
+  \consigne{Devoir.} $ABC$ est isocèle en $A$, $\ang{BAC}=40\dg$, $H$ est le milieu de $[BC]$. 1) Calculer $\ang{ABC}$. 2) Montrer que $(AH)$ est la médiatrice de $[BC]$ et la hauteur issue de $A$. 3) Calculer $\ang{BAH}$ : que peut-on conclure ?\\
+  Réponses : 1) $(180\dg-40\dg)\div2=70\dg$. 2) $AB=AC$, donc $A$ est sur la médiatrice de $[BC]$, qui passe par $H$ : c'est $(AH)$, perpendiculaire à $(BC)$. 3) $\ang{BAH}=90\dg-70\dg=20\dg=40\dg\div2$ : $(AH)$ est aussi la bissectrice de $\ang{BAC}$.
+}{%
+  Notent le devoir, commencent la figure en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe le tableau récapitulatif des droites remarquables.
+}{%
+  \textbf{Médiatrice} d'un côté : perpendiculaire au côté en son milieu ; concourantes en $O$, centre du cercle circonscrit ($OA=OB=OC$).\\
+  \textbf{Hauteur} : passe par un sommet, perpendiculaire au côté opposé ; concourantes en $H$, l'orthocentre.\\
+  \textbf{Bissectrice} d'un angle : partage l'angle en deux angles égaux ; concourantes en $I$, centre du cercle inscrit ($I$ à égale distance des trois côtés).
+}{%
+  Complètent le tableau, dessinent une figure codée pour chaque ligne.
+}{%
+  Questions orales : « droite qui passe par un sommet et le milieu du côté opposé : est-ce une hauteur ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $AB=7\U{cm}$, $I$ est le milieu de $[AB]$ et $M$ est sur la médiatrice de $[AB]$ avec $MA=4{,}5\U{cm}$. Calculer $AI$ et $MB$.
+    \item (2 pts) $PA=PB=3{,}8\U{cm}$ et $QA=4\U{cm}$, $QB=4{,}2\U{cm}$ : $P$ et $Q$ sont-ils sur la médiatrice de $[AB]$ ?
+    \item (2 pts) Construire le triangle $ABC$ ($AB=6\U{cm}$, $AC=5\U{cm}$, $BC=4\U{cm}$) et son cercle circonscrit.
+    \item (2 pts) $\ang{xOy}=76\dg$ et $[Oz)$ est sa bissectrice. Calculer $\ang{xOz}$.
+    \item (2 pts) $\ang{ABC}=64\dg$, $\ang{ACB}=48\dg$ ; les bissectrices de ces angles se coupent en $I$. Calculer $\ang{IBC}$, $\ang{ICB}$ et $\ang{BIC}$.
+  \end{enumerate}
+  Réponses : 1) $AI=3{,}5\U{cm}$, $MB=4{,}5\U{cm}$ ; 2) $P$ oui, $Q$ non ; 3) construction (centre au concours des médiatrices) ; 4) $38\dg$ ; 5) $32\dg$, $24\dg$, $180\dg-32\dg-24\dg=124\dg$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Construire la médiatrice d'un segment de $5\U{cm}$ au compas ; tracer les trois hauteurs d'un triangle qui a un angle obtus (côtés prolongés).\\
+  \consigne{Approfondissement.} Les médiatrices de $[AB]$ et de $[AC]$ se coupent en $O$ et $OA=3{,}5\U{cm}$. Calculer $OB$ et $OC$, puis démontrer que $O$ est sur la médiatrice de $[BC]$.\\
+  Réponse : $OB=OA=3{,}5\U{cm}$ et $OC=OA=3{,}5\U{cm}$ ; $OB=OC$, donc $O$ est sur la médiatrice de $[BC]$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

@@ -1,0 +1,392 @@
+% Fiche S2, chapitre 4 : Équation d'une droite (8 h)
+% Vérification des calculs : verif/f13.py
+\begin{fiche}{2}{4}{Équation d'une droite}{8}
+% repère quadrillé local à la fiche : \repereXIII{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repereXIII}[4]{%
+  \draw[filet!80,line width=0.15pt,step=1] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (#1,0) -- (#2+0.5,0);
+  \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (0,#3) -- (0,#4+0.5);
+  \node[font=\tiny,below left,inner sep=0.8pt] at (0,0) {$O$};
+  \node[font=\tiny,below,inner sep=1pt] at (1,0) {$1$};
+  \node[font=\tiny,left,inner sep=1pt] at (0,1) {$1$};}
+
+\cadre{%
+  \item Repère orthonormé, coordonnées d'un point, d'un vecteur (chapitre 3).
+  \item Équations du premier degré à une inconnue (chapitre 1).
+  \item Calcul sur les fractions et les nombres relatifs.
+  \item Droites parallèles, droites perpendiculaires.
+}{%
+  \item Reconnaître l'équation réduite d'une droite, sa pente et son ordonnée à l'origine.
+  \item Vérifier qu'un point appartient à une droite.
+  \item Construire une droite définie par son équation réduite.
+  \item Déterminer l'équation réduite d'une droite (deux points, ou pente et un point).
+  \item Utiliser les conditions de parallélisme et d'orthogonalité.
+}{%
+  \item Connaître la forme $y=mx+p$ et les cas $y=p$ et $x=a$.
+  \item Calculer la pente $m=\frac{y_B-y_A}{x_B-x_A}$ de $\dte{AB}$.
+  \item Déterminer $p$ à partir d'un point de la droite.
+  \item Reconnaître deux droites parallèles ($m=m'$) ou perpendiculaires ($mm'=-1$).
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Papier quadrillé, règle.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,58 à 61.
+}
+
+\ouverture{%
+  \rh{I}{L'équation réduite d'une droite}{2,5}
+  \rh{II}{Détermination de l'équation d'une droite}{2,5}
+  \rh{III}{Parallélisme et orthogonalité de deux droites}{1,5}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Sur le plan du collège, muni d'un repère orthonormé (unité : $10\U{m}$), le portail est au point $A\coord{-1}{-3}$ et la bibliothèque au point $B\coord{2}{3}$. Un élève va de $A$ à $B$ en ligne droite.
+  \begin{enumerate}
+    \item Vérifier que pour $A$ et pour $B$, l'ordonnée est égale à « deux fois l'abscisse moins 1 ».
+    \item La fontaine est en $C\coord{3}{5}$, la buvette en $D\coord{4}{6}$. Placer les points : lesquels sont sur la droite $\dte{AB}$ ?
+    \item Comment décrire par une seule égalité tous les points de la droite $\dte{AB}$ ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : découvrir que $\dte{AB}$ a pour équation $y=2x-1$, de pente 2 (parties I et II).}
+}
+
+\difficultes{%
+    \item Confondre pente et ordonnée à l'origine dans $y=3-2x$ : réécrire d'abord sous la forme $y=-2x+3$, puis lire $m=-2$ et $p=3$.
+    \item Calculer la pente avec deux ordres différents : $\frac{y_B-y_A}{x_A-x_B}$. Écrire $B$ en premier en haut et en bas.
+    \item Croire que toute droite a une équation $y=mx+p$ : tracer $x=2$ et constater qu'elle n'a pas de pente.
+    \item Confondre perpendiculaires et pentes opposées ($2$ et $-2$) : faire calculer le produit $mm'$, il doit valoir $-1$.
+}
+
+\begin{deroulement}
+\partie{I}{L'équation réduite d'une droite (2 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait placer les points sur papier quadrillé, recueille les propositions.
+}{%
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+  $A$ : $2\times(-1)-1=-3$ \ et \ $B$ : $2\times2-1=3$.\\
+  $C$ : $2\times3-1=5$ : $C$ est sur $\dte{AB}$.\\
+  $D$ : $2\times4-1=7\neq6$ : $D$ n'est pas sur $\dte{AB}$.\\
+  Tous les points $M\coord{x}{y}$ de $\dte{AB}$ semblent vérifier $y=2x-1$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.6mm,y=3.6mm]
+    \repereXIII{-2}{5}{-4}{7}
+    \draw[marine,line width=0.7pt] (-1.4,-3.8) -- (3.9,6.8);
+    \foreach \p/\q/\n/\a in {-1/-3/A/right,2/3/B/right,3/5/C/right,4/6/D/right}
+      {\fill (\p,\q) circle (0.9pt); \node[font=\tiny,\a,inner sep=1.5pt] at (\p,\q) {$\n$};}
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Placent les points, testent la relation sur chaque point, tracent $\dte{AB}$.
+}{%
+  Le point $E\coord{0}{-1}$ est-il sur $\dte{AB}$ ?
+}
+\phase{rappel}{10}{%
+  Fait rappeler la lecture des coordonnées et le calcul d'une expression pour une valeur de $x$.
+}{%
+  Pour $x=-2$ : $2x-1=-5$ ; \ pour $x=\frac12$ : $2x-1=0$ ; \ pour $x=0$ : $2x-1=-1$.\\
+  Résoudre $2x-1=7$ : $x=4$.
+}{%
+  Calculent mentalement, rappellent l'ordre (abscisse ; ordonnée).
+}{%
+  Erreur fréquente : écrire $D\coord{6}{4}$ au lieu de $D\coord{4}{6}$.
+}
+\phase{decouverte}{20}{%
+  Fait compléter un tableau de points de $\dte{AB}$ et observer comment varie l'ordonnée.
+}{%
+  \begin{tabular}{|c|c|c|c|c|c|}\hline
+  $x$ & $-1$ & $0$ & $1$ & $2$ & $3$\\\hline
+  $y=2x-1$ & $-3$ & $-1$ & $1$ & $3$ & $5$\\\hline
+  \end{tabular}\\[1mm]
+  Quand $x$ augmente de 1, $y$ augmente de 2. La droite coupe l'axe des ordonnées au point $\coord{0}{-1}$.
+}{%
+  Complètent le tableau, placent les points, constatent qu'ils sont alignés.
+}{%
+  Quelle est l'ordonnée du point de $\dte{AB}$ d'abscisse 10 ?
+}
+\phase{institution}{30}{%
+  Dicte la définition, fait souligner $m$ et $p$ de deux couleurs, traite les exemples 1 et 2.
+}{%
+  \definition{Dans un repère, toute droite $\dte{D}$ non parallèle à l'axe des ordonnées a une équation de la forme \ $y=mx+p$, appelée \textbf{équation réduite} de $\dte{D}$.\\
+  $m$ est la \textbf{pente} (coefficient directeur) et $p$ l'\textbf{ordonnée à l'origine}.\\
+  $M\coord{x}{y}\in\dte{D}$ \ équivaut à \ $y=mx+p$.}
+  \exemple[Exemples]{$y=2x-1$ : $m=2$, $p=-1$ ; \ $y=-x+3$ : $m=-1$, $p=3$ ; \ $y=\frac12x$ : $m=\frac12$, $p=0$ ; \ $y=4-3x$ : $m=-3$, $p=4$.}
+  \exemple[Exemple 1]{$\dte{D}$ : $y=3x-1$. \ $3\times2-1=5$ donc $A\coord{2}{5}\in\dte{D}$ ; \ $3\times(-1)-1=-4\neq-3$ donc $B\coord{-1}{-3}\notin\dte{D}$.}
+  \exemple[Exemple 2]{Point de $\dte{D}$ d'abscisse 4 : $y=3\times4-1=11$, c'est $E\coord{4}{11}$. Point de $\dte{D}$ d'ordonnée 2 : $3x-1=2$, $x=1$, c'est $F\coord{1}{2}$.}
+}{%
+  Recopient, identifient $m$ et $p$, remplacent $x$ et $y$ par les coordonnées.
+}{%
+  Pente et ordonnée à l'origine de $y=5-x$ ?
+}
+\phase{institution}{25}{%
+  Montre qu'il suffit de deux points pour tracer la droite, choisit des abscisses simples.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}
+  \exemple[Exemple 3 : construction]{Tracer $\dte{\Delta}$ : $y=-2x+3$.\\[0.6mm]
+  \begin{tabular}{|c|c|c|}\hline
+  $x$ & $0$ & $2$\\\hline
+  $y$ & $3$ & $-1$\\\hline
+  \end{tabular}\\[0.6mm]
+  On place $\coord{0}{3}$ et $\coord{2}{-1}$, puis on trace la droite qui passe par ces deux points.}
+  \remarque{Un troisième point, $\coord{1}{1}$, permet de contrôler le tracé.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4mm,y=4mm]
+    \repereXIII{-1}{3}{-2}{4}
+    \draw[marine,line width=0.7pt,domain=-0.4:2.4,samples=2] plot (\x,{-2*\x+3});
+    \foreach \p/\q in {0/3,1/1,2/-1} {\fill (\p,\q) circle (0.9pt);}
+    \node[font=\tiny,marine,right] at (0.3,2.6) {$\dte{\Delta}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Choisissent deux valeurs de $x$, calculent $y$, tracent soigneusement.
+}{%
+  Tracer $y=x-2$.
+}
+\phase{institution}{25}{%
+  Présente les cas particuliers sur un même graphique, fait trouver l'équation de chaque axe.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+  \propriete[Cas particuliers]{\begin{itemize}
+    \item $y=p$ : droite parallèle à l'axe des abscisses (pente $0$).
+    \item $x=a$ : droite parallèle à l'axe des ordonnées ; elle n'a pas d'équation réduite ni de pente.
+    \item $y=mx$ : droite qui passe par l'origine $O$.
+  \end{itemize}}
+  \remarque[Remarques importantes]{l'axe des abscisses a pour équation $y=0$, l'axe des ordonnées $x=0$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4mm,y=4mm]
+    \repereXIII{-3}{3}{-2}{3}
+    \draw[marine,line width=0.7pt] (-3,2) -- (3.4,2) node[font=\tiny,above left,inner sep=1pt] {$y=2$};
+    \draw[rouge,line width=0.7pt] (-1,-2) -- (-1,3.4) node[font=\tiny,left,inner sep=1pt] {$x=-1$};
+    \draw[vert,line width=0.7pt] (-2,2) -- (2,-2) node[font=\tiny,right,inner sep=1pt] {$y=-x$};
+  \end{tikzpicture}
+  \end{minipage}
+  \exemple{$y=-x$ passe par $O$ et par $\coord{2}{-2}$ ; la droite $x=-1$ contient $\coord{-1}{0}$ et $\coord{-1}{2}$.}
+}{%
+  Lisent sur le graphique les coordonnées de plusieurs points de chaque droite.
+}{%
+  Équation de la droite parallèle à l'axe des abscisses passant par $\coord{5}{-4}$ ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait corriger au tableau question par question.
+}{%
+  \consigne{Exercice d'application.} Soit $\dte{D}$ : $y=-3x+2$.
+  \begin{enumerate}
+    \item Donner la pente et l'ordonnée à l'origine de $\dte{D}$.
+    \item Les points $A\coord{1}{-1}$ et $B\coord{-2}{7}$ appartiennent-ils à $\dte{D}$ ?
+    \item Déterminer le point de $\dte{D}$ d'abscisse $-1$, puis celui d'ordonnée $0$.
+    \item Tracer $\dte{D}$ et la droite $\dte{L}$ : $y=-1$.
+  \end{enumerate}
+  Réponses : 1) $m=-3$, $p=2$. \ 2) $A\in\dte{D}$ ; $B\notin\dte{D}$ (on trouve $8$). \ 3) $\coord{-1}{5}$ et $\coord{\frac23}{0}$. \ 4) $\dte{D}$ passe par $\coord{0}{2}$ et $\coord{1}{-1}$.
+}{%
+  Travaillent individuellement, puis comparent avec leur voisin.
+}{%
+  Erreur fréquente : $-3\times(-2)+2=-4$. Faire écrire les parenthèses.
+}
+
+\partie{II}{Détermination de l'équation d'une droite (2 h 30 min)}
+\phase{decouverte}{20}{%
+  Reprend $A\coord{-1}{-3}$ et $B\coord{2}{3}$ de la situation, fait calculer le rapport des différences des coordonnées.
+}{%
+  $\dfrac{y_B-y_A}{x_B-x_A}=\dfrac{3-(-3)}{2-(-1)}=\dfrac63=2$ : c'est la pente de $\dte{AB}$ : $y=2x-1$.\\
+  Avec $A$ et $C\coord{3}{5}$ : $\dfrac{5-(-3)}{3-(-1)}=\dfrac84=2$, même résultat.
+}{%
+  Calculent les différences, comparent avec la pente trouvée en partie I.
+}{%
+  Le résultat change-t-il si l'on part de $B$ ?
+}
+\phase{institution}{25}{%
+  Énonce la propriété 1, insiste sur le même ordre en haut et en bas, traite le cas $x_A=x_B$.
+}{%
+  \propriete[Propriété 1]{Soient $A\coord{x_A}{y_A}$ et $B\coord{x_B}{y_B}$ deux points tels que $x_A\neq x_B$. La pente de la droite $\dte{AB}$ est : \quad $m=\dfrac{y_B-y_A}{x_B-x_A}$.}
+  \remarque{si $x_A=x_B$, la droite $\dte{AB}$ est parallèle à l'axe des ordonnées ; son équation est $x=x_A$.}
+  \exemple{$A\coord{1}{4}$, $B\coord{3}{-2}$ : $m=\frac{-2-4}{3-1}=\frac{-6}{2}=-3$.\\
+  $C\coord{2}{5}$, $D\coord{2}{-1}$ : $\dte{CD}$ a pour équation $x=2$.}
+}{%
+  Recopient, calculent la pente de $\dte{AB}$ dans les deux ordres.
+}{%
+  Pente de $\dte{EF}$ avec $E\coord{0}{1}$ et $F\coord{4}{3}$.
+}
+\phase{institution}{30}{%
+  Présente les deux méthodes de détermination : par deux points, puis par la pente et un point.
+}{%
+  \methode[Droite définie par deux points]{On calcule la pente $m$ avec la propriété 1, puis on trouve $p$ en écrivant que $A$ vérifie $y_A=mx_A+p$.\\
+  Exemple : $A\coord{1}{4}$, $B\coord{3}{-2}$ ; $m=-3$ ; \ $4=-3\times1+p$, donc $p=7$.\\
+  $\dte{AB}$ : $y=-3x+7$. Contrôle avec $B$ : $-3\times3+7=-2$.}
+  \methode[Droite définie par sa pente et un point]{$\dte{D}$ a pour pente $2$ et passe par $E\coord{-1}{3}$ : \ $3=2\times(-1)+p$, donc $p=5$.\\
+  $\dte{D}$ : $y=2x+5$.}
+}{%
+  Suivent les étapes, contrôlent avec le deuxième point.
+}{%
+  Pourquoi peut-on utiliser $A$ ou $B$ pour calculer $p$ ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice d'application, fait passer trois élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} On donne $A\coord{-2}{1}$, $B\coord{2}{3}$ et $C\coord{4}{4}$.
+  \begin{enumerate}
+    \item Déterminer l'équation réduite de $\dte{AB}$.
+    \item Les points $A$, $B$ et $C$ sont-ils alignés ?
+    \item Déterminer l'équation de la droite $\dte{D}$ de pente $-2$ passant par $E\coord{3}{-1}$.
+  \end{enumerate}
+  Réponses : 1) $m=\frac24=\frac12$ ; $1=\frac12\times(-2)+p$, $p=2$ ; $\dte{AB}$ : $y=\frac12x+2$.\\
+  2) $\frac12\times4+2=4$ : $C\in\dte{AB}$, les points sont alignés. \ 3) $p=5$ ; $\dte{D}$ : $y=-2x+5$.
+}{%
+  Calculent, rédigent en suivant la méthode.
+}{%
+  Erreur fréquente : oublier le signe dans $x_B-x_A=2-(-2)$.
+}
+\phase{institution}{20}{%
+  Montre les deux façons de justifier une équation donnée dans l'énoncé.
+}{%
+  « Montrer que la droite $\dte{AB}$ a pour équation $y=2x-2$ », avec $A\coord{0}{-2}$ et $B\coord{3}{4}$.
+  \methode[Méthode 1 : vérification]{$2\times0-2=-2$ et $2\times3-2=4$ : $A$ et $B$ vérifient l'équation. Par deux points passe une seule droite, donc $\dte{AB}$ : $y=2x-2$.}
+  \methode[Méthode 2 : calcul]{$m=\frac{4-(-2)}{3-0}=2$ ; \ $A$ est sur l'axe des ordonnées, donc $p=-2$ : $y=2x-2$.}
+}{%
+  Comparent les deux méthodes, choisissent la plus rapide.
+}{%
+  Vérifier que $\dte{MN}$ : $y=x+1$ avec $M\coord{1}{2}$, $N\coord{-3}{-2}$.
+}
+\phase{evaluation}{15}{%
+  Pose une question écrite, ramasse quelques copies pour repérer les erreurs.
+}{%
+  Déterminer l'équation réduite de la droite passant par $M\coord{2}{1}$ et $N\coord{4}{7}$.\\
+  Réponse : $m=\frac{7-1}{4-2}=3$ ; \ $1=3\times2+p$, $p=-5$ ; \ $y=3x-5$.
+}{%
+  Répondent seuls sur une feuille.
+}{%
+  Contrôler avec $N$ : $3\times4-5=7$.
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison, explique les consignes.
+}{%
+  1) Équation de $\dte{AB}$ avec $A\coord{-1}{5}$ et $B\coord{2}{-1}$. \ 2) Équation de la droite de pente $\frac13$ passant par $F\coord{3}{0}$.\\
+  Réponses : 1) $m=-2$, $y=-2x+3$. \ 2) $y=\frac13x-1$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Parallélisme et orthogonalité de deux droites (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait tracer trois droites dans un même repère, puis comparer leurs pentes.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}
+  $\dte{D_1}$ : $y=2x+1$ ; \ $\dte{D_2}$ : $y=2x-2$ ; \ $\dte{D_3}$ : $y=-\frac12x+1$.\\[0.6mm]
+  $\dte{D_1}$ et $\dte{D_2}$ semblent parallèles : même pente $2$.\\
+  $\dte{D_1}$ et $\dte{D_3}$ semblent perpendiculaires : $2\times\left(-\frac12\right)=-1$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.6mm,y=3.6mm]
+    \repereXIII{-3}{3}{-3}{4}
+    \draw[marine,line width=0.7pt,domain=-2:1.5,samples=2] plot (\x,{2*\x+1}) node[font=\tiny,left,inner sep=1pt] {$D_1$};
+    \draw[rouge,line width=0.7pt,domain=-0.5:2.5,samples=2] plot (\x,{2*\x-2}) node[font=\tiny,right,inner sep=1pt] {$D_2$};
+    \draw[vert,line width=0.7pt,domain=-3:3,samples=2] plot (\x,{-0.5*\x+1}) node[font=\tiny,below,inner sep=1.5pt] {$D_3$};
+    \coordinate (I) at (0,1); \coordinate (P) at (1,3); \coordinate (Q) at (2,0);
+    \angledroit{P}{I}{Q}
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Tracent les droites, mesurent l'angle entre $\dte{D_1}$ et $\dte{D_3}$ avec l'équerre.
+}{%
+  Que remarque-t-on pour les pentes de deux droites parallèles ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété 2, fait justifier chaque exemple par les pentes.
+}{%
+  \propriete[Propriété 2]{Soient $\dte{D}$ : $y=mx+p$ et $\dte{D'}$ : $y=m'x+p'$.\\
+  $\dte{D}\parallel\dte{D'}$ \ équivaut à \ $m=m'$.}
+  \exemple[Exemples]{$y=3x-1$ et $y=3x+5$ sont parallèles. \ $y=-x+2$ et $y=x+2$ ne sont pas parallèles ($-1\neq1$).}
+}{%
+  Recopient, comparent les pentes.
+}{%
+  $y=4x$ et $y=4x-7$ sont-elles parallèles ?
+}
+\phase{application}{15}{%
+  Fait déterminer l'équation d'une parallèle passant par un point.
+}{%
+  \consigne{Exercice d'application.} Déterminer l'équation de la droite $\dte{\Delta}$ passant par $A\coord{1}{-2}$ et parallèle à $\dte{D}$ : $y=-3x+4$.\\
+  Réponse : $m=-3$ ; \ $-2=-3\times1+p$, $p=1$ ; \ $\dte{\Delta}$ : $y=-3x+1$.
+}{%
+  Utilisent la même pente, calculent $p$ avec le point $A$.
+}{%
+  Erreur fréquente : garder aussi $p=4$.
+}
+\phase{institution}{15}{%
+  Énonce la propriété 3 (repère orthonormé), la vérifie sur la figure de la découverte.
+}{%
+  \propriete[Propriété 3]{Dans un repère orthonormé, soient $\dte{D}$ : $y=mx+p$ et $\dte{D'}$ : $y=m'x+p'$.\\
+  $\dte{D}\perp\dte{D'}$ \ équivaut à \ $m\times m'=-1$.}
+  \exemple{$y=4x-1$ et $y=-\frac14x+3$ sont perpendiculaires : $4\times\left(-\frac14\right)=-1$.}
+}{%
+  Recopient, calculent le produit des pentes.
+}{%
+  $y=3x$ et $y=-3x$ sont-elles perpendiculaires ?
+}
+\phase{application}{15}{%
+  Fait déterminer l'équation d'une perpendiculaire passant par un point.
+}{%
+  \consigne{Exercice d'application.} Déterminer l'équation de la droite $\dte{L}$ passant par $B\coord{2}{1}$ et perpendiculaire à $\dte{D}$ : $y=2x-3$.\\
+  Réponse : $2\times m'=-1$, $m'=-\frac12$ ; \ $1=-\frac12\times2+p$, $p=2$ ; \ $\dte{L}$ : $y=-\frac12x+2$.
+}{%
+  Cherchent $m'$ tel que $2m'=-1$, puis calculent $p$.
+}{%
+  Erreur fréquente : prendre $m'=-2$ ou $m'=\frac12$.
+}
+\phase{evaluation}{15}{%
+  Propose un questionnaire rapide, corrige collectivement.
+}{%
+  Parallèles, perpendiculaires ou ni l'un ni l'autre ?\\
+  1) $y=5x+1$ et $y=5x-3$ \quad 2) $y=3x$ et $y=-3x$ \quad 3) $y=\frac23x$ et $y=-\frac32x+1$\\
+  Réponses : 1) parallèles ; \ 2) ni l'un ni l'autre ($3\times(-3)=-9$) ; \ 3) perpendiculaires.
+}{%
+  Répondent sur l'ardoise en justifiant par les pentes.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau récapitulatif du chapitre.
+}{%
+  $\dte{D}$ : $y=mx+p$ ($m$ pente, $p$ ordonnée à l'origine) ; \ cas $y=p$ et $x=a$ ; \ $m=\frac{y_B-y_A}{x_B-x_A}$ ; \ $p$ par un point de la droite ; \ parallèles : $m=m'$ ; \ perpendiculaires (repère orthonormé) : $mm'=-1$.
+}{%
+  Complètent le tableau dans leur cahier.
+}{%
+  Questions orales rapides sur chaque propriété.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).} Repère orthonormé ; $A\coord{1}{3}$, $B\coord{3}{7}$, $C\coord{-1}{2}$.
+  \begin{enumerate}
+    \item (2 pts) Calculer la pente de $\dte{AB}$. \hfill $m=2$
+    \item (2 pts) Déterminer l'équation réduite de $\dte{AB}$. \hfill $y=2x+1$
+    \item (1 pt) Le point $E\coord{-2}{-3}$ appartient-il à $\dte{AB}$ ? \hfill oui
+    \item (2,5 pts) Équation de $\dte{D}$ passant par $C$, parallèle à $\dte{AB}$. \hfill $y=2x+4$
+    \item (2,5 pts) Équation de $\dte{\Delta}$ passant par $C$, perpendiculaire à $\dte{AB}$. \hfill $y=-\frac12x+\frac32$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Tracer $y=x-2$ (points $\coord{0}{-2}$ et $\coord{2}{0}$). Montrer que $A\coord{-1}{0}$, $B\coord{1}{4}$, $C\coord{3}{8}$ sont alignés (pentes de $\dte{AB}$ et $\dte{BC}$ égales à 2).\\
+  \consigne{Approfondissement.} $K\coord{1}{1}$, $L\coord{3}{5}$, $M\coord{5}{4}$ : montrer que le triangle $KLM$ est rectangle en $L$ (pentes $2$ et $-\frac12$, produit $-1$).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

@@ -1,0 +1,466 @@
+% Fiche S1, chapitre 9 : Angles d'un triangle et triangles particuliers (8 h)
+% Vérification des calculs et des figures : verif/f09.py
+\begin{fiche}{1}{9}{Angles d'un triangle et triangles particuliers}{8}
+\newcommand{\ddte}[1]{[#1)}
+\tikzset{code1/.style={postaction={decorate,decoration={markings,mark=at position 0.5 with {\draw[line width=0.5pt] (0,-1.1mm) -- (0,1.1mm);}}}},
+         code2/.style={postaction={decorate,decoration={markings,mark=at position 0.5 with {\draw[line width=0.5pt] (-0.5mm,-1.1mm) -- (-0.5mm,1.1mm) (0.5mm,-1.1mm) -- (0.5mm,1.1mm);}}}}}
+
+\cadre{%
+  \item Demi-droite $\ddte{OA}$, points alignés (chapitre 7).
+  \item Droites perpendiculaires, angle droit à l'équerre (chapitre 7).
+  \item Triangle : sommets, côtés ; tracer au compas.
+  \item Addition et soustraction de nombres décimaux.
+}{%
+  \item Nommer un angle, le mesurer et le tracer avec un rapporteur.
+  \item Reconnaître la nature d'un angle.
+  \item Reconnaître des angles adjacents, complémentaires, supplémentaires, opposés par le sommet.
+  \item Calculer la mesure d'un angle d'un triangle.
+  \item Reconnaître un triangle rectangle, isocèle, équilatéral ; utiliser l'inégalité triangulaire.
+}{%
+  \item Connaître le vocabulaire (sommet, côtés, notation $\ang{AOB}$) et les angles particuliers.
+  \item Utiliser la somme des angles d'un triangle ($180\dg$).
+  \item Connaître les propriétés des angles des triangles particuliers et leurs réciproques.
+  \item Savoir si un triangle est constructible à partir de trois longueurs.
+}{%
+  \item Tableau, craies de couleur.
+  \item Rapporteur, règle, équerre, compas.
+  \item Papier, ciseaux, bandelettes de carton.
+  \item Papier calque.
+  \item Manuel de l'élève.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cours du professeur, p.\,72 à 90.
+}
+
+\ouverture{%
+  \rh{I}{Angles : définition, vocabulaire, angles particuliers}{1,5}
+  \rh{II}{Angles adjacents, complémentaires, supplémentaires, opposés par le sommet}{1,5}
+  \rh{III}{La somme des angles d'un triangle}{1}
+  \rh{IV}{Triangles particuliers}{1,5}
+  \rh{V}{Inégalité triangulaire}{1}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour la fête du collège, Salma découpe des fanions triangulaires dans du carton.
+  \begin{enumerate}
+    \item Elle trace un fanion dont deux angles mesurent $50\dg$ et $60\dg$. Sans rapporteur, combien mesure le troisième angle ?
+    \item Son frère propose un fanion dont les côtés mesurent $4\U{cm}$, $5\U{cm}$ et $10\U{cm}$. Peut-elle le construire ?
+    \item Elle veut un fanion dont les trois côtés ont la même longueur. Que peut-on dire de ses angles ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : découvrir la somme des angles d'un triangle (partie III), les angles des triangles particuliers (partie IV) et l'inégalité triangulaire (partie V).}
+}
+
+\difficultes{%
+    \item Lire la mauvaise graduation du rapporteur : estimer d'abord si l'angle est aigu ou obtus, puis partir du zéro placé sur un côté.
+    \item Nommer un angle sans mettre le sommet au milieu ($\ang{OAB}$ pour $\ang{AOB}$) : entourer d'abord le sommet sur la figure.
+    \item Confondre complémentaires ($90\dg$) et supplémentaires ($180\dg$) : « c » avant « s » dans l'alphabet, comme $90$ avant $180$.
+    \item Croire qu'on construit toujours un triangle avec trois longueurs : comparer la plus grande à la somme des deux autres, essayer avec des bandelettes.
+}
+
+\begin{deroulement}
+\partie{I}{Angles : définition, vocabulaire et angles particuliers (1 h 30 min)}
+\phase{situation}{10}{%
+  Présente la situation-problème, fait tracer le fanion de la question 1 au rapporteur, recueille les mesures du troisième angle.
+}{%
+  Les élèves tracent un côté, puis les angles de $50\dg$ et $60\dg$ à ses extrémités : le troisième angle mesure environ $70\dg$.\\
+  Pour répondre sans rapporteur, il faut connaître les angles et leurs propriétés : c'est l'objet du chapitre.
+}{%
+  Tracent le fanion, mesurent le troisième angle, comparent leurs mesures.
+}{%
+  Les mesures trouvées sont-elles toutes égales ? Pourquoi ?
+}
+\phase{decouverte}{15}{%
+  Fait mesurer des angles tracés sur une fiche, puis construire des angles de mesure donnée ; fait formuler la méthode.
+}{%
+  \methode[Mesurer ou tracer un angle avec le rapporteur]{On place le centre du rapporteur sur le sommet et le zéro sur un côté. On lit la graduation sur l'autre côté, en partant du zéro.}
+  Tracer : $\ang{ABC}=52\dg$ ; \ $\ang{EDF}=21\dg$ ; \ $\ang{GHI}=105\dg$ ; \ $\ang{JKL}=90\dg$ ; \ $\ang{MNO}=148\dg$.
+}{%
+  Mesurent, tracent, contrôlent entre voisins.
+}{%
+  Erreur fréquente : lire $128\dg$ au lieu de $52\dg$ (mauvaise graduation).
+}
+\phase{institution}{35}{%
+  Dicte la définition, insiste sur le sommet écrit au milieu, présente les angles particuliers avec l'équerre et la règle.
+}{%
+  \definition{%
+  \begin{minipage}[t]{0.72\linewidth}\vspace{0pt}\raggedright
+  Deux demi-droites $\ddte{OA}$ et $\ddte{OB}$ de même origine $O$ forment un \textbf{angle}, noté $\ang{AOB}$ ou $\ang{BOA}$ : le \textbf{sommet} $O$ s'écrit au milieu. Les demi-droites $\ddte{OA}$ et $\ddte{OB}$ sont les \textbf{côtés} de l'angle. Un angle se mesure en degrés ($\dg$) avec un rapporteur.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.26\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (O) at (0,0); \coordinate (A) at (19,0); \coordinate (B) at ({17*cos(50)},{17*sin(50)});
+    \draw[line width=0.6pt] (22,0) -- (O) -- ({20*cos(50)},{20*sin(50)});
+    \pic[draw,sarcelle,line width=0.6pt,angle radius=4.5mm] {angle=A--O--B};
+    \node[font=\scriptsize] at (A) {$\times$}; \node[font=\scriptsize] at (B) {$\times$};
+    \node[below,font=\scriptsize] at (A) {$A$}; \node[left,font=\scriptsize] at (B) {$B$};
+    \node[below left,font=\scriptsize,inner sep=1pt] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \regle[Angles particuliers]{%
+  {\setlength{\tabcolsep}{1.5mm}\begin{tabular}{@{}llllll@{}}
+  \textbf{nul} & \textbf{aigu} & \textbf{droit} & \textbf{obtus} & \textbf{plat} & \textbf{plein}\\
+  $0\dg$ & entre $0\dg$ et $90\dg$ & $90\dg$ & entre $90\dg$ et $180\dg$ & $180\dg$ & $360\dg$
+  \end{tabular}}\\[0.5mm]
+  Deux angles sont \textbf{égaux} s'ils ont la même mesure. Exemple : $\ang{AOB}=\ang{MNP}=37\dg$.}
+}{%
+  Recopient, nomment le sommet et les côtés de plusieurs angles, citent un exemple de chaque angle particulier dans la classe.
+}{%
+  Donner le sommet et les côtés de $\ang{EFG}$. Un angle de $90{,}5\dg$ est-il droit ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait tracer les angles au rapporteur, corrige au tableau.
+}{%
+  \consigne{Exercice d'application.} 1) Donner la nature de chaque angle : $\ang{ABC}=45\dg$ ; $\ang{FED}=13{,}5\dg$ ; $\ang{HIJ}=180\dg$ ; $\ang{KLM}=100{,}4\dg$ ; $\ang{OPS}=89{,}9\dg$ ; $\ang{XVZ}=179{,}9\dg$.\\
+  2) Tracer $\ang{xOy}=65\dg$ et $\ang{ABC}=130\dg$, puis donner leur nature.\\[1mm]
+  Réponses : 1) aigu ; aigu ; plat ; obtus ; aigu ; obtus. \ 2) $65\dg$ : aigu ; $130\dg$ : obtus.
+}{%
+  Comparent chaque mesure à $0\dg$, $90\dg$ et $180\dg$, tracent avec soin.
+}{%
+  Erreur fréquente : dire que $89{,}9\dg$ est droit.
+}
+\phase{evaluation}{10}{%
+  Pose une question flash au tableau, corrige aussitôt.
+}{%
+  Nature des angles de mesures $90\dg$, $147\dg$, $0\dg$, $360\dg$ et $91\dg$.\\
+  Réponses : droit ; obtus ; nul ; plein ; obtus.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs pour le soutien.
+}
+
+\partie{II}{Angles adjacents, complémentaires, supplémentaires, opposés par le sommet (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait tracer cinq angles et chercher des sommes particulières, puis comparer au papier calque deux angles formés par deux droites sécantes.
+}{%
+  Angles : $34\dg$, $108\dg$, $82\dg$, $72\dg$, $56\dg$. \ $34+56=90$ : ces deux angles sont \textbf{complémentaires}. \ $108+72=180$ : ils sont \textbf{supplémentaires}.\\
+  Deux droites sécantes : le calque montre que deux angles « face à face » au point d'intersection ont la même mesure.
+}{%
+  Tracent, additionnent les mesures, superposent le calque.
+}{%
+  Quel angle de la liste est complémentaire de $34\dg$ ?
+}
+\phase{institution}{35}{%
+  Dicte les définitions, fait vérifier les trois conditions de l'adjacence sur la figure, énonce la propriété des angles opposés par le sommet.
+}{%
+  \definition[Angles adjacents]{%
+  \begin{minipage}[t]{0.74\linewidth}\vspace{0pt}\raggedright
+  Deux angles sont \textbf{adjacents} lorsqu'ils ont le même sommet, un côté commun, et qu'ils sont situés de part et d'autre de ce côté commun.\\
+  Ci-contre : $\ang{AOB}$ et $\ang{BOC}$ sont adjacents (sommet $O$, côté commun $\ddte{OB}$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.24\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (O) at (0,0); \coordinate (A) at (18,0);
+    \coordinate (B) at ({18*cos(35)},{18*sin(35)}); \coordinate (C) at ({16*cos(85)},{16*sin(85)});
+    \draw[line width=0.6pt] (A) -- (O) -- (B) (O) -- (C);
+    \pic[draw,sarcelle,line width=0.6pt,angle radius=5.5mm] {angle=A--O--B};
+    \pic[draw,orangefonce,line width=0.6pt,angle radius=3.5mm] {angle=B--O--C};
+    \node[above,font=\scriptsize,inner sep=1pt] at (A) {$A$}; \node[right,font=\scriptsize,inner sep=1pt] at (B) {$B$};
+    \node[right,font=\scriptsize,inner sep=1pt] at (C) {$C$}; \node[below left,font=\scriptsize,inner sep=1pt] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \definition[Angles complémentaires, supplémentaires]{Deux angles sont \textbf{complémentaires} si la somme de leurs mesures est $90\dg$ (exemple : $50\dg+40\dg=90\dg$) ; ils sont \textbf{supplémentaires} si cette somme est $180\dg$ (exemple : $130\dg+50\dg=180\dg$).}
+  \propriete[Angles opposés par le sommet]{%
+  \begin{minipage}[t]{0.72\linewidth}\vspace{0pt}\raggedright
+  Deux angles sont \textbf{opposés par le sommet} lorsqu'ils ont le même sommet et que leurs côtés sont dans le prolongement l'un de l'autre.\\
+  \textbf{Propriété :} si deux angles sont opposés par le sommet, alors ils ont la même mesure. Ci-contre : $\ang{AOB}=\ang{COD}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.26\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at ({9*cos(10)},{9*sin(10)}); \coordinate (C) at ({-9*cos(10)},{-9*sin(10)});
+    \coordinate (B) at ({8.5*cos(48)},{8.5*sin(48)}); \coordinate (D) at ({-8.5*cos(48)},{-8.5*sin(48)});
+    \draw[line width=0.6pt] (A) -- (C) (B) -- (D);
+    \pic[draw,sarcelle,line width=0.6pt,angle radius=3.5mm] {angle=A--O--B};
+    \pic[draw,sarcelle,line width=0.6pt,angle radius=3.5mm] {angle=C--O--D};
+    \node[right,font=\scriptsize,inner sep=1pt] at (A) {$A$}; \node[above,font=\scriptsize,inner sep=1pt] at (B) {$B$};
+    \node[left,font=\scriptsize,inner sep=1pt] at (C) {$C$}; \node[below,font=\scriptsize,inner sep=1pt] at (D) {$D$};
+    \node[right,font=\scriptsize,inner sep=1.5pt] at (0,-1) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, cherchent des angles non adjacents et disent pourquoi, colorient de la même couleur les angles opposés par le sommet.
+}{%
+  $\ang{AOB}$ et $\ang{AOC}$ sont-ils adjacents ? Si $\ang{AOB}=38\dg$, combien mesure $\ang{COD}$ ?
+}
+\phase{application}{25}{%
+  Fait calculer les angles de la figure en justifiant chaque calcul, corrige au tableau.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} $A$, $O$, $B$ sont alignés, $\ang{AOC}=125\dg$ et $\ang{COD}=90\dg$. Calculer $\ang{COB}$, $\ang{BOD}$ et $\ang{AOD}$. Citer deux angles complémentaires.\\[1mm]
+  Réponses : $\ang{AOB}$ est plat, donc $\ang{COB}=180\dg-125\dg=55\dg$ ; \ $\ang{BOD}=90\dg-55\dg=35\dg$ ; \ $\ang{AOD}=180\dg-35\dg=145\dg$. \ $\ang{COB}$ et $\ang{BOD}$ sont complémentaires ($55+35=90$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (O) at (0,0); \coordinate (A) at (-16,0); \coordinate (B) at (16,0);
+    \coordinate (C) at ({14*cos(55)},{14*sin(55)}); \coordinate (D) at ({14*cos(35)},{-14*sin(35)});
+    \draw[line width=0.6pt] (A) -- (B) (O) -- (C) (O) -- (D);
+    \pic[draw,sarcelle,line width=0.6pt,angle radius=3.5mm,pic text={\scriptsize$125\dg$},angle eccentricity=2] {angle=C--O--A};
+    \angledroit{D}{O}{C}
+    \node[below,font=\scriptsize] at (A) {$A$}; \node[below,font=\scriptsize] at (B) {$B$};
+    \node[right,font=\scriptsize] at (C) {$C$}; \node[right,font=\scriptsize] at (D) {$D$};
+    \node[below,font=\scriptsize] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Repèrent l'angle plat et l'angle droit, rédigent « ... donc ... ».
+}{%
+  Erreur fréquente : $\ang{COB}=125\dg-90\dg$.
+}
+\phase{devoir}{15}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Calculer le complémentaire de $35\dg$ et de $72\dg$, le supplémentaire de $35\dg$, $110\dg$ et $90\dg$. Les angles de $48\dg$ et $42\dg$ sont-ils complémentaires ? ceux de $125\dg$ et $65\dg$ supplémentaires ?\\
+  Réponses : $55\dg$ ; $18\dg$ ; $145\dg$ ; $70\dg$ ; $90\dg$ ; oui ($90\dg$) ; non ($190\dg$).
+}{%
+  Notent l'exercice dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{La somme des angles d'un triangle (1 h)}
+\phase{decouverte}{15}{%
+  Fait tracer un triangle sur papier uni, découper ses trois angles et les placer côte à côte.
+}{%
+  Les trois angles découpés, placés deux à deux adjacents, forment un \textbf{angle plat}.\\
+  Fanion de Salma : $50\dg+60\dg+70\dg=180\dg$. \ Conjecture : la somme des angles d'un triangle vaut $180\dg$.
+}{%
+  Découpent, assemblent, comparent avec leurs voisins (triangles différents).
+}{%
+  Le résultat dépend-il de la forme du triangle ?
+}
+\phase{institution}{10}{%
+  Énonce la propriété et fait retrouver le troisième angle du fanion.
+}{%
+  \propriete{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  Dans un triangle, la somme des mesures des trois angles est égale à $180\dg$.\\
+  Dans le triangle $EFG$ : $\ang{E}+\ang{F}+\ang{G}=180\dg$.\\
+  Ici : $\ang{G}=180\dg-(50\dg+60\dg)=70\dg$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (E) at (0,0); \coordinate (F) at (26,0);
+    \coordinate (G) at ({26*sin(60)/sin(70)*cos(50)},{26*sin(60)/sin(70)*sin(50)});
+    \draw[line width=0.6pt] (E) -- (F) -- (G) -- cycle;
+    \pic[draw,sarcelle,angle radius=3.5mm,pic text={\scriptsize$50\dg$},angle eccentricity=2] {angle=F--E--G};
+    \pic[draw,sarcelle,angle radius=3.5mm,pic text={\scriptsize$60\dg$},angle eccentricity=2] {angle=G--F--E};
+    \pic[draw,sarcelle,angle radius=3.5mm,pic text={\scriptsize$70\dg$},angle eccentricity=2] {angle=E--G--F};
+    \node[left,font=\scriptsize] at (E) {$E$}; \node[right,font=\scriptsize] at (F) {$F$}; \node[above,font=\scriptsize] at (G) {$G$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient la propriété, répondent à la question 1 de la situation.
+}{%
+  Un triangle peut-il avoir deux angles obtus ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait rédiger un cas au tableau.
+}{%
+  \consigne{Exercice d'application.} Dans chaque triangle, calculer le troisième angle :\\
+  1) $72\dg$ et $22\dg$ ; \ 2) $13{,}5\dg$ et $45{,}5\dg$ ; \ 3) $70\dg$ et $30\dg$ ; \ 4) $40\dg$ et $75\dg$.\\
+  5) Peut-on avoir un triangle $ABC$ avec $\ang{A}=120\dg$ et $\ang{B}=75\dg$ ?\\[1mm]
+  Réponses : 1) $180-94=86\dg$ ; \ 2) $180-59=121\dg$ ; \ 3) $80\dg$ ; \ 4) $65\dg$ ; \ 5) non, car $120+75=195>180$.
+}{%
+  Additionnent les deux angles connus, retranchent de $180\dg$.
+}{%
+  Erreur fréquente : oublier d'additionner les deux angles avant de soustraire.
+}
+\phase{evaluation}{10}{%
+  Pose deux questions flash, corrige aussitôt.
+}{%
+  1) $\ang{A}=90\dg$ et $\ang{B}=27\dg$ : calculer $\ang{C}$. \ 2) $\ang{A}=\ang{B}=45\dg$ : calculer $\ang{C}$.\\
+  Réponses : 1) $63\dg$ ; \ 2) $90\dg$, le triangle est rectangle en $C$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Faire justifier par la propriété.
+}
+
+\partie{IV}{Triangles particuliers (1 h 30 min)}
+\phase{decouverte}{10}{%
+  Fait calculer le troisième angle d'un triangle $MNO$ dont deux angles mesurent $40\dg$ et $50\dg$, puis la somme des angles aigus d'un triangle rectangle.
+}{%
+  $MNO$ : $180-(40+50)=90$, le troisième angle est droit : le triangle est rectangle.\\
+  $ABC$ rectangle en $A$ : $\ang{B}+\ang{C}=180\dg-90\dg=90\dg$.
+}{%
+  Calculent, font le lien avec les angles complémentaires.
+}{%
+  Que valent ensemble les deux angles aigus d'un triangle rectangle ?
+}
+\phase{institution}{20}{%
+  Dicte la définition, la propriété et sa réciproque, fait colorier l'hypoténuse.
+}{%
+  \definition[Triangle rectangle]{%
+  \begin{minipage}[t]{0.74\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{triangle rectangle} est un triangle qui a un angle droit. Si $ABC$ est rectangle en $A$, $\seg{BC}$ est l'\textbf{hypoténuse} ; $\seg{AB}$ et $\seg{AC}$ sont les côtés de l'angle droit.\\
+  \textbf{Propriété :} si un triangle est rectangle, alors ses deux angles aigus sont complémentaires.\\
+  \textbf{Réciproque :} si un triangle a deux angles complémentaires, alors il est rectangle.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.24\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (0,11); \coordinate (C) at (16,0);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=1.3pt] (B) -- (C);
+    \angledroit{B}{A}{C}
+    \node[left,font=\scriptsize] at (A) {$A$}; \node[left,font=\scriptsize] at (B) {$B$}; \node[below,font=\scriptsize] at (C) {$C$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \exemple{$ABC$ est rectangle en $A$ et $\ang{ABC}=34\dg$, donc $\ang{ACB}=90\dg-34\dg=56\dg$.}
+}{%
+  Recopient, repèrent l'hypoténuse (en face de l'angle droit).
+}{%
+  $EFG$ a deux angles de $25\dg$ et $65\dg$ : est-il rectangle ?
+}
+\phase{institution}{30}{%
+  Fait construire au compas un triangle isocèle et un triangle équilatéral de côté $3\U{cm}$, plier et mesurer les angles, puis énonce les propriétés.
+}{%
+  \definition[Triangle isocèle]{%
+  \begin{minipage}[t]{0.77\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{triangle isocèle} a deux côtés de même longueur. $ABC$ est isocèle en $A$ si $AB=AC$ : $A$ est le \textbf{sommet principal}, $\seg{BC}$ est la \textbf{base}.\\
+  \textbf{Propriété :} si un triangle est isocèle, alors ses deux angles à la base sont égaux.\\
+  \textbf{Réciproque :} si un triangle a deux angles égaux, alors il est isocèle.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.21\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (7,0); \coordinate (A) at (3.5,{3.5*tan(70)});
+    \draw[line width=0.6pt,code1] (A) -- (B); \draw[line width=0.6pt,code1] (A) -- (C);
+    \draw[line width=0.6pt] (B) -- (C);
+    \pic[draw,sarcelle,angle radius=2.2mm] {angle=C--B--A};
+    \pic[draw,sarcelle,angle radius=2.2mm] {angle=A--C--B};
+    \node[left,font=\scriptsize] at (B) {$B$}; \node[right,font=\scriptsize] at (C) {$C$}; \node[above,font=\scriptsize] at (A) {$A$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Un triangle \textbf{isocèle rectangle} a ses deux angles à la base égaux à $45\dg$ ; si $\ang{ABC}=\ang{ACB}=45\dg$, alors $ABC$ est rectangle et isocèle en $A$.}
+  \definition[Triangle équilatéral]{%
+  \begin{minipage}[t]{0.77\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{triangle équilatéral} a ses trois côtés de même longueur.\\
+  \textbf{Propriété :} si un triangle est équilatéral, alors ses trois angles mesurent $60\dg$.\\
+  \textbf{Réciproque :} si un triangle a ses trois angles égaux, alors il est équilatéral.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.21\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (10,0); \coordinate (A) at (5,{5*sqrt(3)});
+    \draw[line width=0.6pt,code1] (A) -- (B); \draw[line width=0.6pt,code1] (B) -- (C); \draw[line width=0.6pt,code1] (C) -- (A);
+    \pic[draw,sarcelle,angle radius=2.2mm] {angle=C--B--A};
+    \pic[draw,sarcelle,angle radius=2.2mm] {angle=A--C--B};
+    \pic[draw,sarcelle,angle radius=2.2mm] {angle=B--A--C};
+    \node[left,font=\scriptsize] at (B) {$B$}; \node[right,font=\scriptsize] at (C) {$C$}; \node[above,font=\scriptsize] at (A) {$A$};
+  \end{tikzpicture}
+  \end{minipage}}
+  Retour à la situation (question 3) : le fanion a trois angles de $60\dg$ ($180\div3=60$).
+}{%
+  Construisent, plient : les angles à la base se superposent ; mesurent $60\dg$ dans le triangle équilatéral.
+}{%
+  $ABC$ est isocèle en $A$ : quels angles sont égaux ? Un triangle isocèle d'angle principal $60\dg$ est-il équilatéral ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait justifier chaque réponse par une propriété, corrige au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  1) $EFG$ est rectangle en $F$ et $\ang{EGF}=30\dg$. Calculer $\ang{FEG}$.\\
+  2) $ABC$ est isocèle en $A$ et $\ang{BAC}=40\dg$. Calculer $\ang{ABC}$ et $\ang{ACB}$.\\
+  3) $EFG$ est isocèle en $E$ et $\ang{EFG}=52\dg$. Calculer $\ang{EGF}$ et $\ang{FEG}$.\\
+  4) $MNP$ est rectangle et isocèle en $P$. Calculer $\ang{PMN}$ et $\ang{PNM}$.\\
+  5) Tracer le triangle équilatéral $PLM$ de périmètre $15\U{cm}$.\\[1mm]
+  Réponses : 1) $90-30=60\dg$ ; \ 2) $(180-40)\div2=70\dg$ chacun ; \ 3) $\ang{EGF}=52\dg$ et $\ang{FEG}=180-104=76\dg$ ; \ 4) $45\dg$ chacun ; \ 5) côté $15\div3=5\U{cm}$.
+}{%
+  Repèrent le sommet principal et la base, rédigent les calculs.
+}{%
+  Erreur fréquente : dans 3), prendre $\ang{FEG}=52\dg$ (mauvais angle à la base).
+}
+
+\partie{V}{Inégalité triangulaire (1 h)}
+\phase{decouverte}{15}{%
+  Distribue des bandelettes de $3$, $5$, $7$, $10$ et $12\U{cm}$, fait chercher avec lesquelles on peut former un triangle.
+}{%
+  $3$, $5$, $7$ : oui. \ $5$, $7$, $10$ : oui. \ $3$, $5$, $12$ : non. \ $3$, $5$, $10$ : non.\\
+  $12$, $5$, $7$ : non, les bandelettes se couchent sur la plus grande ($5+7=12$).\\
+  Sans figure : $21\U{cm}$, $25\U{cm}$, $42\U{cm}$ : oui, car $42<21+25=46$.
+}{%
+  Manipulent, notent les cas possibles, cherchent une règle.
+}{%
+  Quelle règle permet de prévoir le résultat sans bandelettes ?
+}
+\phase{institution}{15}{%
+  Énonce l'inégalité triangulaire, le cas d'égalité et la règle pratique.
+}{%
+  \propriete[Inégalité triangulaire]{Dans un triangle $ABC$, la longueur de chaque côté est inférieure à la somme des longueurs des deux autres : $AB<AC+CB$ ; \ $AC<AB+BC$ ; \ $BC<BA+AC$.\\
+  \textbf{Cas d'égalité :} si $A\in\seg{BC}$, alors $BC=BA+AC$ ; si $BC=BA+AC$, alors $A\in\seg{BC}$ (points alignés).}
+  \regle[Triangle constructible]{On peut construire un triangle si la plus grande longueur est strictement inférieure à la somme des deux autres. (Le plus court chemin de $B$ à $C$ est la ligne droite.)}
+}{%
+  Recopient, appliquent la règle aux cas des bandelettes.
+}{%
+  $7\U{cm}$, $3\U{cm}$, $4\U{cm}$ : triangle ou points alignés ?
+}
+\phase{application}{30}{%
+  Fait appliquer la règle, puis construire un triangle au compas en écrivant les étapes.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} 1) Existe-t-il un triangle de côtés : $17$, $5$ et $3\U{cm}$ ? $11$, $5$ et $6\U{mm}$ ? $3{,}5$, $4{,}5$ et $5{,}5\U{cm}$ ?\\
+  2) Construire $ABC$ avec $AB=6\U{cm}$, $AC=4\U{cm}$, $BC=5\U{cm}$. \ 3) Question 2 de la situation.\\[1mm]
+  Réponses : 1) non ($17>8$) ; non ($11=5+6$, alignés) ; oui ($5{,}5<8$). \ 2) $6<9$ : on trace $\seg{AB}$, puis deux arcs de centres $A$ (rayon $4\U{cm}$) et $B$ (rayon $5\U{cm}$). \ 3) non : $10>4+5=9$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.25,{sqrt(16-2.25*2.25)});
+    \draw[grisclair,line width=0.4pt] ({4*cos(50)},{4*sin(50)}) arc[start angle=50,end angle=62,radius=4];
+    \draw[grisclair,line width=0.4pt] ({6+5*cos(132)},{5*sin(132)}) arc[start angle=132,end angle=145,radius=5];
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \node[below,font=\scriptsize] at (3,0) {$6\U{cm}$};
+    \node[left,font=\scriptsize,inner sep=1pt] at (1.05,1.8) {$4\U{cm}$};
+    \node[right,font=\scriptsize,inner sep=1pt] at (4.35,1.95) {$5\U{cm}$};
+    \node[left,font=\scriptsize] at (A) {$A$}; \node[right,font=\scriptsize] at (B) {$B$}; \node[above,font=\scriptsize] at (C) {$C$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Comparent la plus grande longueur à la somme des deux autres, construisent au compas.
+}{%
+  Erreur fréquente : comparer une petite longueur à la somme des deux autres.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale du chapitre.
+}{%
+  Nature d'un angle : nul, aigu, droit, obtus, plat, plein. \ Complémentaires : $90\dg$ ; supplémentaires : $180\dg$ ; opposés par le sommet : même mesure.\\
+  Triangle : $\ang{A}+\ang{B}+\ang{C}=180\dg$. Rectangle : angles aigus complémentaires ; isocèle : angles à la base égaux ; équilatéral : trois angles de $60\dg$.\\
+  Constructible : plus grand côté $<$ somme des deux autres.
+}{%
+  Complètent la carte mentale, donnent un exemple pour chaque branche.
+}{%
+  Questions orales rapides sur chaque propriété.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Nature des angles de $47\dg$, $90\dg$, $135\dg$ et $180\dg$.
+    \item (2 pts) Calculer le complémentaire et le supplémentaire d'un angle de $28\dg$.
+    \item (2 pts) $ABC$ est un triangle avec $\ang{A}=65\dg$ et $\ang{B}=45\dg$. Calculer $\ang{C}$.
+    \item (2 pts) $DEF$ est isocèle en $D$ et $\ang{DEF}=72\dg$. Calculer $\ang{DFE}$ et $\ang{EDF}$.
+    \item (2 pts) Peut-on construire un triangle de côtés $4$, $6$ et $11\U{cm}$ ? de côtés $5$, $7$ et $9\U{cm}$ ?
+  \end{enumerate}
+  Réponses : 1) aigu, droit, obtus, plat. \ 2) $62\dg$ ; $152\dg$. \ 3) $70\dg$. \ 4) $72\dg$ ; $36\dg$. \ 5) non ($11>10$) ; oui ($9<12$).
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent un problème d'approfondissement.
+}{%
+  \consigne{Soutien.} Triangle avec $\ang{A}=35\dg$ et $\ang{B}=105\dg$ : calculer $\ang{C}$ ($40\dg$). Les angles de $38\dg$ et $142\dg$ sont-ils supplémentaires ? (oui)\\
+  \consigne{Approfondissement.} $ABC$ est équilatéral ; $D$ est sur $\ddte{BC}$, au-delà de $C$, avec $CD=CA$. Calculer $\ang{ACD}$, $\ang{CAD}$, puis $\ang{BAD}$.\\
+  Réponse : $\ang{ACD}=180-60=120\dg$ ; $ACD$ est isocèle en $C$, $\ang{CAD}=(180-120)\div2=30\dg$ ; $\ang{BAD}=60+30=90\dg$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

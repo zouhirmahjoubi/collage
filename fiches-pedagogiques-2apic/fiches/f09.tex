@@ -1,0 +1,353 @@
+% Fiche S2, chapitre 9 : Triangle rectangle et cercle circonscrit (5 h)
+% Vérification des calculs et des figures : verif/f09.py
+\begin{fiche}{2}{9}{Triangle rectangle et cercle circonscrit}{5}
+
+\cadre{%
+  \item Triangle rectangle, hypoténuse.
+  \item Médiane d'un triangle ; médiatrices et cercle circonscrit (chapitre 7).
+  \item Symétrie centrale, milieu d'un segment.
+  \item Parallélogramme, rectangle : diagonales.
+  \item Cercle : centre, rayon, diamètre.
+}{%
+  \item Connaître la propriété caractéristique d'un triangle rectangle inscrit dans un demi-cercle.
+  \item Savoir que le centre du cercle circonscrit à un triangle rectangle est le milieu de l'hypoténuse.
+  \item Utiliser : la médiane relative à l'hypoténuse mesure la moitié de l'hypoténuse.
+  \item Utiliser les réciproques pour démontrer qu'un triangle est rectangle.
+}{%
+  \item Justifier, à l'aide du rectangle, que le milieu de l'hypoténuse est à égale distance des trois sommets.
+  \item Calculer le rayon du cercle circonscrit et la médiane relative à l'hypoténuse.
+  \item Reconnaître un triangle inscrit dans un cercle dont un côté est un diamètre.
+  \item Construire un triangle rectangle au compas, sans équerre.
+  \item Rédiger : «~on sait que ..., or ..., donc ...~».
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Disques en carton (ou assiettes), équerres en carton.
+  \item Manuel de l'élève.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques, 2\textsuperscript{e} année du collège.
+  \item Manuel EspritMATHS 2AC, chapitre 11.
+}
+
+\ouverture{%
+  \rh{I}{Le cercle circonscrit à un triangle rectangle}{1,5}
+  \rh{II}{Triangle inscrit dans un demi-cercle}{1}
+  \rh{III}{Réciproque par la médiane, constructions}{1}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  À Fès, un artisan dinandier grave un plateau rond en cuivre de $40\U{cm}$ de diamètre. Pour placer le motif central, il doit trouver le centre du plateau, mais il n'a qu'une équerre et un crayon. Il pose le sommet de l'angle droit de l'équerre en un point $P$ du bord ; les deux côtés de l'équerre recoupent le bord en $M$ et $N$.
+  \begin{enumerate}
+    \item Refaire l'expérience sur un disque en carton. Que semble être le segment $[MN]$ pour le cercle ?
+    \item Comment trouver le centre du plateau avec deux tracés de ce type ?
+    \item Combien mesure alors la distance entre le point $P$ et le centre ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire découvrir que l'hypoténuse d'un triangle rectangle est un diamètre de son cercle circonscrit (parties I et II), et que la médiane issue de l'angle droit mesure la moitié de l'hypoténuse.}
+}
+
+\difficultes{%
+    \item Placer le centre du cercle circonscrit au sommet de l'angle droit ou «~au milieu~» du triangle : faire tracer deux médiatrices et constater qu'elles se coupent sur l'hypoténuse.
+    \item Confondre la médiane relative à l'hypoténuse avec la hauteur issue de l'angle droit : marquer d'abord le milieu de l'hypoténuse.
+    \item Appliquer la réciproque sans vérifier les deux conditions (le point est sur le cercle, le côté est un diamètre) : les faire écrire avant de conclure.
+    \item Se tromper de sommet de l'angle droit : il est au sommet opposé au diamètre, c'est-à-dire au sommet d'où part la médiane.
+}
+
+\begin{deroulement}
+\partie{I}{Le cercle circonscrit à un triangle rectangle (1 h 30 min)}
+\phase{situation}{10}{%
+  Présente la situation-problème, distribue disques et équerres, fait réaliser la question 1 par binômes.
+}{%
+  Chaque binôme trace plusieurs triangles $MPN$ en déplaçant le point $P$ sur le bord.\\
+  Constat : le segment $[MN]$ passe toujours par le centre, il semble être un \textbf{diamètre}.\\
+  Le triangle $MPN$ est rectangle en $P$ et ses trois sommets sont sur le cercle.
+}{%
+  Manipulent, tracent, comparent les segments $[MN]$ obtenus.
+}{%
+  Quel est le côté opposé à l'angle droit dans $MPN$ ?
+}
+\phase{rappel}{10}{%
+  Fait rappeler les définitions utiles, au tableau et oralement.
+}{%
+  \rappel[Rappels]{\begin{itemize}
+    \item La \textbf{médiane} issue de $A$ dans un triangle $ABC$ joint $A$ au milieu du côté $[BC]$.
+    \item Les médiatrices d'un triangle se coupent en un point $O$ à égale distance des trois sommets : $O$ est le centre du \textbf{cercle circonscrit}.
+    \item Un parallélogramme qui a un angle droit est un rectangle ; les diagonales d'un rectangle ont le même milieu et la même longueur.
+  \end{itemize}}
+}{%
+  Récitent, illustrent chaque rappel par un croquis.
+}{%
+  Comment construit-on le centre du cercle circonscrit ?
+}
+\phase{decouverte}{20}{%
+  Donne l'activité 1, fait construire la figure en vraie grandeur, guide la justification.
+}{%
+  \begin{minipage}[t]{0.67\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 1 : le rectangle caché.} $ABC$ est rectangle en $A$, $AB=3\U{cm}$, $AC=4\U{cm}$ ; $I$ est le milieu de $[BC]$ et $D$ le symétrique de $A$ par rapport à $I$.
+  \begin{enumerate}
+    \item $[AD]$ et $[BC]$ ont le même milieu $I$ : $ABDC$ est un parallélogramme ; il a un angle droit en $A$, c'est donc un rectangle.
+    \item Ses diagonales ont la même longueur : $AD=BC$, donc $IA=ID=IB=IC=\frac{BC}{2}$.
+    \item Mesure : $BC=5\U{cm}$, donc $IA=IB=IC=2{,}5\U{cm}$.
+    \item Le cercle de centre $I$ et de rayon $2{,}5\U{cm}$ passe par $A$, $B$ et $C$.
+  \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (0,3); \coordinate (C) at (4,0);
+    \coordinate (D) at (4,3); \coordinate (I) at (2,1.5);
+    \draw[grisclair,dashed,line width=0.5pt] (B) -- (D) -- (C) (A) -- (D);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \angledroit{B}{A}{C}
+    \fill (I) circle (1.2pt);
+    \node[below left,font=\small] at (A) {$A$}; \node[above left,font=\small] at (B) {$B$};
+    \node[below right,font=\small] at (C) {$C$}; \node[above right,font=\small] at (D) {$D$};
+    \node[above,font=\small] at (2,1.6) {$I$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent, justifient la nature de $ABDC$, mesurent $IA$, $IB$, $IC$.
+}{%
+  Pourquoi $ABDC$ est-il un rectangle et pas seulement un parallélogramme ?
+}
+\phase{institution}{12}{%
+  Énonce la propriété 1, fait repérer l'hypothèse et la conclusion.
+}{%
+  \propriete[Propriété 1 : cercle circonscrit]{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Si un triangle est rectangle, alors le centre de son cercle circonscrit est le \textbf{milieu de son hypoténuse}.\\[1mm]
+  Si $ABC$ est rectangle en $A$ et si $I$ est le milieu de $[BC]$, alors $IA=IB=IC$ : l'hypoténuse $[BC]$ est un diamètre du cercle circonscrit, de rayon $\frac{BC}{2}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.6mm,y=5.6mm,line join=round]
+    \coordinate (I) at (0,0); \coordinate (B) at (-2.5,0); \coordinate (C) at (2.5,0); \coordinate (A) at (-0.7,2.4);
+    \draw[grisclair,line width=0.5pt] (I) circle[radius=2.5];
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[sarcelle,line width=1pt] (A) -- (I);
+    \angledroit{B}{A}{C}
+    \draw[line width=0.5pt] (-1.25,-0.12) -- (-1.25,0.12) (1.25,-0.12) -- (1.25,0.12) (-0.235,1.234) -- (-0.465,1.166);
+    \fill (I) circle (1.2pt);
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$};
+    \node[right,font=\small] at (C) {$C$}; \node[below,font=\small] at (I) {$I$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, codent les longueurs égales sur la figure.
+}{%
+  $EFG$ est rectangle en $G$ : quel est le centre de son cercle circonscrit ?
+}
+\phase{institution}{8}{%
+  Fait reformuler l'égalité $IA=\frac{BC}{2}$ avec le mot «~médiane~».
+}{%
+  \propriete[Propriété 2 : médiane relative à l'hypoténuse]{Dans un triangle rectangle, la médiane relative à l'hypoténuse mesure la \textbf{moitié} de l'hypoténuse : \ $IA=\frac{BC}{2}$.}
+  \remarque{La médiane $[IA]$ est un rayon du cercle circonscrit, comme $[IB]$ et $[IC]$.}
+}{%
+  Recopient, colorient la médiane $[IA]$.
+}{%
+  Pourquoi $[IA]$ n'est-elle pas, en général, une hauteur ?
+}
+\phase{application}{20}{%
+  Traite l'exemple au tableau, fait chercher les exercices, puis la question 3 de la situation.
+}{%
+  \exemple{$EFG$ est rectangle en $E$ et $FG=9\U{cm}$. Le centre du cercle circonscrit est le milieu $O$ de $[FG]$, son rayon est $\frac{9}{2}=4{,}5\U{cm}$, et la médiane $[EO]$ mesure $4{,}5\U{cm}$.}
+  \consigne{Exercice 1.} $RST$ est rectangle en $S$, $I$ est le milieu de $[RT]$ et $SI=3{,}2\U{cm}$. Calculer $RT$ et le rayon du cercle circonscrit.\\
+  \consigne{Exercice 2.} Vrai ou faux : «~$ABC$ est rectangle en $B$, donc le centre de son cercle circonscrit est le milieu de $[AB]$~».\\
+  \consigne{Retour à la situation.} $[MN]$ est un diamètre du plateau : $PO=\frac{MN}{2}$.\\[1mm]
+  Réponses : 1) $RT=2\times3{,}2=6{,}4\U{cm}$ ; rayon $3{,}2\U{cm}$. \ 2) Faux : l'hypoténuse est $[AC]$, le centre est le milieu de $[AC]$. \ Situation : $PO=\frac{40}{2}=20\U{cm}$.
+}{%
+  Repèrent l'hypoténuse, rédigent avec «~on sait que ..., donc ...~».
+}{%
+  Erreur fréquente : prendre le milieu d'un côté de l'angle droit.
+}
+\phase{devoir}{10}{%
+  Donne l'exercice à terminer à la maison, fait commencer la figure en classe.
+}{%
+  \consigne{Exercice.} $ABC$ est rectangle en $A$, $I$ est le milieu de $[BC]$, $AI=4\U{cm}$ et $\ang{ABC}=35\dg$.\\
+  1) Calculer $BC$. \ 2) Montrer que le triangle $AIB$ est isocèle en $I$. \ 3) En déduire $\ang{BAI}$, puis $\ang{AIB}$.\\[1mm]
+  Réponses : 1) $BC=2\times4=8\U{cm}$. \ 2) $IA=IB=4\U{cm}$ (propriété 2). \ 3) $\ang{BAI}=\ang{ABI}=35\dg$ ; $\ang{AIB}=180\dg-2\times35\dg=110\dg$.
+}{%
+  Notent l'exercice, tracent la figure.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Triangle inscrit dans un demi-cercle (1 h)}
+\phase{decouverte}{15}{%
+  Fait tracer un cercle et un diamètre, puis placer trois points sur le cercle ; fait mesurer les angles, puis justifier.
+}{%
+  \consigne{Activité 2.} Tracer un cercle de centre $O$ et un diamètre $[BC]$ de $6\U{cm}$ ; placer trois points $M_1$, $M_2$, $M_3$ du cercle. L'équerre montre : $\ang{BM_1C}=\ang{BM_2C}=\ang{BM_3C}=90\dg$.\\
+  Justification : $D$ est le symétrique de $M_1$ par rapport à $O$. Les diagonales $[M_1D]$ et $[BC]$ de $M_1BDC$ ont le même milieu $O$ et la même longueur ($6\U{cm}$, deux diamètres) : $M_1BDC$ est un rectangle, donc $\ang{BM_1C}=90\dg$.
+}{%
+  Mesurent, comparent, complètent la justification.
+}{%
+  Le résultat dépend-il de la position du point sur le cercle ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété réciproque et sa formulation avec «~point du cercle de diamètre ...~».
+}{%
+  \propriete[Propriété 3 : triangle inscrit dans un demi-cercle]{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  Si un triangle est inscrit dans un cercle et si l'un de ses côtés est un diamètre de ce cercle, alors ce triangle est rectangle ; l'angle droit est au sommet opposé au diamètre.\\[1mm]
+  Si $M$ est un point du cercle de diamètre $[BC]$, distinct de $B$ et de $C$, alors $BMC$ est rectangle en $M$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6.4mm,y=6.4mm,line join=round]
+    \coordinate (O) at (0,0); \coordinate (B) at (-2,0); \coordinate (C) at (2,0); \coordinate (M) at (1.2,1.6);
+    \draw[grisclair,line width=0.5pt] (2,0) arc[start angle=0,end angle=180,radius=2];
+    \draw[line width=0.6pt] (B) -- (M) -- (C) -- cycle;
+    \angledroit{B}{M}{C}
+    \fill (O) circle (1.2pt);
+    \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \node[above right,font=\small] at (M) {$M$}; \node[below,font=\small] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Les propriétés 1 et 3 se complètent : $ABC$ est rectangle en $A$ si et seulement si $A$ est sur le cercle de diamètre $[BC]$.}
+}{%
+  Recopient, comparent hypothèse et conclusion avec la propriété 1.
+}{%
+  $[EF]$ est un diamètre et $G$ un point du cercle : où est l'angle droit ?
+}
+\phase{application}{20}{%
+  Fait traiter la question 2 de la situation, puis l'exercice des hauteurs ; corrige au tableau.
+}{%
+  \begin{minipage}[t]{0.69\linewidth}\vspace{0pt}\raggedright
+  \consigne{Retour à la situation.} $MPN$ est rectangle en $P$ et inscrit dans le cercle, donc $[MN]$ est un diamètre. Un second tracé donne un autre diamètre $[RS]$ : le centre $O$ est le point d'intersection de $[MN]$ et $[RS]$.\\[1mm]
+  \consigne{Exercice.} $ABC$ est un triangle ; le cercle de diamètre $[BC]$ coupe $[AB]$ en $E$ et $[AC]$ en $F$. Les droites $(BF)$ et $(CE)$ se coupent en $H$. Montrer que $(BF)$ et $(CE)$ sont des hauteurs de $ABC$. Que représente la droite $(AH)$ ?
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.29\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.2mm,y=5.2mm,line join=round]
+    \coordinate (O) at (0,0); \coordinate (M) at (-2,0); \coordinate (N) at (2,0);
+    \coordinate (P) at (1.2,1.6); \coordinate (R) at (0,2); \coordinate (S) at (0,-2); \coordinate (Q) at (-1.6,-1.2);
+    \draw[grisclair,line width=0.5pt] (O) circle[radius=2];
+    \draw[sarcelle,line width=0.6pt] (M) -- (P) -- (N) (R) -- (Q) -- (S);
+    \draw[orangefonce,dashed,line width=0.5pt] (M) -- (N) (R) -- (S);
+    \angledroit{M}{P}{N} \angledroit{R}{Q}{S}
+    \fill (O) circle (1.2pt);
+    \node[left,font=\scriptsize] at (M) {$M$}; \node[right,font=\scriptsize] at (N) {$N$};
+    \node[above right,font=\scriptsize] at (P) {$P$}; \node[above,font=\scriptsize] at (R) {$R$};
+    \node[below,font=\scriptsize] at (S) {$S$}; \node[below right,font=\scriptsize,inner sep=1pt] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  Réponses : $E$ est sur le cercle de diamètre $[BC]$, donc $BEC$ est rectangle en $E$ : $(CE)\perp(AB)$, $(CE)$ est la hauteur issue de $C$. De même $(BF)\perp(AC)$. $H$ est l'orthocentre de $ABC$ : $(AH)$ est la troisième hauteur, $(AH)\perp(BC)$.
+}{%
+  Tracent les deux diamètres sur leur disque, rédigent la démonstration.
+}{%
+  Pourquoi faut-il deux tracés pour trouver le centre ?
+}
+\phase{evaluation}{10}{%
+  Pose la question écrite, ramasse quelques réponses, fait corriger.
+}{%
+  \consigne{Évaluation formative.} $[KL]$ est un diamètre d'un cercle de centre $O$ ; $P$ est un point du cercle, distinct de $K$ et de $L$. Quelle est la nature du triangle $KPL$ ? Justifier.\\
+  Réponse : $KPL$ est inscrit dans le cercle et $[KL]$ est un diamètre, donc $KPL$ est rectangle en $P$.
+}{%
+  Répondent sur l'ardoise ou le cahier, justifient par la propriété 3.
+}{%
+  Erreur fréquente : «~rectangle en $O$~».
+}
+
+\partie{III}{Réciproque par la médiane, constructions (1 h)}
+\phase{decouverte}{10}{%
+  Fait construire le triangle de l'activité 3 au compas, puis mesurer l'angle en $A$.
+}{%
+  \consigne{Activité 3.} Tracer $[BC]$ de $7\U{cm}$ et son milieu $I$ ; placer un point $A$ tel que $IA=3{,}5\U{cm}$. L'équerre montre que $\ang{BAC}=90\dg$.\\
+  Explication : $IA=IB=IC=3{,}5\U{cm}$, donc $A$ est sur le cercle de diamètre $[BC]$ : d'après la propriété 3, $ABC$ est rectangle en $A$.
+}{%
+  Construisent, placent plusieurs positions de $A$, vérifient l'angle droit.
+}{%
+  Où se trouvent tous les points $A$ possibles ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété 4, puis récapitule la propriété caractéristique.
+}{%
+  \propriete[Propriété 4 : réciproque par la médiane]{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  Si, dans un triangle, la médiane relative à un côté mesure la moitié de ce côté, alors ce triangle est rectangle ; l'angle droit est au sommet d'où part cette médiane.\\[1mm]
+  Si $I$ est le milieu de $[BC]$ et $IA=\frac{BC}{2}$, alors $ABC$ est rectangle en $A$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6.4mm,y=6.4mm,line join=round]
+    \coordinate (I) at (0,0); \coordinate (B) at (-2,0); \coordinate (C) at (2,0); \coordinate (A) at (-1.2,1.6);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[sarcelle,line width=1pt] (A) -- (I);
+    \draw[line width=0.5pt] (-1,-0.12) -- (-1,0.12) (1,-0.12) -- (1,0.12) (-0.504,0.872) -- (-0.696,0.728);
+    \angledroit{B}{A}{C}
+    \fill (I) circle (1.2pt);
+    \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \node[above,font=\small] at (A) {$A$}; \node[below,font=\small] at (I) {$I$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \regle[Propriété caractéristique]{$ABC$ est un triangle et $I$ le milieu de $[BC]$. Ces trois phrases disent la même chose :\\
+  $ABC$ est rectangle en $A$ ; \ $A$ est sur le cercle de diamètre $[BC]$ ; \ $IA=\frac{BC}{2}$.}
+}{%
+  Recopient, relient la propriété 4 à l'activité 3.
+}{%
+  $I$ milieu de $[EF]$, $EF=10$, $IG=5$ : où est l'angle droit ?
+}
+\phase{application}{25}{%
+  Présente la méthode de construction, puis fait chercher les trois exercices ; corrige au tableau.
+}{%
+  \methode[Construire un triangle rectangle sans équerre]{Pour $IJK$ rectangle en $J$ avec $IK=7\U{cm}$ et $IJ=3\U{cm}$ : tracer $[IK]$, son milieu $O$ et le cercle de diamètre $[IK]$ (rayon $3{,}5\U{cm}$) ; l'arc de centre $I$ et de rayon $3\U{cm}$ coupe ce cercle en $J$.}
+  \consigne{Exercice 1.} $I$ est le milieu de $[BC]$, $BC=9{,}6\U{cm}$ et $IA=4{,}8\U{cm}$. Le triangle $ABC$ est-il rectangle ?\\
+  \consigne{Exercice 2.} $ABC$ est rectangle en $C$, $ABD$ est rectangle en $D$, $I$ est le milieu de $[AB]$. Montrer que $IC=ID$.\\
+  \consigne{Exercice 3.} Justifier la construction de la méthode.\\[1mm]
+  Réponses : 1) $\frac{9{,}6}{2}=4{,}8=IA$ : $ABC$ est rectangle en $A$ (propriété 4). \ 2) $IC=\frac{AB}{2}$ et $ID=\frac{AB}{2}$ (propriété 2), donc $IC=ID$. \ 3) $J$ est sur le cercle de diamètre $[IK]$ : $IJK$ est rectangle en $J$ (propriété 3) et $IJ=3\U{cm}$.
+}{%
+  Construisent au compas, choisissent la propriété adaptée, rédigent.
+}{%
+  Erreur fréquente : conclure «~rectangle en $I$~» dans l'exercice 1.
+}
+\phase{evaluation}{10}{%
+  Pose la question, fait justifier oralement la réponse.
+}{%
+  \consigne{Évaluation formative.} $O$ est le milieu de $[MN]$, $MN=12\U{cm}$ et $OL=5\U{cm}$. Le triangle $LMN$ est-il rectangle en $L$ ?\\
+  Réponse : non. S'il était rectangle en $L$, la médiane $[LO]$ mesurerait $\frac{12}{2}=6\U{cm}$ (propriété 2) ; or $OL=5\U{cm}$.
+}{%
+  Comparent $OL$ et $\frac{MN}{2}$, concluent.
+}{%
+  Distinguer «~rectangle en $L$~» et «~rectangle~».
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau «~je sais que ... / j'en déduis ...~».
+}{%
+  $ABC$ rectangle en $A$ $\Rightarrow$ le centre du cercle circonscrit est le milieu $I$ de $[BC]$ et $IA=\frac{BC}{2}$.\\
+  $A$ sur le cercle de diamètre $[BC]$ ($A\neq B$, $A\neq C$) $\Rightarrow$ $ABC$ rectangle en $A$.\\
+  $I$ milieu de $[BC]$ et $IA=\frac{BC}{2}$ $\Rightarrow$ $ABC$ rectangle en $A$.\\
+  Construire un angle droit sans équerre : un diamètre et un point du cercle.
+}{%
+  Complètent le tableau, citent un exemple pour chaque ligne.
+}{%
+  Questions orales : «~$XYZ$ rectangle en $Y$ : centre du cercle circonscrit ?~»
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $RST$ est rectangle en $S$ et $RT=11\U{cm}$. Donner le centre et le rayon de son cercle circonscrit.
+    \item (2 pts) $KLM$ est rectangle en $K$, $I$ est le milieu de $[LM]$ et $KI=3{,}5\U{cm}$. Calculer $LM$.
+    \item (3 pts) $[EF]$ est un diamètre d'un cercle et $G$ un point de ce cercle, distinct de $E$ et de $F$. Quelle est la nature du triangle $EFG$ ? Justifier.
+    \item (3 pts) $I$ est le milieu de $[BC]$, $BC=9\U{cm}$ et $IA=4{,}5\U{cm}$. Montrer que $ABC$ est rectangle et préciser en quel point.
+  \end{enumerate}
+  Réponses : 1) le milieu de $[RT]$ ; rayon $5{,}5\U{cm}$. \ 2) $LM=2\times3{,}5=7\U{cm}$. \ 3) rectangle en $G$ (propriété 3). \ 4) $IA=\frac{9}{2}=4{,}5\U{cm}$ : rectangle en $A$ (propriété 4).
+}{%
+  Répondent individuellement sur une feuille, avec figure à main levée.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} $UVW$ est rectangle en $V$ et $UW=13\U{cm}$. Où est le centre $O$ du cercle circonscrit ? Combien mesure $OV$ ?\\
+  Réponses : $O$ est le milieu de $[UW]$ ; $OV=\frac{13}{2}=6{,}5\U{cm}$.\\
+  \consigne{Approfondissement.} $[AB]$ et $[CD]$ sont deux diamètres distincts d'un même cercle. Montrer de deux façons que $ACBD$ est un rectangle.\\
+  Réponses : les diagonales $[AB]$ et $[CD]$ ont le même milieu et la même longueur ; ou bien : $ACB$, $CBD$, $BDA$ sont rectangles (propriété 3), donc $ACBD$ a trois angles droits.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

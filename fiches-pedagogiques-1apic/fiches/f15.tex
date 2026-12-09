@@ -1,0 +1,419 @@
+% Fiche S2, chapitre 15 : Quadrilatères particuliers (7 h)
+% Vérification des calculs et des figures : verif/f15.py
+\begin{fiche}{2}{15}{Quadrilatères particuliers}{7}
+
+\cadre{%
+  \item Parallélogramme : définition, propriétés et réciproques (chapitre 14).
+  \item Médiatrice d'un segment (chapitre 10).
+  \item Symétrie centrale (chapitre 13), pliage.
+  \item Périmètre et aire du rectangle et du carré (chapitre 8).
+}{%
+  \item Reconnaître et construire un rectangle, un losange, un carré.
+  \item Démontrer la nature d'un quadrilatère avec une propriété.
+  \item Calculer des longueurs, des angles, des périmètres et des aires.
+  \item Tracer les axes et le centre de symétrie de ces figures.
+}{%
+  \item Définir le rectangle, le losange et le carré.
+  \item Connaître les propriétés de leurs diagonales.
+  \item Connaître les propriétés qui permettent de reconnaître chaque figure.
+  \item Connaître leurs axes et leur centre de symétrie.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas, rapporteur.
+  \item Feuilles de papier (pliage).
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,143 à 155.
+}
+
+\ouverture{%
+  \rh{I}{Le rectangle}{2}
+  \rh{II}{Le losange}{2}
+  \rh{III}{Le carré}{1,5}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  À Fès, un menuisier assemble le cadre d'une fenêtre avec deux baguettes de $1{,}2\U{m}$ et deux baguettes de $0{,}9\U{m}$, chaque baguette en face de celle de même longueur.
+  \begin{enumerate}
+    \item Quelle est la nature du cadre ? Combien de bois a-t-il utilisé ?
+    \item Pour être sûr que le cadre est un rectangle, il mesure les deux diagonales : il trouve $1{,}5\U{m}$ et $1{,}5\U{m}$. Que peut-il conclure ?
+    \item Pourquoi mesure-t-il les diagonales plutôt que les angles ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : relier le parallélogramme (chapitre 14) au rectangle et faire émerger la réciproque par les diagonales (partie I).}
+}
+
+\difficultes{%
+    \item Croire qu'un carré n'est pas un rectangle (ou pas un losange) : faire vérifier une à une les définitions.
+    \item Confondre les propriétés des diagonales : même longueur (rectangle), perpendiculaires (losange), les deux (carré).
+    \item Prendre les diagonales d'un rectangle pour des axes de symétrie : faire plier une feuille rectangulaire.
+    \item Appliquer une réciproque à un quadrilatère quelconque : rappeler qu'il faut d'abord un parallélogramme.
+}
+
+\begin{deroulement}
+\partie{I}{Le rectangle (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait chercher les questions 1 et 2 par binômes.
+}{%
+  1) Les côtés opposés ont la même longueur : le cadre est un parallélogramme. Bois : $2\times(1{,}2+0{,}9)=4{,}2\U{m}$.\\
+  2) Un parallélogramme peut « se pencher » ; on admettra qu'avec des diagonales égales, c'est un rectangle.\\
+  3) Mesurer une longueur au mètre est plus précis que mesurer un angle.
+}{%
+  Proposent une réponse, la justifient avec le chapitre 14.
+}{%
+  Un parallélogramme a-t-il toujours ses diagonales de même longueur ?
+}
+\phase{decouverte}{15}{%
+  Fait tracer un rectangle et ses diagonales, puis lister ses propriétés (côtés, angles, diagonales).
+}{%
+  \consigne{Activité 1.} Côtés : opposés parallèles et de même longueur. Angles : quatre angles droits. Diagonales : même milieu et même longueur.\\
+  Ses côtés opposés sont parallèles : un rectangle est un parallélogramme.
+}{%
+  Mesurent, complètent le tableau des propriétés.
+}{%
+  Pourquoi un rectangle est-il un parallélogramme ?
+}
+\phase{institution}{15}{%
+  Dicte la définition, la remarque et la propriété des diagonales.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \definition{Un \textbf{rectangle} est un quadrilatère qui a quatre angles droits.}
+  \remarque{Un rectangle est un parallélogramme : il en a toutes les propriétés.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,2.4); \coordinate (D) at (0,2.4); \coordinate (O) at (2,1.2);
+    \draw[grisclair,line width=0.5pt] (A) -- (C) (B) -- (D);
+    \draw[line width=0.5pt] (0.933,0.711) -- (1.067,0.489); \draw[line width=0.5pt] (2.933,0.489) -- (3.067,0.711);
+    \draw[line width=0.5pt] (3.067,1.689) -- (2.933,1.911); \draw[line width=0.5pt] (1.067,1.911) -- (0.933,1.689);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \angledroit{B}{A}{D} \angledroit{C}{B}{A} \angledroit{D}{C}{B} \angledroit{A}{D}{C}
+    \fill (O) circle (1.2pt);
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above right,font=\small] at (C) {$C$}; \node[above left,font=\small] at (D) {$D$};
+    \node[below,font=\small] at (2,1.1) {$O$};
+  \end{tikzpicture}
+  \end{minipage}
+  \propriete[Propriété 1]{Si un quadrilatère est un rectangle, alors ses diagonales se coupent en leur milieu et \textbf{ont la même longueur} : $AC=BD$ et $OA=OB=OC=OD$.}
+}{%
+  Recopient, codent les quatre demi-diagonales égales.
+}{%
+  $AC=9\U{cm}$ : combien mesure $OB$ ?
+}
+\phase{institution}{15}{%
+  Fait construire un parallélogramme avec un angle droit, puis un autre avec des diagonales égales ; énonce les deux propriétés.
+}{%
+  \consigne{Activité 2.} Dans un parallélogramme $ABCD$ avec $\ang{BAD}=90\dg$, les angles consécutifs sont supplémentaires et les angles opposés égaux : les quatre angles sont droits.
+  \propriete[Propriété 2]{Si un parallélogramme a \textbf{un angle droit}, alors c'est un rectangle.}
+  \propriete[Propriété 3]{Si un parallélogramme a ses \textbf{diagonales de même longueur}, alors c'est un rectangle.}
+  Retour à la situation, question 2 : le cadre est un parallélogramme aux diagonales égales, c'est un rectangle.
+}{%
+  Construisent, vérifient à l'équerre, recopient.
+}{%
+  Un quadrilatère quelconque aux diagonales égales est-il un rectangle ?
+}
+\phase{application}{20}{%
+  Fait traiter l'exercice du rectangle de centre $O$, puis le calcul d'angles.
+}{%
+  \consigne{Exercice 1.} $ABCD$ est un rectangle de centre $O$ : $AB=7{,}2\U{cm}$, $BC=5{,}4\U{cm}$, $AC=9\U{cm}$. Calculer $BD$, $OA$, le périmètre et l'aire.\\
+  Réponse : $BD=AC=9\U{cm}$ ; $OA=OB=9\div2=4{,}5\U{cm}$, donc $OAB$ est isocèle en $O$ ; périmètre $2\times(7{,}2+5{,}4)=25{,}2\U{cm}$ ; aire $7{,}2\times5{,}4=38{,}88\U{cm^2}$.\\[1mm]
+  \consigne{Exercice 2.} Dans ce rectangle, $\ang{OAB}=32\dg$. Calculer $\ang{OBA}$, $\ang{AOB}$, puis $\ang{BOC}$.\\
+  Réponse : $OAB$ est isocèle en $O$, donc $\ang{OBA}=32\dg$ ; $\ang{AOB}=180\dg-32\dg-32\dg=116\dg$ ; $A$, $O$, $C$ alignés : $\ang{BOC}=180\dg-116\dg=64\dg$.
+}{%
+  Calculent, justifient chaque égalité.
+}{%
+  Erreur fréquente : $OA=9\U{cm}$ (diagonale entière).
+}
+\phase{institution}{10}{%
+  Fait plier une feuille rectangulaire pour trouver les axes ; énonce la propriété.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 4 : symétries]{Un rectangle a \textbf{deux axes de symétrie}, les médiatrices de ses côtés, et un centre de symétrie, le point d'intersection $O$ de ses diagonales.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5.6mm,y=5.6mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,2.4); \coordinate (D) at (0,2.4); \coordinate (O) at (2,1.2);
+    \draw[orangefonce,dashed,line width=0.6pt] (2,-0.5) -- (2,2.9) (-0.5,1.2) -- (4.5,1.2);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \fill (O) circle (1.2pt);
+    \node[above,font=\scriptsize] at (2,2.9) {$(D_1)$}; \node[right,font=\scriptsize] at (4.5,1.2) {$(D_2)$};
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above right,font=\small] at (C) {$C$}; \node[above left,font=\small] at (D) {$D$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Plient, repassent les plis en couleur.
+}{%
+  Les diagonales d'un rectangle sont-elles des axes de symétrie ?
+}
+\phase{application}{15}{%
+  Fait construire la figure de l'application du cours, puis rédiger la démonstration.
+}{%
+  \consigne{Exercice 3.} $ABC$ est rectangle en $A$ et $I$ est le milieu de $[BC]$. $D$ est le symétrique de $A$ par rapport à $I$. Montrer que $ABDC$ est un rectangle.\\
+  Réponse : $I$ est le milieu de $[BC]$ et de $[AD]$ : $ABDC$ est un parallélogramme. Il a un angle droit en $A$ : c'est un rectangle (propriété 2).
+}{%
+  Construisent, rédigent en deux étapes.
+}{%
+  Quelle propriété du chapitre 14 utilise-t-on d'abord ?
+}
+\phase{devoir}{15}{%
+  Donne le problème du jardin, fait commencer la question 1 en classe.
+}{%
+  \consigne{Devoir.} Le jardin de Yassine, à Agadir, est un rectangle de $24\U{m}$ sur $15\U{m}$. Calculer son périmètre, son aire et le prix d'un grillage à $45$~DH le mètre.\\
+  Réponses : $2\times(24+15)=78\U{m}$ ; $24\times15=360\U{m^2}$ ; $78\times45=3\,510$~DH.
+}{%
+  Notent le devoir, calculent le périmètre en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Le losange (2 h)}
+\phase{decouverte}{15}{%
+  Fait tracer un losange au compas (quatre côtés égaux) et ses diagonales ; fait lister ses propriétés.
+}{%
+  \consigne{Activité 3.} Côtés : quatre côtés de même longueur, opposés parallèles. Angles : opposés égaux. Diagonales : même milieu, perpendiculaires.\\
+  Ses côtés opposés ont la même longueur : un losange est un parallélogramme.
+}{%
+  Construisent, mesurent, vérifient l'angle droit à l'équerre.
+}{%
+  Les diagonales d'un losange ont-elles la même longueur ?
+}
+\phase{institution}{15}{%
+  Dicte la définition, la remarque et la propriété des diagonales.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \definition{Un \textbf{losange} est un quadrilatère qui a quatre côtés de même longueur.}
+  \remarque{Un losange est un parallélogramme : il en a toutes les propriétés.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \coordinate (A) at (-2.4,0); \coordinate (B) at (0,-1.6); \coordinate (C) at (2.4,0); \coordinate (D) at (0,1.6); \coordinate (O) at (0,0);
+    \draw[grisclair,line width=0.5pt] (A) -- (C) (B) -- (D);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.5pt] (-1.272,-0.908) -- (-1.128,-0.692); \draw[line width=0.5pt] (1.272,-0.908) -- (1.128,-0.692);
+    \draw[line width=0.5pt] (1.272,0.908) -- (1.128,0.692); \draw[line width=0.5pt] (-1.272,0.908) -- (-1.128,0.692);
+    \angledroit{C}{O}{D}
+    \node[left,font=\small] at (A) {$A$}; \node[below,font=\small] at (B) {$B$};
+    \node[right,font=\small] at (C) {$C$}; \node[above,font=\small] at (D) {$D$};
+    \node[below left,font=\small] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}
+  \propriete[Propriété 5]{Si un quadrilatère est un losange, alors ses diagonales se coupent en leur milieu et sont \textbf{perpendiculaires}.}
+}{%
+  Recopient, codent les côtés égaux et l'angle droit.
+}{%
+  Dans le losange $ABCD$, que vaut $\ang{AOB}$ ?
+}
+\phase{institution}{15}{%
+  Fait construire un parallélogramme avec deux côtés consécutifs égaux, puis un autre avec des diagonales perpendiculaires ; énonce les propriétés.
+}{%
+  \consigne{Activité 4.} Si $ABCD$ est un parallélogramme avec $AB=BC$, alors $DC=AB$ et $AD=BC$ : les quatre côtés sont égaux.
+  \propriete[Propriété 6]{Si un parallélogramme a \textbf{deux côtés consécutifs de même longueur}, alors c'est un losange.}
+  \propriete[Propriété 7]{Si un parallélogramme a ses \textbf{diagonales perpendiculaires}, alors c'est un losange.}
+}{%
+  Construisent, mesurent, recopient.
+}{%
+  Un parallélogramme $ABCD$ avec $AB=CD$ est-il un losange ?
+}
+\phase{application}{10}{%
+  Fait traiter le calcul sur le losange, puis établit la formule de l'aire.
+}{%
+  \consigne{Exercice 4.} $EFGH$ est un losange de centre $I$ : $EF=5\U{cm}$, $EG=8\U{cm}$, $FH=6\U{cm}$. Calculer $FG$, $EI$, $FI$, $\ang{EIF}$ et le périmètre.\\
+  Réponse : $FG=GH=HE=5\U{cm}$ ; $EI=8\div2=4\U{cm}$ ; $FI=6\div2=3\U{cm}$ ; $\ang{EIF}=90\dg$ (diagonales perpendiculaires) ; périmètre $4\times5=20\U{cm}$.
+  \regle[Aire d'un losange]{Le losange est formé de deux triangles de base $EG$ et de hauteur $FI$ : $\mathcal{A}=\dfrac{EG\times FH}{2}=\dfrac{8\times6}{2}=24\U{cm^2}$.}
+}{%
+  Calculent, expliquent la formule avec deux triangles.
+}{%
+  Combien mesure $GI$ ? Pourquoi ?
+}
+\phase{application}{10}{%
+  Fait traiter le problème du carrelage, corrige au tableau.
+}{%
+  \consigne{Exercice 5.} À Fès, Imane pose des carreaux en losange de diagonales $24\U{cm}$ et $18\U{cm}$, de côté $15\U{cm}$, sur $1{,}08\U{m^2}$. Calculer le périmètre et l'aire d'un carreau, puis le nombre de carreaux.\\
+  Réponse : $4\times15=60\U{cm}$ ; $\frac{24\times18}{2}=216\U{cm^2}$ ; $1{,}08\U{m^2}=10\,800\U{cm^2}$ et $10\,800\div216=50$ carreaux.
+}{%
+  Convertissent les $\U{m^2}$ en $\U{cm^2}$, calculent.
+}{%
+  Erreur fréquente : oublier de diviser par $2$.
+}
+\phase{institution}{10}{%
+  Fait plier un losange découpé ; énonce la propriété des symétries.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 8 : symétries]{Un losange a \textbf{deux axes de symétrie}, ses diagonales, et un centre de symétrie, le point d'intersection $O$ de ses diagonales.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \coordinate (A) at (-2.4,0); \coordinate (B) at (0,-1.6); \coordinate (C) at (2.4,0); \coordinate (D) at (0,1.6);
+    \draw[orangefonce,dashed,line width=0.6pt] (-2.9,0) -- (2.9,0) (0,-2.1) -- (0,2.1);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \fill (0,0) circle (1.2pt);
+    \node[above left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$};
+    \node[above right,font=\small] at (C) {$C$}; \node[above right,font=\small] at (D) {$D$};
+    \node[below,font=\scriptsize] at (-2.4,-0.05) {$(D_1)$}; \node[left,font=\scriptsize] at (0,-1.95) {$(D_2)$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Plient, repassent les axes en couleur.
+}{%
+  Combien d'axes de symétrie a un parallélogramme quelconque ?
+}
+\phase{application}{20}{%
+  Fait traiter les deux applications du cours, en deux groupes, puis la mise en commun.
+}{%
+  \consigne{Exercice 6.} $ABC$ est isocèle en $A$, $M$ est le milieu de $[BC]$ et $E$ le symétrique de $A$ par rapport à $M$. Montrer que $ABEC$ est un losange.\\
+  Réponse : $M$ est le milieu de $[BC]$ et de $[AE]$ : $ABEC$ est un parallélogramme ; ses côtés consécutifs $[AB]$ et $[AC]$ sont égaux : c'est un losange.\\[1mm]
+  \consigne{Exercice 7.} $AHB$ est rectangle en $H$ ; $C$ et $D$ sont les symétriques de $A$ et $B$ par rapport à $H$. Montrer que $ABCD$ est un losange.\\
+  Réponse : $H$ est le milieu de $[AC]$ et de $[BD]$ : parallélogramme ; $(AC)\perp(BD)$ car $\ang{AHB}=90\dg$ : c'est un losange.
+}{%
+  Construisent, rédigent, comparent les deux méthodes.
+}{%
+  Quelle propriété de reconnaissance chaque groupe a-t-il utilisée ?
+}
+\phase{evaluation}{10}{%
+  Pose la question flash sur les angles, corrige collectivement.
+}{%
+  $ABCD$ est un losange de centre $O$ avec $\ang{ABC}=70\dg$. Calculer $\ang{AOB}$, $\ang{ABO}$ (la diagonale $(BD)$ est un axe), puis $\ang{BAO}$.\\
+  Réponse : $\ang{AOB}=90\dg$ ; $\ang{ABO}=70\dg\div2=35\dg$ ; $\ang{BAO}=180\dg-90\dg-35\dg=55\dg$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever ceux qui oublient l'angle droit en $O$.
+}
+\phase{devoir}{15}{%
+  Donne l'exercice de construction à faire à la maison.
+}{%
+  \consigne{Devoir.} Construire un losange $EFGH$ de centre $I$ tel que $EG=8\U{cm}$ et $FH=6\U{cm}$, puis calculer son aire et $\ang{EIH}$.\\
+  Réponses : on trace $[EG]$, sa médiatrice, puis $F$ et $H$ à $3\U{cm}$ de $I$ ; aire $\frac{8\times6}{2}=24\U{cm^2}$ ; $\ang{EIH}=90\dg$.
+}{%
+  Notent le devoir, commencent la construction.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Le carré (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait construire un parallélogramme $ABCD$ avec $AB=BC$ et $\ang{ABC}=90\dg$ ; fait chercher sa nature.
+}{%
+  \consigne{Activité 5.} Avec $\ang{ABC}=90\dg$, $ABCD$ est un rectangle ; avec $AB=BC$, c'est un losange. Il a quatre angles droits et quatre côtés égaux : c'est un carré.
+}{%
+  Construisent, mesurent les diagonales.
+}{%
+  Quelles propriétés ont les diagonales de ce quadrilatère ?
+}
+\phase{institution}{15}{%
+  Dicte la définition, la remarque et la propriété des diagonales.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \definition{Un \textbf{carré} est un quadrilatère qui a quatre angles droits et quatre côtés de même longueur.}
+  \remarque{Un carré est à la fois un rectangle et un losange : il a toutes leurs propriétés.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3,3); \coordinate (D) at (0,3); \coordinate (O) at (1.5,1.5);
+    \draw[orangefonce,dashed,line width=0.6pt] (1.5,-0.5) -- (1.5,3.5) (-0.5,1.5) -- (3.5,1.5) (-0.25,-0.25) -- (3.25,3.25) (-0.25,3.25) -- (3.25,-0.25);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.5pt] (0.9,-0.13) -- (0.9,0.13); \draw[line width=0.5pt] (3.13,0.9) -- (2.87,0.9);
+    \draw[line width=0.5pt] (2.1,3.13) -- (2.1,2.87); \draw[line width=0.5pt] (-0.13,2.1) -- (0.13,2.1);
+    \angledroit{B}{A}{D}
+    \fill (O) circle (1.2pt);
+    \node[left,font=\small] at (0,0.15) {$A$}; \node[right,font=\small] at (3,0.15) {$B$};
+    \node[right,font=\small] at (3,2.85) {$C$}; \node[left,font=\small] at (0,2.85) {$D$};
+  \end{tikzpicture}
+  \end{minipage}
+  \propriete[Propriété 9]{Si un quadrilatère est un carré, alors ses diagonales se coupent en leur milieu, ont la même longueur et sont perpendiculaires.}
+}{%
+  Recopient, codent la figure.
+}{%
+  Un carré est-il un losange ? un rectangle ?
+}
+\phase{institution}{15}{%
+  Énonce les propriétés de reconnaissance et les symétries du carré.
+}{%
+  \propriete[Propriété 10]{Si un losange a \textbf{un angle droit}, ou s'il a ses \textbf{diagonales de même longueur}, alors c'est un carré.}
+  \propriete[Propriété 11 : symétries]{Un carré a \textbf{quatre axes de symétrie} (les médiatrices de ses côtés et ses diagonales) et un centre de symétrie, le point d'intersection de ses diagonales.}
+}{%
+  Recopient, repassent les quatre axes en couleur sur la figure.
+}{%
+  Un rectangle dont deux côtés consécutifs sont égaux est-il un carré ?
+}
+\phase{application}{10}{%
+  Fait traiter l'exercice de reconnaissance, oralement puis par écrit.
+}{%
+  \consigne{Exercice 8.} Donner la nature de chaque quadrilatère et la propriété utilisée.\\
+  1) Parallélogramme avec $AB=BC=4\U{cm}$. 2) Parallélogramme avec $EG=FH=7\U{cm}$. 3) Parallélogramme avec diagonales perpendiculaires. 4) Rectangle $RSTU$ avec $RS=ST$.\\
+  Réponses : 1) losange (propriété 6) ; 2) rectangle (propriété 3) ; 3) losange (propriété 7) ; 4) carré (rectangle et losange).
+}{%
+  Citent la propriété avant de donner la nature.
+}{%
+  Erreur fréquente : « un carré n'est pas un rectangle ».
+}
+\phase{application}{15}{%
+  Fait traiter l'application du cours, puis le calcul du jardin carré.
+}{%
+  \consigne{Exercice 9.} $ABC$ est rectangle et isocèle en $A$, $I$ est le milieu de $[BC]$ et $D$ le symétrique de $A$ par rapport à $I$. Montrer que $ABDC$ est un carré.\\
+  Réponse : $I$ milieu de $[BC]$ et de $[AD]$ : parallélogramme ; angle droit en $A$ : rectangle ; $AB=AC$ : losange. Donc $ABDC$ est un carré.\\[1mm]
+  \consigne{Exercice 10.} Le voisin de Yassine a un jardin carré de même périmètre que le jardin de $24\U{m}$ sur $15\U{m}$. Calculer son côté et son aire.\\
+  Réponse : côté $78\div4=19{,}5\U{m}$ ; aire $19{,}5\times19{,}5=380{,}25\U{m^2}$, plus grande que $360\U{m^2}$.
+}{%
+  Rédigent la démonstration en trois étapes, calculent.
+}{%
+  Le jardin carré est-il plus grand ? De combien ($20{,}25\U{m^2}$) ?
+}
+\phase{evaluation}{20}{%
+  Fait remplir le tableau récapitulatif, puis pose deux questions écrites.
+}{%
+  Tableau : diagonales de même milieu (les trois figures) ; de même longueur (rectangle, carré) ; perpendiculaires (losange, carré). Axes : $2$, $2$, $4$.\\
+  Questions : 1) Un carré a pour côté $4{,}5\U{cm}$ : périmètre et aire ? 2) $ABCD$ est un losange avec $AC=BD=6\U{cm}$ : nature ?\\
+  Réponses : 1) $4\times4{,}5=18\U{cm}$ ; $4{,}5\times4{,}5=20{,}25\U{cm^2}$ ; 2) un carré (propriété 10).
+}{%
+  Complètent le tableau, répondent sur le cahier.
+}{%
+  Ramasser quelques cahiers, repérer les confusions.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe l'arbre des quadrilatères.
+}{%
+  Parallélogramme $+$ un angle droit, ou diagonales de même longueur $\Rightarrow$ rectangle.\\
+  Parallélogramme $+$ deux côtés consécutifs égaux, ou diagonales perpendiculaires $\Rightarrow$ losange.\\
+  Rectangle et losange $\Rightarrow$ carré. Axes : rectangle $2$ (médiatrices des côtés), losange $2$ (diagonales), carré $4$.
+}{%
+  Complètent l'arbre, citent un exemple de chaque passage.
+}{%
+  Questions orales : « un losange qui a un angle droit est ... »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $ABCD$ est un rectangle de centre $O$ et $AC=10\U{cm}$. Calculer $BD$ et $OB$.
+    \item (2 pts) $EFGH$ est un losange et $EF=6\U{cm}$. Calculer son périmètre. Que dire de ses diagonales ?
+    \item (2 pts) Nature d'un parallélogramme : a) qui a un angle droit ; b) dont les diagonales sont perpendiculaires.
+    \item (2 pts) Un carré a pour côté $4\U{cm}$. Calculer son périmètre et son aire.
+    \item (2 pts) Donner le nombre d'axes de symétrie d'un rectangle, d'un losange, d'un carré.
+  \end{enumerate}
+  Réponses : 1) $BD=10\U{cm}$, $OB=5\U{cm}$ ; 2) $24\U{cm}$, perpendiculaires et de même milieu ; 3) a) rectangle, b) losange ; 4) $16\U{cm}$, $16\U{cm^2}$ ; 5) $2$, $2$, $4$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Pour chaque figure (rectangle, losange, carré), tracer les diagonales et coder ce qu'on sait : milieu, même longueur, angle droit.\\
+  \consigne{Approfondissement.} $ABCD$ est un losange de centre $O$ avec $\ang{ABC}=70\dg$. Calculer $\ang{BAD}$ et $\ang{ADC}$.\\
+  Réponse : $\ang{BAO}=55\dg$ et $(AC)$ est un axe, donc $\ang{BAD}=2\times55\dg=110\dg$ ; $\ang{ADC}=\ang{ABC}=70\dg$ (angles opposés).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

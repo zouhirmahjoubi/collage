@@ -1,0 +1,266 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+%
+% Devoir surveillé nº 2 : 1 APIC, semestre 1, durée 1 h (présentation professionnelle).
+% Chapitres évalués (cahier de textes) : les nombres décimaux relatifs ; addition et soustraction ;
+% multiplication et division ; puissances d'un nombre relatif.
+% Lycée Collégial Ibno Sina, année scolaire 2026/2027
+%
+% Une page A4, les élèves répondent sur la feuille.
+% Texte en noir pur et titres en bleu marine foncé : l'impression reste nette en noir et blanc.
+% La première présentation (cartes de couleur et personnages) est gardée dans
+% build/devoir-surveille-2-1apic.mignon.tex.
+% Deux versions à partir de ce seul fichier :
+%   Sujet :
+%     pdflatex -aux-directory=build devoir-surveille-2-1apic.tex
+%   Corrigé et barème (réponses en rouge sur les lignes) :
+%     pdflatex -aux-directory=build -jobname=devoir-surveille-2-1apic-corrige "\def\corrigemode{}\input{devoir-surveille-2-1apic}"
+
+\newif\ifcorrige
+\ifdefined\corrigemode \corrigetrue \fi
+
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------- Page
+\usepackage[a4paper, top=9mm, bottom=8mm, left=11mm, right=11mm]{geometry}
+\pagestyle{empty}
+
+% ---------------------------------------------------------------- Langue et polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{XCharter}                       % texte
+\usepackage[xcharter,vvarbb]{newtxmath}     % formules
+\usepackage[scale=0.9,lining]{FiraSans}     % en-tête, titres, numéros et barème
+\usepackage{icomma}                         % 6,5 : virgule décimale sans espace
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- Outils
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, babel}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\ifcorrige \def\suffixe{, corrigé}\else \def\suffixe{}\fi
+\hypersetup{
+  pdftitle   = {Devoir surveillé nº 2 : nombres relatifs et puissances (1 APIC)\suffixe},
+  pdfauthor  = {Zouhir Mahjoubi},
+  pdfsubject = {Mathématiques, 1 APIC, semestre 1, Lycée Collégial Ibno Sina},
+}
+
+% ---------------------------------------------------------------- Couleurs (sûres à l'impression)
+\definecolor{encre}{gray}{0}         % texte : noir pur
+\definecolor{accent}{HTML}{1C3A6B}   % bleu marine : titres, numéros, figure
+\definecolor{gris}{HTML}{3B414B}     % barème et textes secondaires
+\definecolor{trait}{HTML}{7C8490}    % pointillés (des traits, jamais du texte)
+\definecolor{filet}{HTML}{A7AEB8}    % filets
+\definecolor{fond}{HTML}{EDF1F7}     % fonds légers
+\definecolor{stylo}{HTML}{B71C1C}    % réponses du corrigé
+
+% ---------------------------------------------------------------- Réglages
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\relpenalty=10000   % pas de coupure de ligne dans une égalité
+\binoppenalty=10000
+\AtBeginDocument{\raggedright\color{encre}}
+
+% ---------------------------------------------------------------- En-tête
+\newcommand{\pointilles}{{\color{trait}\cleaders\hbox to 1.45mm{\hss.\hss}\hfill}\kern0pt}
+\newcommand{\entete}{%
+  \noindent\begin{tikzpicture}[x=1mm, y=1mm]
+    \useasboundingbox (0,0) rectangle (188,35);   % le trait du cadre ne déborde pas de la marge
+    % bande du bas : identité de l'élève
+    \begin{scope}
+      \clip[rounded corners=2mm] (0,0) rectangle (188,35);
+      \fill[fond] (0,0) rectangle (188,10);
+    \end{scope}
+    \draw[filet, line width=0.5pt] (0,10) -- (188,10);
+    \draw[accent, line width=0.9pt, rounded corners=2mm] (0,0) rectangle (188,35);
+    % établissement
+    \node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\small, text=encre] at (5,31)
+      {{\bfseries Lycée Collégial Ibno Sina}\\[1mm]
+       Année scolaire : 2026/2027\\[1mm]
+       Niveau : 1 APIC\\[1mm]
+       Prof : Zouhir Mahjoubi};
+    \draw[filet, line width=0.5pt] (61,14) -- (61,31);
+    % titre
+    \node[font=\sffamily\bfseries\scriptsize, text=accent] at (103.5,29.2)
+      {\textls[160]{MATHÉMATIQUES}\enspace\textperiodcentered\enspace\textls[160]{SEMESTRE 1}};
+    \node[font=\sffamily\bfseries\fontsize{19}{23}\selectfont, text=encre] at (103.5,22)
+      {Devoir surveillé n\textsuperscript{o}\,2};
+    \node[font=\sffamily\small, text=gris] at (103.5,14.8)
+      {Durée : 1 heure\ifcorrige\quad{\color{stylo}\bfseries Corrigé et barème}\fi};
+    \draw[filet, line width=0.5pt] (146,14) -- (146,31);
+    % note
+    \draw[accent, line width=0.7pt, rounded corners=1.5mm] (153,13.5) rectangle (182,31);
+    \node[font=\sffamily\bfseries\scriptsize, text=gris] at (167.5,27.8) {\textls[160]{NOTE}};
+    \node[anchor=east, font=\sffamily\bfseries\Large, text=encre] at (179.5,18.4) {/\,20};
+    % identité
+    \node[anchor=west, font=\sffamily\small, text=encre, inner sep=0pt] at (5,5)
+      {\hbox to 178mm{Nom et prénom :\ \makebox[86mm]{\pointilles}\hfill
+       Classe :\ \makebox[24mm]{\pointilles}\hfill
+       N\textsuperscript{o} :\ \makebox[14mm]{\pointilles}}};
+  \end{tikzpicture}\par}
+
+% ---------------------------------------------------------------- Exercices
+% \begin{exo}{titre}{numéro}{points}
+\NewDocumentEnvironment{exo}{m m m}{%
+  \par\noindent
+  \tikz[baseline=(e.base)]\node[fill=accent, rounded corners=1.1mm, text=white,
+    font=\sffamily\bfseries\small, inner xsep=2.1mm, inner ysep=1.05mm] (e) {Exercice #2};%
+  \hspace{2.2mm}{\sffamily\bfseries\small\color{accent}#1}%
+  \hspace{2mm}{\color{filet}\leaders\hrule height 0.62ex depth -0.5ex\hfill}%
+  \hspace{2mm}\tikz[baseline=(p.base)]\node[draw=accent, line width=0.6pt, rounded corners=1.1mm,
+    text=accent, font=\sffamily\bfseries\footnotesize, inner xsep=1.6mm, inner ysep=0.85mm] (p) {#3};%
+  \par\vspace{1.4mm}%
+}{\par}
+
+% ---------------------------------------------------------------- Questions
+\newlength{\qmarge} \setlength{\qmarge}{6.4mm}   % place du numéro
+\newlength{\ptsl}   \setlength{\ptsl}{13mm}      % place du barème
+\newlength{\qavant} \setlength{\qavant}{2.6mm}   % espace avant une question
+\NewDocumentCommand{\qnum}{m}{\tikz[baseline=(q.base)]\node[circle, draw=accent, line width=0.6pt,
+  text=accent, font=\sffamily\bfseries\scriptsize, inner sep=0pt, minimum size=4.5mm] (q) {#1};}
+% \question{numéro}{points}{énoncé} ; \question* : première question de l'exercice
+\NewDocumentCommand{\question}{s m m m}{%
+  \par\IfBooleanF{#1}{\vspace{\qavant}}\noindent
+  \makebox[\qmarge][l]{\qnum{#2}}%
+  \parbox[t]{\dimexpr\linewidth-\qmarge-\ptsl\relax}{\raggedright#4}%
+  \makebox[\ptsl][r]{\sffamily\footnotesize\color{gris}(#3)}\par}
+
+% ---------------------------------------------------------------- Réponses
+% Chaque ligne a la même hauteur et la même profondeur : le sujet et le corrigé ont donc
+% la même mise en page, et les lignes pointillées sont régulièrement espacées.
+\newlength{\hligne} \setlength{\hligne}{6.6mm}   % hauteur au-dessus de la ligne de base
+\newlength{\pligne} \setlength{\pligne}{1.3mm}   % profondeur sous la ligne de base
+\newcommand{\strutligne}{\rule[-\pligne]{0pt}{\dimexpr\hligne+\pligne\relax}}
+% ligne de réponse : \ligne{début}{réponse du corrigé}
+\NewDocumentCommand{\ligne}{m m}{%
+  \par\noindent\strutligne#1\ifcorrige\enspace{\color{stylo}#2}\fi\pointilles\par}
+% réponse courte dans la ligne : \trou[largeur][l ou c]{réponse}
+\NewDocumentCommand{\trou}{O{13mm} O{l} m}{%
+  \ifcorrige\makebox[#1][#2]{\color{stylo}\if l#2\;\fi#3}\else\makebox[#1]{\pointilles}\fi}
+% deux réponses courtes sur une même ligne
+\NewDocumentCommand{\rang}{m m}{%
+  \par\noindent\strutligne\makebox[0.5\linewidth][l]{#1}\makebox[0.5\linewidth][l]{#2}\par}
+% cercle à compléter par <, > ou =
+\NewDocumentCommand{\rond}{m}{\tikz[baseline=-0.75ex]{%
+  \draw[accent, line width=0.6pt, dash pattern=on 1.3pt off 1.1pt] (0,0) circle (2.5mm);
+  \ifcorrige\node[text=stylo, inner sep=0pt] at (0,0) {$\boldsymbol{#1}$};\fi}}
+% abscisse lue sur la droite graduée
+\NewDocumentCommand{\absc}{m m}{$#1\,($\trou[11.5mm][c]{$#2$}$)$}
+
+% ---------------------------------------------------------------- Droite graduée (exercice 1)
+\newcommand{\droite}{%
+  \begin{tikzpicture}[x=7.5mm, y=1mm]
+    \draw[encre, line width=0.8pt, -{Stealth[length=2.4mm, width=1.9mm]}] (-5.45,0) -- (5.6,0);
+    \foreach \k in {-10,...,10} \draw[encre, line width=0.45pt] (\k/2,-1) -- (\k/2,1);
+    \foreach \k in {-5,...,5} \draw[encre, line width=0.75pt] (\k,-1.7) -- (\k,1.7);
+    \node[below=0.5mm, font=\footnotesize] at (0,-1.7) {$0$};
+    \node[below=0.5mm, font=\footnotesize] at (1,-1.7) {$1$};
+    \foreach \p/\x in {A/-4.5, B/-2, C/0.5, D/3.5} {
+      \fill[accent] (\x,0) circle (1.05mm);
+      \node[above=1.9mm, font=\small, text=accent, inner sep=0pt] at (\x,0) {$\boldsymbol{\p}$};}
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------- Mise en page
+\newlength{\colw} \setlength{\colw}{89.5mm}      % deux colonnes, un filet au milieu
+\newlength{\entre} \setlength{\entre}{8mm}       % espace entre deux exercices d'une colonne
+
+% =================================================================
+\begin{document}
+
+\entete
+\par\vspace{5.5mm}
+
+\noindent
+% ================================================================= Colonne de gauche
+\begin{minipage}[t]{\colw}
+% ------------------------------------------------------------ Exercice 1 : nombres relatifs
+\begin{exo}{Nombres relatifs}{1}{4,5 pts}
+  \question*{1}{1 pt}{Lire l'abscisse de chaque point.}
+  \par\vspace{1.6mm}{\centering\droite\par}
+  \par\noindent\strutligne%
+    \makebox[0.25\linewidth][l]{\absc{A}{-4,5}}\makebox[0.25\linewidth][l]{\absc{B}{-2}}%
+    \makebox[0.25\linewidth][l]{\absc{C}{0,5}}\makebox[0.25\linewidth][l]{\absc{D}{3,5}}\par
+  \question{2}{1,5 pt}{Compléter le tableau suivant.}
+  \par\vspace{2mm}
+  {\centering\small\arrayrulecolor{gris}\setlength{\arrayrulewidth}{0.5pt}\setlength{\tabcolsep}{1.6mm}%
+   \begin{tabular}{|>{\columncolor{fond}\sffamily\bfseries\color{accent}}l|*{3}{>{\centering\arraybackslash}p{13mm}|}}
+     \hline
+     \rule[-2.6mm]{0pt}{7.8mm}Le nombre & $-7,2$ & $3,5$ & \trou[11mm][c]{$-0,8$} \\ \hline
+     \rule[-2.6mm]{0pt}{7.8mm}Son opposé & \trou[11mm][c]{$7,2$} & \trou[11mm][c]{$-3,5$} & $0,8$ \\ \hline
+     \rule[-2.6mm]{0pt}{7.8mm}Sa distance à zéro & \trou[11mm][c]{$7,2$} & \trou[11mm][c]{$3,5$} & \trou[11mm][c]{$0,8$} \\ \hline
+   \end{tabular}\par}
+  \question{3}{1 pt}{Compléter par $<$, $>$ ou $=$.}
+  \rang{\hspace{4mm}$-9$ \rond{<} $-6$}{\hspace{4mm}$-4,07$ \rond{>} $-4,7$}
+  \rang{\hspace{4mm}$0$ \rond{>} $-0,3$}{\hspace{4mm}$-5,30$ \rond{=} $-5,3$}
+  \question{4}{1 pt}{Ranger dans l'ordre croissant :\\
+    $1,8$ ; $-2,5$ ; $4$ ; $-3$ ; $0$ ; $-0,7$.}
+  \par\noindent\strutligne%
+    \trou[10.4mm][c]{$-3$}${}<{}$\trou[10.4mm][c]{$-2,5$}${}<{}$\trou[10.4mm][c]{$-0,7$}${}<{}$%
+    \trou[10.4mm][c]{$0$}${}<{}$\trou[10.4mm][c]{$1,8$}${}<{}$\trou[10.4mm][c]{$4$}\par
+\end{exo}
+
+\par\vspace{\entre}
+% ------------------------------------------------------------ Exercice 2 : addition et soustraction
+\begin{exo}{Addition et soustraction}{2}{4,5 pts}
+  \question*{1}{2 pts}{Calculer.}
+  \ligne{$A = (-8) + (-7) = $}{$-15$}
+  \ligne{$B = (+6,5) + (-9) = $}{$-2,5$}
+  \ligne{$C = (-4) - (-11) = $}{$7$}
+  \ligne{$D = -3,5 - 6 = $}{$-9,5$}
+  \question{2}{1 pt}{Supprimer les parenthèses, puis calculer :\\
+    $E = (-5) + (+12) - (+9) - (-7)$}
+  \ligne{$E = $}{$-5 + 12 - 9 + 7$}
+  \ligne{$E = $}{$5$}
+  \question{3}{1,5 pt}{Calculer : $F = 13 - (6 - 10) + (-8 + 3)$}
+  \ligne{$F = $}{$13 - (-4) + (-5)$}
+  \ligne{$F = $}{$13 + 4 - 5 = 12$}
+\end{exo}
+
+\par\vspace{5mm}
+{\centering\sffamily\bfseries\itshape\color{accent}Bon courage !\par}
+\end{minipage}\hfill{\color{filet}\vrule width 0.5pt}\hfill
+% ================================================================= Colonne de droite
+\begin{minipage}[t]{\colw}
+% ------------------------------------------------------------ Exercice 3 : multiplication et division
+\begin{exo}{Multiplication et division}{3}{5 pts}
+  \question*{1}{2 pts}{Calculer.}
+  \ligne{$G = (-7)\times(+6) = $}{$-42$}
+  \ligne{$H = (-1,5)\times(-8) = $}{$12$}
+  \ligne{$I = (-72)\div(-9) = $}{$8$}
+  \ligne{$J = 6,3\div(-0,9) = $}{$-7$}
+  \question{2}{1,5 pt}{Sans calculer, donner le signe de\\
+    $K = (-2)\times(+5)\times(-3)\times(-1)\times(-4)$.\\
+    Justifier, puis calculer $K$.}
+  \ligne{Signe de $K$ : }{positif}
+  \ligne{Justification : }{4 facteurs négatifs, 4 est pair.}
+  \ligne{$K = $}{$2\times5\times3\times1\times4 = 120$}
+  \question{3}{1,5 pt}{Calculer en respectant les priorités.}
+  \ligne{$L = -9 + 4\times(-3) = $}{$-9 + (-12) = -21$}
+  \ligne{$M = (-24)\div(5 - 11) - 3\times(-2) = $}{$4 + 6$}
+  \ligne{$M = $}{$10$}
+\end{exo}
+
+\par\vspace{\entre}
+% ------------------------------------------------------------ Exercice 4 : puissances
+\begin{exo}{Puissances}{4}{6 pts}
+  \question*{1}{2 pts}{Calculer.}
+  \rang{$(-2)^5 = $\trou{$-32$}}{$-3^4 = $\trou{$-81$}}
+  \rang{$(-1)^{2026} = $\trou{$1$}}{$(-0,1)^3 = $\trou[15mm]{$-0,001$}}
+  \question{2}{2 pts}{Écrire sous la forme d'une seule puissance.}
+  \rang{$3^5\times3^4 = $\trou{$3^{9}$}}{$\dfrac{(-7)^{11}}{(-7)^{8}} = $\trou[15mm]{$(-7)^{3}$}}
+  \rang{$(5^2)^6 = $\trou{$5^{12}$}}{$2^9\times5^9 = $\trou{$10^{9}$}}
+  \question{3}{1 pt}{Donner l'écriture scientifique :}
+  \rang{$72\,000\,000 = $\trou[19mm]{$7,2\times10^{7}$}}{$0,000\,56 = $\trou[19mm]{$5,6\times10^{-4}$}}
+  \question{4}{1 pt}{Calculer en respectant les priorités :\\
+    $N = 2\times(-3)^2 - 4^2\div(-2)^3$}
+  \ligne{$N = $}{$2\times9 - 16\div(-8)$}
+  \ligne{$N = $}{$18 + 2 = 20$}
+\end{exo}
+\end{minipage}
+
+\end{document}

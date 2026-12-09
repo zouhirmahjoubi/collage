@@ -1,0 +1,391 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+%
+% Devoir surveillé nº 2 : 3 APIC, semestre 1, durée 1 h.
+% Chapitres évalués : théorème de Thalès ; théorème de Pythagore ; ordre et opérations.
+% Les puissances ne figurent pas dans ce devoir : elles ont été vues avant le devoir surveillé nº 1
+% (précision du professeur, 2 décembre 2026). Une version avec un exercice sur les puissances
+% est gardée dans build/devoir-surveille-2-3apic.avec-puissances.tex.
+% Lycée Collégial Ibno Sina, année scolaire 2026/2027
+%
+% Sujet : une seule page avec les questions seules, sans lignes de réponse : les élèves
+% répondent sur une copie double (demande du professeur, 4 décembre 2026). Le sujet précédent,
+% avec les lignes de réponse, est gardé dans build/devoir-surveille-2-3apic.lignes.tex.
+% Corrigé (inchangé) : une feuille recto verso, les réponses en bleu sur les lignes :
+%   page 1 : exercice 1 (Thalès), en pleine largeur avec la figure ;
+%   page 2 : exercice 2 (Pythagore) et exercice 3 (ordre et opérations, en deux colonnes).
+% Présentation reprise des modèles envoyés par le professeur (3 décembre 2026) :
+%   - modèle « bande fuchsia » : bande de couleur à gauche avec ses étiquettes, onglets en bas de page,
+%     titres d'exercice en ruban (fuchsia puis orange), numéros de question dans des disques, Times ;
+%   - modèle « devoir avec filigrane » : en-tête en trois parties sur un filet épais, nom en filigrane,
+%     barème au bout de la question.
+% Texte en noir pur. Le filigrane est volontairement très clair ; \filigranefalse l'enlève.
+% Versions précédentes gardées dans build/ : .mignon (cartes et personnages), .pro (bleu marine).
+% Deux versions à partir de ce seul fichier (compiler deux fois : numéro de la dernière page) :
+%   Sujet (questions seules, une page) :
+%     pdflatex -aux-directory=build devoir-surveille-2-3apic.tex
+%   Corrigé et barème (réponses en bleu sur les lignes) :
+%     pdflatex -aux-directory=build -jobname=devoir-surveille-2-3apic-corrige "\def\corrigemode{}\input{devoir-surveille-2-3apic}"
+
+\newif\ifcorrige
+\ifdefined\corrigemode \corrigetrue \fi
+\newif\iffiligrane \filigranetrue          % \filigranefalse : pas de nom en filigrane
+
+\documentclass[12pt]{article}
+
+% ---------------------------------------------------------------- Page
+% bande de 17 mm à gauche (étiquettes), onglets en bas de page
+\usepackage[a4paper, top=10mm, bottom=16mm, left=21mm, right=9mm]{geometry}
+\pagestyle{empty}
+
+% ---------------------------------------------------------------- Langue et polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{newtxtext}        % Times, comme le modèle
+\usepackage{newtxmath}
+\usepackage{icomma}           % 6,5 : virgule décimale sans espace
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- Outils
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, babel}
+\usepackage[most]{tcolorbox}
+\usepackage{eso-pic}
+\usepackage{lastpage}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\ifcorrige \def\suffixe{, corrigé}\else \def\suffixe{}\fi
+\hypersetup{
+  pdftitle   = {Devoir surveillé nº 2 : Thalès, Pythagore, ordre et opérations (3 APIC)\suffixe},
+  pdfauthor  = {Zouhir Mahjoubi},
+  pdfsubject = {Mathématiques, 3 APIC, semestre 1, Lycée Collégial Ibno Sina},
+}
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{fff}{RGB}{180,0,139}      % fuchsia du modèle : bande, rubans, disques
+\definecolor{ccc}{RGB}{255,140,0}      % orange du modèle : ruban de l'exercice 2
+\definecolor{ggg}{RGB}{250,250,250}    % fond clair du modèle
+\colorlet{textefff}{white}             % texte sur un ruban fuchsia
+\colorlet{texteccc}{black}             % texte sur un ruban orange (le blanc s'y lit mal)
+\definecolor{encre}{gray}{0}           % texte : noir pur
+\definecolor{gris}{HTML}{3B414B}       % barème, légendes
+\definecolor{cadre}{HTML}{5A5F66}      % cadres des exercices
+\definecolor{trait}{HTML}{7C8490}      % pointillés (des traits, jamais du texte)
+\definecolor{filet}{HTML}{A7AEB8}      % filet entre les deux colonnes de l'exercice 3
+\definecolor{filigr}{gray}{0.92}       % filigrane, volontairement clair
+\definecolor{stylo}{HTML}{0B4F9C}      % réponses du corrigé (le bleu se distingue du fuchsia)
+
+% ---------------------------------------------------------------- Réglages
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\relpenalty=10000   % pas de coupure de ligne dans une égalité
+\binoppenalty=10000
+\AtBeginDocument{\raggedright\color{encre}}
+
+% ---------------------------------------------------------------- Bande, onglets et filigrane
+\ifcorrige \newcommand{\messagebas}{Tournez la page\enspace$\boldsymbol{\rightarrow}$}% corrigé : 2 pages
+\else      \newcommand{\messagebas}{Bon courage !}\fi                                 % sujet : 1 page
+% étiquette de la bande : #1 = haut de l'étiquette (mm depuis le bas de la page), #2 = texte
+\newcommand{\etiquette}[2]{%
+  \node[rotate=-90, anchor=west, draw=white, line width=1.2pt, rounded corners=2mm, text=white,
+    font=\bfseries\large, inner xsep=4mm, inner ysep=0pt, minimum height=10.5mm] at (8.5,#1) {#2};}
+\AddToShipoutPictureBG{%
+  \put(0,0){\begin{tikzpicture}[x=1mm, y=1mm]
+    \useasboundingbox (0,0) rectangle (210,297);
+    \iffiligrane
+      \node[rotate=55, text=filigr, font=\bfseries\fontsize{60}{66}\selectfont] at (111,140) {Zouhir Mahjoubi};
+    \fi
+    \fill[fff] (0,0) rectangle (17,297);
+    \etiquette{282.2}{Mathématiques}
+    \etiquette{222.8}{Niveau : 3 APIC}
+    \etiquette{148.5}{Année : 2026/2027}
+    \etiquette{59.4}{Semestre 1}
+    \node[anchor=south west, fill=fff, text=white, font=\bfseries\small, text width=24mm, align=right,
+      inner xsep=2.5mm, inner ysep=1.5mm] at (17,5) {Page \thepage\,/\,\pageref{LastPage}};
+    \node[anchor=south east, fill=fff, text=white, font=\bfseries\small, text width=40mm, align=center,
+      inner xsep=2.5mm, inner ysep=1.5mm] at (210,5) {\messagebas};
+  \end{tikzpicture}}}
+
+% ---------------------------------------------------------------- En-tête
+\newcommand{\pointilles}{{\color{trait}\cleaders\hbox to 1.45mm{\hss.\hss}\hfill}\kern0pt}
+\newcommand{\entete}{%
+  \noindent\begin{tikzpicture}[x=1mm, y=1mm]
+    \useasboundingbox (0,0) rectangle (180,29);
+    % établissement
+    \node[anchor=north west, align=left, inner sep=0pt, font=\small] at (0,27.5)
+      {{\bfseries Lycée Collégial Ibno Sina}\\[1.4mm]Prof : Zouhir Mahjoubi};
+    % titre
+    \node[font=\bfseries\fontsize{22}{26}\selectfont, text=fff] at (101,23)
+      {Devoir surveillé n\textsuperscript{o}\,2};
+    \node[font=\small] at (101,15.6)
+      {Durée : 1 heure\ifcorrige\enspace\textperiodcentered\enspace{\color{stylo}\bfseries Corrigé et barème}\fi};
+    % note
+    \draw[fff, line width=0.8pt, fill=ggg, rounded corners=1.5mm] (152,12.8) rectangle (180,29);
+    \node[font=\bfseries\small] at (166,25.6) {Note};
+    \node[anchor=east, font=\bfseries\Large] at (177,17.4) {/\,20};
+    % filet épais, puis identité de l'élève
+    \draw[fff, line width=1.6pt] (0,10.2) -- (180,10.2);
+    \node[anchor=west, inner sep=0pt, font=\small] at (0,3.8)
+      {\hbox to 180mm{Nom et prénom :\ \makebox[86mm]{\pointilles}\hfill
+       Classe :\ \makebox[24mm]{\pointilles}\hfill
+       N\textsuperscript{o} :\ \makebox[12mm]{\pointilles}}};
+  \end{tikzpicture}\par}
+
+% ---------------------------------------------------------------- Exercices
+% ruban du modèle autour du nœud #1, couleur #2 : coins repliés, dégradé
+\newcommand{\ruban}[2]{%
+  \fill[#2!55!black] ([xshift=1mm]#1.north east) arc (180:0:1mm)
+                     ([xshift=-1mm]#1.north west) arc (0:180:1mm);
+  \path[left color=#2, right color=#2, middle color=#2!72]
+    ([shift={(-2mm,1mm)}]#1.north west) -- ([shift={(2mm,1mm)}]#1.north east)
+    [rounded corners=1mm] -- ([xshift=1mm]#1.north east) -- (#1.south east)
+    -- (#1.south west) -- ([xshift=-1mm]#1.north west) [sharp corners] -- cycle;}
+% \begin{exo}{couleur}{numéro}{points} : couleur fff (fuchsia) ou ccc (orange).
+% Le style « finpage » (vide au départ) sert au dernier cadre d'une page : il descend jusqu'en bas.
+\tcbset{finpage/.style={}}
+\newtcolorbox{exo}[3]{%
+  enhanced, boxrule=0.5pt, interior empty,      % intérieur transparent : le filigrane reste visible
+  frame code={\draw[cadre, line width=0.5pt, rounded corners=1mm]
+    ([shift={(0.25pt,0.25pt)}]frame.south west) rectangle ([shift={(-0.25pt,-0.25pt)}]frame.north east);},
+  left=2mm, right=2mm, top=6.9mm, bottom=2.2mm, boxsep=0.8mm,
+  before skip=0pt, after skip=0pt, before upper={\raggedright\color{encre}},
+  fonttitle=\bfseries, coltitle=texte#1, title={Exercice #2},
+  attach boxed title to top left={xshift=5mm, yshift=-\tcboxedtitleheight},
+  boxed title style={interior empty, boxrule=0pt, boxsep=0.6mm, left=2.6mm, right=2.6mm,
+    top=0.4mm, bottom=0.4mm, frame code={\ruban{frame}{#1}}},
+  overlay={%
+    \node[anchor=north east, font=\bfseries\small, inner xsep=2.4mm, inner ysep=1.1mm] (pts)
+      at ([xshift=-5mm]frame.north east) {\phantom{#3}};
+    \ruban{pts}{#1}
+    \node[font=\bfseries\small, text=texte#1] at (pts.center) {#3};},
+  finpage}
+
+% ---------------------------------------------------------------- Énoncés et questions
+\newlength{\qmarge} \setlength{\qmarge}{6.6mm}   % place du numéro
+\newlength{\qavant} \setlength{\qavant}{2.6mm}   % espace avant une question
+\NewDocumentCommand{\qnum}{m}{\tikz[baseline=(q.base)]\node[circle, fill=fff, text=white,
+  font=\bfseries\small, inner sep=0pt, minimum size=5mm] (q) {#1};}
+% \question{numéro}{points}{énoncé} ; \question* : première question de l'exercice.
+% Le barème va au bout de la dernière ligne de l'énoncé (à la ligne s'il n'y a pas la place).
+\NewDocumentCommand{\question}{s m m m}{%
+  \par\IfBooleanF{#1}{\vspace{\qavant}}\noindent
+  \makebox[\qmarge][l]{\qnum{#2}}%
+  \parbox[t]{\dimexpr\linewidth-\qmarge\relax}{\raggedright#4\unskip\nobreak\hfill\penalty50
+    \hskip1em\null\nobreak\hfill\mbox{\small\color{gris}(#3)}\par}\par}
+% texte commun à toutes les questions d'un exercice
+\NewDocumentCommand{\enonce}{m}{\par\noindent{\raggedright#1\par}}   % minipage remet la justification
+% lettre d'une sous-question, dans un petit cercle (modèle « devoir avec filigrane »)
+\NewDocumentCommand{\lettre}{m}{\tikz[baseline=(l.base)]\node[circle, draw=fff, line width=0.6pt,
+  fill=fff!10, text=encre, font=\bfseries\footnotesize, inner sep=0pt, minimum size=4.2mm] (l) {#1};}
+% droites parallèles, notation du cours : (MN) // (BC)
+\newcommand{\parallele}{\mathrel{/\mkern-5mu/}}
+% retour à la ligne dans un énoncé, dans le corrigé seulement (le sujet a des colonnes plus étroites)
+\newcommand{\coupure}{\ifcorrige\expandafter\\\else\expandafter\space\fi}
+% retour à la ligne autour des fractions de l'exercice 3 : un peu plus d'air dans le sujet
+\newcommand{\sautsujet}{\\[1.5mm]}
+\newcommand{\sautfraction}{\ifcorrige\expandafter\\\else\expandafter\sautsujet\fi}
+
+% ---------------------------------------------------------------- Réponses
+% Chaque ligne a la même hauteur et la même profondeur, avec ou sans fraction :
+% le sujet et le corrigé ont donc la même mise en page.
+\newlength{\hligne} \setlength{\hligne}{5.6mm}   % hauteur au-dessus de la ligne de base
+\newlength{\pligne} \setlength{\pligne}{3mm}     % profondeur sous la ligne de base (fractions)
+\newcommand{\strutligne}{\rule[-\pligne]{0pt}{\dimexpr\hligne+\pligne\relax}}
+% ligne plus profonde, dans le sujet comme dans le corrigé : dénominateur 7,5 ou avec une racine
+\newcommand{\profond}{\rule[-4.2mm]{0pt}{10.2mm}}
+% ligne de réponse : \ligne{début}{réponse du corrigé}. Le sujet n'en a pas : copie double.
+\NewDocumentCommand{\ligne}{m m}{%
+  \ifcorrige\par\noindent\strutligne#1\enspace{\color{stylo}#2}\pointilles\par\fi}
+
+% ---------------------------------------------------------------- Figures (unité : 1 cm)
+% Thalès : BC = 9, AB = 7,5, AC = 6 ; A = (45/8 ; 15√7/8).
+% M et N au rapport 0,4 de A vers B et C ; E et F de l'autre côté de A, au rapport 2/3 ;
+% K sur [BC] avec CK = 0,6 × CB (parallèle à (AB) passant par N).
+\newcommand{\figthales}{%
+  \begin{tikzpicture}[x=5.3mm, y=5.3mm, line join=round, line cap=round,
+      pt/.style={font=\small, text=encre, inner sep=1.6pt}]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (9,0);
+    \coordinate (A) at (5.625,4.960784);
+    \coordinate (M) at ($(A)!0.4!(B)$);
+    \coordinate (N) at ($(A)!0.4!(C)$);
+    \coordinate (E) at ($(A)!-0.6666667!(B)$);
+    \coordinate (F) at ($(A)!-0.6666667!(C)$);
+    \coordinate (K) at ($(C)!0.6!(B)$);
+    \fill[fff!8] (A) -- (B) -- (C) -- cycle;
+    \fill[fff!8] (A) -- (E) -- (F) -- cycle;
+    \draw[encre, line width=0.8pt] (E) -- (B) -- (C) -- (F) -- cycle;
+    \draw[fff, line width=0.9pt] (M) -- (N) -- (K);
+    \foreach \p in {A,B,C,M,N,E,F,K} \fill[encre] (\p) circle (1.35pt);
+    \node[pt, left=1.2mm]  at (A) {$A$};
+    \node[pt, below left]  at (B) {$B$};
+    \node[pt, below right] at (C) {$C$};
+    \node[pt, left]        at (M) {$M$};
+    \node[pt, right]       at (N) {$N$};
+    \node[pt, right]       at (E) {$E$};
+    \node[pt, left]        at (F) {$F$};
+    \node[pt, below]       at (K) {$K$};
+  \end{tikzpicture}}
+% Pythagore : PQR rectangle en Q, PQ = 2√5 ≈ 4,472 136, QR = 4, PR = 6 (5,4 mm pour 1 cm).
+\newcommand{\figpyth}{%
+  \begin{tikzpicture}[x=5.4mm, y=5.4mm, line join=round,
+      pt/.style={font=\small, text=encre, inner sep=1.6pt}]
+    \coordinate (Q) at (0,0);
+    \coordinate (R) at (4,0);
+    \coordinate (P) at (0,4.472136);
+    \fill[ccc!15] (P) -- (Q) -- (R) -- cycle;
+    \draw[ccc!70!black, line width=0.6pt] (0.5,0) -- (0.5,0.5) -- (0,0.5);
+    \draw[encre, line width=0.8pt] (P) -- (Q) -- (R) -- cycle;
+    \node[pt, above]       at (P) {$P$};
+    \node[pt, below left]  at (Q) {$Q$};
+    \node[pt, below right] at (R) {$R$};
+    \node[left, font=\footnotesize, text=gris]       at ($(P)!0.5!(Q)$) {$2\sqrt{5}$};
+    \node[above right, font=\footnotesize, text=gris] at ($(P)!0.5!(R)$) {$6$};
+  \end{tikzpicture}}
+% Figure à droite des questions : la macro ferme la colonne des questions (minipage ouverte
+% avant la première question) et place la figure à côté. Le corrigé l'appelle après la
+% question 1, car les lignes de réponse des questions suivantes prennent toute la largeur ;
+% le sujet l'appelle après la dernière question : la figure est à côté de toutes les questions.
+\newcommand{\figureexoun}{\end{minipage}\hfill
+  \begin{minipage}[t]{58mm}
+    \vspace{0pt}\centering\figthales\par\vspace{1mm}
+    {\footnotesize\itshape\color{gris}La figure n'est pas en vraie grandeur.\par}
+  \end{minipage}}
+\newcommand{\figureexodeux}{\end{minipage}\hfill
+  \begin{minipage}[t]{35mm}
+    \vspace{0pt}\centering\figpyth
+  \end{minipage}}
+
+% ---------------------------------------------------------------- Mise en page
+\newlength{\entre} \setlength{\entre}{5mm}       % espace entre deux exercices
+\newlength{\demi}                                 % colonnes de l'exercice 3
+% Sujet sur une page : plus d'air entre les questions. Le reste de la page se partage entre
+% les exercices (\vfill) : le dernier cadre finit en bas de la page.
+\ifcorrige\else \setlength{\qavant}{6.5mm}\fi
+
+% =================================================================
+\begin{document}
+
+\entete
+\par\vspace{4.5mm}
+\ifcorrige\else\linespread{1.12}\selectfont\fi% sujet : lignes un peu plus espacées
+
+% ================================================================= Page 1 (corrigé)
+% ------------------------------------------------------------ Exercice 1 : théorème de Thalès
+\ifcorrige\tcbset{finpage/.style={height fill}}\fi% corrigé : le cadre descend jusqu'en bas de la page 1
+\begin{exo}{fff}{1}{7 pts}
+  \ifcorrige
+    \setlength{\qavant}{3.4mm}% page 1 : un peu plus d'air entre les questions
+    \setlength{\hligne}{5.8mm}% les numérateurs des fractions restent sous la ligne suivante
+  \fi
+  \begin{minipage}[t]{\dimexpr\linewidth-60mm\relax}
+    \enonce{Sur la figure ci-contre, $ABC$ est un triangle, $M \in [AB]$, $N \in [AC]$ et
+      $(MN) \parallele (BC)$. On donne : $AB = 7,5$ ; $AM = 3$ ; $AN = 2,4$ et $BC = 9$
+      (l'unité de longueur est le centimètre).}
+    \question{1}{2 pts}{Calculer $AC$ et $MN$.}
+    \ligne{}{Dans le triangle $ABC$ : $M \in [AB]$, $N \in [AC]$ et $(MN) \parallele (BC)$,}
+    \ligne{}{d'après le théorème de Thalès : $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$,}
+    \ligne{\profond}{donc $\dfrac{3}{7,5} = \dfrac{2,4}{AC} = \dfrac{MN}{9}$.}
+    \ligne{$AC = $}{$\dfrac{2,4\times7,5}{3} = 6$}
+    \ligne{\profond$MN = $}{$\dfrac{3\times9}{7,5} = 3,6$}
+  \ifcorrige\figureexoun\fi% corrigé : la figure à côté de la question 1
+  \question{2}{2 pts}{Les points $E$ et $F$ sont tels que $A \in [EB]$, $A \in [FC]$, $AE = 5$ et $AF = 4$.\coupure
+    Montrer que les droites $(EF)$ et $(BC)$ sont parallèles.}
+  \ligne{\profond}{$\dfrac{AE}{AB} = \dfrac{5}{7,5} = \dfrac{2}{3}$\quad et\quad $\dfrac{AF}{AC} = \dfrac{4}{6} = \dfrac{2}{3}$,}
+  \ligne{}{donc $\dfrac{AE}{AB} = \dfrac{AF}{AC}$.}
+  \ligne{}{De plus, les points $E$, $A$, $B$ et les points $F$, $A$, $C$ sont alignés dans le même ordre.}
+  \ligne{}{D'après la réciproque du théorème de Thalès, les droites $(EF)$ et $(BC)$ sont parallèles.}
+  \ligne{}{}
+  \question{3}{1 pt}{Calculer $EF$.}
+  \ligne{}{$(EF) \parallele (BC)$, d'après le théorème de Thalès : $\dfrac{AE}{AB} = \dfrac{EF}{BC}$,}
+  \ligne{}{donc $\dfrac{2}{3} = \dfrac{EF}{9}$.}
+  \ligne{$EF = $}{$\dfrac{2\times9}{3} = 6$}
+  \question{4}{2 pts}{La parallèle à $(AB)$ passant par $N$ coupe le segment $[BC]$ en $K$.
+    Calculer $CN$, puis $CK$.}
+  \ligne{$CN = $}{$AC - AN = 6 - 2,4 = 3,6$}
+  \ligne{}{Dans le triangle $ABC$ : $N \in [CA]$, $K \in [CB]$ et $(NK) \parallele (AB)$,}
+  \ligne{}{d'après le théorème de Thalès : $\dfrac{CN}{CA} = \dfrac{CK}{CB}$,}
+  \ligne{}{donc $\dfrac{3,6}{6} = \dfrac{CK}{9}$.}
+  \ligne{$CK = $}{$\dfrac{3,6\times9}{6} = 5,4$}
+  \ifcorrige\else\figureexoun\fi% sujet : la figure à côté des quatre questions
+\end{exo}
+\tcbset{finpage/.style={}}
+\ifcorrige
+  \newpage
+  \renewcommand{\messagebas}{Bon courage !}
+  \vspace*{1.5mm}% page 2 du corrigé : place pour le haut des rubans
+\else
+  \par\vspace{\entre}\vfill
+\fi
+
+% ================================================================= Page 2 (corrigé)
+% ------------------------------------------------------------ Exercice 2 : théorème de Pythagore
+\begin{exo}{ccc}{2}{5 pts}
+  \begin{minipage}[t]{\dimexpr\linewidth-37mm\relax}
+    \question*{1}{2 pts}{$PQR$ est un triangle rectangle en $Q$ tel que $PR = 6$ et $PQ = 2\sqrt{5}$
+      (voir~la~figure). Calculer $QR$.}
+    \ligne{}{$PQR$ est rectangle en $Q$, d'après le théorème de Pythagore :}
+    \ligne{}{$PR^{2} = PQ^{2} + QR^{2}$, donc $QR^{2} = PR^{2} - PQ^{2} = 6^{2} - (2\sqrt{5})^{2} = 36 - 20 = 16$}
+    \ligne{$QR = $}{$\sqrt{16} = 4$}
+  \ifcorrige\figureexodeux\fi% corrigé : la figure à côté de la question 1
+  \question{2}{2 pts}{$IJK$ est un triangle tel que $IJ = 4,5$ ; $IK = 6$ et $JK = 7,5$.\\
+    Montrer que le triangle $IJK$ est rectangle en $I$.}
+  \ligne{}{$JK^{2} = 7,5^{2} = 56,25$\quad et\quad $IJ^{2} + IK^{2} = 4,5^{2} + 6^{2} = 20,25 + 36 = 56,25$}
+  \ligne{}{donc $JK^{2} = IJ^{2} + IK^{2}$ ; d'après la réciproque du théorème de Pythagore,}
+  \ligne{}{le triangle $IJK$ est rectangle en $I$.}
+  \question{3}{1 pt}{$XYZ$ est un triangle tel que $XY = 4$ ; $YZ = 6$ et $XZ = 7$.\\
+    Le triangle $XYZ$ est-il rectangle ? Justifier.}
+  \ligne{}{$[XZ]$ est le plus grand côté : $XZ^{2} = 7^{2} = 49$ et $XY^{2} + YZ^{2} = 4^{2} + 6^{2} = 16 + 36 = 52$.}
+  \ligne{}{$XZ^{2} \ne XY^{2} + YZ^{2}$, donc le triangle $XYZ$ n'est pas rectangle.}
+  \ifcorrige\else\figureexodeux\fi% sujet : la figure à côté des trois questions
+\end{exo}
+
+\par\vspace{\entre}\ifcorrige\else\vfill\fi
+% ------------------------------------------------------------ Exercice 3 : ordre et opérations
+\ifcorrige\tcbset{finpage/.style={height fill}}\fi% corrigé : le cadre descend jusqu'en bas de la page 2
+\begin{exo}{fff}{3}{8 pts}
+  \setlength{\demi}{\dimexpr(\linewidth-9mm)/2\relax}%
+  \begin{minipage}[t]{\demi}
+    \question*{1}{1,5 pt}{Comparer $3\sqrt{5}$ et $2\sqrt{11}$.}
+    \ligne{$(3\sqrt{5})^{2} = $}{$9\times5 = 45$}
+    \ligne{$(2\sqrt{11})^{2} = $}{$4\times11 = 44$}
+    \ligne{}{$45 > 44$ et les deux nombres sont positifs,}
+    \ligne{}{donc $3\sqrt{5} > 2\sqrt{11}$.}
+    \question{2}{1,5 pt}{En déduire une comparaison de :\sautfraction
+      \lettre{a}\enspace $\dfrac{1}{3\sqrt{5}}$ et $\dfrac{1}{2\sqrt{11}}$\sautfraction
+      \lettre{b}\enspace $7 - 3\sqrt{5}$ et $7 - 2\sqrt{11}$}
+    \ligne{\lettre{a}\enspace}{$3\sqrt{5} > 2\sqrt{11} > 0$, donc}
+    \ligne{\profond}{$\dfrac{1}{3\sqrt{5}} < \dfrac{1}{2\sqrt{11}}$.}
+    \ligne{\lettre{b}\enspace}{$-3\sqrt{5} < -2\sqrt{11}$, donc}
+    \ligne{}{$7 - 3\sqrt{5} < 7 - 2\sqrt{11}$.}
+    \question{3}{1 pt}{Soient $a$ et $b$ deux réels tels que $a < b$.\\
+      Comparer $-3a + 1$ et $-3b + 1$.}
+    \ligne{}{$a < b$ et $-3 < 0$, donc $-3a > -3b$,}
+    \ligne{}{donc $-3a + 1 > -3b + 1$.}
+  \end{minipage}\hfill{\color{filet}\vrule width 0.5pt}\hfill
+  \begin{minipage}[t]{\demi}
+    \question*{4}{1,5 pt}{Soit $t$ un nombre réel.\\
+      Montrer que $t^{2} + 9 \ge 6t$.}
+    \ligne{}{$(t^{2} + 9) - 6t = t^{2} - 6t + 9 = (t - 3)^{2}$}
+    \ligne{}{et $(t - 3)^{2} \ge 0$,}
+    \ligne{}{donc $t^{2} + 9 \ge 6t$.}
+    \question{5}{2,5 pts}{Soient $x$ et $y$ deux réels tels que
+      $2 \le x \le 5$ et $-3 \le y \le -1$.
+      Encadrer $x + y$, $x - y$, $xy$, $\frac{1}{x}$ et $2x - 3y$.}
+    \ligne{$x + y$ : }{$2 + (-3) \le x + y \le 5 + (-1)$}
+    \ligne{}{donc $-1 \le x + y \le 4$.}
+    \ligne{$x - y$ : }{$1 \le -y \le 3$, donc $3 \le x - y \le 8$.}
+    \ligne{$xy$ : }{$2 \le x \le 5$ et $1 \le -y \le 3$,}
+    \ligne{}{donc $2 \le -xy \le 15$, d'où $-15 \le xy \le -2$.}
+    \ligne{$\dfrac{1}{x}$ : }{$\dfrac{1}{5} \le \dfrac{1}{x} \le \dfrac{1}{2}$}
+    \ligne{$2x - 3y$ : }{$4 \le 2x \le 10$ et $3 \le -3y \le 9$,}
+    \ligne{}{donc $7 \le 2x - 3y \le 19$.}
+  \end{minipage}
+\end{exo}
+\tcbset{finpage/.style={}}
+
+\end{document}

@@ -1,0 +1,666 @@
+% Fichier généré par generer.py depuis sources/ch15.tex : ne pas modifier
+\debutchapitre{15}{Quadrilatères particuliers}{2}{sarcelle}{Géométrie}
+\begin{objectifs}
+\begin{itemize}
+\item Connaître la définition et les propriétés du rectangle, du losange et du carré.
+\item Reconnaître un rectangle, un losange ou un carré à partir d'un parallélogramme.
+\item Utiliser les diagonales pour calculer des longueurs et des angles.
+\item Tracer les axes de symétrie et repérer le centre de symétrie de ces quadrilatères.
+\item Construire un rectangle, un losange ou un carré à partir de ses côtés ou de ses diagonales.
+\item Calculer le périmètre et l'aire de ces quadrilatères.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Le rectangle}
+Un \textbf{rectangle} est un quadrilatère qui a quatre angles droits. C'est un parallélogramme.\\
+Ses diagonales ont \textbf{le même milieu} et \textbf{la même longueur}.\\
+Un parallélogramme qui a \textbf{un angle droit}, ou dont les diagonales ont \textbf{la même longueur}, est un rectangle.
+\regle{Le losange}
+Un \textbf{losange} est un quadrilatère qui a quatre côtés de même longueur. C'est un parallélogramme.\\
+Ses diagonales ont \textbf{le même milieu} et sont \textbf{perpendiculaires}.\\
+Un parallélogramme qui a \textbf{deux côtés consécutifs de même longueur}, ou dont les diagonales sont \textbf{perpendiculaires}, est un losange.
+\regle{Le carré}
+Un \textbf{carré} est à la fois un rectangle et un losange : quatre angles droits et quatre côtés de même longueur. Ses diagonales ont le même milieu, la même longueur et sont perpendiculaires.
+\regle{Axes et centre de symétrie}
+Le rectangle a $2$ axes (les médiatrices de ses côtés), le losange a $2$ axes (ses diagonales), le carré a $4$ axes. Pour les trois, le point d'intersection des diagonales est le \textbf{centre de symétrie}.
+\regle{Périmètres et aires}
+Rectangle : $P=2\times(L+\ell)$ et $\mathcal{A}=L\times\ell$. \quad Carré : $P=4\times c$ et $\mathcal{A}=c\times c$.\\
+Losange de côté $c$ et de diagonales $D$ et $d$ : $P=4\times c$ et $\mathcal{A}=\dfrac{D\times d}{2}$.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{15}{1}{1}{Reconnaître sur un quadrillage}
+Donne la nature de chacun des six quadrilatères : rectangle, losange, carré, parallélogramme quelconque ou quadrilatère quelconque. Utilise les carreaux, ton équerre et ton compas pour justifier.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.45]
+\draw[grille] (0,0) grid (17,10);
+\draw[trait,remplie] (0,7)--(5,7)--(5,9)--(0,9)--cycle;
+\draw[trait,remplie] (7,8)--(9,7)--(10,9)--(8,10)--cycle;
+\draw[trait,remplie] (12,8)--(14,7)--(16,8)--(14,9)--cycle;
+\draw[trait,remplie] (0,1)--(4,1)--(5,3)--(1,3)--cycle;
+\draw[trait,remplie] (7,2)--(9,1)--(11,5)--(9,6)--cycle;
+\draw[trait,remplie] (13,3)--(15,2)--(17,3)--(15,6)--cycle;
+\foreach \n/\x/\y in {1/2.5/8,2/8.5/8.5,3/14/8,4/2.5/2,5/9/3.5,6/15/3.4}
+  \node[font=\sffamily\bfseries\small] at (\x,\y) {\n};
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+\begin{exercice}{15}{2}{1}{Les diagonales d'un rectangle}
+$ABCD$ est un rectangle de centre $O$ tel que $AB=7,2\U{cm}$, $BC=5,4\U{cm}$ et $AC=9\U{cm}$.\par
+\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (A) at (0,0); \coordinate (B) at (7.2,0); \coordinate (C) at (7.2,5.4); \coordinate (D) at (0,5.4);
+\coordinate (O) at (3.6,2.7);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[constr] (A)--(C) (B)--(D);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=D--A--B};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=A--B--C};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=B--C--D};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=C--D--A};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}
+\point[below=2pt]{O}{O}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\begin{questions}
+\item Calcule $BD$. Justifie ta réponse.
+\item Calcule $OA$, $OB$, $OC$ et $OD$.
+\item Quelle est la nature du triangle $OAB$ ?
+\item Calcule le périmètre et l'aire du rectangle $ABCD$.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{15}{3}{1}{Les côtés et les diagonales d'un losange}
+$EFGH$ est un losange de centre $I$. On donne $EF=5\U{cm}$, $EG=8\U{cm}$ et $FH=6\U{cm}$.\par
+\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (E) at (-4,0); \coordinate (F) at (0,-3); \coordinate (G) at (4,0); \coordinate (H) at (0,3);
+\coordinate (I) at (0,0);
+\draw[trait,code1] (E)--(F); \draw[trait,code1] (F)--(G); \draw[trait,code1] (G)--(H); \draw[trait,code1] (H)--(E);
+\draw[constr] (E)--(G) (F)--(H);
+\point[left]{E}{E}\point[below]{F}{F}\point[right]{G}{G}\point[above]{H}{H}
+\point[below right]{I}{I}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\begin{questions}
+\item Donne les longueurs $FG$, $GH$ et $HE$.
+\item Calcule $EI$ et $FI$.
+\item Quelle est la mesure de l'angle $\ang{EIF}$ ? Justifie.
+\item Calcule le périmètre et l'aire du losange $EFGH$.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{15}{4}{1}{Le tableau des diagonales}
+Recopie et complète le tableau par \emph{oui} ou \emph{non}.
+\begin{center}
+\begin{tabular}{|l|C{29mm}|C{17mm}|C{15mm}|C{12mm}|}
+\hline
+\tabcolor Propriété & parallélogramme & rectangle & losange & carré\\ \hline
+Diagonales de même milieu & & & & \\ \hline
+Diagonales de même longueur & & & & \\ \hline
+Diagonales perpendiculaires & & & & \\ \hline
+Quatre côtés de même longueur & & & & \\ \hline
+Quatre angles droits & & & & \\ \hline
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{15}{5}{1}{Les axes de symétrie}
+\begin{questions}
+\item Trace un rectangle qui n'est pas un carré, un losange qui n'est pas un carré, et un carré.
+\item Trace en couleur tous les axes de symétrie de chaque figure. Combien en a chacune ?
+\item Marque le centre de symétrie de chaque figure.
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{6}{1}{Construire un rectangle}
+Construis un rectangle $ABCD$ tel que $AB=6\U{cm}$ et $BC=4\U{cm}$. Écris les étapes de la construction.
+Mesure ensuite la diagonale $\seg{AC}$, puis calcule le périmètre et l'aire de $ABCD$.
+\end{exercice}
+\begin{exercice}{15}{7}{1}{Un losange par ses diagonales}
+Construis un losange $ABCD$ de centre $O$ dont les diagonales mesurent $AC=7\U{cm}$ et $BD=4\U{cm}$. Écris les étapes.
+Calcule ensuite l'aire de ce losange, puis mesure son côté.
+\end{exercice}
+\begin{exercice}{15}{8}{1}{Construire un carré}
+\begin{questions}
+\item Construis un carré $EFGH$ de côté $4,5\U{cm}$ et trace ses diagonales, qui se coupent en $O$.
+\item Calcule son périmètre et son aire.
+\item Mesure $EG$ et $FH$. Que remarques-tu ? Quelle est la mesure de l'angle $\ang{EOF}$ ?
+\end{questions}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{15}{9}{2}{Un carré par sa diagonale}
+\begin{questions}
+\item Construis un carré $ABCD$ dont les diagonales mesurent $5\U{cm}$. Explique ta méthode.
+\item Calcule l'aire de ce carré, puis mesure son côté.
+\end{questions}
+\aide{un carré est aussi un losange.}
+\end{exercice}
+\begin{exercice}{15}{10}{2}{Angles dans un rectangle}
+\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (6,{6*tan(32)}); \coordinate (D) at (0,{6*tan(32)});
+\coordinate (O) at (3,{3*tan(32)});
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait] (A)--(C) (B)--(D);
+\pic[draw,"$32\dg$",angle radius=11mm,angle eccentricity=1.35] {angle=B--A--C};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=D--A--B};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=A--B--C};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=B--C--D};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=C--D--A};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}
+\point[below=3pt]{O}{O}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+$ABCD$ est un rectangle de centre $O$ et $\ang{OAB}=32\dg$.
+\begin{questions}
+\item Montre que le triangle $OAB$ est isocèle, puis calcule $\ang{OBA}$.
+\item Calcule $\ang{AOB}$.
+\item Calcule $\ang{CAD}$, puis $\ang{BOC}$.
+\end{questions}
+\aide{les points $A$, $O$ et $C$ sont alignés.}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{15}{11}{2}{Angles dans un losange}
+$ABCD$ est un losange de centre $O$ tel que $\ang{ABC}=70\dg$.\par
+\begin{minipage}[c]{0.44\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (O) at (0,0); \coordinate (B) at (-3,0); \coordinate (D) at (3,0);
+\coordinate (A) at (0,{3*tan(35)}); \coordinate (C) at (0,{-3*tan(35)});
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait] (A)--(C) (B)--(D);
+\pic[draw,"$70\dg$"{fill=white,inner sep=1pt},angle radius=9mm,angle eccentricity=1.6] {angle=C--B--A};
+\point[above]{A}{A}\point[left]{B}{B}\point[below]{C}{C}\point[right]{D}{D}\point[below right]{O}{O}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}
+\begin{questions}
+\item Quelle est la mesure de $\ang{AOB}$ ? Justifie.
+\item La diagonale $\dte{BD}$ est un axe de symétrie du losange. Déduis-en $\ang{ABO}$.
+\item Calcule $\ang{BAO}$, puis $\ang{BAD}$.
+\item Quelle est la mesure de $\ang{ADC}$ ?
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{15}{12}{2}{Quelle est sa nature}
+Dans chaque cas, donne la nature du quadrilatère et cite la propriété utilisée.
+\begin{questions}
+\item $ABCD$ est un parallélogramme tel que $AB=BC=4\U{cm}$.
+\item $EFGH$ est un parallélogramme tel que $EG=FH=7\U{cm}$.
+\item $IJKL$ est un parallélogramme tel que $\ang{IJK}=90\dg$.
+\item $MNPQ$ est un parallélogramme dont les diagonales $\dte{MP}$ et $\dte{NQ}$ sont perpendiculaires.
+\item $RSTU$ est un rectangle tel que $RS=ST$.
+\item $VWXY$ est un quadrilatère dont les diagonales ont le même milieu, la même longueur et sont perpendiculaires.
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{13}{2}{Un rectangle par ses diagonales}
+\begin{questions}
+\item Trace un segment $\seg{AC}$ de $6\U{cm}$ et son milieu $O$. Trace une droite $(d)$ passant par $O$ telle que l'angle entre $\dte{AC}$ et $(d)$ mesure $50\dg$. Place sur $(d)$ les points $B$ et $D$ tels que $OB=OD=3\U{cm}$.
+\item Démontre que $ABCD$ est un rectangle.
+\item Calcule $\ang{OAB}$.
+\item Mesure $AB$ et $BC$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{14}{2}{Un losange par un côté et un angle}
+\begin{questions}
+\item Construis un losange $ABCD$ tel que $AB=4\U{cm}$ et $\ang{DAB}=50\dg$. Écris les étapes.
+\item Trace la diagonale $\seg{BD}$. Calcule $\ang{ABD}$.
+\item Déduis-en $\ang{ABC}$, puis $\ang{BCD}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{15}{2}{Le jardin et le carré}
+Le jardin de Yassine, à Agadir, est un rectangle de $24\U{m}$ sur $15\U{m}$.
+\begin{questions}
+\item Calcule le périmètre et l'aire du jardin.
+\item Yassine pose un grillage tout autour. Le mètre coûte $45$ DH. Combien paie-t-il ?
+\item Son voisin a un jardin carré qui a le même périmètre. Calcule le côté puis l'aire de ce jardin carré.
+\item Quel jardin a la plus grande aire ? De combien ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{16}{2}{Le carrelage en losanges}
+Imane veut décorer un mur de sa salle de bain à Fès avec des carreaux en forme de losange. Chaque carreau a des diagonales de $24\U{cm}$ et $18\U{cm}$, et un côté de $15\U{cm}$.
+\begin{minipage}[c]{0.36\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.2]
+\draw[trait,remplie] (-12,0)--(0,-9)--(12,0)--(0,9)--cycle;
+\draw[constr] (-12,0)--(12,0) (0,-9)--(0,9);
+\node[below] at (-5.5,0) {$24\U{cm}$};
+\node[right] at (0,-2.6) {$18\U{cm}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\linewidth}
+\begin{questions}
+\item Calcule le périmètre d'un carreau.
+\item Calcule l'aire d'un carreau.
+\item La partie à carreler mesure $1,08\U{m^2}$. On admet qu'il n'y a pas de perte. Combien faut-il de carreaux ?
+\item Un carreau coûte $12$ DH. Quel est le prix total ?
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{15}{17}{2}{Les symétries d'un rectangle}
+\begin{minipage}[c]{0.44\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (6,4); \coordinate (D) at (0,4);
+\coordinate (O) at (3,2); \coordinate (I) at (3,0); \coordinate (J) at (6,2); \coordinate (K) at (3,4); \coordinate (L) at (0,2);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[chap,dashed] (3,-0.8)--(3,4.8) (-0.8,2)--(6.8,2);
+\node[chap,left] at (3,-0.65) {$(d_1)$}; \node[chap,above] at (6.7,2) {$(d_2)$};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}
+\point[below right]{O}{O}\point[below right]{I}{I}\point[below right]{J}{J}\point[above right]{K}{K}\point[below left]{L}{L}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}
+$ABCD$ est un rectangle de centre $O$. La droite $(d_1)$ est la médiatrice de $\seg{AB}$ ; elle coupe $\seg{AB}$ en $I$ et $\seg{DC}$ en $K$. La droite $(d_2)$ est la médiatrice de $\seg{BC}$ ; elle coupe $\seg{BC}$ en $J$ et $\seg{AD}$ en $L$.\par
+Complète : le symétrique
+\begin{souspoints}
+\item de $A$ par rapport à $O$ est \dots ;
+\item de $B$ par rapport à $(d_1)$ est \dots ;
+\item de $D$ par rapport à $(d_1)$ est \dots ;
+\item de $A$ par rapport à $(d_2)$ est \dots ;
+\item du segment $\seg{AB}$ par rapport à $(d_2)$ est \dots ;
+\item de $I$ par rapport à $O$ est \dots ;
+\item de $J$ par rapport à $(d_1)$ est \dots
+\end{souspoints}
+\end{minipage}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{15}{18}{3}{Du triangle rectangle au rectangle}
+$ABC$ est un triangle rectangle en $A$ tel que $AB=6\U{cm}$, $AC=8\U{cm}$ et $BC=10\U{cm}$. $M$ est le milieu de $\seg{BC}$ et $D$ est le symétrique de $A$ par rapport à $M$.\par
+\begin{minipage}[c]{0.3\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.45]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (0,8); \coordinate (M) at (3,4);
+\draw[trait] (A)--(B)--(C)--cycle;
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=B--A--C};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above left]{C}{C}\point[above right]{M}{M}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.68\linewidth}
+\begin{questions}
+\item Reproduis la figure et place le point $D$.
+\item Démontre que $ABDC$ est un rectangle.
+\item Calcule $AD$, puis $AM$. Que peux-tu dire des longueurs $MA$, $MB$ et $MC$ ?
+\item Calcule l'aire du rectangle $ABDC$ et celle du triangle $ABC$.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{15}{19}{3}{Du triangle isocèle au losange}
+$ABC$ est un triangle isocèle en $A$ tel que $AB=AC=5\U{cm}$ et $BC=6\U{cm}$. $I$ est le milieu de $\seg{BC}$ et on admet que $AI=4\U{cm}$. $D$ est le symétrique de $A$ par rapport à $I$.
+\begin{questions}
+\item Fais une figure.
+\item Démontre que $ABDC$ est un losange.
+\item Déduis-en que $\dte{AD}$ et $\dte{BC}$ sont perpendiculaires.
+\item Calcule le périmètre et l'aire du losange $ABDC$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{20}{3}{Le carré et ses quatre triangles}
+$ABCD$ est un carré de côté $8\U{cm}$ et de centre $O$.
+\begin{questions}
+\item Démontre que le triangle $AOB$ est rectangle et isocèle en $O$.
+\item Calcule $\ang{OAB}$.
+\item Explique pourquoi les triangles $AOB$, $BOC$, $COD$ et $DOA$ ont la même aire. Calcule l'aire du triangle $AOB$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{21}{3}{Les milieux des côtés d'un rectangle}
+\begin{minipage}[c]{0.36\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (8,6); \coordinate (D) at (0,6);
+\coordinate (I) at (4,0); \coordinate (J) at (8,3); \coordinate (K) at (4,6); \coordinate (L) at (0,3); \coordinate (O) at (4,3);
+\draw[trait,remplie] (I)--(J)--(K)--(L)--cycle;
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}
+\point[below]{I}{I}\point[right]{J}{J}\point[above]{K}{K}\point[left]{L}{L}\point[above right]{O}{O}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\linewidth}
+$ABCD$ est un rectangle de centre $O$ tel que $AB=8\U{cm}$ et $BC=6\U{cm}$. $I$, $J$, $K$ et $L$ sont les milieux respectifs de $\seg{AB}$, $\seg{BC}$, $\seg{CD}$ et $\seg{DA}$.
+\begin{questions}
+\item Explique pourquoi $\dte{IK}$ et $\dte{JL}$ sont les axes de symétrie du rectangle. Déduis-en que $\dte{IK}\perp\dte{JL}$.
+\item Montre que $O$ est le milieu de $\seg{IK}$ et de $\seg{JL}$.
+\item Quelle est la nature du quadrilatère $IJKL$ ?
+\item On admet que $IK=6\U{cm}$ et $JL=8\U{cm}$. Calcule l'aire de $IJKL$ et compare-la à celle de $ABCD$.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{15}{22}{3}{Un losange fait de deux triangles équilatéraux}
+$ABCD$ est un losange tel que la diagonale $\seg{BD}$ a la même longueur que ses côtés : $AB=BD=5\U{cm}$.
+\begin{questions}
+\item Quelle est la nature du triangle $ABD$ ? Déduis-en $\ang{BAD}$ et $\ang{ABD}$.
+\item Calcule $\ang{ABC}$ et $\ang{BCD}$.
+\item Calcule le périmètre du losange.
+\item Construis ce losange.
+\end{questions}
+\end{exercice}
+\begin{exercice}{15}{23}{3}{Le plus grand jardin}
+Hamza dispose de $30\U{m}$ de grillage pour clôturer un potager rectangulaire.
+\begin{questions}
+\item Il veut une longueur égale au double de la largeur. Trouve la largeur et la longueur, puis l'aire.
+\item Calcule l'aire du potager s'il mesure $9\U{m}$ sur $6\U{m}$, puis $8\U{m}$ sur $7\U{m}$.
+\item Calcule l'aire du potager carré qui a le même périmètre.
+\item Parmi tous ces potagers, lequel a la plus grande aire ?
+\end{questions}
+\aide{la largeur et la longueur ensemble mesurent la moitié du périmètre.}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{15}{1}{1}{Reconnaître sur un quadrillage}
+\begin{itemize}
+\item Figure 1 : quatre angles droits (lignes du quadrillage), côtés de $5$ et $2$ carreaux : un \rep{rectangle}.
+\item Figure 2 : chaque côté est la diagonale d'un rectangle de $2$ carreaux sur $1$, donc les quatre côtés ont la même longueur ; l'équerre montre un angle droit : un \rep{carré}.
+\item Figure 3 : les quatre côtés ont la même longueur ($2$ carreaux sur $1$), mais les diagonales ($4$ et $2$ carreaux) n'ont pas la même longueur : un \rep{losange} qui n'est pas un carré.
+\item Figure 4 : côtés opposés parallèles ($4$ carreaux en bas et en haut), pas d'angle droit, côtés consécutifs de longueurs différentes : un \rep{parallélogramme quelconque}.
+\item Figure 5 : angles droits (vérifiés à l'équerre), côtés de longueurs différentes ($2$ sur $1$ et $2$ sur $4$) : un \rep{rectangle}.
+\item Figure 6 : les diagonales sont perpendiculaires mais n'ont pas le même milieu, les côtés opposés n'ont pas la même longueur : ce n'est pas un parallélogramme, c'est un \rep{quadrilatère quelconque}.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{15}{2}{1}{Les diagonales d'un rectangle}
+\begin{questions}
+\item Les diagonales d'un rectangle ont la même longueur, donc $BD=AC=\rep{$9\U{cm}$}$.
+\item Les diagonales d'un rectangle ont le même milieu $O$, donc $OA=OC=9\div2=\rep{$4,5\U{cm}$}$ et $OB=OD=9\div2=\rep{$4,5\U{cm}$}$.
+\item $OA=OB=4,5\U{cm}$ : le triangle $OAB$ est \rep{isocèle en $O$}.
+\item $P=2\times(7,2+5,4)=2\times12,6=\rep{$25,2\U{cm}$}$ \quad et \quad $\mathcal{A}=7,2\times5,4=\rep{$38,88\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{3}{1}{Les côtés et les diagonales d'un losange}
+\begin{questions}
+\item Les quatre côtés d'un losange ont la même longueur : $FG=GH=HE=\rep{$5\U{cm}$}$.
+\item Les diagonales d'un losange ont le même milieu $I$ : $EI=8\div2=\rep{$4\U{cm}$}$ et $FI=6\div2=\rep{$3\U{cm}$}$.
+\item Les diagonales d'un losange sont perpendiculaires, donc $\ang{EIF}=\rep{$90\dg$}$.
+\item $P=4\times5=\rep{$20\U{cm}$}$ \quad et \quad $\mathcal{A}=\dfrac{EG\times FH}{2}=\dfrac{8\times6}{2}=\rep{$24\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{4}{1}{Le tableau des diagonales}
+\begin{center}
+\begin{tabular}{|l|C{29mm}|C{17mm}|C{15mm}|C{12mm}|}
+\hline
+\tabcolor Propriété & parallélogramme & rectangle & losange & carré\\ \hline
+Diagonales de même milieu & oui & oui & oui & oui\\ \hline
+Diagonales de même longueur & non & oui & non & oui\\ \hline
+Diagonales perpendiculaires & non & non & oui & oui\\ \hline
+Quatre côtés de même longueur & non & non & oui & oui\\ \hline
+Quatre angles droits & non & oui & non & oui\\ \hline
+\end{tabular}
+\end{center}
+Le carré, qui est à la fois un rectangle et un losange, a \rep{toutes ces propriétés}. Un parallélogramme quelconque a seulement la première.
+\end{corrige}
+\begin{corrige}{15}{5}{1}{Les axes de symétrie}
+Les axes sont en pointillés, le centre de symétrie est le point $O$, intersection des diagonales.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\draw[trait,remplie] (0,0) rectangle (4,2.4);
+\draw[chap,dashed,thick] (2,-0.6)--(2,3) (-0.6,1.2)--(4.6,1.2);
+\point[below right]{2,1.2}{O}
+\begin{scope}[xshift=7cm,yshift=1.2cm]
+\draw[trait,remplie] (-2,0)--(0,-1.2)--(2,0)--(0,1.2)--cycle;
+\draw[chap,dashed,thick] (-2.6,0)--(2.6,0) (0,-1.8)--(0,1.8);
+\point[below right]{0,0}{O}
+\end{scope}
+\begin{scope}[xshift=11.5cm]
+\draw[trait,remplie] (0,0) rectangle (2.4,2.4);
+\draw[chap,dashed,thick] (1.2,-0.6)--(1.2,3) (-0.6,1.2)--(3,1.2) (-0.5,-0.5)--(2.9,2.9) (-0.5,2.9)--(2.9,-0.5);
+\point[below=3pt]{1.2,1.2}{O}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item Le rectangle a \rep{$2$ axes} : les médiatrices de ses côtés.
+\item Le losange a \rep{$2$ axes} : ses deux diagonales.
+\item Le carré a \rep{$4$ axes} : les médiatrices de ses côtés et ses deux diagonales.
+\end{itemize}
+Les diagonales d'un rectangle ne sont pas des axes de symétrie (sauf si c'est un carré).
+\end{corrige}
+\begin{corrige}{15}{6}{1}{Construire un rectangle}
+\begin{itemize}
+\item On trace $\seg{AB}$ de longueur $6\U{cm}$.
+\item Avec l'équerre, on trace les perpendiculaires à $\dte{AB}$ en $A$ et en $B$.
+\item On place $D$ sur la perpendiculaire en $A$ et $C$ sur la perpendiculaire en $B$, du même côté, avec $AD=BC=4\U{cm}$, puis on trace $\seg{DC}$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (6,4); \coordinate (D) at (0,4);
+\draw[constr] (0,-0.5)--(0,4.6) (6,-0.5)--(6,4.6);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[constr,dashed] (A)--(C);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=D--A--B};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=A--B--C};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=B--C--D};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=C--D--A};
+\node[below] at (3,0) {$6\U{cm}$}; \node[right] at (6,2) {$4\U{cm}$};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}
+\end{tikzpicture}
+\end{center}
+On mesure $AC\approx\rep{$7,2\U{cm}$}$.\quad $P=2\times(6+4)=\rep{$20\U{cm}$}$ \quad et \quad $\mathcal{A}=6\times4=\rep{$24\U{cm^2}$}$.
+\end{corrige}
+\begin{corrige}{15}{7}{1}{Un losange par ses diagonales}
+\begin{itemize}
+\item On trace $\seg{AC}$ de longueur $7\U{cm}$ et on place son milieu $O$ ($AO=3,5\U{cm}$).
+\item On trace la perpendiculaire à $\dte{AC}$ passant par $O$.
+\item Sur cette droite, on place $B$ et $D$ de part et d'autre de $O$, avec $OB=OD=4\div2=2\U{cm}$.
+\end{itemize}
+Les diagonales ont le même milieu et sont perpendiculaires, donc $ABCD$ est bien un losange.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (A) at (-3.5,0); \coordinate (B) at (0,-2); \coordinate (C) at (3.5,0); \coordinate (D) at (0,2);
+\coordinate (O) at (0,0);
+\draw[constr] (0,-2.6)--(0,2.6);
+\draw[constr] (A)--(C);
+\draw[trait,code1] (A)--(B); \draw[trait,code1] (B)--(C); \draw[trait,code1] (C)--(D); \draw[trait,code1] (D)--(A);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=C--O--D};
+\point[left]{A}{A}\point[below]{B}{B}\point[right]{C}{C}\point[above]{D}{D}\point[below left]{O}{O}
+\end{tikzpicture}
+\end{center}
+$\mathcal{A}=\dfrac{AC\times BD}{2}=\dfrac{7\times4}{2}=\rep{$14\U{cm^2}$}$. \quad On mesure le côté : $AB\approx\rep{$4\U{cm}$}$.
+\end{corrige}
+\begin{corrige}{15}{8}{1}{Construire un carré}
+\begin{questions}
+\item On trace $\seg{EF}$ de $4,5\U{cm}$, les perpendiculaires en $E$ et en $F$, puis on place $H$ et $G$ à $4,5\U{cm}$ de $E$ et de $F$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (E) at (0,0); \coordinate (F) at (4.5,0); \coordinate (G) at (4.5,4.5); \coordinate (H) at (0,4.5);
+\coordinate (O) at (2.25,2.25);
+\draw[trait] (E)--(F)--(G)--(H)--cycle;
+\draw[constr] (E)--(G) (F)--(H);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=H--E--F};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=E--F--G};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=F--G--H};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=G--H--E};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=E--O--F};
+\node[below] at (2.25,0) {$4,5\U{cm}$};
+\point[below left]{E}{E}\point[below right]{F}{F}\point[above right]{G}{G}\point[above left]{H}{H}\point[above=2pt]{O}{O}
+\end{tikzpicture}
+\end{center}
+\item $P=4\times4,5=\rep{$18\U{cm}$}$ \quad et \quad $\mathcal{A}=4,5\times4,5=\rep{$20,25\U{cm^2}$}$.
+\item On mesure $EG=FH\approx\rep{$6,4\U{cm}$}$ : les diagonales d'un carré ont la même longueur. Elles sont aussi perpendiculaires : $\ang{EOF}=\rep{$90\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{9}{2}{Un carré par sa diagonale}
+\begin{questions}
+\item Les diagonales d'un carré ont le même milieu, la même longueur et sont perpendiculaires. On trace $\seg{AC}$ de $5\U{cm}$ et son milieu $O$, puis la perpendiculaire à $\dte{AC}$ en $O$ ; on y place $B$ et $D$ avec $OB=OD=2,5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.65]
+\coordinate (A) at (-2.5,0); \coordinate (B) at (0,-2.5); \coordinate (C) at (2.5,0); \coordinate (D) at (0,2.5);
+\coordinate (O) at (0,0);
+\draw[constr] (0,-3.1)--(0,3.1) (A)--(C);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=C--O--D};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=A--B--C};
+\point[left]{A}{A}\point[below]{B}{B}\point[right]{C}{C}\point[above]{D}{D}\point[below left]{O}{O}
+\end{tikzpicture}
+\end{center}
+\item Un carré est un losange, donc $\mathcal{A}=\dfrac{5\times5}{2}=\rep{$12,5\U{cm^2}$}$. On mesure le côté : $AB\approx\rep{$3,5\U{cm}$}$.
+\end{questions}
+\remarque{on vérifie : $3,5\times3,5=12,25$, proche de $12,5$ ; le côté mesure un peu plus de $3,5\U{cm}$.}
+\end{corrige}
+\begin{corrige}{15}{10}{2}{Angles dans un rectangle}
+\begin{questions}
+\item Les diagonales d'un rectangle ont la même longueur et le même milieu $O$, donc $OA=\dfrac{AC}{2}=\dfrac{BD}{2}=OB$ : le triangle $OAB$ est isocèle en $O$. Ses angles à la base sont égaux : $\ang{OBA}=\ang{OAB}=\rep{$32\dg$}$.
+\item La somme des angles d'un triangle vaut $180\dg$ : $\ang{AOB}=180\dg-(32\dg+32\dg)=\rep{$116\dg$}$.
+\item $\ang{DAB}=90\dg$, donc $\ang{CAD}=90\dg-32\dg=\rep{$58\dg$}$.\\
+$A$, $O$, $C$ sont alignés, donc $\ang{AOB}+\ang{BOC}=180\dg$ et $\ang{BOC}=180\dg-116\dg=\rep{$64\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{11}{2}{Angles dans un losange}
+\begin{questions}
+\item Les diagonales d'un losange sont perpendiculaires : $\ang{AOB}=\rep{$90\dg$}$.
+\item La symétrie d'axe $\dte{BD}$ échange $A$ et $C$, donc $\dte{BD}$ partage $\ang{ABC}$ en deux angles égaux : $\ang{ABO}=70\dg\div2=\rep{$35\dg$}$.
+\item Dans le triangle $AOB$ : $\ang{BAO}=180\dg-(90\dg+35\dg)=\rep{$55\dg$}$.\\
+De même, $\dte{AC}$ est un axe de symétrie, donc $\ang{BAD}=2\times55\dg=\rep{$110\dg$}$.
+\item La symétrie d'axe $\dte{AC}$ échange $B$ et $D$, donc $\ang{ADC}=\ang{ABC}=\rep{$70\dg$}$.
+\end{questions}
+\remarque{on retrouve que la somme des angles du quadrilatère vaut $70\dg+110\dg+70\dg+110\dg=360\dg$.}
+\end{corrige}
+\begin{corrige}{15}{12}{2}{Quelle est sa nature}
+\begin{questions}
+\item \rep{losange} : un parallélogramme qui a deux côtés consécutifs de même longueur est un losange.
+\item \rep{rectangle} : un parallélogramme dont les diagonales ont la même longueur est un rectangle.
+\item \rep{rectangle} : un parallélogramme qui a un angle droit est un rectangle.
+\item \rep{losange} : un parallélogramme dont les diagonales sont perpendiculaires est un losange.
+\item \rep{carré} : $RSTU$ est un rectangle, et c'est un parallélogramme avec deux côtés consécutifs égaux, donc un losange. Rectangle et losange à la fois : c'est un carré.
+\item \rep{carré} : diagonales de même milieu, donc parallélogramme ; de même longueur, donc rectangle ; perpendiculaires, donc losange. C'est donc un carré.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{13}{2}{Un rectangle par ses diagonales}
+\begin{questions}
+\item Figure terminée ($\ang{AOB}=50\dg$) :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (O) at (0,0); \coordinate (A) at (-3,0); \coordinate (C) at (3,0);
+\coordinate (B) at ({3*cos(130)},{3*sin(130)}); \coordinate (D) at ({3*cos(50)},{-3*sin(50)});
+\draw[constr] ({3.7*cos(130)},{3.7*sin(130)})--({3.7*cos(50)},{-3.7*sin(50)});
+\node[right] at ({3.7*cos(50)},{-3.7*sin(50)}) {$(d)$};
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait] (A)--(C);
+\pic[draw,"$50\dg$",angle radius=8mm,angle eccentricity=1.5] {angle=B--O--A};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=A--B--C};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=B--C--D};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=C--D--A};\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=D--A--B};
+\point[left]{A}{A}\point[above left]{B}{B}\point[right]{C}{C}\point[below right]{D}{D}\point[below=2pt]{O}{O}
+\end{tikzpicture}
+\end{center}
+\item $\seg{AC}$ et $\seg{BD}$ ont le même milieu $O$, donc $ABCD$ est un parallélogramme. De plus $AC=6\U{cm}$ et $BD=3+3=6\U{cm}$ : ses diagonales ont la même longueur, donc $ABCD$ est un \rep{rectangle}.
+\item $OA=OB=3\U{cm}$, donc $OAB$ est isocèle en $O$ : $\ang{OAB}=\ang{OBA}=(180\dg-50\dg)\div2=\rep{$65\dg$}$.
+\item On mesure $AB\approx\rep{$2,5\U{cm}$}$ et $BC\approx\rep{$5,4\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{14}{2}{Un losange par un côté et un angle}
+\begin{questions}
+\item On trace $\seg{AB}$ de $4\U{cm}$ ; au rapporteur, on trace la demi-droite d'origine $A$ qui fait un angle de $50\dg$ avec $\ddte{AB}$ et on y place $D$ avec $AD=4\U{cm}$. Au compas, on trace deux arcs de rayon $4\U{cm}$, de centres $B$ et $D$ : ils se coupent en $C$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (D) at ({4*cos(50)},{4*sin(50)}); \coordinate (C) at ($(B)+(D)$);
+\draw[constr] (B) ++({4*cos(40)},{4*sin(40)}) arc[start angle=40,end angle=60,radius=4];
+\draw[constr] (D) ++({4*cos(10)},{-4*sin(10)}) arc[start angle=-10,end angle=10,radius=4];
+\draw[constr] (A)--({5*cos(50)},{5*sin(50)});
+\draw[trait,code1] (A)--(B); \draw[trait,code1] (B)--(C); \draw[trait,code1] (C)--(D); \draw[trait,code1] (D)--(A);
+\draw[trait] (B)--(D);
+\pic[draw,"$50\dg$",angle radius=8mm,angle eccentricity=1.5] {angle=B--A--D};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}
+\end{tikzpicture}
+\end{center}
+\item $AB=AD$, donc le triangle $ABD$ est isocèle en $A$ : $\ang{ABD}=\ang{ADB}=(180\dg-50\dg)\div2=\rep{$65\dg$}$.
+\item La diagonale $\dte{BD}$ est un axe de symétrie du losange, elle partage $\ang{ABC}$ en deux angles égaux : $\ang{ABC}=2\times65\dg=\rep{$130\dg$}$.\\
+La diagonale $\dte{AC}$ est aussi un axe ; elle échange $B$ et $D$, donc $\ang{BCD}=\ang{DAB}=\rep{$50\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{15}{2}{Le jardin et le carré}
+\begin{questions}
+\item $P=2\times(24+15)=2\times39=\rep{$78\U{m}$}$ \quad et \quad $\mathcal{A}=24\times15=\rep{$360\U{m^2}$}$.
+\item $78\times45=\rep{$3\,510$ DH}$.
+\item Les quatre côtés du carré sont égaux : $c=78\div4=\rep{$19,5\U{m}$}$ et $\mathcal{A}=19,5\times19,5=\rep{$380,25\U{m^2}$}$.
+\item Le jardin carré est plus grand de $380,25-360=\rep{$20,25\U{m^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{16}{2}{Le carrelage en losanges}
+\begin{questions}
+\item $P=4\times15=\rep{$60\U{cm}$}$.
+\item $\mathcal{A}=\dfrac{24\times18}{2}=\dfrac{432}{2}=\rep{$216\U{cm^2}$}$.
+\item $1\U{m^2}=10\,000\U{cm^2}$, donc $1,08\U{m^2}=10\,800\U{cm^2}$. Nombre de carreaux : $10\,800\div216=\rep{$50$}$.
+\item $50\times12=\rep{$600$ DH}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{17}{2}{Les symétries d'un rectangle}
+$(d_1)$ et $(d_2)$ sont les axes de symétrie du rectangle et $O$ est son centre de symétrie.
+\begin{souspoints}
+\item $O$ est le milieu de $\seg{AC}$ : le symétrique de $A$ par rapport à $O$ est \rep{$C$}.
+\item $(d_1)$ est la médiatrice de $\seg{AB}$ : le symétrique de $B$ est \rep{$A$}.
+\item $(d_1)$ est aussi la médiatrice de $\seg{DC}$ : le symétrique de $D$ est \rep{$C$}.
+\item $(d_2)$ est la médiatrice de $\seg{AD}$ : le symétrique de $A$ est \rep{$D$}.
+\item $A$ a pour symétrique $D$ et $B$ a pour symétrique $C$ : le symétrique de $\seg{AB}$ est \rep{$\seg{DC}$}.
+\item La symétrie de centre $O$ envoie $\seg{AB}$ sur $\seg{CD}$ et son milieu $I$ sur le milieu $K$ de $\seg{CD}$ : \rep{$K$}.
+\item La symétrie d'axe $(d_1)$ échange $B$ et $A$, $C$ et $D$ : elle envoie $\seg{BC}$ sur $\seg{AD}$ et son milieu $J$ sur le milieu $L$ de $\seg{AD}$ : \rep{$L$}.
+\end{souspoints}
+\end{corrige}
+\begin{corrige}{15}{18}{3}{Du triangle rectangle au rectangle}
+\begin{questions}
+\item Figure terminée :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.45]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (0,8); \coordinate (M) at (3,4); \coordinate (D) at (6,8);
+\draw[trait] (A)--(B)--(D)--(C)--cycle;
+\draw[trait] (B)--(C); \draw[constr] (A)--(D);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=B--A--C};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above left]{C}{C}\point[right=2pt]{M}{M}\point[above right]{D}{D}
+\end{tikzpicture}
+\end{center}
+\item $M$ est le milieu de $\seg{BC}$ et, par construction, le milieu de $\seg{AD}$. Les diagonales de $ABDC$ ont le même milieu : c'est un parallélogramme. Il a un angle droit en $A$, donc $ABDC$ est un \rep{rectangle}.
+\item Les diagonales d'un rectangle ont la même longueur : $AD=BC=\rep{$10\U{cm}$}$, donc $AM=10\div2=\rep{$5\U{cm}$}$. Comme $MB=MC=10\div2=5\U{cm}$, on a \rep{$MA=MB=MC$}.
+\item $\mathcal{A}(ABDC)=6\times8=\rep{$48\U{cm^2}$}$ et $\mathcal{A}(ABC)=\dfrac{6\times8}{2}=\rep{$24\U{cm^2}$}$ : la moitié du rectangle.
+\end{questions}
+\remarque{dans un triangle rectangle, le milieu de l'hypoténuse est à la même distance des trois sommets.}
+\end{corrige}
+\begin{corrige}{15}{19}{3}{Du triangle isocèle au losange}
+\begin{questions}
+\item Figure :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (A) at (0,4); \coordinate (B) at (-3,0); \coordinate (C) at (3,0); \coordinate (I) at (0,0); \coordinate (D) at (0,-4);
+\draw[trait,code1] (A)--(B); \draw[trait,code1] (A)--(C); \draw[trait,code1] (B)--(D); \draw[trait,code1] (D)--(C);
+\draw[trait] (B)--(C); \draw[constr] (A)--(D);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=C--I--A};
+\point[above]{A}{A}\point[left]{B}{B}\point[right]{C}{C}\point[below right]{I}{I}\point[below]{D}{D}
+\end{tikzpicture}
+\end{center}
+\item $I$ est le milieu de $\seg{BC}$ et de $\seg{AD}$ : $ABDC$ est un parallélogramme. Ses côtés consécutifs $\seg{AB}$ et $\seg{AC}$ ont la même longueur ($5\U{cm}$), donc $ABDC$ est un \rep{losange}.
+\item Les diagonales d'un losange sont perpendiculaires : \rep{$\dte{AD}\perp\dte{BC}$}.
+\item $P=4\times5=\rep{$20\U{cm}$}$. \quad $AD=2\times4=8\U{cm}$, donc $\mathcal{A}=\dfrac{AD\times BC}{2}=\dfrac{8\times6}{2}=\rep{$24\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{20}{3}{Le carré et ses quatre triangles}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.4]
+\coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (8,8); \coordinate (D) at (0,8); \coordinate (O) at (4,4);
+\fill[remplie] (A)--(B)--(O)--cycle;
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\draw[trait] (A)--(C) (B)--(D);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=A--O--B};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}\point[above=2pt]{O}{O}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Un carré est un rectangle : ses diagonales ont la même longueur et le même milieu $O$, donc $OA=OB$. Un carré est un losange : ses diagonales sont perpendiculaires, donc $\ang{AOB}=90\dg$. Le triangle $AOB$ est \rep{rectangle et isocèle en $O$}.
+\item Les angles à la base sont égaux : $\ang{OAB}=(180\dg-90\dg)\div2=\rep{$45\dg$}$.
+\item La symétrie d'axe $\dte{AC}$ échange $B$ et $D$ : elle envoie $AOB$ sur $AOD$. La symétrie d'axe $\dte{BD}$ envoie $AOB$ sur $COB$ et $AOD$ sur $COD$. Des figures symétriques ont la même aire, donc chaque triangle est le quart du carré :
+$\mathcal{A}(AOB)=\dfrac{8\times8}{4}=\dfrac{64}{4}=\rep{$16\U{cm^2}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{21}{3}{Les milieux des côtés d'un rectangle}
+\begin{questions}
+\item Les axes d'un rectangle sont les médiatrices de ses côtés. La médiatrice de $\seg{AB}$ passe par son milieu $I$ ; c'est aussi la médiatrice de $\seg{DC}$, elle passe par $K$ : c'est $\dte{IK}$. De même, $\dte{JL}$ est la médiatrice de $\seg{BC}$ et de $\seg{AD}$.\\
+$\dte{IK}\perp\dte{AB}$ et $\dte{JL}\perp\dte{BC}$ ; or $\dte{AB}\perp\dte{BC}$, donc $\dte{JL}\parallel\dte{AB}$. Une droite perpendiculaire à $\dte{AB}$ est perpendiculaire à sa parallèle $\dte{JL}$ : \rep{$\dte{IK}\perp\dte{JL}$}.
+\item La symétrie de centre $O$ envoie $A$ sur $C$ et $B$ sur $D$, donc $\seg{AB}$ sur $\seg{CD}$ et le milieu $I$ sur le milieu $K$ : $O$ est le milieu de $\seg{IK}$. De même, elle envoie $J$ sur $L$ : $O$ est le milieu de $\seg{JL}$.
+\item Les diagonales de $IJKL$ ont le même milieu (parallélogramme) et sont perpendiculaires : $IJKL$ est un \rep{losange}.
+\item $\mathcal{A}(IJKL)=\dfrac{6\times8}{2}=\rep{$24\U{cm^2}$}$ et $\mathcal{A}(ABCD)=8\times6=48\U{cm^2}$ : le losange a pour aire \rep{la moitié} de celle du rectangle.
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{22}{3}{Un losange fait de deux triangles équilatéraux}
+\begin{questions}
+\item $AB=AD$ (côtés du losange) et $AB=BD$, donc $AB=AD=BD=5\U{cm}$ : $ABD$ est \rep{équilatéral}. Ses trois angles mesurent $180\dg\div3=60\dg$ : $\ang{BAD}=\rep{$60\dg$}$ et $\ang{ABD}=\rep{$60\dg$}$.
+\item La diagonale $\dte{BD}$ est un axe de symétrie : $\ang{ABC}=2\times\ang{ABD}=\rep{$120\dg$}$. L'axe $\dte{AC}$ échange $B$ et $D$, donc $\ang{BCD}=\ang{BAD}=\rep{$60\dg$}$.
+\item $P=4\times5=\rep{$20\U{cm}$}$.
+\item On trace $\seg{BD}$ de $5\U{cm}$, puis au compas les points $A$ et $C$ à $5\U{cm}$ de $B$ et de $D$, de part et d'autre de $\dte{BD}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55]
+\coordinate (B) at (0,0); \coordinate (D) at (5,0); \coordinate (A) at (2.5,{5*sin(60)}); \coordinate (C) at (2.5,{-5*sin(60)});
+\draw[constr] (B) ++({5*cos(50)},{5*sin(50)}) arc[start angle=50,end angle=70,radius=5];
+\draw[constr] (D) ++({5*cos(110)},{5*sin(110)}) arc[start angle=110,end angle=130,radius=5];
+\draw[constr] (B) ++({5*cos(50)},{-5*sin(50)}) arc[start angle=-50,end angle=-70,radius=5];
+\draw[constr] (D) ++({5*cos(110)},{-5*sin(110)}) arc[start angle=-110,end angle=-130,radius=5];
+\draw[trait,code1] (A)--(B); \draw[trait,code1] (B)--(C); \draw[trait,code1] (C)--(D); \draw[trait,code1] (D)--(A);
+\draw[trait,code1] (B)--(D);
+\pic[draw,"$60\dg$",angle radius=7mm,angle eccentricity=1.55] {angle=B--A--D};
+\point[above]{A}{A}\point[left]{B}{B}\point[below]{C}{C}\point[right]{D}{D}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{15}{23}{3}{Le plus grand jardin}
+\begin{questions}
+\item $L+\ell=30\div2=15\U{m}$ et $L=2\times\ell$, donc $15\U{m}$ représente $3$ largeurs : $\ell=15\div3=\rep{$5\U{m}$}$, $L=2\times5=\rep{$10\U{m}$}$ et $\mathcal{A}=10\times5=\rep{$50\U{m^2}$}$.\\
+Vérification : $2\times(10+5)=30\U{m}$.
+\item $9+6=15$ et $8+7=15$ : les deux périmètres valent bien $30\U{m}$.\\
+$9\times6=\rep{$54\U{m^2}$}$ \quad et \quad $8\times7=\rep{$56\U{m^2}$}$.
+\item Côté : $30\div4=7,5\U{m}$ ; aire : $7,5\times7,5=\rep{$56,25\U{m^2}$}$.
+\item $50<54<56<56,25$ : c'est \rep{le potager carré}. Pour un même périmètre, plus le rectangle est proche d'un carré, plus son aire est grande.
+\end{questions}
+\end{corrige}

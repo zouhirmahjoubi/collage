@@ -1,0 +1,469 @@
+% Fiche S1, chapitre 1 : Opérations sur les nombres entiers et décimaux (10 h)
+% Vérification des calculs : verif/f01.py
+\begin{fiche}{1}{1}{Opérations sur les nombres entiers et décimaux}{10}
+
+\cadre{%
+  \item Numération décimale : rangs des chiffres, virgule.
+  \item Les quatre opérations posées sur les entiers et les décimaux.
+  \item Tables de multiplication ; multiplier et diviser par $10$, $100$, $1\,000$.
+  \item Fractions simples du primaire : moitié, tiers, quart.
+}{%
+  \item Utiliser le vocabulaire : somme, différence, produit, quotient, terme, facteur.
+  \item Calculer une expression avec ou sans parenthèses en respectant les priorités.
+  \item Utiliser la distributivité pour développer, factoriser et calculer astucieusement.
+  \item Reconnaître des fractions égales, simplifier et comparer des fractions.
+}{%
+  \item Calculer de gauche à droite une suite d'additions et de soustractions (ou de multiplications et de divisions).
+  \item Appliquer les priorités : parenthèses, puis $\times$ et $\div$, puis $+$ et $-$.
+  \item Développer $k\times(a+b)$ et factoriser $k\times a+k\times b$.
+  \item Définir $\frac ab$ ($b\neq0$), simplifier jusqu'à une fraction irréductible.
+  \item Comparer deux fractions.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Bandes et disques en papier.
+  \item Calculatrice (pour vérifier).
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cours du professeur, p.\,2 à 15.
+}
+
+\ouverture{%
+  \rh{I}{Vocabulaire des opérations}{1}
+  \rh{II}{Propriétés opératoires et priorités}{2,5}
+  \rh{III}{La distributivité}{2}
+  \rh{IV}{Les fractions : écriture, égalité, comparaison}{3}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Au souk, Amina achète un cartable à $70$ DH et $5$ cahiers à $4{,}30$ DH l'un. Elle paie avec un billet de $100$ DH.
+  \begin{enumerate}
+    \item Écrire une seule expression qui donne le prix total des achats.
+    \item Sa sœur tape $70+5\times4{,}30$ sur la calculatrice et lit $91{,}5$. Son frère calcule $(70+5)\times4{,}30=322{,}5$. Qui a raison ? Pourquoi ?
+    \item Quelle somme le marchand rend-il à Amina ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire sentir que la multiplication passe avant l'addition et montrer le rôle des parenthèses (partie II).}
+}
+
+\difficultes{%
+    \item Calculer dans l'ordre d'écriture : $15+4\times3=57$. Faire souligner d'abord les produits et les quotients.
+    \item Oublier un terme en développant : $7\times(10+3)=70+3$. Faire flécher le facteur vers chaque terme.
+    \item Simplifier une fraction par soustraction : $\frac{12}{18}=\frac{6}{12}$. Revenir à $\frac{a\times k}{b\times k}=\frac ab$ avec des bandes.
+    \item Croire que $\frac37>\frac35$ car $7>5$ : partager une même bande en 5 puis en 7 parts égales.
+}
+
+\begin{deroulement}
+\partie{I}{Vocabulaire des opérations (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, laisse chercher par binômes, note au tableau les propositions.
+}{%
+  Deux calculs sont proposés pour la même dépense :\\
+  $70+5\times4{,}30$ \quad et \quad $(70+5)\times4{,}30$.\\
+  Le prix d'un cahier est payé 5 fois, pas 75 fois : le second calcul ne traduit pas l'énoncé. La règle sera justifiée en partie II.
+}{%
+  Cherchent, calculent le prix des 5 cahiers ($21{,}5$ DH), comparent les deux résultats.
+}{%
+  Le total peut-il dépasser $100$ DH ?
+}
+\phase{rappel}{10}{%
+  Fait calculer mentalement des produits et des quotients par $10$, $100$, $1\,000$.
+}{%
+  $3{,}7\times10=37$ ; \ $0{,}45\times100=45$ ; \ $12{,}6\div10=1{,}26$ ;\\
+  $8\div100=0{,}08$ ; \ $4{,}5\div1\,000=0{,}0045$.
+}{%
+  Répondent sur l'ardoise, expliquent le décalage de la virgule.
+}{%
+  Calculer $0{,}032\times1\,000$ \ ($32$).
+}
+\phase{institution}{20}{%
+  Dicte le vocabulaire à partir de quatre calculs avec 17 et 4, puis commente le cas du quotient.
+}{%
+  \definition[Vocabulaire]{Le résultat de $17+4$ est la \textbf{somme} des \textbf{termes} $17$ et $4$.\\
+  Le résultat de $17-4$ est la \textbf{différence} des termes $17$ et $4$.\\
+  Le résultat de $17\times4$ est le \textbf{produit} des \textbf{facteurs} $17$ et $4$.\\
+  Le résultat de $17\div4$ est le \textbf{quotient} de $17$ par $4$.}
+  \remarque{$12\div4=3$ est un entier ; $17\div4=4{,}25$ est un décimal ; $2\div3$ ne tombe pas juste : $2\div3\approx0{,}666$ est une valeur approchée du quotient.}
+}{%
+  Recopient, calculent chaque résultat, nomment les termes et les facteurs.
+}{%
+  Nommer le résultat de $9\times6$ et ses deux nombres.
+}
+\phase{application}{15}{%
+  Distribue l'exercice, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.} Compléter avec : somme, différence, produit, quotient, termes, facteurs ; puis calculer.\\
+  $18{,}4+6$ est la \dots{} de $18{,}4$ et $6$ ; \ $7\times2{,}5$ est le \dots{} de $7$ par $2{,}5$ ;\\
+  $45\div9$ est le \dots{} de $45$ par $9$ ; \ $30-12{,}5$ est la \dots{} de $30$ et $12{,}5$.\\[1mm]
+  Réponses : somme, $24{,}4$ ; produit, $17{,}5$ ; quotient, $5$ ; différence, $17{,}5$.
+}{%
+  Complètent seuls, posent les opérations, comparent avec le voisin.
+}{%
+  Erreur fréquente : « le produit de $7$ et $2{,}5$ est $9{,}5$ ».
+}
+
+\partie{II}{Propriétés opératoires et priorités (2 h 30 min)}
+\phase{decouverte}{15}{%
+  Propose deux calculs et demande de trancher entre deux réponses.
+}{%
+  Yassine calcule $A=28-2+26$ : est-ce $0$ ou $52$ ?\\
+  De gauche à droite : $A=26+26=52$.\\
+  Youness : $9\div3\times4=3\times4=12$. \ Hafsa : $9\div3\times4=9\div12=0{,}75$.\\
+  Youness a raison : on calcule de gauche à droite.
+}{%
+  Discutent par binômes, justifient leur choix.
+}{%
+  Calculer $20-6-4$ \ ($10$).
+}
+\phase{institution}{25}{%
+  Énonce les trois propriétés, traite un exemple pour chacune.
+}{%
+  \propriete[Addition et multiplication]{Dans un calcul ne comportant que des additions (ou que des multiplications), on peut changer l'ordre des termes (ou des facteurs) et les regrouper.}
+  \exemple[Exemples]{$33+5+7+15=(33+7)+(5+15)=40+20=60$ ;\\ $25\times3\times7\times4=(25\times4)\times(3\times7)=100\times21=2\,100$.}
+  \propriete[Addition et soustraction ; multiplication et division]{Dans un calcul ne comportant que des additions et des soustractions (ou que des multiplications et des divisions), on effectue les opérations l'une après l'autre en commençant par la gauche.}
+  \exemple[Exemples]{$34-5+7=29+7=36$ ; \ $15{,}1+3-12-4{,}5=18{,}1-12-4{,}5=6{,}1-4{,}5=1{,}6$ ;\\
+  $60\div5\times6=12\times6=72$ ; \ $54\div9\div3=6\div3=2$.}
+}{%
+  Recopient, écrivent chaque étape sur une nouvelle ligne.
+}{%
+  Peut-on écrire $54\div9\div3=54\div3$ ? \ (Non.)
+}
+\phase{application}{20}{%
+  Donne l'exercice, demande d'écrire les regroupements.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $A=0{,}2+3{,}7+6{,}8+2{,}3$ ; \ $B=162\div9\div6$ ; \ $C=10-5{,}05+2$ ;\\
+  $D=42{,}3-22{,}3-15$ ; \ $E=36\div2\times3$ ; \ $F=4\times17{,}3\times25$.\\[1mm]
+  Réponses : $A=13$ ; $B=3$ ; $C=6{,}95$ ; $D=5$ ; $E=54$ ; $F=1\,730$.
+}{%
+  Calculent seuls, puis expliquent un regroupement astucieux.
+}{%
+  Erreur fréquente : $E=36\div6=6$.
+}
+\phase{institution}{25}{%
+  Revient à la situation d'Amina, énonce la règle des priorités sans parenthèses.
+}{%
+  \propriete[Opérations sans parenthèses]{On effectue d'abord les multiplications et les divisions (elles sont prioritaires), puis les additions et les soustractions de gauche à droite.}
+  \exemple[Exemples]{$32-2\times3=32-6=26$ ;\\ $3{,}5\times5-32\div4-2{,}1=17{,}5-8-2{,}1=7{,}4$.}
+  Retour à la situation : $70+5\times4{,}30=70+21{,}5=91{,}5$ DH ; la sœur a raison. Le marchand rend $100-91{,}5=8{,}5$ DH.
+}{%
+  Recopient, soulignent les opérations prioritaires avant de calculer.
+}{%
+  Calculer $15+4\times3$ \ ($27$).
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait passer quatre élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $I=17\times2{,}5+5$ ; \ $J=10-10\times0{,}7$ ; \ $K=4\times5-18{,}7$ ;\\
+  $L=43{,}5-4\times6$ ; \ $M=50-12\div4$ ; \ $N=36\div4\times3$.\\[1mm]
+  Réponses : $I=47{,}5$ ; $J=3$ ; $K=1{,}3$ ; $L=19{,}5$ ; $M=47$ ; $N=27$.
+}{%
+  Soulignent, calculent étape par étape.
+}{%
+  Erreur fréquente : $J=0\times0{,}7=0$.
+}
+\phase{institution}{20}{%
+  Présente le problème : 6 chaises et une table coûtent $4\,500$ DH, la table $1\,200$ DH. Fait choisir l'écriture du prix d'une chaise.
+}{%
+  Morad : $4\,500-1\,200-6$ ; \ Ibrahim : $4\,500-1\,200\div6$ ;\\ Youssra : $(4\,500-1\,200)\div6=3\,300\div6=550$ DH. Youssra a raison.
+  \propriete[Opérations avec parenthèses]{On effectue d'abord les calculs entre parenthèses, ensuite les multiplications et les divisions, enfin les additions et les soustractions de gauche à droite. Si des parenthèses (ou des crochets) sont imbriquées, on commence par les plus intérieures.}
+  \exemple[Exemples]{$5\times(9-5)=5\times4=20$ ; \ $8-[(14-2)\times0{,}5]=8-(12\times0{,}5)=8-6=2$.}
+}{%
+  Comparent les quatre écritures, recopient la règle.
+}{%
+  Écrire en une expression : « le produit de la somme de $7$ et $3$ par $5$ » \ ($(7+3)\times5=50$).
+}
+\phase{application}{15}{%
+  Donne l'exercice, insiste sur l'ordre des étapes.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $S=19{,}75+(9{,}5\times9)$ ; \ $T=(11{,}8-3{,}2)\times(7{,}5+2)$ ;\\
+  $V=[2{,}5+(6\times5)]-4{,}3$ ; \ $W=60-[4\times(2{,}5+5)-10]$.\\[1mm]
+  Réponses : $S=105{,}25$ ; $T=81{,}7$ ; $V=28{,}2$ ; $W=40$.
+}{%
+  Calculent d'abord l'intérieur des parenthèses.
+}{%
+  Erreur fréquente : $T=11{,}8-3{,}2\times7{,}5+2$.
+}
+\phase{evaluation}{10}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  Placer des parenthèses pour que l'égalité soit vraie :\\
+  $3+5\times4-2=30$ \ et \ $3+5\times4-2=13$.\\
+  Réponses : $(3+5)\times4-2=30$ ; \ $3+5\times(4-2)=13$.
+}{%
+  Cherchent, vérifient en calculant.
+}{%
+  Noter les élèves qui calculent encore dans l'ordre d'écriture.
+}
+
+\partie{III}{La distributivité (2 h)}
+\phase{decouverte}{15}{%
+  Fait compléter le tableau par groupes, puis comparer les deux dernières colonnes.
+}{%
+  {\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{1.2mm}%
+  \begin{tabular}{@{}cccccccc@{}}
+  $a$ & $b$ & $k$ & $a+b$ & $k\times(a+b)$ & $k\times a$ & $k\times b$ & $k\times a+k\times b$\\\hline
+  $1{,}5$ & $0{,}3$ & $2$ & $1{,}8$ & $3{,}6$ & $3$ & $0{,}6$ & $3{,}6$\\
+  $14$ & $11$ & $3$ & $25$ & $75$ & $42$ & $33$ & $75$\\
+  \end{tabular}}\\[1mm]
+  Même travail avec $a-b$ : pour $a=5$, $b=3$, $k=6$ : $6\times(5-3)=12$ et $6\times5-6\times3=30-18=12$.
+}{%
+  Complètent, constatent l'égalité des deux colonnes.
+}{%
+  Comparer $4\times(10+2)$ et $4\times10+4\times2$.
+}
+\phase{institution}{25}{%
+  Énonce la propriété et le vocabulaire « développer », « factoriser ».
+}{%
+  \propriete[Distributivité]{Soient $a$, $b$ et $k$ trois nombres décimaux :\\
+  $k\times(a+b)=k\times a+k\times b$ \quad et \quad $(a+b)\times k=a\times k+b\times k$ ;\\
+  $k\times(a-b)=k\times a-k\times b$ \quad et \quad $(a-b)\times k=a\times k-b\times k$ \quad (avec $a>b$).\\
+  De gauche à droite, on \textbf{développe} ; de droite à gauche, on \textbf{factorise} : $k$ est le \textbf{facteur commun}.}
+  \exemple[Exemples]{$12{,}5\times(10+8)=12{,}5\times18=225$ \ ou \ $12{,}5\times10+12{,}5\times8=125+100=225$ ;\\
+  $19\times15-19\times5=19\times10=190$ ; \ $7\times17+7\times3=7\times20=140$.}
+}{%
+  Recopient, entourent le facteur commun en couleur.
+}{%
+  Factoriser $6\times8+6\times2$.
+}
+\phase{application}{25}{%
+  Fait calculer chaque expression de deux façons différentes.
+}{%
+  \consigne{Exercice d'application.} Calculer de deux façons :\\
+  $a=2{,}5\times(3+1{,}5)$ ; \ $b=2{,}5\times(4-1{,}5)$ ;\\
+  $c=18{,}5\times83+18{,}5\times17$ ; \ $d=0{,}58\times111-0{,}58\times11$.\\[1mm]
+  Réponses : $a=11{,}25$ ; $b=6{,}25$ ; $c=18{,}5\times100=1\,850$ ; $d=0{,}58\times100=58$.
+}{%
+  Comparent les deux méthodes, choisissent la plus rapide.
+}{%
+  Pour $c$ : quelle méthode évite de poser deux multiplications ?
+}
+\phase{institution}{15}{%
+  Montre comment la distributivité aide le calcul mental et présente l'écriture sans le signe $\times$.
+}{%
+  \methode[Calculer astucieusement]{$25\times104=25\times(100+4)=2\,500+100=2\,600$ ;\\
+  $15\times98=15\times(100-2)=1\,500-30=1\,470$ ; \ $99\times45+45=(99+1)\times45=4\,500$.}
+  \remarque{On peut supprimer le signe $\times$ devant une parenthèse ou une lettre : $3\times(a+b)=3(a+b)$, \ $k\times a=ka$. Mais $2\times4$ ne s'écrit pas $24$.}
+}{%
+  Proposent leur propre décomposition.
+}{%
+  Calculer mentalement $12\times101$ \ ($1\,212$).
+}
+\phase{application}{20}{%
+  Distribue l'exercice, organise une correction collective.
+}{%
+  \consigne{Exercice d'application.} Développer puis calculer : $A=7\times(10+3)$ ; \ $B=12\times(100-1)$ ; \ $C=8\times10{,}5$.\\
+  Factoriser puis calculer : $D=13\times27+13\times73$ ; \ $E=45\times17-45\times7$.\\[1mm]
+  Réponses : $A=91$ ; $B=1\,188$ ; $C=84$ ; $D=1\,300$ ; $E=450$.
+}{%
+  Écrivent l'étape de développement ou de factorisation.
+}{%
+  Erreur fréquente : $A=70+3$.
+}
+\phase{devoir}{20}{%
+  Lance le problème en classe, explique la consigne, le fait terminer à la maison.
+}{%
+  Un jardin rectangulaire mesure $23{,}5\U{m}$ sur $16{,}5\U{m}$.
+  \begin{enumerate}
+    \item Calculer le périmètre de deux façons : $2\times L+2\times\ell$ et $2\times(L+\ell)$.
+    \item Une clôture coûte $35$ DH le mètre. Calculer le prix total.
+  \end{enumerate}
+  Réponses : $47+33=80\U{m}$ et $2\times40=80\U{m}$ ; \ $80\times35=2\,800$ DH.
+}{%
+  Notent le travail, commencent la question 1 en classe.
+}{%
+  Quelle propriété explique l'égalité des deux calculs ?
+}
+
+\partie{IV}{Les fractions : écriture, égalité, comparaison (3 h)}
+\phase{decouverte}{15}{%
+  Montre des figures partagées en parts égales, fait écrire la part coloriée, puis demande quelle opération correspond à $\frac74$.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Rectangle : $3$ parts coloriées sur $8$ : $\frac38$.\\
+  Disque : $3$ parts coloriées sur $4$ : $\frac34$.\\
+  $\frac74$ correspond à la division $7\div4=1{,}75$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.6mm,y=2.6mm]
+    \fill[sarcelle!35] (0,0.6) rectangle (3,1.8);
+    \foreach \x in {1,...,7} {\draw[gris] (\x,0.6) -- (\x,1.8);}
+    \draw[line width=0.6pt] (0,0.6) rectangle (8,1.8);
+    \fill[sarcelle!35] (11.4,1.2) -- (12.8,1.2) arc[start angle=0,end angle=270,radius=1.4] -- cycle;
+    \draw[gris] (10,1.2) -- (12.8,1.2); \draw[gris] (11.4,-0.2) -- (11.4,2.6);
+    \draw[line width=0.6pt] (11.4,1.2) circle[radius=1.4];
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Comptent les parts, écrivent les fractions.
+}{%
+  Écrire la part non coloriée du rectangle \ ($\frac58$).
+}
+\phase{institution}{15}{%
+  Dicte la définition et le vocabulaire.
+}{%
+  \definition[Fraction]{Soient $a$ et $b$ deux nombres entiers avec $b\neq0$. Le quotient de $a$ par $b$ est le nombre $c$ tel que $a=b\times c$ ; il se note $\frac ab$ : c'est une \textbf{fraction}. $a$ est le \textbf{numérateur}, $b$ le \textbf{dénominateur}.}
+}{%
+  Recopient, nomment le numérateur et le dénominateur de $\frac74$.
+}{%
+  Le nombre $\frac{6}{3}$ est-il un entier ? \ ($\frac63=2$.)
+}
+\phase{institution}{10}{%
+  Commente les remarques avec des exemples au tableau.
+}{%
+  \remarque[Remarques]{\begin{itemize}
+    \item $\frac{3{,}1}{4}$ n'est pas une fraction (numérateur décimal) : c'est une écriture fractionnaire.
+    \item Tout entier s'écrit comme une fraction : $5=\frac51$.
+    \item Certaines fractions sont des décimaux : $\frac54=1{,}25$ ; $\frac32=1{,}5$. Mais $\frac23$ n'est pas un décimal : $2\div3$ ne s'arrête jamais.
+    \item Tout décimal s'écrit avec un dénominateur $10$, $100$, \dots{} : $3{,}2=\frac{32}{10}$ ; $1{,}23=\frac{123}{100}$.
+  \end{itemize}}
+}{%
+  Donnent d'autres exemples pour chaque remarque.
+}{%
+  Écrire $7$ sous forme de fraction.
+}
+\phase{application}{10}{%
+  Fait colorier et écrire sous plusieurs formes.
+}{%
+  \consigne{Exercice d'application.} Dessiner un rectangle et colorier $\frac18$. Écrire $0{,}7$ et $2{,}05$ sous forme de fraction ; donner l'écriture décimale de $\frac94$ et $\frac35$.\\
+  Réponses : $0{,}7=\frac{7}{10}$ ; $2{,}05=\frac{205}{100}$ ; $\frac94=2{,}25$ ; $\frac35=0{,}6$.
+}{%
+  Dessinent, calculent les divisions.
+}{%
+  Combien de parts égales pour $\frac18$ ?
+}
+\phase{decouverte}{10}{%
+  Distribue trois bandes de même longueur partagées en 2, 4 et 8 parts ; fait colorier la même longueur.
+}{%
+  La moitié de chaque bande : $\frac12=\frac24=\frac48$.\\
+  On passe d'une fraction à l'autre en multipliant le numérateur et le dénominateur par un même nombre.
+}{%
+  Superposent les bandes, écrivent les égalités.
+}{%
+  Compléter $\frac34=\frac{\dots}{8}$.
+}
+\phase{institution}{15}{%
+  Énonce la propriété des fractions égales, traite les exemples.
+}{%
+  \propriete{On ne change pas une fraction si on multiplie (ou si on divise) son numérateur et son dénominateur par un même nombre $k$ non nul :
+  \quad $\dfrac ab=\dfrac{a\times k}{b\times k}$ \quad et \quad $\dfrac ab=\dfrac{a\div k}{b\div k}$.}
+  \exemple[Exemples]{$\frac47=\frac{16}{28}=\frac{20}{35}$ ; \ $\frac{34}{51}=\frac{34\div17}{51\div17}=\frac23$ ; \ $\frac{1{,}8}{4{,}2}=\frac{18}{42}=\frac37$.}
+}{%
+  Recopient, vérifient chaque égalité avec la propriété.
+}{%
+  Compléter $\frac{2}{3}=\frac{\dots}{12}$ \ ($8$).
+}
+\phase{institution}{10}{%
+  Définit la simplification et la fraction irréductible, rappelle les critères de divisibilité.
+}{%
+  \definition[Simplifier une fraction]{C'est écrire une fraction égale avec un numérateur et un dénominateur plus petits. Une fraction qu'on ne peut plus simplifier est \textbf{irréductible}.}
+  \remarque{Critères : un nombre est divisible par $2$ s'il se termine par $0$, $2$, $4$, $6$ ou $8$ ; par $5$ s'il se termine par $0$ ou $5$ ; par $3$ (ou $9$) si la somme de ses chiffres est divisible par $3$ (ou $9$).}
+}{%
+  Recopient, appliquent les critères à $60$ et $68$.
+}{%
+  Simplifier $\frac{60}{68}$ \ ($\frac{15}{17}$).
+}
+\phase{application}{25}{%
+  Donne l'exercice, fait justifier chaque division par un critère.
+}{%
+  \consigne{Exercice d'application.} Simplifier le plus possible :\\
+  $\frac{18}{8}$ ; \ $\frac{8}{64}$ ; \ $\frac{25}{95}$ ; \ $\frac{49}{7}$ ; \ $\frac{21}{49}$ ; \ $\frac{300}{21}$ ; \ $\frac{12}{18}$.\\[1mm]
+  Réponses : $\frac94$ ; $\frac18$ ; $\frac{5}{19}$ ; $7$ ; $\frac37$ ; $\frac{100}{7}$ ; $\frac23$.
+  \remarque{Si $\frac ab=\frac cd$, alors $a\times d=b\times c$ (produit en croix) : $\frac34=\frac{15}{20}$ car $3\times20=4\times15=60$.}
+}{%
+  Simplifient en une ou plusieurs étapes.
+}{%
+  Erreur fréquente : $\frac{49}{7}=\frac70$ ou s'arrêter à $\frac{6}{9}$.
+}
+\phase{institution}{20}{%
+  À partir de bandes, fait comparer des fractions de même dénominateur, puis de même numérateur.
+}{%
+  \propriete[Même dénominateur]{Si deux fractions ont le même dénominateur, la plus petite est celle qui a le plus petit numérateur.}
+  \exemple[Exemples]{$7>2$ donc $\frac75>\frac25$ ; \ $7<25$ donc $\frac{7}{17}<\frac{25}{17}$.}
+  \propriete[Même numérateur]{Si deux fractions ont le même numérateur, la plus grande est celle qui a le plus petit dénominateur.}
+  \exemple[Exemples]{$5<7$ donc $\frac35>\frac37$ ; \ $5<7<13$ donc $\frac{6}{13}<\frac67<\frac65$.}
+}{%
+  Recopient, illustrent $\frac35$ et $\frac37$ sur deux bandes.
+}{%
+  Comparer $\frac{4}{9}$ et $\frac{4}{11}$.
+}
+\phase{institution}{15}{%
+  Montre la méthode pour des dénominateurs différents, puis la comparaison à $1$.
+}{%
+  \propriete[Dénominateurs différents]{On écrit les deux fractions avec le même dénominateur, puis on compare leurs numérateurs.}
+  \exemple[Exemples]{$\frac14=\frac28$ et $\frac28<\frac38$, donc $\frac14<\frac38$ ;\\ $\frac43=\frac{20}{15}$ et $\frac75=\frac{21}{15}$, donc $\frac43<\frac75$.}
+  \remarque{Si $a<b$, alors $\frac ab<1$ ; si $a>b$, alors $\frac ab>1$.}
+}{%
+  Cherchent un dénominateur commun.
+}{%
+  Comparer $\frac56$ et $\frac23$ \ ($\frac56>\frac46$).
+}
+\phase{application}{25}{%
+  Distribue l'exercice, corrige au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Comparer : $\frac{11}{42}$ et $\frac{3}{42}$ ; \ $\frac{4}{17}$ et $\frac{4}{31}$ ; \ $\frac58$ et $\frac34$.
+    \item Ranger dans l'ordre décroissant : $\frac{9}{21}$ ; $\frac{2}{21}$ ; $\frac{3}{21}$ ; $\frac{15}{21}$.
+    \item Ranger dans l'ordre croissant : $\frac34$ ; $\frac35$ ; $\frac{3}{20}$ ; $\frac{3}{10}$.
+  \end{enumerate}
+  Réponses : $\frac{11}{42}>\frac{3}{42}$ ; $\frac{4}{17}>\frac{4}{31}$ ; $\frac58<\frac34$ ;\\
+  $\frac{15}{21}>\frac{9}{21}>\frac{3}{21}>\frac{2}{21}$ ; \ $\frac{3}{20}<\frac{3}{10}<\frac35<\frac34$.
+}{%
+  Identifient le cas (même dénominateur, même numérateur ou non).
+}{%
+  Erreur fréquente : $\frac{4}{31}>\frac{4}{17}$.
+}
+\phase{evaluation}{10}{%
+  Petit test de deux questions, corrigé aussitôt.
+}{%
+  1) Simplifier $\frac{45}{60}$ \ ($\frac34$). \quad 2) Comparer $\frac23$ et $\frac34$ \ ($\frac{8}{12}<\frac{9}{12}$, donc $\frac23<\frac34$).
+}{%
+  Répondent seuls, s'autocorrigent.
+}{%
+  Relever les erreurs pour le soutien.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un résumé du chapitre au tableau.
+}{%
+  Vocabulaire : somme, différence, produit, quotient. \ Priorités : parenthèses, puis $\times$ et $\div$, puis $+$ et $-$ de gauche à droite. \ $k\times(a+b)=k\times a+k\times b$. \ $\frac ab=\frac{a\times k}{b\times k}$ ($k\neq0$). \ Comparer : même dénominateur, même numérateur, sinon réduire au même dénominateur.
+}{%
+  Complètent le résumé dans leur cahier.
+}{%
+  Questions orales rapides sur chaque règle.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Calculer le produit de $2{,}5$ par $4$ et la différence de $12$ et $3{,}5$.
+    \item (3 pts) Calculer $A=18-3\times4+6$ ; \ $B=(7{,}5-2{,}5)\times(3+1)$ ; \ $C=5\times[12-(3+4)]$.
+    \item (2 pts) Calculer astucieusement $4\times13{,}7\times25$ et $6{,}4\times97+6{,}4\times3$.
+    \item (3 pts) Simplifier $\frac{36}{48}$ ; comparer $\frac56$ et $\frac79$.
+  \end{enumerate}
+  Réponses : 1) $10$ ; $8{,}5$. \ 2) $A=12$ ; $B=20$ ; $C=25$. \ 3) $1\,370$ ; $640$. \ 4) $\frac34$ ; $\frac{15}{18}>\frac{14}{18}$, donc $\frac56>\frac79$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Calculer $20-8\div4$ \ ($18$) et $(20-8)\div4$ \ ($3$) ; simplifier $\frac{14}{21}$ \ ($\frac23$).\\
+  \consigne{Approfondissement.} Avec $2$, $3$, $5$ et $7$ (une fois chacun), les opérations et des parenthèses, obtenir $24$. \ Exemple : $(5-2)\times7+3=24$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

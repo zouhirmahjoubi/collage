@@ -1,0 +1,515 @@
+% Fichier généré par generer.py depuis sources/ch04.tex : ne pas modifier
+\debutchapitre{4}{Addition et soustraction des nombres relatifs}{1}{marine}{Activités numériques}
+\begin{objectifs}
+\begin{itemize}
+\item Additionner deux nombres relatifs de même signe ou de signes contraires.
+\item Calculer une somme de plusieurs nombres relatifs en regroupant les termes.
+\item Soustraire un nombre relatif en ajoutant son opposé.
+\item Supprimer des parenthèses et calculer une expression avec ou sans parenthèses.
+\item Calculer la distance entre deux points d'une droite graduée et résoudre des problèmes.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Somme de deux nombres de même signe}
+On additionne les distances à zéro et on garde le signe commun.\\
+Exemples : $(-3)+(-5)=-8$ \qquad $(+2,5)+(+4)=+6,5$.
+\regle{Somme de deux nombres de signes contraires}
+On soustrait la plus petite distance à zéro de la plus grande, et on garde le signe du nombre qui a la plus grande distance à zéro.\\
+Exemples : $(-7)+(+3)=-4$ \qquad $(+9)+(-2,5)=+6,5$.\\
+La somme de deux nombres opposés est nulle : $(-4,2)+(+4,2)=0$.
+\regle{Somme de plusieurs nombres}
+On regroupe les positifs d'un côté, les négatifs de l'autre :\\
+$(+5)+(-8)+(+3)+(-4)=(+8)+(-12)=-4$.
+\regle{Soustraction}
+Soustraire un nombre, c'est ajouter son opposé.\\
+Exemples : $(+3)-(-5)=(+3)+(+5)=+8$ \qquad $(-2)-(+6)=(-2)+(-6)=-8$.
+\regle{Écriture simplifiée et suppression des parenthèses}
+On écrit $(+6)+(-9)-(-2)$ plus simplement $6-9+2$.\\
+Des parenthèses précédées du signe $+$ se suppriment sans changer les signes :\\
+\hspace*{6mm}$a+(b-c)=a+b-c$.\\
+Des parenthèses précédées du signe $-$ se suppriment en changeant le signe de chaque terme :\\
+\hspace*{6mm}$a-(b-c+d)=a-b+c-d$.
+\regle{Distance entre deux points}
+Sur une droite graduée, si $A(a)$ et $B(b)$ avec $b\geqslant a$, alors $AB=b-a$.\\
+Exemple : pour $A(-3)$ et $B(4)$, $AB=4-(-3)=7$.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{4}{1}{1}{Sommes de même signe}
+Calcule.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l@{\hspace{10mm}}l}
+$A=(+4)+(+9)$ & $B=(-6)+(-3)$ & $C=(-2,5)+(-4,1)$\\[4pt]
+$D=(+0,7)+(+1,8)$ & $E=(-12)+(-18)$ & $F=(-0,05)+(-1,2)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{2}{1}{Sommes de signes contraires}
+Calcule.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l@{\hspace{10mm}}l}
+$A=(+8)+(-3)$ & $B=(-11)+(+4)$ & $C=(-5,5)+(+5,5)$\\[4pt]
+$D=(+2,3)+(-7)$ & $E=(-0,9)+(+2,4)$ & $F=(-15)+(+9,5)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{3}{1}{Additionner sur la droite graduée}
+En te déplaçant sur une droite graduée comme celle-ci, calcule :
+\[A=(-2)+(+5)\qquad B=(+3)+(-6)\qquad C=(-1)+(-3).\]
+\begin{center}
+\begin{tikzpicture}[fig,x=0.6cm]
+\draw[axe] (-7.7,0) -- (6.8,0);
+\foreach \x in {-7,...,6} \draw (\x,-0.1) -- (\x,0.1);
+\foreach \x in {-7,...,6} \node[below=1pt,font=\footnotesize] at (\x,-0.1) {$\x$};
+\end{tikzpicture}
+\end{center}
+\aide{on part de $0$, on va jusqu'au premier nombre, puis on avance vers la droite pour un nombre positif et vers la gauche pour un nombre négatif.}
+\end{exercice}
+\begin{exercice}{4}{4}{1}{Soustraire, c'est ajouter l'opposé}
+Transforme chaque soustraction en addition, puis calcule.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l@{\hspace{10mm}}l}
+$A=(+7)-(+10)$ & $B=(-4)-(+6)$ & $C=(+5)-(-8)$\\[4pt]
+$D=(-9)-(-2)$ & $E=(-3,5)-(-3,5)$ & $F=0-(+4,2)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{5}{1}{Écriture simplifiée}
+Écris chaque expression sans parenthèses ni signes inutiles, puis calcule-la.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l}
+$A=(+6)+(-9)$ & $B=(-4)-(-7)$\\[4pt]
+$C=(+2)-(+8)$ & $D=(-5)+(+1)-(-3)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{6}{1}{Regrouper les termes}
+Calcule en regroupant les nombres positifs et les nombres négatifs.
+\begin{center}
+\begin{tabular}{l@{\hspace{12mm}}l}
+$A=(+7)+(-3)+(+5)+(-8)$ & $B=(-2,5)+(+4)+(-1,5)+(+6)$\\[4pt]
+$C=(-10)+(+3)+(-7)+(+10)$ &
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{7}{1}{Calculs sans parenthèses}
+Calcule de gauche à droite, ou en regroupant les termes de même signe.
+\begin{center}
+\begin{tabular}{l@{\hspace{12mm}}l}
+$A=5-12+4$ & $B=-3-6+10-1$\\[4pt]
+$C=8,5-10-2,5+7$ & $D=-1,2+3,4-5+0,8$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{8}{1}{Distance entre deux points}
+Sur une droite graduée, on donne les points $A(-3)$, $B(5)$, $C(-7,5)$ et $D(2,5)$.\\
+Calcule les distances $AB$, $AC$, $BD$ et $CD$.
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{4}{9}{2}{Supprimer les parenthèses}
+Supprime les parenthèses, puis calcule. Vérifie en calculant d'abord les parenthèses.
+\begin{center}
+\begin{tabular}{l@{\hspace{12mm}}l}
+$A=7-(3+5)$ & $B=-4+(6-9)$\\[4pt]
+$C=10-(-2+8-3)$ & $D=-(5-7)+(-1-4)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{10}{2}{Un carré magique}
+Dans un carré magique, les sommes des nombres de chaque ligne, de chaque colonne et de chaque diagonale sont égales. Recopie et complète ce carré magique.
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+$-4$ & & $0$\\\hline
+ & $-1$ & \\\hline
+$-2$ & & $2$\\\hline
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{11}{2}{Une journée à Ifrane}
+\begin{questions}
+\item Un matin, à Ifrane, le thermomètre indique $-5\,\dg\mathrm{C}$. À midi, la température a augmenté de $7\,\dg\mathrm{C}$, puis le soir elle a baissé de $9\,\dg\mathrm{C}$. Quelle est la température à midi ? le soir ?
+\item Entre le matin et le soir, la température a-t-elle augmenté ou baissé ? De combien ?
+\item Le même jour, à Midelt, la température est passée de $-3\,\dg\mathrm{C}$ à $4\,\dg\mathrm{C}$. Calcule la variation de température.
+\end{questions}
+\end{exercice}
+\begin{exercice}{4}{12}{2}{L'ascenseur de la tour}
+Dans une tour de Casablanca, les étages sont numérotés de $-3$ (parkings) à $12$ ; le rez-de-chaussée est l'étage $0$.
+\begin{questions}
+\item Mehdi part de l'étage $2$. Il descend de $4$ étages, monte de $9$ étages, puis descend de $7$ étages. Écris le calcul et trouve l'étage d'arrivée.
+\item Nour prend l'ascenseur du parking le plus bas jusqu'au dernier étage. De combien d'étages monte-t-elle ?
+\item Hamza est à l'étage $-2$ et veut aller à l'étage $5$. Écris la soustraction qui donne le déplacement, puis calcule-la.
+\end{questions}
+\end{exercice}
+\begin{exercice}{4}{13}{2}{Le compte d'Imane}
+Au début du mois, le compte bancaire d'Imane affiche $350$ DH. Voici les opérations du mois, dans l'ordre.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|r|}
+\hline
+\rowcolor{fond}opération & montant (DH)\\\hline
+retrait au distributeur & $-420$\\
+dépôt & $+180$\\
+paiement d'une facture & $-275$\\
+virement reçu & $+500$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Calcule le solde du compte après chaque opération.
+\item Après quelles opérations le compte est-il à découvert (solde négatif) ?
+\item Calcule le solde final en une seule expression, en regroupant les termes positifs et les termes négatifs.
+\end{questions}
+\end{exercice}
+\begin{exercice}{4}{14}{2}{Une table d'addition}
+Recopie et complète la table : chaque case contient la somme du nombre de sa ligne et du nombre de sa colonne.
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|C{12mm}|C{14mm}|C{14mm}|C{14mm}|}
+\hline
+\cellcolor{fond}$+$ & \cellcolor{fond}$4$ & \cellcolor{fond}$-6$ & \cellcolor{fond}$-2,5$\\\hline
+\cellcolor{fond}$-3$ & & & \\\hline
+\cellcolor{fond}$5$ & & & \\\hline
+\cellcolor{fond}$-7,5$ & & & \\\hline
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{15}{2}{Le nombre manquant}
+Trouve le nombre relatif qui remplace le carré.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l@{\hspace{10mm}}l}
+\textsf{\bfseries\color{chap}1.}\ $\square+(-7)=-2$ & \textsf{\bfseries\color{chap}2.}\ $(-4)+\square=-9$ & \textsf{\bfseries\color{chap}3.}\ $\square-(+6)=-1$\\[4pt]
+\textsf{\bfseries\color{chap}4.}\ $(-3)-\square=4$ & \textsf{\bfseries\color{chap}5.}\ $\square-(-2,5)=0$ &
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{4}{16}{2}{Distance et milieu}
+Sur une droite graduée d'origine $O$, on place $A(-6)$ et $B(2)$.
+\begin{questions}
+\item Calcule la distance $AB$.
+\item Trouve l'abscisse du milieu $M$ du segment $\seg{AB}$.
+\item Le point $C$ est à droite de $A$ et $AC=3$. Trouve l'abscisse de $C$, puis calcule $BC$.
+\item Fais la figure (unité : $1\U{cm}$).
+\end{questions}
+\end{exercice}
+\begin{exercice}{4}{17}{2}{Expressions avec parenthèses}
+Calcule chaque expression en détaillant les étapes.
+\begin{center}
+\begin{tabular}{l@{\hspace{12mm}}l}
+$A=(-3+8)-(5-11)$ & $B=-(4-9)-(-2+6)$\\[4pt]
+$C=12,5-\big(3,5-(-4)\big)$ & $D=\big[{-2}-(3-7)\big]+\big[5-(-1)\big]$
+\end{tabular}
+\end{center}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{4}{18}{3}{Carré magique à reconstruire}
+Ce carré est magique et la somme de chaque ligne, de chaque colonne et de chaque diagonale est $-6$.
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+$-5$ & $0$ & \\\hline
+ & $-2$ & $-6$\\\hline
+ & & \\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Complète le carré. Indique dans quel ordre tu remplis les cases.
+\item On ajoute $4$ à chaque nombre du carré. Le nouveau carré est-il encore magique ? Quelle est sa somme magique ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{4}{19}{3}{La pyramide des sommes}
+Dans cette pyramide, chaque brique contient la somme des deux briques sur lesquelles elle est posée.
+\begin{center}
+\begin{tikzpicture}[fig,x=1.3cm,y=0.7cm]
+\foreach \i/\t in {0/$-3$,1/$5$,2/$-8$,3/$2$} \draw (\i,0) rectangle node{\t} (\i+1,1);
+\foreach \i in {0,1,2} \draw (\i+0.5,1) rectangle (\i+1.5,2);
+\foreach \i in {0,1} \draw (\i+1,2) rectangle (\i+2,3);
+\draw (1.5,3) rectangle (2.5,4);
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Recopie et complète la pyramide.
+\item Dans une autre pyramide à trois étages, la base est $-4$ ; $\square$ ; $6$ et le sommet est $4$. Trouve le nombre caché.
+\end{questions}
+\aide{pour la question 2, essaie plusieurs valeurs et observe comment change le sommet.}
+\end{exercice}
+\begin{exercice}{4}{20}{3}{Altitudes et dates}
+\begin{questions}
+\item Un plongeur est à $18\U{m}$ sous le niveau de la mer. Il remonte de $7\U{m}$, puis redescend de $12\U{m}$. À quelle altitude se trouve-t-il ?
+\item Quelle distance verticale sépare ce plongeur du sommet du Toubkal ($4\,167\U{m}$) ?
+\item Un avion survole la Sebkha Tah (altitude $-55\U{m}$) à $3\,500\U{m}$ au-dessus du sol. Quelle est l'altitude de l'avion ?
+\item Le savant grec Archimède est né en $-287$ et mort en $-212$. À quel âge est-il mort ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{4}{21}{3}{Des sommes astucieuses}
+Calcule astucieusement.
+\begin{questions}
+\item $S=(-10)+(-9)+(-8)+\dots+(-1)+0+1+2+\dots+11+12$ (tous les entiers de $-10$ à $12$).
+\item $T=1-2+3-4+5-6+\dots+19-20$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{4}{22}{3}{Nombres mystères}
+\begin{questions}
+\item Trouve deux nombres relatifs dont la somme est $-3$ et dont la différence (le premier moins le second) est $11$.
+\item Trouve trois nombres entiers consécutifs dont la somme est $-12$.
+\end{questions}
+\aide{pour la question 1, essaie des couples de somme $-3$ : $(0;-3)$, $(1;-4)$, $(2;-5)$\dots}
+\end{exercice}
+\begin{exercice}{4}{23}{3}{Points à distance donnée}
+Sur une droite graduée, on place $A(-4,5)$ et $D(3)$.
+\begin{questions}
+\item Trouve les abscisses possibles d'un point $B$ tel que $AB=7$.
+\item Trouve l'abscisse du point $C$ situé à égale distance de $A$ et de $D$.
+\item Calcule $AD$, puis vérifie que $AC=CD$.
+\end{questions}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{4}{1}{1}{Sommes de même signe}
+Les deux nombres ont le même signe : on additionne les distances à zéro et on garde ce signe.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l@{\hspace{10mm}}l}
+$A=\rep{$+13$}$ & $B=-(6+3)=\rep{$-9$}$ & $C=-(2,5+4,1)=\rep{$-6,6$}$\\[4pt]
+$D=\rep{$+2,5$}$ & $E=-(12+18)=\rep{$-30$}$ & $F=-(0,05+1,2)=\rep{$-1,25$}$
+\end{tabular}
+\end{center}
+\end{corrige}
+\begin{corrige}{4}{2}{1}{Sommes de signes contraires}
+Les signes sont contraires : on soustrait la plus petite distance à zéro de la plus grande, et on garde le signe du nombre le plus éloigné de zéro.
+\begin{itemize}
+\item $A$ : $8-3=5$ et $8>3$, donc $A=\rep{$+5$}$. \qquad $B$ : $11-4=7$ et $11>4$, donc $B=\rep{$-7$}$.
+\item $C$ : deux nombres opposés, donc $C=\rep{$0$}$. \qquad $D$ : $7-2,3=4,7$, donc $D=\rep{$-4,7$}$.
+\item $E$ : $2,4-0,9=1,5$, donc $E=\rep{$+1,5$}$. \qquad $F$ : $15-9,5=5,5$, donc $F=\rep{$-5,5$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{4}{3}{1}{Additionner sur la droite graduée}
+On part de $0$, on se déplace jusqu'au premier terme, puis on ajoute le second terme : vers la droite s'il est positif, vers la gauche s'il est négatif.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.6cm]
+\begin{scope}
+\draw[axe] (-7.7,0) -- (6.8,0);
+\foreach \x in {-7,...,6} \draw (\x,-0.1) -- (\x,0.1);
+\foreach \x in {-7,...,6} \node[below=1pt,font=\footnotesize] at (\x,-0.1) {$\x$};
+\draw[->,thick,gray] (0,0.3) -- (-2,0.3); \draw[->,thick,chap] (-2,0.6) -- (3,0.6);
+\node[left,font=\small] at (-7.8,0.3) {$A$};
+\end{scope}
+\begin{scope}[yshift=-1.4cm]
+\draw[axe] (-7.7,0) -- (6.8,0);
+\foreach \x in {-7,...,6} \draw (\x,-0.1) -- (\x,0.1);
+\foreach \x in {-7,...,6} \node[below=1pt,font=\footnotesize] at (\x,-0.1) {$\x$};
+\draw[->,thick,gray] (0,0.3) -- (3,0.3); \draw[->,thick,chap] (3,0.6) -- (-3,0.6);
+\node[left,font=\small] at (-7.8,0.3) {$B$};
+\end{scope}
+\begin{scope}[yshift=-2.8cm]
+\draw[axe] (-7.7,0) -- (6.8,0);
+\foreach \x in {-7,...,6} \draw (\x,-0.1) -- (\x,0.1);
+\foreach \x in {-7,...,6} \node[below=1pt,font=\footnotesize] at (\x,-0.1) {$\x$};
+\draw[->,thick,gray] (0,0.3) -- (-1,0.3); \draw[->,thick,chap] (-1,0.6) -- (-4,0.6);
+\node[left,font=\small] at (-7.8,0.3) {$C$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item $A$ : de $0$ on va en $-2$, puis on avance de $5$ vers la droite : $A=\rep{$+3$}$.
+\item $B$ : de $0$ on va en $3$, puis on recule de $6$ vers la gauche : $B=\rep{$-3$}$.
+\item $C$ : de $0$ on va en $-1$, puis on recule de $3$ vers la gauche : $C=\rep{$-4$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{4}{4}{1}{Soustraire, c'est ajouter l'opposé}
+On remplace \og $-$ un nombre \fg{} par \og $+$ son opposé \fg.
+\begin{center}
+\begin{tabular}{l@{\hspace{8mm}}l}
+$A=(+7)+(-10)=\rep{$-3$}$ & $B=(-4)+(-6)=\rep{$-10$}$\\[4pt]
+$C=(+5)+(+8)=\rep{$+13$}$ & $D=(-9)+(+2)=\rep{$-7$}$\\[4pt]
+$E=(-3,5)+(+3,5)=\rep{$0$}$ & $F=0+(-4,2)=\rep{$-4,2$}$
+\end{tabular}
+\end{center}
+\end{corrige}
+\begin{corrige}{4}{5}{1}{Écriture simplifiée}
+$+(+a)$ s'écrit $+a$, \ $+(-a)$ s'écrit $-a$, \ $-(+a)$ s'écrit $-a$ \ et \ $-(-a)$ s'écrit $+a$.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l}
+$A=6-9=\rep{$-3$}$ & $B=-4+7=\rep{$3$}$\\[4pt]
+$C=2-8=\rep{$-6$}$ & $D=-5+1+3=\rep{$-1$}$
+\end{tabular}
+\end{center}
+\end{corrige}
+\begin{corrige}{4}{6}{1}{Regrouper les termes}
+\begin{itemize}
+\item $A=\big[(+7)+(+5)\big]+\big[(-3)+(-8)\big]=(+12)+(-11)=\rep{$+1$}$.
+\item $B=\big[(+4)+(+6)\big]+\big[(-2,5)+(-1,5)\big]=(+10)+(-4)=\rep{$+6$}$.
+\item $C$ contient deux nombres opposés : $(-10)+(+10)=0$. Il reste $C=(+3)+(-7)=\rep{$-4$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{4}{7}{1}{Calculs sans parenthèses}
+On regroupe les termes positifs et les termes négatifs.
+\begin{itemize}
+\item $A=(5+4)-12=9-12=\rep{$-3$}$.
+\item $B=10-(3+6+1)=10-10=\rep{$0$}$.
+\item $C=(8,5+7)-(10+2,5)=15,5-12,5=\rep{$3$}$.
+\item $D=(3,4+0,8)-(1,2+5)=4,2-6,2=\rep{$-2$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{4}{8}{1}{Distance entre deux points}
+Pour deux points $M(m)$ et $N(n)$ avec $n\geqslant m$, on a $MN=n-m$ (la plus grande abscisse moins la plus petite).
+\begin{itemize}
+\item $AB=5-(-3)=5+3=\rep{$8$}$. \qquad $AC=-3-(-7,5)=-3+7,5=\rep{$4,5$}$.
+\item $BD=5-2,5=\rep{$2,5$}$. \qquad $CD=2,5-(-7,5)=2,5+7,5=\rep{$10$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{4}{9}{2}{Supprimer les parenthèses}
+Parenthèses précédées de $+$ : on garde les signes. Précédées de $-$ : on change le signe de chaque terme.
+\begin{itemize}
+\item $A=7-3-5=\rep{$-1$}$. \quad Vérification : $7-8=-1$.
+\item $B=-4+6-9=\rep{$-7$}$. \quad Vérification : $-4+(-3)=-7$.
+\item $C=10+2-8+3=\rep{$7$}$. \quad Vérification : $-2+8-3=3$, donc $10-3=7$.
+\item $D=-5+7-1-4=\rep{$-3$}$. \quad Vérification : $-(-2)+(-5)=2-5=-3$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{4}{10}{2}{Un carré magique}
+La diagonale est complète : $(-4)+(-1)+2=-3$. La somme magique est donc $-3$.
+\begin{itemize}
+\item Ligne 1 : $-4+\square+0=-3$, donc $\square=\rep{$1$}$. \quad Colonne 1 : $-4+\square+(-2)=-3$, donc $\square=\rep{$3$}$.
+\item Ligne 3 : $-2+\square+2=-3$, donc $\square=\rep{$-3$}$. \quad Ligne 2 : $3+(-1)+\square=-3$, donc $\square=\rep{$-5$}$.
+\end{itemize}
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+$-4$ & $1$ & $0$\\\hline
+$3$ & $-1$ & $-5$\\\hline
+$-2$ & $-3$ & $2$\\\hline
+\end{tabular}
+\end{center}
+Vérification : colonne 2 : $1-1-3=-3$ ; colonne 3 : $0-5+2=-3$ ; autre diagonale : $0-1-2=-3$.
+\end{corrige}
+\begin{corrige}{4}{11}{2}{Une journée à Ifrane}
+\begin{questions}
+\item À midi : $-5+7=\rep{$2\,\dg\mathrm{C}$}$. \quad Le soir : $2-9=\rep{$-7\,\dg\mathrm{C}$}$.
+\item Variation : $(-7)-(-5)=-7+5=-2$. La température a \rep{baissé de $2\,\dg\mathrm{C}$}.
+\item Variation : $4-(-3)=4+3=\rep{$+7\,\dg\mathrm{C}$}$ : la température a augmenté de $7\,\dg\mathrm{C}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{12}{2}{L'ascenseur de la tour}
+\begin{questions}
+\item $2-4+9-7=(2+9)-(4+7)=11-11=\rep{$0$}$ : Mehdi arrive au rez-de-chaussée.
+\item $12-(-3)=12+3=\rep{$15$ étages}$.
+\item $5-(-2)=5+2=\rep{$+7$}$ : il monte de $7$ étages.
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{13}{2}{Le compte d'Imane}
+\begin{questions}
+\item $350-420=\rep{$-70$ DH}$ ; \ $-70+180=\rep{$110$ DH}$ ; \ $110-275=\rep{$-165$ DH}$ ; \ $-165+500=\rep{$335$ DH}$.
+\item Le solde est négatif \rep{après le retrait et après le paiement de la facture}.
+\item $350-420+180-275+500=(350+180+500)-(420+275)=1\,030-695=\rep{$335$ DH}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{14}{2}{Une table d'addition}
+Par exemple, en ligne $-3$ et colonne $-6$ : $(-3)+(-6)=-9$.
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|C{12mm}|C{14mm}|C{14mm}|C{14mm}|}
+\hline
+\cellcolor{fond}$+$ & \cellcolor{fond}$4$ & \cellcolor{fond}$-6$ & \cellcolor{fond}$-2,5$\\\hline
+\cellcolor{fond}$-3$ & \rep{$1$} & \rep{$-9$} & \rep{$-5,5$}\\\hline
+\cellcolor{fond}$5$ & \rep{$9$} & \rep{$-1$} & \rep{$2,5$}\\\hline
+\cellcolor{fond}$-7,5$ & \rep{$-3,5$} & \rep{$-13,5$} & \rep{$-10$}\\\hline
+\end{tabular}
+\end{center}
+\end{corrige}
+\begin{corrige}{4}{15}{2}{Le nombre manquant}
+\begin{questions}
+\item Il faut ajouter $-7$ et obtenir $-2$ : $\square=-2-(-7)=-2+7=\rep{$5$}$. Vérification : $5+(-7)=-2$.
+\item $\square=-9-(-4)=-9+4=\rep{$-5$}$. Vérification : $(-4)+(-5)=-9$.
+\item $\square-6=-1$, donc $\square=-1+6=\rep{$5$}$. Vérification : $5-6=-1$.
+\item $(-3)-\square=(-3)+(\text{opposé de }\square)=4$, donc l'opposé de $\square$ est $4-(-3)=7$ et $\square=\rep{$-7$}$. Vérification : $(-3)-(-7)=-3+7=4$.
+\item $\square+2,5=0$ : $\square$ est l'opposé de $2,5$, soit \rep{$-2,5$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{16}{2}{Distance et milieu}
+\begin{questions}
+\item $AB=2-(-6)=2+6=\rep{$8$}$.
+\item $AM=8\div2=4$ et $M$ est à droite de $A$ : $-6+4=\rep{$-2$}$, donc $M(-2)$.
+\item $C$ a pour abscisse $-6+3=\rep{$-3$}$. \ $BC=2-(-3)=2+3=\rep{$5$}$.
+\item Figure :
+\begin{center}
+\begin{tikzpicture}[fig]
+\draw[axe] (-6.6,0) -- (2.7,0);
+\foreach \x in {-6,...,2} \draw (\x,-0.12) -- (\x,0.12);
+\foreach \x in {-6,...,2} \node[below=1pt] at (\x,-0.12) {$\x$};
+\foreach \x/\n in {-6/A,2/B,-2/M,-3/C} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\node[above=2pt] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{17}{2}{Expressions avec parenthèses}
+On calcule d'abord les parenthèses les plus intérieures.
+\begin{itemize}
+\item $A=5-(-6)=5+6=\rep{$11$}$.
+\item $B=-(-5)-(+4)=5-4=\rep{$1$}$.
+\item $C=12,5-(3,5+4)=12,5-7,5=\rep{$5$}$.
+\item $D=\big[{-2}-(-4)\big]+\big[5+1\big]=\big[{-2}+4\big]+6=2+6=\rep{$8$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{4}{18}{3}{Carré magique à reconstruire}
+\begin{questions}
+\item On cherche chaque fois une ligne où il ne manque qu'un nombre.
+\begin{itemize}
+\item Ligne 1 : $-6-(-5)-0=-6+5=-1$. \quad Ligne 2 : $-6-(-2)-(-6)=-6+2+6=2$.
+\item Diagonale $-5$ ; $-2$ ; ? : $-6+5+2=1$. \quad Autre diagonale $-1$ ; $-2$ ; ? : $-6+1+2=-3$.
+\item Colonne 2 : $-6-0-(-2)=-4$.
+\end{itemize}
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+$-5$ & $0$ & \rep{$-1$}\\\hline
+\rep{$2$} & $-2$ & $-6$\\\hline
+\rep{$-3$} & \rep{$-4$} & \rep{$1$}\\\hline
+\end{tabular}
+\end{center}
+Vérification : ligne 3 : $-3-4+1=-6$ ; colonne 1 : $-5+2-3=-6$ ; colonne 3 : $-1-6+1=-6$.
+\item Chaque ligne, colonne ou diagonale contient $3$ nombres : sa somme augmente de $4+4+4=12$. Toutes les sommes restent égales : le carré est \rep{encore magique}, de somme $-6+12=\rep{$6$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{19}{3}{La pyramide des sommes}
+\begin{questions}
+\item Deuxième rangée : $-3+5=\rep{$2$}$ ; \ $5+(-8)=\rep{$-3$}$ ; \ $-8+2=\rep{$-6$}$.\\
+Troisième rangée : $2+(-3)=\rep{$-1$}$ ; \ $-3+(-6)=\rep{$-9$}$. \quad Sommet : $-1+(-9)=\rep{$-10$}$.
+\item Si le nombre caché vaut $0$, la deuxième rangée est $-4$ ; $6$ et le sommet vaut $2$. Si on augmente le nombre caché de $1$, les deux briques de la deuxième rangée augmentent de $1$ et le sommet augmente de $2$. Pour passer de $2$ à $4$, il faut donc augmenter de $1$ : le nombre caché est \rep{$1$}.\\
+Vérification : $-4+1=-3$ ; $1+6=7$ ; $-3+7=4$.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,x=1.3cm,y=0.7cm]
+\foreach \i/\t in {0/$-3$,1/$5$,2/$-8$,3/$2$} \draw (\i,0) rectangle node{\t} (\i+1,1);
+\foreach \i/\t in {0/$2$,1/$-3$,2/$-6$} \draw (\i+0.5,1) rectangle node{\t} (\i+1.5,2);
+\foreach \i/\t in {0/$-1$,1/$-9$} \draw (\i+1,2) rectangle node{\t} (\i+2,3);
+\draw[fill=chap!12] (1.5,3) rectangle node{$-10$} (2.5,4);
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{4}{20}{3}{Altitudes et dates}
+\begin{questions}
+\item $-18+7-12=-18-12+7=-30+7=\rep{$-23\U{m}$}$.
+\item $4\,167-(-23)=4\,167+23=\rep{$4\,190\U{m}$}$.
+\item $-55+3\,500=\rep{$3\,445\U{m}$}$.
+\item $-212-(-287)=-212+287=\rep{$75$ ans}$ (environ, selon le mois de naissance).
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{21}{3}{Des sommes astucieuses}
+\begin{questions}
+\item On associe chaque nombre négatif à son opposé : $(-10)+10=0$, $(-9)+9=0$, \dots, $(-1)+1=0$. Il reste $0+11+12$, donc $S=\rep{$23$}$.
+\item On groupe les termes deux par deux : $(1-2)+(3-4)+\dots+(19-20)$. Il y a $10$ groupes et chacun vaut $-1$ : $T=10\times(-1)=\rep{$-10$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{22}{3}{Nombres mystères}
+\begin{questions}
+\item On essaie des couples de somme $-3$ et on calcule leur différence :\\
+$(0;-3)$ : $3$ \quad $(1;-4)$ : $5$ \quad $(2;-5)$ : $7$ \quad $(3;-6)$ : $9$ \quad $(4;-7)$ : $11$.\\
+Chaque fois que le premier augmente de $1$, la différence augmente de $2$. Les nombres sont \rep{$4$ et $-7$}.
+Vérification : $4+(-7)=-3$ et $4-(-7)=4+7=11$.
+\item Le nombre du milieu vaut le tiers de la somme : $-12\div3=-4$ (en effet, le premier vaut $1$ de moins et le troisième $1$ de plus). Les nombres sont \rep{$-5$ ; $-4$ ; $-3$}. Vérification : $-5-4-3=-12$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{4}{23}{3}{Points à distance donnée}
+\begin{questions}
+\item Deux cas. $B$ à droite de $A$ : $-4,5+7=\rep{$2,5$}$. \ $B$ à gauche de $A$ : $-4,5-7=\rep{$-11,5$}$.\\
+Vérification : $2,5-(-4,5)=7$ et $-4,5-(-11,5)=7$.
+\item $C$ est le milieu de $\seg{AD}$. $AD=3-(-4,5)=7,5$, donc $AC=7,5\div2=3,75$ et $C$ a pour abscisse $-4,5+3,75=\rep{$-0,75$}$.
+\item $AD=\rep{$7,5$}$ ; \ $AC=-0,75-(-4,5)=3,75$ et $CD=3-(-0,75)=3,75$ : on a bien $AC=CD$.
+\end{questions}
+\end{corrige}

@@ -1,0 +1,318 @@
+/* Cours 3 APIC (lecons et exercices) : s'ajoute a style.css. Meme charte que le devoir surveille. */
+
+:root {
+  --font-head: "Baloo 2", sans-serif;
+  --font-body: "Nunito", sans-serif;
+  --font-hand: "Gochi Hand", cursive;
+}
+
+@page {
+  size: A4;
+  margin: 9mm 9mm 13mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 700 8.6pt var(--font-head); color: var(--soft); }
+}
+@page c5 { @bottom-left { content: "Chapitre 5 · Théorème de Pythagore"; font: 700 8.6pt var(--font-head); color: var(--soft); } }
+@page c6 { @bottom-left { content: "Chapitre 6 · Ordre et opérations"; font: 700 8.6pt var(--font-head); color: var(--soft); } }
+@page th { @bottom-left { content: "Exercices · Théorème de Thalès"; font: 700 8.6pt var(--font-head); color: var(--soft); } }
+
+body.cours { font: 600 9.6pt/1.38 var(--font-body); }
+
+/* Parties : chaque chapitre commence sur une nouvelle page */
+.part.c5 { page: c5; }
+.part.c6 { page: c6; }
+.part.th { page: th; }
+.part + .part { break-before: page; }
+
+/* En-tete */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.band.key { padding-bottom: 1mm; }
+.band.key .mascot { top: -1.5mm; transform: rotate(8deg); }
+.chip.hot { background: var(--pencil); }
+
+/* Deux colonnes qui se remplissent l'une apres l'autre, comme dans le cahier */
+.flow { column-count: 2; column-gap: 5mm; margin-top: 4.4mm; orphans: 2; widows: 2; }
+
+/* Titres */
+.sec {
+  --c: var(--mint-d);
+  --t: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  margin: 0 0 2.6mm;
+  padding: 1.1mm 3mm 1.1mm 1.3mm;
+  border-radius: 5mm;
+  background: var(--t);
+  font: 800 11.6pt/1.2 var(--font-head);
+  break-inside: avoid;
+  break-after: avoid;
+}
+.sec ~ .sec { margin-top: 4.6mm; }
+.sec .num {
+  flex: none;
+  min-width: 6.4mm;
+  height: 6.4mm;
+  padding: 0 1.1mm;
+  border: .5mm solid var(--c);
+  border-radius: 3.2mm;
+  background: var(--paper);
+  text-align: center;
+  font-size: 9.4pt;
+  line-height: 5.5mm;
+}
+.sec.s2 { --c: var(--sun-d); --t: var(--sun); }
+.sec.s3 { --c: var(--rose-d); --t: var(--rose); }
+.sec.s4 { --c: var(--lilac-d); --t: var(--lilac); }
+
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+  margin: 3.8mm 0 2mm;
+  font: 800 10.6pt/1.25 var(--font-head);
+  break-inside: avoid;
+  break-after: avoid;
+}
+.sec + .sub { margin-top: 0; }
+.sub > span {
+  flex: none;
+  width: 5mm;
+  height: 5mm;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-size: 8.6pt;
+  line-height: 5.3mm;
+}
+
+/* Cartes : l'etiquette est a cheval sur le haut du cadre (.body, ajoute par maths.js) */
+.card {
+  --c: var(--mint-d);
+  --t: var(--mint);
+  --bg: var(--paper);
+  position: relative;
+  margin: 0 0 2.2mm;
+  padding-top: 3.1mm;
+  break-inside: avoid;
+}
+.card > .body {
+  padding: 4.2mm 3.4mm 2.5mm;
+  border: .5mm solid var(--c);
+  border-radius: 5mm;
+  background: var(--bg);
+}
+.card > .tag {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 3.6mm;
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+  height: 6.2mm;
+  margin: 0;
+  padding: 0 2.8mm 0 1.8mm;
+  border: .5mm solid var(--c);
+  border-radius: 3.1mm;
+  background: var(--t);
+  font: 800 9.7pt/1 var(--font-head);
+  white-space: nowrap;
+}
+.tag .ico { flex: none; width: 4.2mm; height: 4.2mm; }
+.tag .m { font-weight: 800; word-spacing: .06em; }
+
+.card.prop { --c: var(--sky-d); --t: var(--sky); --bg: color-mix(in srgb, var(--sky) 34%, var(--paper)); }
+.card.rem, .card.sun { --c: var(--sun-d); --t: var(--sun); }
+.card.exe, .card.lilac { --c: var(--lilac-d); --t: var(--lilac); }
+.card.app, .card.rose { --c: var(--rose-d); --t: var(--rose); }
+.card.sky { --c: var(--sky-d); --t: var(--sky); }
+.card.mint { --c: var(--mint-d); --t: var(--mint); }
+
+.card p { margin: 0; }
+.body > * + *, .ans > * + *, .txt > * + * { margin-top: 1.2mm; }
+.lead { font-weight: 800; }
+.body > .lead:not(:first-child) { margin-top: 2.6mm; }
+.hint { color: var(--soft); font-size: 9pt; }
+.ab { margin-right: .6mm; font-weight: 800; color: var(--soft); }
+
+/* Reponse ou solution, sous l'enonce */
+.ans { position: relative; margin-top: 3.8mm; padding-top: 3.2mm; border-top: .35mm dashed var(--c); }
+.ans > h4 {
+  position: absolute;
+  top: -2.6mm;
+  left: 0;
+  height: 5mm;
+  margin: 0;
+  padding: 0 2.4mm;
+  border-radius: 2.5mm;
+  background: var(--t);
+  font: 700 8.4pt/5.2mm var(--font-head);
+}
+.body > .step {
+  margin-top: 2.6mm;
+  font: 800 9.6pt/1.3 var(--font-head);
+  color: color-mix(in srgb, var(--c) 55%, var(--ink));
+}
+.body > .step:first-child { margin-top: 0; }
+
+/* Les longues solutions ont leurs propres cartes, a la suite de l'exercice */
+.card.more > .body { border-style: dashed; }
+.card.more > .tag { background: var(--paper); }
+
+/* Formule a retenir et resultat */
+.formula {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.8mm auto .5mm;
+  padding: .9mm 4.2mm;
+  border: .45mm solid var(--c);
+  border-radius: 3mm;
+  background: var(--paper);
+  text-align: center;
+  font-weight: 700;
+  font-size: 10.2pt;
+}
+.body > .formula { margin-top: 1.8mm; }
+.formula .m { font-weight: 800; }
+.res { display: inline-block; font-weight: 800; }
+
+/* Listes */
+.qs { margin: 1.2mm 0 0; padding: 0; list-style: none; counter-reset: q; }
+.qs.from2 { counter-reset: q 1; }
+.qs.from3 { counter-reset: q 2; }
+.qs > li { padding-left: 5.8mm; text-indent: -5.8mm; counter-increment: q; }
+.qs > li + li { margin-top: 1.2mm; }
+.qs > li::before {
+  content: counter(q);
+  display: inline-block;
+  width: 4.4mm;
+  height: 4.4mm;
+  margin-right: 1.4mm;
+  border-radius: 50%;
+  background: var(--t);
+  text-indent: 0;
+  text-align: center;
+  font: 800 8.2pt/4.7mm var(--font-head);
+  vertical-align: .15mm;
+}
+.qs > li > *, .pts > li > * { text-indent: 0; }
+.qs.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 3mm; align-items: center; }
+.qs.two > li + li { margin-top: 0; }
+
+.pts { margin: 1.2mm 0 0; padding: 0; list-style: none; }
+.pts > li { padding-left: 4.2mm; text-indent: -4.2mm; }
+.pts > li + li { margin-top: 1mm; }
+.pts > li::before {
+  content: "";
+  display: inline-block;
+  width: 1.8mm;
+  height: 1.8mm;
+  margin-right: 2.4mm;
+  border-radius: 50%;
+  background: var(--c);
+  vertical-align: .25mm;
+}
+.pts .pts { margin-top: .7mm; }
+.pts + p, .qs + p { margin-top: 1.7mm; }
+.pts .pts > li::before { width: 1.3mm; height: 1.3mm; margin-right: 2.9mm; background: var(--soft); vertical-align: .5mm; }
+
+.todo { padding-left: 4.2mm; text-indent: -4.2mm; font-weight: 800; }
+.todo::before {
+  content: "";
+  display: inline-block;
+  width: 1.6mm;
+  height: 1.6mm;
+  margin-right: 2.6mm;
+  border-radius: .4mm;
+  background: var(--c);
+  transform: rotate(45deg);
+  vertical-align: .3mm;
+}
+
+/* Maths */
+.m { white-space: nowrap; font-weight: 700; letter-spacing: 0; text-indent: 0; }
+.m var, .m .f { font-weight: inherit; }
+.m .f { line-height: 1.14; }
+.mt { font-style: normal; }
+sub { font-size: .68em; line-height: 0; vertical-align: -.3em; }
+.m .par { font-size: 1.9em; font-weight: 500; }
+.sys { position: relative; display: inline-block; margin: 0 .7mm; padding-left: 2.6mm; vertical-align: middle; }
+.sys .br { position: absolute; left: 0; top: 0; width: 1.9mm; height: 100%; overflow: visible; }
+.sys .br path, .perp path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: .3mm;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sys .sr { display: flex; flex-direction: column; row-gap: .6mm; padding: .5mm 0; }
+.perp { width: .78em; height: .78em; margin: 0 .12em; vertical-align: -.04em; overflow: visible; }
+
+.calc {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1.2mm;
+  row-gap: .9mm;
+  margin: 1.4mm 0;
+  white-space: nowrap;
+}
+.calc .cp { padding-right: 1.4mm; font-weight: 600; }
+.calc .cl { text-align: right; }
+.calc .cc { grid-column: 2 / 4; text-align: center; }
+.math-error { outline: .5mm solid var(--rose-d); }
+
+/* Figures */
+.fig-row { display: flex; align-items: center; gap: 3mm; }
+.fig-row > .txt { flex: 1; min-width: 0; margin-top: 0; }
+.fig-row > .geo { margin-top: 0; }
+.fig-row > .geo + .qs { padding-left: 2mm; }
+.geo { flex: none; display: block; overflow: visible; }
+.figc { margin: 1.6mm auto .4mm; }
+.geo .fill { stroke: none; }
+.geo .fill.paper { fill: var(--paper); }
+.geo .fill.sky { fill: var(--sky); }
+.geo .fill.mint { fill: var(--mint); }
+.geo .fill.sun { fill: var(--sun); }
+.geo .fill.rose { fill: var(--rose); }
+.geo .fill.lilac { fill: var(--lilac); }
+.geo .fill.wood { fill: var(--wood); }
+.geo .seg, .geo .ln { fill: none; stroke: var(--ink); stroke-width: .42; stroke-linecap: round; stroke-linejoin: round; }
+.geo .blue { stroke: var(--sky-d); stroke-width: .62; }
+.geo .rose { stroke: var(--rose-d); stroke-width: .62; }
+.geo .sun { stroke: var(--sun-d); stroke-width: .62; }
+.geo .mark { fill: none; stroke: var(--ink); stroke-width: .3; stroke-linecap: round; }
+.geo .dot { fill: var(--ink); }
+.geo text { font-family: var(--font-head); font-weight: 800; fill: var(--ink); dominant-baseline: central; }
+.geo .len { font-family: var(--font-body); fill: color-mix(in srgb, var(--rose-d) 72%, var(--ink)); }
+.geo .cap { font-family: var(--font-body); font-weight: 700; fill: var(--soft); }
+.geo text.blue { stroke: none; fill: color-mix(in srgb, var(--sky-d) 78%, var(--ink)); }
+.geo text.rose { stroke: none; fill: color-mix(in srgb, var(--rose-d) 78%, var(--ink)); }
+.geo .it { font-style: italic; }
+
+/* Exercices : grille de cartes, les grandes sur toute la largeur */
+.exos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; align-items: stretch; margin-top: 4.4mm; }
+.exos > .wide { grid-column: 1 / -1; }
+.exos > .card { display: flex; flex-direction: column; }
+.exos > .card > .body { flex: 1; }
+.figs { display: flex; justify-content: space-around; align-items: flex-end; gap: 4mm; margin-top: 2mm; }
+.figs figure { position: relative; margin: 0; text-align: center; }
+.figs figcaption { min-height: 1.5em; margin-top: .6mm; font-size: 9pt; color: var(--soft); }
+.figs figcaption .m { font-weight: 800; }
+.figs .k { position: absolute; left: -5mm; top: 0; }
+.k {
+  display: inline-block;
+  width: 5mm;
+  height: 5mm;
+  border-radius: 50%;
+  background: var(--t);
+  text-indent: 0;
+  text-align: center;
+  font: 800 9pt/5.2mm var(--font-head);
+}
+
+/* Mot de fin */
+.cours .bye { margin-top: 5mm; font: 400 17pt/1 var(--font-hand); }

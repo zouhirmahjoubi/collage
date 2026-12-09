@@ -1,0 +1,521 @@
+%% =====================================================================
+%% Cahier de textes · دفتر النصوص · Mathématiques · 2026/2027
+%% Zouhir Mahjoubi · 1APIC1, 1APIC2, 3APIC1, 3APIC2
+%%
+%% 1. python generer.py                (dates, séances, calendrier -> gen/)
+%% 2. lualatex cahier-de-textes-2026-2027.tex   (deux passes pour les signets)
+%% Une seule classe :
+%%    lualatex -jobname=cahier-de-textes-1APIC1 "\def\seuleclasse{1APIC1}\input{cahier-de-textes-2026-2027}"
+%% =====================================================================
+\documentclass[10pt,twoside]{article}
+\usepackage[a4paper,top=12mm,bottom=17mm,inner=17mm,outer=19mm,footskip=9mm]{geometry}
+
+% ------------------------------------------------------------- polices
+\usepackage{fontspec}
+\usepackage[bidi=basic,french]{babel}
+\babelprovide[import,onchar=ids fonts]{arabic}
+\babelfont{rm}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Numbers={Lining}]{FiraSans}
+\babelfont{sf}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Numbers={Lining}]{FiraSans}
+\babelfont[arabic]{rm}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\babelfont[arabic]{sf}[Renderer=HarfBuzz,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]{Amiri}
+\renewcommand\familydefault{\sfdefault}
+\newfontfamily\FXLight{FiraSans}[Extension=.otf,UprightFont=*-ExtraLight,Numbers={Lining}]
+\newfontfamily\FLight{FiraSans}[Extension=.otf,UprightFont=*-Light,Numbers={Lining}]
+\newfontfamily\FBook{FiraSans}[Extension=.otf,UprightFont=*-Book,Numbers={Lining}]
+\newfontfamily\FMed{FiraSans}[Extension=.otf,UprightFont=*-Medium,Numbers={Lining}]
+\newfontfamily\FSemi{FiraSans}[Extension=.otf,UprightFont=*-SemiBold,Numbers={Lining}]
+\newfontfamily\FCaps{FiraSans}[Extension=.otf,UprightFont=*-Medium,Numbers={Lining},LetterSpace=9]
+% texte arabe : toujours par \ar{...} (Amiri)
+\newcommand\ar[1]{\foreignlanguage{arabic}{\sffamily #1}}
+
+% ------------------------------------------------------------- couleurs
+\usepackage{xcolor}
+\definecolor{encre}{HTML}{1D2430}
+\definecolor{gris}{HTML}{646C79}
+\definecolor{grisclair}{HTML}{98A0AB}
+\definecolor{trait}{HTML}{C9CED6}
+\definecolor{filet}{HTML}{E2E5EA}
+\definecolor{fond}{HTML}{F3F4F6}
+\definecolor{vac}{HTML}{DFE8F1}
+\definecolor{rouge}{HTML}{C0392B}
+\definecolor{cA}{HTML}{12807E}% 1APIC1
+\definecolor{cB}{HTML}{3466A8}% 1APIC2
+\definecolor{cC}{HTML}{C2502F}% 3APIC1
+\definecolor{cD}{HTML}{8A4C99}% 3APIC2
+\colorlet{cl}{encre}
+
+\usepackage{tikz}
+\usetikzlibrary{babel,calc,patterns.meta}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksopen=true,bookmarksopenlevel=0,
+  pdftitle={Cahier de textes · Mathématiques · 2026/2027},
+  pdfauthor={Zouhir Mahjoubi}]{hyperref}
+
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\makeatletter
+
+% ------------------------------------------------------------- données
+\newcommand\prof{Zouhir Mahjoubi}
+\newcommand\etablissement{Lycée Collégial Ibno Sina}
+\newcommand\etablissementar{ملحقة ثانوية ابن سينا الإعدادية}
+\newcommand\annee{2026/2027}
+\input{gen/stats.tex}
+\newcommand\stat[2]{\csname #1-#2\endcsname}
+
+% une seule classe ? (\def\seuleclasse{1APIC1} avant \input)
+\newcommand\siclasse[2]{\ifdefined\seuleclasse
+    \edef\@tmpa{#1}\ifx\@tmpa\seuleclasse #2\fi
+  \else #2\fi}
+\newcommand\sitoutes[2]{\ifdefined\seuleclasse #2\else #1\fi}
+\newcommand\siniveau[2]{\ifdefined\seuleclasse
+    \edef\@tmpb{\expandafter\@niveaude\seuleclasse\@nil}\edef\@tmpa{#1}%
+    \ifx\@tmpa\@tmpb #2\fi
+  \else #2\fi}
+\def\@niveaude#1#2#3#4#5#6\@nil{#1#2#3#4#5}
+
+% ------------------------------------------------------------- pied de page, onglets
+\def\ongletclasse{}
+\def\ongletY{40}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0pt}
+\fancyfoot[LE,RO]{\FMed\fontsize{7.5}{9}\selectfont\color{gris}\thepage}
+\fancyfoot[RE,LO]{\FBook\fontsize{7}{9}\selectfont\color{grisclair}%
+  Cahier de textes · Mathématiques · \annee\ifx\ongletclasse\empty\else
+  \ · {\color{cl}\ongletclasse}\fi}
+\fancypagestyle{vide}{\fancyhf{}}
+
+\AddToHook{shipout/background}{%
+  \ifx\ongletclasse\empty\else
+    \put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=1mm]
+      \ifodd\value{page}
+        \fill[cl,rounded corners=2.2mm] (197,-\ongletY) rectangle (216,-\ongletY-30);
+        \node[rotate=-90,text=white,font=\FSemi\fontsize{7.5}{8}\selectfont]
+          at (203.6,-\ongletY-15) {\ongletclasse};
+      \else
+        \fill[cl,rounded corners=2.2mm] (-6,-\ongletY) rectangle (13,-\ongletY-30);
+        \node[rotate=90,text=white,font=\FSemi\fontsize{7.5}{8}\selectfont]
+          at (6.4,-\ongletY-15) {\ongletclasse};
+      \fi
+    \end{tikzpicture}}%
+  \fi}
+
+% ------------------------------------------------------------- styles communs
+\tikzset{
+  lab/.style={font=\FCaps\fontsize{5.8}{7}\selectfont,text=grisclair,inner sep=0,anchor=base west},
+  ligne/.style={trait,line width=0.5pt,dash pattern=on 0.5pt off 1.5pt},
+  chip/.style={fill=#1,text=white,rounded corners=1.6mm,inner xsep=2.2mm,inner ysep=0mm,
+    minimum height=5.4mm,font=\FSemi\fontsize{8}{9}\selectfont},
+}
+\newcommand\puce[2]{\tikz[baseline=-0.75ex]\node[chip=#2]{#1};}% texte, couleur
+
+\newcommand\titresection[3]{% numéro, titre, titre arabe
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-15);
+    \node[anchor=north west,inner sep=0,font=\FMed\fontsize{8}{9}\selectfont,text=grisclair] at (0,0) {#1};
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{17}{19}\selectfont,text=encre] at (0,-4.4) {#2};
+    \node[anchor=north east,inner sep=0,font=\fontsize{17}{24}\selectfont,text=gris] at (174,-1.8) {\ar{#3}};
+    \draw[encre,line width=1pt] (0,-13.4) -- (12,-13.4);
+    \draw[filet,line width=0.5pt] (12,-13.4) -- (174,-13.4);
+  \end{tikzpicture}\par\vspace{5mm}}
+
+% ------------------------------------------------------------- rosace (couverture)
+\newcommand\rosace[3]{% x, y, rayon
+  \begin{scope}[shift={(#1,#2)},scale=#3/60]
+    \draw[filet,line width=0.5pt] (0,0) circle (66);
+    \draw[filet,line width=0.5pt] (0,0) circle (61);
+    \foreach \k in {0,...,15}
+      \draw[encre!16,line width=0.45pt] (\k*22.5:61) -- (\k*22.5+112.5:61);
+    \foreach \k/\c in {0/cA,1/cB,2/cC,3/cD,4/cA,5/cB,6/cC,7/cD}
+      \draw[\c,line width=0.9pt] (\k*45+22.5:44) -- (\k*45+157.5:44);
+    \draw[encre!22,line width=0.45pt] (0,0) circle (19);
+    \foreach \k in {0,...,7}
+      \draw[encre!30,line width=0.5pt] (\k*45:17) -- (\k*45+90:17);
+    \foreach \k/\c in {0/cA,1/cB,2/cC,3/cD,4/cA,5/cB,6/cC,7/cD}
+      \fill[\c] (\k*45+22.5:44) circle (1.1);
+  \end{scope}}
+
+% ------------------------------------------------------------- couverture
+\newcommand\couverture{%
+  \thispagestyle{vide}%
+  \AddToHookNext{shipout/background}{\put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=1mm]
+    \rosace{184}{-118}{70}
+    \node[anchor=north west,align=left,inner sep=0,font=\FBook\fontsize{7.6}{10.6}\selectfont,text=gris]
+      at (17,-14.5) {ROYAUME DU MAROC\\
+        Ministère de l'Éducation nationale, du Préscolaire et des Sports\\
+        Académie régionale d'éducation et de formation de Marrakech-Safi\\
+        Direction provinciale d'Essaouira};
+    \node[anchor=north east,align=right,inner sep=0,font=\fontsize{10.2}{13.4}\selectfont,text=gris]
+      at (193,-12.6) {\ar{المملكة المغربية}\\
+        \ar{وزارة التربية الوطنية والتعليم الأولي والرياضة}\\
+        \ar{الأكاديمية الجهوية للتربية والتكوين لجهة مراكش آسفي}\\
+        \ar{المديرية الإقليمية بالصويرة}};
+    \draw[filet,line width=0.5pt] (17,-35) -- (193,-35);
+    % titre
+    \node[anchor=base west,inner sep=0,font=\FCaps\fontsize{9}{10}\selectfont,text=gris] at (17.4,-95)
+      {ANNÉE SCOLAIRE \annee};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{52}{52}\selectfont,text=encre] at (15.6,-118) {Cahier};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{52}{52}\selectfont,text=encre] at (15.6,-137) {de textes};
+    \node[anchor=base west,inner sep=0,font=\fontsize{40}{46}\selectfont,text=encre] at (17,-163) {\ar{\bfseries دفتر النصوص}};
+    \foreach \i/\c in {0/cA,1/cB,2/cC,3/cD} \fill[\c] (17.4+\i*9,-172) rectangle ++(8,-1.3);
+    \node[anchor=base west,inner sep=0,font=\FCaps\fontsize{12}{13}\selectfont,text=encre] at (17.4,-186)
+      {MATHÉMATIQUES};
+    \node[anchor=base west,inner sep=0,font=\fontsize{13}{16}\selectfont,text=gris] at (17.4,-195.5)
+      {\ar{مادة الرياضيات}};
+    % bloc d'informations
+    \draw[filet,line width=0.5pt] (17,-232) -- (193,-232);
+    \node[lab] at (17,-240) {ÉTABLISSEMENT};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10.5}{12}\selectfont,text=encre] at (17,-247) {\etablissement};
+    \node[anchor=base west,inner sep=0,font=\fontsize{10.5}{13}\selectfont,text=gris] at (17,-255) {\ar{\etablissementar}};
+    \node[lab] at (86,-240) {PROFESSEUR};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10.5}{12}\selectfont,text=encre] at (86,-247) {\prof};
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.5}{10}\selectfont,text=gris] at (86,-254.5) {Mathématiques};
+    \node[lab] at (135,-240) {\sitoutes{CLASSES}{CLASSE}};
+    \sitoutes{%
+      \node[chip=cA,anchor=west] at (135,-247.5) {1APIC1};
+      \node[chip=cB,anchor=west] at (152,-247.5) {1APIC2};
+      \node[chip=cC,anchor=west] at (135,-255.5) {3APIC1};
+      \node[chip=cD,anchor=west] at (152,-255.5) {3APIC2};
+    }{\node[chip=cl,anchor=west,minimum height=7mm,font=\FSemi\fontsize{11}{12}\selectfont] at (135,-249) {\seuleclasse};}
+    \draw[filet,line width=0.5pt] (17,-264) -- (193,-264);
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{7.5}{9}\selectfont,text=grisclair] at (17,-271)
+      {Emploi du temps · Calendrier scolaire · Progression annuelle · Évaluations · Séances datées};
+  \end{tikzpicture}}}%
+  \null\clearpage}
+
+% ------------------------------------------------------------- identification
+\newcommand\champ[4]{% x, y, étiquette, valeur
+  \node[lab] at (#1,#2) {#3};
+  \node[anchor=base west,inner sep=0,font=\FMed\fontsize{9.5}{11}\selectfont,text=encre] at (#1,#2-5.6) {#4};}
+\newcommand\champvide[3]{% x, y, étiquette (valeur à écrire)
+  \node[lab] at (#1,#2) {#3};
+  \draw[ligne] (#1,#2-5.8) -- ++(48,0);}
+
+\newcommand\pageidentification{%
+  \pdfbookmark[0]{Identification et emploi du temps}{identification}%
+  \titresection{01}{Identification}{بطاقة تعريفية}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-47);
+    \draw[trait,line width=0.5pt,rounded corners=2.4mm] (0,0) rectangle (174,-47);
+    \champ{6}{-8}{PROFESSEUR}{\prof}
+    \champ{64}{-8}{MATIÈRE}{Mathématiques}
+    \champ{122}{-8}{ANNÉE SCOLAIRE}{\annee}
+    \champ{6}{-23}{ÉTABLISSEMENT}{\etablissement}
+    \champ{64}{-23}{DIRECTION PROVINCIALE}{Essaouira}
+    \champ{122}{-23}{ACADÉMIE RÉGIONALE}{Marrakech-Safi}
+    \champvide{6}{-38}{N° PPR (SOM)}
+    \champvide{64}{-38}{GRADE}
+    \champ{122}{-38}{VOLUME HORAIRE}{\sitoutes{20 h par semaine}{5 h par semaine}}
+  \end{tikzpicture}\par\vspace{4mm}
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \def\cols{{0,30,62,88,110,132,154}}
+    \foreach \x/\t in {0/CLASSE,30/NIVEAU,62/EFFECTIF,88/GARÇONS,110/FILLES,132/SALLE,154/HEURES}
+      \node[lab] at (\x+2,-4) {\t};
+    \draw[filet,line width=0.5pt] (0,-6.5) -- (174,-6.5);
+    \def\rangee{0}
+    \foreach \c/\n/\cl in {1APIC1/1re année/cA,1APIC2/1re année/cB,3APIC1/3e année/cC,3APIC2/3e année/cD}{
+      \siclasse{\c}{%
+        \node[chip=\cl,anchor=west] at (2,-12.5-\rangee*9) {\c};
+        \node[anchor=west,inner sep=0,font=\FBook\fontsize{9}{11}\selectfont,text=encre] at (32,-12.5-\rangee*9) {\n};
+        \foreach \x in {64,90,112,134} \draw[ligne] (\x,-14.5-\rangee*9) -- ++(16,0);
+        \node[anchor=west,inner sep=0,font=\FMed\fontsize{9}{11}\selectfont,text=encre] at (156,-12.5-\rangee*9) {5 h};
+        \draw[filet,line width=0.4pt] (0,-17-\rangee*9) -- (174,-17-\rangee*9);
+        \pgfmathtruncatemacro\r{\rangee+1}\global\let\rangee\r
+      }}
+  \end{tikzpicture}\par\vspace{9mm}
+  \titresection{02}{Emploi du temps}{استعمال الزمن}
+  \emploidutemps
+  \clearpage}
+
+% ------------------------------------------------------------- emploi du temps
+\newcommand\edtX[1]{\pgfmathsetmacro\ex{25+#1*18.1+(#1>3)*5}}
+\newcommand\edtcase[4]{% jour, créneau, classe, couleur
+  \edtX{#2}\pgfmathsetmacro\ey{-16-#1*14}%
+  \ifdefined\seuleclasse\edef\@tmpa{#3}\ifx\@tmpa\seuleclasse\def\@edtc{#4}\else\def\@edtc{grisclair}\fi
+  \else\def\@edtc{#4}\fi
+  \fill[\@edtc!13,rounded corners=1.6mm] (\ex+0.6,\ey-0.6) rectangle (\ex+17.5,\ey-12.4);
+  \draw[\@edtc,line width=0.6pt,rounded corners=1.6mm] (\ex+0.6,\ey-0.6) rectangle (\ex+17.5,\ey-12.4);
+  \node[text=\@edtc!85!black,font=\FSemi\fontsize{8.6}{10}\selectfont] at (\ex+9.05,\ey-6.5) {#3};}
+\newcommand\emploidutemps{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \node[font=\FCaps\fontsize{6.5}{8}\selectfont,text=gris] at (25+2*18.1,-3) {MATIN · \ar{\fontsize{9}{8}\selectfont الصباح}};
+    \node[font=\FCaps\fontsize{6.5}{8}\selectfont,text=gris] at (30+6*18.1,-3) {APRÈS-MIDI · \ar{\fontsize{9}{8}\selectfont بعد الزوال}};
+    \foreach \i/\h in {0/8h–9h,1/9h–10h,2/10h–11h,3/11h–12h,4/14h–15h,5/15h–16h,6/16h–17h,7/17h–18h}{
+      \edtX{\i}\node[font=\FMed\fontsize{7}{8}\selectfont,text=grisclair] at (\ex+9.05,-11) {\h};}
+    \foreach \j/\d/\a in {0/Lundi/الإثنين,1/Mardi/الثلاثاء,2/Mercredi/الأربعاء,3/Jeudi/الخميس,4/Vendredi/الجمعة}{
+      \node[anchor=west,inner sep=0,font=\FSemi\fontsize{9}{10}\selectfont,text=encre] at (0,-20.6-\j*14) {\d};
+      \node[anchor=west,inner sep=0,font=\fontsize{9}{11}\selectfont,text=grisclair] at (0,-26-\j*14) {\ar{\a}};
+      \foreach \i in {0,...,7}{\edtX{\i}
+        \fill[fond,rounded corners=1.6mm] (\ex+0.6,-16.6-\j*14) rectangle (\ex+17.5,-28.4-\j*14);}}
+    \input{gen/edt.tex}
+  \end{tikzpicture}\par\vspace{6mm}
+  \foreach \c/\cl in {1APIC1/cA,1APIC2/cB,3APIC1/cC,3APIC2/cD}{%
+    \siclasse{\c}{\noindent\puce{\c}{\cl}\hspace{3mm}{\FBook\fontsize{8.5}{10}\selectfont\color{gris}%
+      \stat{creneaux}{\c}}\par\vspace{2.2mm}}}
+  \vspace{1mm}{\FBook\fontsize{8}{10}\selectfont\color{grisclair}%
+    Volume horaire : 5 h par classe et par semaine\sitoutes{, soit 20 h.}{.}}\par}
+
+% ------------------------------------------------------------- calendrier
+\newcommand\minimois[2]{% titre, cases
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,1) rectangle (40,-45);
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{8.6}{10}\selectfont,text=encre] at (0,0) {#1};
+    \foreach \i/\l in {0/L,1/M,2/M,3/J,4/V,5/S,6/D}
+      \node[font=\FMed\fontsize{5.8}{7}\selectfont,text=grisclair] at (\i*5.7+2.85,-7.6) {\l};
+    #2
+  \end{tikzpicture}}
+\newcommand\cj[5]{% colonne, ligne, jour, style, ramadan
+  \pgfmathsetmacro\cx{#1*5.7+2.85}\pgfmathsetmacro\cy{-12.6-#2*5.4}%
+  \csname cj@#4\endcsname{#3}%
+  \ifnum#5=1 \draw[cD,line width=0.55pt] (\cx-1.7,\cy-2.55) -- (\cx+1.7,\cy-2.55);\fi}
+\newcommand\cjtexte[2]{\node[font=\FBook\fontsize{6.6}{7}\selectfont,text=#1] at (\cx,\cy) {#2};}
+\expandafter\def\csname cj@c\endcsname#1{\cjtexte{encre}{#1}}
+\expandafter\def\csname cj@w\endcsname#1{\cjtexte{grisclair}{#1}}
+\expandafter\def\csname cj@o\endcsname#1{\cjtexte{trait}{#1}}
+\expandafter\def\csname cj@v\endcsname#1{\fill[vac] (\cx-2.85,\cy-2.3) rectangle (\cx+2.85,\cy+2.3);\cjtexte{encre}{#1}}
+\expandafter\def\csname cj@f\endcsname#1{\fill[rouge] (\cx,\cy) circle (2.25);\node[font=\FSemi\fontsize{6.4}{7}\selectfont,text=white] at (\cx,\cy) {#1};}
+\expandafter\def\csname cj@e\endcsname#1{\draw[encre,line width=0.6pt,rounded corners=0.8mm] (\cx-2.45,\cy-2.2) rectangle (\cx+2.45,\cy+2.2);\cjtexte{encre}{#1}}
+\expandafter\def\csname cj@r\endcsname#1{\fill[cA] (\cx,\cy) circle (2.25);\node[font=\FSemi\fontsize{6.4}{7}\selectfont,text=white] at (\cx,\cy) {#1};}
+
+\newcommand\legende{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,1) rectangle (40,-45);
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{8.6}{10}\selectfont,text=encre] at (0,0) {Légende};
+    \def\lx{2.85}
+    \fill[cA] (\lx,-9) circle (2.25);           \node[lab,anchor=west,font=\FBook\fontsize{7}{8}\selectfont,text=gris] at (7,-9) {Début des cours};
+    \fill[vac] (\lx-2.85,-14.8) rectangle (\lx+2.85,-19.4); \node[lab,anchor=west,font=\FBook\fontsize{7}{8}\selectfont,text=gris] at (7,-17.1) {Vacances};
+    \fill[rouge] (\lx,-25.2) circle (2.25);     \node[lab,anchor=west,font=\FBook\fontsize{7}{8}\selectfont,text=gris] at (7,-25.2) {Jour férié};
+    \draw[encre,line width=0.6pt,rounded corners=0.8mm] (\lx-2.45,-31.1) rectangle (\lx+2.45,-35.5);
+                                                \node[lab,anchor=west,font=\FBook\fontsize{7}{8}\selectfont,text=gris] at (7,-33.3) {Examen 3APIC};
+    \draw[cD,line width=0.55pt] (\lx-1.7,-41.4) -- (\lx+1.7,-41.4);
+                                                \node[lab,anchor=west,font=\FBook\fontsize{7}{8}\selectfont,text=gris] at (7,-40.6) {Ramadan (prévu)};
+  \end{tikzpicture}}
+
+\newcommand\evenement[4]{% style, quand, libellé, arabe
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm,baseline=-1mm]
+    \csname ev@#1\endcsname
+  \end{tikzpicture}\hspace{2.2mm}%
+  \parbox[t]{76mm}{\FMed\fontsize{7.6}{9.2}\selectfont\color{encre}#2\\
+    {\FBook\color{gris}#3}\if\relax\detokenize{#4}\relax\else\hfill{\fontsize{8.6}{9.2}\selectfont\color{grisclair}\ar{#4}}\fi}\par\vspace{1.7mm}}
+\expandafter\def\csname ev@r\endcsname{\fill[cA] (0,0) circle (1.3);}
+\expandafter\def\csname ev@v\endcsname{\fill[vac] (-1.6,-1.3) rectangle (1.6,1.3);}
+\expandafter\def\csname ev@f\endcsname{\fill[rouge] (0,0) circle (1.3);}
+\expandafter\def\csname ev@e\endcsname{\draw[encre,line width=0.55pt,rounded corners=0.5mm] (-1.5,-1.3) rectangle (1.5,1.3);}
+\expandafter\def\csname ev@m\endcsname{\draw[cD,line width=0.55pt] (-1.5,-1) -- (1.5,-1);}
+\expandafter\def\csname ev@o\endcsname{\draw[grisclair,line width=0.6pt] (0,0) circle (1.2);}
+
+\newcommand\pagecalendrier{%
+  \pdfbookmark[0]{Calendrier scolaire}{calendrier}%
+  \titresection{03}{Calendrier scolaire}{تنظيم السنة الدراسية}
+  {\spaceskip=1mm plus 1fil\relax\noindent
+   \input{gen/calendrier.tex}\legende\par}
+  \vspace{3mm}
+  \begin{multicols}{2}\raggedright
+  \input{gen/evenements.tex}
+  \end{multicols}
+  \clearpage}
+
+% ------------------------------------------------------------- progression
+\newcounter{chap}
+\newcommand\chapitre[5]{% n, titre, domaine, heures, semestre
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-9.6);
+    \node[circle,fill=cl!12,text=cl!85!black,minimum size=6mm,inner sep=0,font=\FSemi\fontsize{8}{9}\selectfont] at (4,-4.8) {#1};
+    \node[anchor=west,inner sep=0,font=\FMed\fontsize{9}{11}\selectfont,text=encre,text width=70mm] at (10,-4.8) {#2};
+    \node[anchor=west,inner sep=0,font=\FBook\fontsize{7.4}{9}\selectfont,text=gris] at (82,-4.8) {#3};
+    \node[anchor=east,inner sep=0,font=\FMed\fontsize{9}{11}\selectfont,text=encre] at (113,-4.8) {#4\,h};
+    \draw[ligne] (118,-6.6) -- ++(16,0);
+    \draw[ligne] (138,-6.6) -- ++(16,0);
+    \draw[ligne] (158,-6.6) -- ++(16,0);
+    \draw[filet,line width=0.4pt] (0,-9.6) -- (174,-9.6);
+  \end{tikzpicture}\par}
+\newcommand\enteteprogression{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-6);
+    \node[lab] at (0,-4) {N°}; \node[lab] at (10,-4) {CHAPITRE};
+    \node[lab] at (82,-4) {DOMAINE}; \node[lab,anchor=base east] at (113,-4) {HEURES};
+    \node[lab] at (118,-4) {DÉBUT}; \node[lab] at (138,-4) {FIN}; \node[lab] at (158,-4) {VISA};
+    \draw[encre,line width=0.6pt] (0,-6) -- (174,-6);
+  \end{tikzpicture}\par}
+\newcommand\semestre[2]{% numéro, total heures
+  \vspace{3mm}\noindent{\FCaps\fontsize{7}{9}\selectfont\color{cl}SEMESTRE #1}\hfill
+  {\FBook\fontsize{7.5}{9}\selectfont\color{grisclair}#2}\par\vspace{1mm}}
+
+\newcommand\pageprogression[3]{% niveau, couleur, note
+  \clearpage
+  \colorlet{cl}{#2}%
+  \pdfbookmark[0]{Progression annuelle #1}{progression-#1}%
+  \titresection{04}{Progression annuelle · #1}{التوزيع السنوي}
+  \enteteprogression
+  \input{gen/progression-#1.tex}
+  \vspace{3mm}{\FBook\fontsize{7.5}{9.5}\selectfont\color{grisclair}#3\par}
+  \colorlet{cl}{encre}}
+
+% ------------------------------------------------------------- évaluations
+\newcommand\tableauevaluations[2]{% classe, couleur
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \node[chip=#2,anchor=west] at (0,-3) {#1};
+    \foreach \x/\t in {28/DATE PRÉVUE,58/DATE RÉALISÉE,88/CHAPITRES ÉVALUÉS,138/REMISE,158/MOYENNE}
+      \node[lab] at (\x,-4) {\t};
+    \draw[encre,line width=0.6pt] (0,-6.5) -- (174,-6.5);
+    \foreach \r/\t in {0/Devoir 1 · S1,1/Devoir 2 · S1,2/Devoir 3 · S1,3/Activités intégrées · S1,
+                       4/Devoir 1 · S2,5/Devoir 2 · S2,6/Devoir 3 · S2,7/Activités intégrées · S2}{
+      \node[anchor=base west,inner sep=0,font=\FBook\fontsize{7.8}{9}\selectfont,text=encre] at (0,-11.8-\r*6.4) {\t};
+      \foreach \x/\l in {28/24,58/24,88/44,138/16,158/16} \draw[ligne] (\x,-12.4-\r*6.4) -- ++(\l,0);
+      \ifnum\r=3 \draw[filet,line width=0.6pt] (0,-14.3-\r*6.4) -- (174,-14.3-\r*6.4);\fi}
+  \end{tikzpicture}\par\vspace{6mm}}
+\newcommand\pageevaluations{%
+  \clearpage
+  \pdfbookmark[0]{Évaluations}{evaluations}%
+  \titresection{05}{Évaluations}{فروض المراقبة المستمرة}
+  \siclasse{1APIC1}{\tableauevaluations{1APIC1}{cA}}
+  \siclasse{1APIC2}{\tableauevaluations{1APIC2}{cB}}
+  \siclasse{3APIC1}{\tableauevaluations{3APIC1}{cC}}
+  \siclasse{3APIC2}{\tableauevaluations{3APIC2}{cD}}
+  \clearpage}
+
+% ------------------------------------------------------------- séances
+\def\bW{174}\def\bH{47.6}\def\bR{27}\def\bD{127}
+\newcommand\railjour[4]{% jour, jj, mois, couleur du texte
+  \node[font=\FCaps\fontsize{6.3}{7}\selectfont,text=#4] at (\bR/2,-5.6) {\MakeUppercase{#1}};
+  \node[font=\FLight\fontsize{25}{25}\selectfont,text=encre] at (\bR/2,-14.6) {#2};
+  \node[font=\FBook\fontsize{7.4}{8}\selectfont,text=gris] at (\bR/2,-22.6) {#3};}
+\providecommand\semainesmax{100000}% test rapide : \def\semainesmax{3}
+\newcounter{semainesrendues}
+\newif\ifsauter
+\newcommand\seance[6]{% jour, jj, mois, horaire ('' = Ramadan), n, note
+  \ifsauter\else\seancebloc{#1}{#2}{#3}{#4}{#5}{#6}\fi}
+\newcommand\seancebloc[6]{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-\bH);
+    \begin{scope}
+      \clip[rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+      \fill[cl!7] (0,0) rectangle (\bR,-\bH);
+    \end{scope}
+    \draw[trait,line width=0.5pt,rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+    \railjour{#1}{#2}{#3}{cl}
+    \if\relax\detokenize{#4}\relax
+      \node[draw=cl,line width=0.5pt,rounded corners=1.7mm,minimum width=19.5mm,minimum height=4.8mm,
+        font=\FBook\fontsize{6.2}{7}\selectfont,text=grisclair] at (\bR/2,-31.2) {h \quad à \quad h};
+    \else
+      \node[fill=cl,text=white,rounded corners=1.7mm,minimum width=19.5mm,minimum height=4.8mm,
+        font=\FMed\fontsize{7.6}{8}\selectfont] at (\bR/2,-31.2) {#4};
+    \fi
+    \if\relax\detokenize{#6}\relax\else
+      \node[font=\FMed\fontsize{6}{7}\selectfont,text=rouge] at (\bR/2,-37.2) {#6};
+    \fi
+    \node[font=\FBook\fontsize{6.4}{7}\selectfont,text=grisclair] at (\bR/2,-\bH+4.6) {Séance #5};
+    % contenu
+    \node[lab] at (\bR+4,-9) {LEÇON};
+    \draw[ligne] (\bR+15.5,-9) -- (\bD-3.5,-9);
+    \foreach \y in {-16,-23,-30,-37} \draw[ligne] (\bR+4,\y) -- (\bD-3.5,\y);
+    \foreach \t [count=\i from 0] in {Activité,Cours,Exercices,Correction,Évaluation,Soutien}{
+      \draw[grisclair,line width=0.45pt,rounded corners=0.35mm] (\bR+4+\i*15.6,-44.15) rectangle ++(2.3,2.3);
+      \node[anchor=base west,inner sep=0,font=\FBook\fontsize{6.4}{7}\selectfont,text=gris]
+        at (\bR+7.4+\i*15.6,-44.05) {\t};}
+    \draw[filet,line width=0.5pt] (\bD,-3.5) -- (\bD,-\bH+3.5);
+    % travail à faire
+    \node[lab] at (\bD+4,-9) {TRAVAIL À FAIRE};
+    \foreach \y in {-16,-23,-30} \draw[ligne] (\bD+4,\y) -- (\bW-4,\y);
+    \node[lab] at (\bD+4,-37) {POUR LE};
+    \draw[ligne] (\bD+17,-37) -- (\bW-4,-37);
+  \end{tikzpicture}\par\vspace{2.3mm}}
+\newcommand\pasdecours[6]{% jour, jj, mois, genre, libellé, arabe
+  \ifsauter\else\pasdecoursbloc{#1}{#2}{#3}{#4}{#5}{#6}\fi}
+\newcommand\pasdecoursbloc[6]{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-\bH);
+    \begin{scope}
+      \clip[rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+      \fill[fond] (0,0) rectangle (\bR,-\bH);
+      \fill[pattern={Lines[angle=45,distance=2.3mm,line width=0.35pt]},pattern color=filet]
+        (\bR,0) rectangle (\bW,-\bH);
+    \end{scope}
+    \draw[trait,line width=0.5pt,rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+    \railjour{#1}{#2}{#3}{grisclair}
+    \node[fill=white,rounded corners=2mm,inner xsep=5mm,inner ysep=3mm,align=center]
+      at ({(\bR+\bW)/2},-\bH/2) {{\FCaps\fontsize{6.3}{8}\selectfont\color{grisclair}\MakeUppercase{#4}}\\[1.6mm]
+        {\FMed\fontsize{11}{13}\selectfont\color{gris}#5}%
+        \if\relax\detokenize{#6}\relax\else\\[0.6mm]{\fontsize{11}{14}\selectfont\color{grisclair}\ar{#6}}\fi};
+  \end{tikzpicture}\par\vspace{2.3mm}}
+\newcommand\semaine[6]{% n, dates, semestre, séances, étiquette, signet
+  \stepcounter{semainesrendues}%
+  \ifnum\value{semainesrendues}>\semainesmax\relax\sautertrue\else\sauterfalse
+    \semaineentete{#1}{#2}{#3}{#4}{#5}{#6}\fi}
+\newcommand\semaineentete[6]{%
+  \clearpage
+  \pdfbookmark[1]{#6}{sem-\ongletclasse-#1}%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-14);
+    \node[chip=cl,anchor=north west,minimum height=8.6mm,inner xsep=3mm,font=\FSemi\fontsize{11}{12}\selectfont] (c) at (0,0) {\ongletclasse};
+    \node[anchor=north west,inner sep=0,font=\FSemi\fontsize{14.5}{16}\selectfont,text=encre] at ($(c.north east)+(4.5,-0.2)$) {Semaine #1};
+    \node[anchor=north west,inner sep=0,font=\FBook\fontsize{8.6}{10}\selectfont,text=gris] at ($(c.north east)+(4.5,-7.4)$) {#2};
+    \node[anchor=north east,draw=cl,text=cl,rounded corners=1.8mm,line width=0.6pt,inner xsep=2.6mm,
+      minimum height=5.6mm,font=\FMed\fontsize{7.6}{8}\selectfont] (s) at (\bW,-0.6) {Semestre #3};
+    \node[anchor=north east,inner sep=0,font=\FBook\fontsize{7.6}{9}\selectfont,text=grisclair] at (\bW,-9.2) {#4};
+    \if\relax\detokenize{#5}\relax\else
+      \node[anchor=east,fill=cl!10,text=cl!80!black,rounded corners=1.8mm,inner xsep=2.6mm,minimum height=5.6mm,
+        font=\FMed\fontsize{7.6}{8}\selectfont] at ($(s.west)+(-2,0)$) {#5};
+    \fi
+  \end{tikzpicture}\par\vspace{3.2mm}}
+\newcommand\finsemaine{}
+
+% ------------------------------------------------------------- ouverture de classe et visas
+\newcommand\visas{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \x/\t in {0/DATE,26/VISA DE,62/OBSERVATIONS,140/SIGNATURE ET CACHET} \node[lab] at (\x,-4) {\t};
+    \draw[encre,line width=0.6pt] (0,-6.5) -- (174,-6.5);
+    \foreach \r in {0,...,8}{
+      \draw[ligne] (0,-17-\r*15) -- ++(22,0);
+      \node[anchor=base west,inner sep=0,font=\FBook\fontsize{7}{8}\selectfont,text=grisclair] at (26,-17-\r*15+0.6) {Direction \quad Inspection};
+      \draw[ligne] (62,-13-\r*15) -- ++(74,0);
+      \draw[ligne] (62,-18.5-\r*15) -- ++(74,0);
+      \draw[filet,line width=0.4pt] (0,-21.5-\r*15) -- (174,-21.5-\r*15);}
+  \end{tikzpicture}\par}
+\newcommand\ouvertureclasse[5]{% classe, couleur, rang, niveau, niveau arabe
+  \cleardoublepage
+  \colorlet{cl}{#2}\def\ongletclasse{#1}\pgfmathtruncatemacro\ongletY{40+#3*34}%
+  \setcounter{semainesrendues}{0}\sauterfalse
+  \pdfbookmark[0]{Classe #1}{classe-#1}%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (174,-62);
+    \node[lab] at (0,-5) {CLASSE · \ar{\fontsize{8}{8}\selectfont القسم}};
+    \node[anchor=base west,inner sep=0,font=\FLight\fontsize{54}{54}\selectfont,text=cl] at (-1.2,-27) {#1};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10}{12}\selectfont,text=encre] at (0,-37) {Mathématiques · #4};
+    \node[anchor=base west,inner sep=0,font=\fontsize{10.5}{13}\selectfont,text=gris] at (0,-44.5) {\ar{#5}};
+    \node[lab] at (96,-14) {HORAIRE HEBDOMADAIRE};
+    \node[anchor=base west,inner sep=0,font=\FBook\fontsize{8.4}{10}\selectfont,text=encre,text width=78mm,align=left]
+      at (96,-20) {\stat{creneaux}{#1}};
+    \node[lab] at (96,-34) {SÉANCES PRÉVUES};
+    \node[anchor=base west,inner sep=0,font=\FMed\fontsize{10}{12}\selectfont,text=encre] at (96,-40.5)
+      {\stat{nbseances}{#1} séances · \stat{nbsemaines}{#1} semaines};
+    \node[lab] at (150,-34) {EFFECTIF};
+    \draw[ligne] (150,-41) -- (174,-41);
+    \draw[filet,line width=0.5pt] (0,-55) -- (174,-55);
+  \end{tikzpicture}\par\vspace{3mm}
+  {\FSemi\fontsize{11}{13}\selectfont\color{encre}Visas de la direction et de l'inspection}\hfill
+    {\fontsize{11}{14}\selectfont\color{gris}\ar{تأشيرات الإدارة والتفتيش}}\par\vspace{3mm}
+  \visas}
+
+\newcommand\classe[5]{% classe, couleur, rang, niveau, niveau arabe
+  \siclasse{#1}{\ouvertureclasse{#1}{#2}{#3}{#4}{#5}\input{gen/semaines-#1.tex}}}
+
+\makeatother
+% =====================================================================
+\begin{document}
+\couverture
+\pageidentification
+\pagecalendrier
+\siniveau{1APIC}{\pageprogression{1APIC}{cB}{Ordre des chapitres : cours de 1APIC suivi en classe. Les heures comprennent activités, cours, exercices et évaluation.}}
+\siniveau{3APIC}{\pageprogression{3APIC}{cC}{Ordre des chapitres : cahier de cours de 3APIC suivi en classe (semestre 2 numéroté à partir de 1).}}
+\pageevaluations
+\classe{1APIC1}{cA}{0}{1re année du cycle collégial}{السنة الأولى من التعليم الثانوي الإعدادي}
+\classe{1APIC2}{cB}{1}{1re année du cycle collégial}{السنة الأولى من التعليم الثانوي الإعدادي}
+\classe{3APIC1}{cC}{2}{3e année du cycle collégial}{السنة الثالثة من التعليم الثانوي الإعدادي}
+\classe{3APIC2}{cD}{3}{3e année du cycle collégial}{السنة الثالثة من التعليم الثانوي الإعدادي}
+\end{document}

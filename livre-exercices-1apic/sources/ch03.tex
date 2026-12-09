@@ -1,0 +1,465 @@
+@chapitre 3
+@titre Les nombres décimaux relatifs
+@semestre 1
+@domaine num
+@objectifs
+\item Reconnaître un nombre positif ou négatif, son signe et sa partie numérique.
+\item Utiliser les nombres relatifs pour décrire une température, une altitude, une date.
+\item Lire et placer l'abscisse d'un point sur une droite graduée.
+\item Trouver la distance à zéro et l'opposé d'un nombre relatif.
+\item Comparer, ranger et encadrer des nombres relatifs.
+@essentiel
+\regle{Nombres relatifs}
+Un nombre relatif s'écrit avec un \textbf{signe} ($+$ ou $-$) et une \textbf{partie numérique}. Les nombres $+4,5$ (ou $4,5$) et $12$ sont \textbf{positifs} ; $-3$ et $-0,7$ sont \textbf{négatifs}. Le nombre $0$ est à la fois positif et négatif.
+\regle{Droite graduée et abscisse}
+Une droite graduée a une origine $O$ d'abscisse $0$, une unité et un sens. Chaque point est repéré par un nombre relatif, son \textbf{abscisse} : on écrit $A(-3)$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.85]
+\draw[axe] (-4.5,0) -- (4.6,0);
+\foreach \x in {-4,...,4} \draw (\x,-0.1) -- (\x,0.1);
+\foreach \x/\t in {-3/-3,-1/-1,0/0,1/1,3/3} \node[below=1pt] at (\x,-0.1) {$\t$};
+\foreach \x/\n in {-3/A,3/A'} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\node[above=2pt] at (0,0) {$O$}; \node[above=2pt] at (1,0) {$I$};
+\end{tikzpicture}
+\end{center}
+\regle{Distance à zéro et opposé}
+La \textbf{distance à zéro} d'un nombre est sa partie numérique : celle de $-3$ est $3$ (c'est la longueur $OA$).
+Deux nombres \textbf{opposés} ont la même distance à zéro et des signes contraires : $-3$ et $3$ sont opposés ; $A$ et $A'$ sont symétriques par rapport à $O$. L'opposé de $0$ est $0$.
+\regle{Comparaison}
+\begin{itemize}
+\item Deux nombres positifs : le plus grand est celui qui a la plus grande distance à zéro.
+\item Deux nombres négatifs : le plus grand est celui qui a la \textbf{plus petite} distance à zéro : $-2>-5$.
+\item Un nombre positif est plus grand qu'un nombre négatif : $0,1>-8$.
+\item Sur une droite graduée orientée vers la droite, le plus grand des deux nombres est le plus à droite.
+\end{itemize}
+@exo 1 | Signe et partie numérique
+Recopie et complète le tableau.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|*{7}{C{11mm}|}}
+\hline
+\rowcolor{fond}nombre & $+7$ & $-3,5$ & $0$ & $12$ & $-0,8$ & $+2,25$ & $-100$\\\hline
+signe & & & & & & & \\\hline
+partie numérique & & & & & & & \\\hline
+\end{tabular}
+\end{center}
+Classe ensuite ces nombres en deux listes : les nombres positifs et les nombres négatifs.
+@sol
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|*{7}{C{11mm}|}}
+\hline
+\rowcolor{fond}nombre & $+7$ & $-3,5$ & $0$ & $12$ & $-0,8$ & $+2,25$ & $-100$\\\hline
+signe & $+$ & $-$ & aucun & $+$ & $-$ & $+$ & $-$\\\hline
+partie numérique & \rep{$7$} & \rep{$3,5$} & \rep{$0$} & \rep{$12$} & \rep{$0,8$} & \rep{$2,25$} & \rep{$100$}\\\hline
+\end{tabular}
+\end{center}
+Un nombre écrit sans signe, comme $12$, est positif.
+\begin{itemize}
+\item Positifs : $+7$ ; $0$ ; $12$ ; $+2,25$.
+\item Négatifs : $-3,5$ ; $0$ ; $-0,8$ ; $-100$.
+\end{itemize}
+Le nombre $0$ est dans les deux listes : il est à la fois positif et négatif.
+@exo 1 | Traduire par un nombre relatif
+Écris un nombre relatif qui correspond à chaque situation.
+\begin{questions}
+\item Un matin d'hiver, il fait $4\,\dg\mathrm{C}$ sous zéro à Ifrane.
+\item Le sommet du Toubkal est à $4\,167\U{m}$ au-dessus du niveau de la mer.
+\item Un plongeur explore une épave à $12\U{m}$ sous le niveau de la mer, au large de Tanger.
+\item Le compte bancaire de Mehdi est à découvert de $150$ DH (il doit $150$ DH à la banque).
+\item La fondation de Carthage date d'environ $814$ ans avant J.-C.
+\item La ville de Fès a été fondée en l'an $789$ après J.-C.
+\end{questions}
+@sol
+On choisit le signe $-$ pour \og sous zéro \fg, \og sous le niveau de la mer \fg, une dette, une date avant J.-C.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l@{\hspace{10mm}}l}
+\textsf{\bfseries\color{chap}1.}\ \rep{$-4\,\dg\mathrm{C}$} & \textsf{\bfseries\color{chap}2.}\ \rep{$+4\,167\U{m}$} & \textsf{\bfseries\color{chap}3.}\ \rep{$-12\U{m}$}\\[4pt]
+\textsf{\bfseries\color{chap}4.}\ \rep{$-150$ DH} & \textsf{\bfseries\color{chap}5.}\ \rep{$-814$} & \textsf{\bfseries\color{chap}6.}\ \rep{$+789$}
+\end{tabular}
+\end{center}
+@exo 1 | Lire des abscisses
+Lis l'abscisse de chacun des points $A$, $B$, $C$, $D$ et $E$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\draw[axe] (-4.7,0) -- (4.7,0);
+\foreach \x in {-4,...,4} \draw (\x,-0.12) -- (\x,0.12);
+\foreach \x in {-4.5,-3.5,...,4.5} \draw[line width=0.3pt] (\x,-0.07) -- (\x,0.07);
+\node[below=1pt] at (0,-0.12) {$0$}; \node[below=1pt] at (1,-0.12) {$1$};
+\foreach \x/\n in {-4/A,-1.5/B,2/C,3.5/D,-2.5/E} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+@sol
+L'unité est partagée en deux : chaque petite graduation vaut $0,5$.
+\begin{center}
+\rep{$A(-4)$} \quad \rep{$B(-1,5)$} \quad \rep{$C(2)$} \quad \rep{$D(3,5)$} \quad \rep{$E(-2,5)$}
+\end{center}
+@exo 1 | Placer des points
+Trace une droite graduée d'origine $O$ (unité : $1\U{cm}$), puis place les points
+\[A(3)\qquad B(-2)\qquad C(-4,5)\qquad D(1,5)\qquad E(-0,5).\]
+@sol
+Les points d'abscisse négative sont à gauche de $O$, ceux d'abscisse positive à droite ; la distance au point $O$ est la distance à zéro de l'abscisse.
+\begin{center}
+\begin{tikzpicture}[fig]
+\draw[axe] (-5.3,0) -- (3.8,0);
+\foreach \x in {-5,...,3} \draw (\x,-0.12) -- (\x,0.12);
+\foreach \x in {-5,...,3} \node[below=1pt] at (\x,-0.12) {$\x$};
+\foreach \x/\n in {3/A,-2/B,-4.5/C,1.5/D,-0.5/E} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\node[above=2pt] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+@exo 1 | Distance à zéro
+\begin{questions}
+\item Donne la distance à zéro de chacun des nombres : \ $-6$ ; \ $+2,7$ ; \ $0$ ; \ $-13,05$ ; \ $8$ ; \ $-0,4$.
+\item Quels sont les nombres dont la distance à zéro est $5$ ?
+\item Quel nombre a une distance à zéro égale à $0$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item La distance à zéro est la partie numérique : \rep{$6$} ; \rep{$2,7$} ; \rep{$0$} ; \rep{$13,05$} ; \rep{$8$} ; \rep{$0,4$}.
+\item Il y en a deux : \rep{$5$ et $-5$}.
+\item Seul \rep{$0$}.
+\end{questions}
+@exo 1 | Nombres opposés
+\begin{questions}
+\item Donne l'opposé de chacun des nombres : \ $7$ ; \ $-2,6$ ; \ $0$ ; \ $-15$ ; \ $+0,08$.
+\item Complète : l'opposé de \dots{} est $-9$.
+\item Sur une droite graduée d'origine $O$, le point $A$ a pour abscisse $-3,5$. Quelle est l'abscisse du point $A'$, symétrique de $A$ par rapport à $O$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item On garde la partie numérique et on change le signe : \rep{$-7$} ; \rep{$2,6$} ; \rep{$0$} ; \rep{$15$} ; \rep{$-0,08$}.
+\item L'opposé de \rep{$9$} est $-9$.
+\item $A'$ est à la même distance de $O$ que $A$, mais de l'autre côté : son abscisse est l'opposé de $-3,5$, soit \rep{$3,5$}.
+\end{questions}
+@exo 1 | Comparer deux nombres
+Recopie et complète avec le symbole $<$ ou $>$.
+\begin{center}
+\begin{tabular}{l@{\hspace{10mm}}l@{\hspace{10mm}}l@{\hspace{10mm}}l}
+$5,2\ \dots\ 5,12$ & $-3\ \dots\ {-7}$ & $-4,5\ \dots\ 2$ & $0\ \dots\ {-0,1}$\\[4pt]
+$-2,35\ \dots\ {-2,4}$ & $-10\ \dots\ {-9,9}$ & $+3\ \dots\ {-3}$ &
+\end{tabular}
+\end{center}
+@sol
+\begin{itemize}
+\item $5,2>5,12$ : deux positifs, $5,20>5,12$. \quad \rep{$5,2>5,12$}
+\item Deux négatifs : le plus grand a la plus petite distance à zéro. $3<7$, donc \rep{$-3>-7$}.
+\item Un négatif est plus petit qu'un positif : \rep{$-4,5<2$}. \qquad De même \rep{$0>-0,1$} et \rep{$+3>-3$}.
+\item $2,35<2,40$, donc \rep{$-2,35>-2,4$}. \qquad $10>9,9$, donc \rep{$-10<-9,9$}.
+\end{itemize}
+@exo 1 | Vrai ou faux
+Dis si chaque affirmation est vraie ou fausse. Justifie.
+\begin{questions}
+\item $-8$ est un nombre positif.
+\item La distance à zéro de $-6,5$ est $6,5$.
+\item $-1<-10$.
+\item $0$ est le seul nombre égal à son opposé.
+\item $-0,5>-0,25$.
+\item L'opposé de $-4$ est $4$.
+\end{questions}
+@sol
+\begin{questions}
+\item \vf{Faux} : son signe est $-$, c'est un nombre négatif.
+\item \vf{Vrai} : la distance à zéro est la partie numérique, $6,5$.
+\item \vf{Faux} : $1<10$, donc $-1>-10$.
+\item \vf{Vrai} : un nombre non nul et son opposé ont des signes contraires, ils sont différents.
+\item \vf{Faux} : $0,5>0,25$, donc $-0,5<-0,25$.
+\item \vf{Vrai} : $4$ et $-4$ ont la même distance à zéro et des signes contraires.
+\end{questions}
+@exo 2 | Ranger dans l'ordre croissant
+Range dans l'ordre croissant les nombres suivants :
+\[-3,2\ ;\quad 4\ ;\quad -0,5\ ;\quad 0\ ;\quad -3,25\ ;\quad 1,7\ ;\quad -12\ ;\quad 2,05.\]
+@sol
+On range d'abord les négatifs (du plus éloigné de zéro au plus proche), puis $0$, puis les positifs.
+\begin{itemize}
+\item Négatifs : distances à zéro $12>3,25>3,2>0,5$, donc $-12<-3,25<-3,2<-0,5$.
+\item Positifs : $1,7<2,05<4$.
+\end{itemize}
+\begin{center}
+\rep{$-12<-3,25<-3,2<-0,5<0<1,7<2,05<4$}
+\end{center}
+@exo 2 | Un matin de janvier
+Voici les températures relevées un matin de janvier dans quelques villes du Maroc.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|*{6}{c|}}
+\hline
+\rowcolor{fond}ville & Ifrane & Midelt & Fès & Agadir & Azilal & Errachidia\\\hline
+température ($\dg\mathrm{C}$) & $-6$ & $-3,5$ & $2$ & $9$ & $-1$ & $0,5$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Dans quelles villes a-t-il gelé (température inférieure à $0\,\dg\mathrm{C}$) ?
+\item Range ces températures dans l'ordre décroissant. Quelle ville a eu le plus froid ?
+\item Combien de degrés séparent la température d'Ifrane de celle d'Agadir ?
+\end{questions}
+\aide{pour la question 3, pense à un thermomètre et passe par $0\,\dg\mathrm{C}$.}
+@sol
+\begin{questions}
+\item Les températures négatives sont $-6$, $-3,5$ et $-1$ : il a gelé à \rep{Ifrane, Midelt et Azilal}.
+\item \rep{$9>2>0,5>-1>-3,5>-6$}. La plus basse est $-6\,\dg\mathrm{C}$ : c'est \rep{Ifrane}.
+\item De $-6\,\dg\mathrm{C}$ à $0\,\dg\mathrm{C}$, il y a $6$ degrés ; de $0\,\dg\mathrm{C}$ à $9\,\dg\mathrm{C}$, il y en a $9$. En tout : $6+9=\rep{$15\,\dg\mathrm{C}$}$.
+\end{questions}
+@exo 2 | Symétriques par rapport à l'origine
+\begin{questions}
+\item Trace une droite graduée d'origine $O$ (unité : $1\U{cm}$) et place les points $A(-3)$ et $B(2,5)$.
+\item Place le point $A'$ symétrique de $A$ par rapport à $O$, et le point $B'$ symétrique de $B$ par rapport à $O$. Donne leurs abscisses.
+\item Que remarques-tu sur les abscisses de deux points symétriques par rapport à $O$ ?
+\end{questions}
+@sol
+\begin{center}
+\begin{tikzpicture}[fig]
+\draw[axe] (-3.8,0) -- (3.9,0);
+\foreach \x in {-3,...,3} \draw (\x,-0.12) -- (\x,0.12);
+\foreach \x in {-3,...,3} \node[below=1pt] at (\x,-0.12) {$\x$};
+\foreach \x/\n in {-3/A,2.5/B,3/A',-2.5/B'} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\node[above=2pt] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Voir la figure.
+\item $OA'=OA=3$ et $A'$ est à droite de $O$ : \rep{$A'(3)$}. \ $OB'=OB=2,5$ et $B'$ est à gauche de $O$ : \rep{$B'(-2,5)$}.
+\item Les abscisses de deux points symétriques par rapport à $O$ sont des \rep{nombres opposés}.
+\end{questions}
+@exo 2 | Une graduation au dixième
+Sur la droite graduée ci-dessous, l'unité est partagée en dix.
+\begin{center}
+\begin{tikzpicture}[fig]
+\draw[axe] (-4.4,0) -- (4.5,0);
+\foreach \i in {-10,...,10} \draw[line width=0.3pt] ({0.4*\i},-0.07) -- ({0.4*\i},0.07);
+\foreach \x in {-4,0,4} \draw (\x,-0.13) -- (\x,0.13);
+\foreach \x/\t in {-4/-1,0/0,4/1} \node[below=1pt] at (\x,-0.13) {$\t$};
+\foreach \x/\n in {-2.8/M,1.6/N,-0.8/P,3.6/Q} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Que vaut une petite graduation ?
+\item Lis l'abscisse de chacun des points $M$, $N$, $P$ et $Q$.
+\item Range ces abscisses dans l'ordre croissant.
+\end{questions}
+@sol
+\begin{questions}
+\item Entre $0$ et $1$ il y a $10$ intervalles égaux : une graduation vaut \rep{$0,1$}.
+\item $M$ est $7$ graduations à gauche de $0$ : \rep{$M(-0,7)$}. De même \rep{$N(0,4)$}, \rep{$P(-0,2)$} et \rep{$Q(0,9)$}.
+\item On lit de gauche à droite : \rep{$-0,7<-0,2<0,4<0,9$}.
+\end{questions}
+@exo 2 | Encadrer et intercaler
+\begin{questions}
+\item Écris tous les nombres entiers relatifs compris entre $-4,5$ et $2,3$.
+\item Écris un nombre décimal compris entre $-3$ et $-2$, puis un nombre compris entre $-0,2$ et $-0,1$.
+\item Encadre $-7,3$ par deux nombres entiers consécutifs.
+\end{questions}
+@sol
+\begin{questions}
+\item \rep{$-4$ ; $-3$ ; $-2$ ; $-1$ ; $0$ ; $1$ ; $2$} (sept nombres entiers).
+\item Par exemple \rep{$-2,5$} (car $-3<-2,5<-2$) et \rep{$-0,15$} (car $-0,2<-0,15<-0,1$). Il en existe beaucoup d'autres.
+\item $-7,3$ est entre $-8$ et $-7$ sur la droite graduée : \rep{$-8<-7,3<-7$}.
+\end{questions}
+@exo 2 | Altitudes et profondeurs
+Voici quelques altitudes, en mètres, par rapport au niveau de la mer.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|r|}
+\hline
+\rowcolor{fond}lieu & altitude (m)\\\hline
+sommet du Toubkal & $4\,167$\\
+Sebkha Tah, point le plus bas du Maroc & $-55$\\
+ville d'Ifrane & $1\,665$\\
+plongeur au large d'Essaouira & $-18$\\
+poisson des grands fonds & $-250$\\
+ville de Marrakech & $466$\\
+plage d'Agadir & $0$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Quels lieux sont situés sous le niveau de la mer ?
+\item Range ces altitudes dans l'ordre croissant.
+\item Quel est le lieu le plus proche du niveau de la mer, en dehors de la plage ?
+\end{questions}
+@sol
+\begin{questions}
+\item Les altitudes négatives : \rep{Sebkha Tah, le plongeur et le poisson des grands fonds}.
+\item \rep{$-250<-55<-18<0<466<1\,665<4\,167$}.
+\item On compare les distances à zéro : $18$ ; $55$ ; $250$ ; $466$ ; $1\,665$ ; $4\,167$. La plus petite est $18$ : c'est \rep{le plongeur}, à $18\U{m}$ sous le niveau de la mer.
+\end{questions}
+@exo 2 | Une frise chronologique
+On repère les années par des nombres relatifs : l'an $1$ après J.-C. est positif, les années avant J.-C. sont négatives.
+\begin{itemize}
+\item Construction de la pyramide de Khéops : vers $2\,560$ avant J.-C.
+\item Fondation de Fès : $789$ après J.-C.
+\item Fondation de Carthage : vers $814$ avant J.-C.
+\item Marche Verte : $1975$.
+\item Construction du phare d'Alexandrie : vers $280$ avant J.-C.
+\item Naissance d'Ibn Battouta à Tanger : $1304$.
+\end{itemize}
+\begin{questions}
+\item Écris chaque date sous forme d'un nombre relatif.
+\item Range ces événements du plus ancien au plus récent.
+\end{questions}
+@sol
+\begin{questions}
+\item Khéops \rep{$-2\,560$} ; Fès \rep{$+789$} ; Carthage \rep{$-814$} ; Marche Verte \rep{$+1\,975$} ; phare \rep{$-280$} ; Ibn Battouta \rep{$+1\,304$}.
+\item Le plus ancien a la plus petite date, on range dans l'ordre croissant :
+\[-2\,560<-814<-280<789<1\,304<1\,975,\]
+soit \rep{Khéops, Carthage, phare d'Alexandrie, Fès, Ibn Battouta, Marche Verte}.
+\end{questions}
+@exo 2 | Qui sont ces points ?
+Sur une droite graduée d'origine $O$, on place les points suivants.
+\begin{itemize}
+\item $A$ a pour abscisse $-2$.
+\item $B$ est situé $3$ unités à droite de $A$.
+\item $C$ a pour abscisse l'opposé de l'abscisse de $B$.
+\item $D$ a une abscisse négative et $OD=4$.
+\item $E$ est le milieu du segment $\seg{AB}$.
+\end{itemize}
+Donne l'abscisse de chaque point, puis fais la figure (unité : $1\U{cm}$).
+@sol
+\begin{itemize}
+\item De $-2$, on avance de $3$ unités vers la droite : $-1$, $0$, $1$. Donc \rep{$B(1)$}.
+\item L'opposé de $1$ est $-1$ : \rep{$C(-1)$}. \qquad $D$ est à $4$ unités de $O$, à gauche : \rep{$D(-4)$}.
+\item $AB=3$, donc $E$ est à $1,5$ unité de $A$ vers la droite : \rep{$E(-0,5)$}.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[fig]
+\draw[axe] (-4.8,0) -- (1.8,0);
+\foreach \x in {-4,...,1} \draw (\x,-0.12) -- (\x,0.12);
+\foreach \x in {-4,...,1} \node[below=1pt] at (\x,-0.12) {$\x$};
+\foreach \x/\n in {-2/A,1/B,-1/C,-4/D,-0.5/E} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\node[above=2pt] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+@exo 2 | Le chiffre caché
+Dans chaque cas, trouve tous les chiffres possibles pour remplacer le carré.
+\begin{questions}
+\item $-4,\square7<-4,57$
+\item $-\square,2>-3$
+\item $-0,\square>-0,35$
+\end{questions}
+@sol
+On compare d'abord les distances à zéro, puis on renverse l'inégalité, car les nombres sont négatifs.
+\begin{questions}
+\item Il faut $4,\square7>4,57$, donc $\square7>57$ : \rep{$\square\in\{6;7;8;9\}$}. (Avec $5$, les deux nombres sont égaux.)
+\item Il faut $\square,2<3$ : \rep{$\square\in\{0;1;2\}$}. (Avec $3$, $-3,2<-3$.)
+\item Il faut $0,\square<0,35$ : \rep{$\square\in\{0;1;2;3\}$}. (Avec $4$, $-0,4<-0,35$.)
+\end{questions}
+@exo 3 | Qui suis-je ?
+Trouve chaque nombre.
+\begin{questions}
+\item Je suis un nombre entier négatif et mon opposé est compris strictement entre $3$ et $5$.
+\item Je suis le plus grand nombre entier strictement négatif.
+\item Je suis égal à mon opposé.
+\item J'ai un seul chiffre après la virgule, je suis compris strictement entre $-1,3$ et $-1$, et je suis plus proche de $-1$ que de $-1,3$.
+\item Je suis négatif, ma distance à zéro est $2,5$ et je suis l'abscisse du symétrique par rapport à $O$ du point $K(2,5)$.
+\end{questions}
+@sol
+\begin{questions}
+\item Le seul entier strictement entre $3$ et $5$ est $4$ ; son opposé est \rep{$-4$}.
+\item Les entiers strictement négatifs sont $-1$, $-2$, $-3$\dots{} Le plus grand est le plus proche de zéro : \rep{$-1$}.
+\item Un nombre non nul et son opposé ont des signes contraires : c'est \rep{$0$}.
+\item Les candidats sont $-1,2$ et $-1,1$. $-1,1$ est à $0,1$ de $-1$ et à $0,2$ de $-1,3$ : c'est \rep{$-1,1$}. (Pour $-1,2$ : $0,2$ de $-1$ et $0,1$ de $-1,3$.)
+\item Le symétrique de $K$ par rapport à $O$ a pour abscisse l'opposé de $2,5$ : \rep{$-2,5$}.
+\end{questions}
+@exo 3 | Compter les entiers
+\begin{questions}
+\item Combien y a-t-il de nombres entiers relatifs compris strictement entre $-7,5$ et $4,2$ ?
+\item Combien y a-t-il de nombres entiers relatifs dont la distance à zéro est inférieure à $3,5$ ?
+\item Combien y a-t-il de nombres entiers relatifs dont la distance à zéro est inférieure ou égale à $10$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item Ce sont $-7$, $-6$, \dots, $-1$ ($7$ nombres), $0$, puis $1$, $2$, $3$, $4$ ($4$ nombres) : $7+1+4=\rep{$12$ entiers}$.
+\item Ce sont $-3$ ; $-2$ ; $-1$ ; $0$ ; $1$ ; $2$ ; $3$ : \rep{$7$ entiers}.
+\item Ce sont les entiers de $-10$ à $10$ : $10$ négatifs, $0$ et $10$ positifs, soit $10+1+10=\rep{$21$ entiers}$.
+\end{questions}
+@exo 3 | Une semaine à Ifrane
+Voici les températures minimales relevées à Ifrane pendant une semaine de février.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|*{7}{C{12mm}|}}
+\hline
+\rowcolor{fond}jour & lun. & mar. & mer. & jeu. & ven. & sam. & dim.\\\hline
+$\dg\mathrm{C}$ & $-4$ & $-7,5$ & $-2$ & $1$ & $-0,5$ & $-7$ & $3$\\\hline
+\end{tabular}
+\end{center}
+\begin{questions}
+\item Quel jour a-t-il fait le plus froid ? le moins froid ?
+\item Range les sept températures dans l'ordre croissant.
+\item Quels jours la température minimale était-elle inférieure à $-3\,\dg\mathrm{C}$ ?
+\item Quels jours était-elle comprise entre $-5\,\dg\mathrm{C}$ et $0\,\dg\mathrm{C}$ ?
+\item Place les sept températures sur une droite graduée (unité : $0,5\U{cm}$ pour $1\,\dg\mathrm{C}$).
+\end{questions}
+@sol
+\begin{questions}
+\item Le plus froid : \rep{mardi} ($-7,5\,\dg\mathrm{C}$). Le moins froid : \rep{dimanche} ($3\,\dg\mathrm{C}$).
+\item \rep{$-7,5<-7<-4<-2<-0,5<1<3$}.
+\item $-7,5$, $-7$ et $-4$ sont inférieurs à $-3$ : \rep{lundi, mardi et samedi}.
+\item $-5<-4<0$, $-5<-2<0$ et $-5<-0,5<0$ : \rep{lundi, mercredi et vendredi}.
+\item Chaque graduation représente $1\,\dg\mathrm{C}$ :
+\begin{center}
+\begin{tikzpicture}[fig,x=0.5cm]
+\draw[axe] (-8.6,0) -- (4.2,0);
+\foreach \x in {-8,...,3} \draw (\x,-0.1) -- (\x,0.1);
+\foreach \x in {-8,-6,-4,-2,0,2} \node[below=1pt] at (\x,-0.1) {$\x$};
+\foreach \x/\n in {-4/lu,-7.5/ma,-2/me,1/je,-0.5/ve,-7/sa,3/di} {\fill[chap] (\x,0) circle (1.5pt);}
+\foreach \x/\n in {-4/lu,-2/me,-0.5/ve,1/je,3/di} \node[above=2pt,font=\scriptsize] at (\x,0) {\n};
+\node[above left=2pt and -2pt,font=\scriptsize] at (-7.5,0) {ma};
+\node[above right=2pt and -2pt,font=\scriptsize] at (-7,0) {sa};
+\end{tikzpicture}
+\end{center}
+\end{questions}
+@exo 3 | Symétries sur une droite graduée
+Sur une droite graduée d'origine $O$, on place $A(-3)$ et $B(1)$.
+\begin{questions}
+\item Combien d'unités séparent $A$ et $B$ ?
+\item Place le point $C$ tel que $B$ soit le milieu de $\seg{AC}$. Quelle est son abscisse ?
+\item Place le point $D$ symétrique de $B$ par rapport à $A$. Quelle est son abscisse ?
+\item Le point $E$ est le symétrique de $C$ par rapport à $O$. Quelle est son abscisse ? Le point $E$ est-il à gauche ou à droite de $D$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item De $-3$ à $0$ il y a $3$ unités, de $0$ à $1$ il y en a $1$ : $AB=\rep{$4$ unités}$.
+\item $BC=AB=4$ et $C$ est à droite de $B$ : $1$, puis $2$, $3$, $4$, $5$. Donc \rep{$C(5)$}.
+\item $AD=AB=4$ et $D$ est à gauche de $A$ : de $-3$ on recule de $4$ unités, \rep{$D(-7)$}.
+\item L'abscisse de $E$ est l'opposé de $5$ : \rep{$E(-5)$}. Comme $-5>-7$, le point $E$ est \rep{à droite de $D$}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,x=0.6cm]
+\draw[axe] (-7.8,0) -- (5.9,0);
+\foreach \x in {-7,...,5} \draw (\x,-0.12) -- (\x,0.12);
+\foreach \x in {-7,-5,-3,-1,0,1,3,5} \node[below=1pt] at (\x,-0.12) {$\x$};
+\foreach \x/\n in {-3/A,1/B,5/C,-7/D,-5/E} {\fill[chap] (\x,0) circle (1.6pt); \node[above=2pt] at (\x,0) {$\n$};}
+\node[above=2pt] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+@exo 3 | Vrai ou faux argumenté
+Pour chaque affirmation, dis si elle est vraie ou fausse. Si elle est fausse, donne un contre-exemple.
+\begin{questions}
+\item Si $a<b$, alors l'opposé de $a$ est plus petit que l'opposé de $b$.
+\item Un nombre relatif est toujours plus grand que son opposé.
+\item De deux nombres négatifs, le plus grand est celui qui a la plus petite distance à zéro.
+\item Entre deux nombres relatifs différents, on peut toujours intercaler un autre nombre relatif.
+\end{questions}
+@sol
+\begin{questions}
+\item \vf{Faux} : $2<3$, mais $-2>-3$. Prendre les opposés \rep{renverse l'ordre}.
+\item \vf{Faux} : $-3$ est plus petit que son opposé $3$. (Et $0$ est égal à son opposé.)
+\item \vf{Vrai} : c'est la règle de comparaison des nombres négatifs, par exemple $-1,5>-4$.
+\item \vf{Vrai} : le milieu des deux points sur la droite graduée convient ; par exemple entre $-0,2$ et $-0,1$, on peut intercaler $-0,15$, et entre $-0,15$ et $-0,1$, on peut intercaler $-0,12$.
+\end{questions}
+@exo 3 | Retrouver la graduation
+Sur la droite graduée ci-dessous, toutes les graduations sont régulières. On connaît seulement les abscisses des points $A$ et $B$.
+\begin{center}
+\begin{tikzpicture}[fig,x=0.55cm]
+\draw[axe] (-4.6,0) -- (13.6,0);
+\foreach \i in {-4,...,13} \draw (\i,-0.1) -- (\i,0.1);
+\foreach \i/\n in {0/A,12/B,-3/M,9/N} {\fill[chap] (\i,0) circle (1.6pt); \node[above=2pt] at (\i,0) {$\n$};}
+\node[below=1pt] at (0,-0.1) {$-2$}; \node[below=1pt] at (12,-0.1) {$4$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Combien d'unités séparent $A$ et $B$ ? Déduis-en la valeur d'une graduation.
+\item Donne l'abscisse des points $M$ et $N$.
+\item Où se trouve l'origine $O$ ? Explique.
+\end{questions}
+@sol
+\begin{questions}
+\item De $-2$ à $0$ il y a $2$ unités, de $0$ à $4$ il y en a $4$ : $AB=6$ unités. Il y a $12$ graduations entre $A$ et $B$, donc une graduation vaut $6\div12=\rep{$0,5$}$.
+\item $M$ est $3$ graduations à gauche de $A$, soit $3\times0,5=1,5$ unité : \rep{$M(-3,5)$}.\\
+$N$ est $9$ graduations à droite de $A$, soit $4,5$ unités : de $-2$ on va jusqu'à $0$ ($2$ unités) puis encore $2,5$ unités : \rep{$N(2,5)$}.
+\item $OA=2$ unités, soit $2\div0,5=4$ graduations : l'origine est \rep{$4$ graduations à droite de $A$}.
+\end{questions}

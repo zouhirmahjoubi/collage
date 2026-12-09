@@ -1,0 +1,346 @@
+% Fiche S2, chapitre 21 : Statistiques (6 h)
+% Vérification des calculs et des figures : verif/f21.py
+\begin{fiche}{2}{21}{Statistiques}{6}
+
+\cadre{%
+  \item Fractions, nombres décimaux, division.
+  \item Proportionnalité et pourcentages.
+  \item Construire un angle au rapporteur ; tracer un cercle.
+}{%
+  \item Utiliser le vocabulaire statistique : population, individu, caractère, série, effectif.
+  \item Dresser le tableau des effectifs et des fréquences d'une série.
+  \item Représenter une série par un diagramme en barres, circulaire ou en bâtons.
+  \item Lire et interpréter un diagramme.
+}{%
+  \item Distinguer un caractère qualitatif d'un caractère quantitatif.
+  \item Calculer une fréquence en fraction, en décimal et en pourcentage.
+  \item Calculer les hauteurs des barres et les angles des secteurs par proportionnalité.
+  \item Choisir le diagramme adapté au caractère étudié.
+}{%
+  \item Tableau, règle et rapporteur du tableau, craies de couleur.
+  \item Règle, compas, rapporteur, crayons de couleur.
+  \item Papier quadrillé ou millimétré.
+  \item Manuel de l'élève, fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,208 à 215.
+}
+
+\ouverture{%
+  \rh{I}{Vocabulaires de statistique}{2}
+  \rh{II}{Représentation d'une série statistique}{2,5}
+  \rh{III}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour la journée de la lecture, le bibliothécaire demande aux $20$ élèves d'une classe combien de livres chacun a lus pendant les vacances : \ $2\ \,0\ \,1\ \,3\ \,1\ \,2\ \,0\ \,1\ \,4\ \,2\ \,1\ \,1\ \,3\ \,0\ \,2\ \,1\ \,2\ \,1\ \,0\ \,3$.
+  \begin{enumerate}
+    \item Combien d'élèves ont lu exactement un livre ? Ranger les réponses dans un tableau.
+    \item Quelle part de la classe n'a lu aucun livre ? L'écrire en pourcentage.
+    \item Comment présenter ces résultats sur une affiche lisible d'un coup d'œil ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : effectifs et fréquences (partie I), puis diagrammes (partie II).}
+}
+
+\difficultes{%
+    \item Oublier une valeur ou la compter deux fois : barrer chaque valeur comptée et vérifier que la somme des effectifs est l'effectif total.
+    \item Confondre effectif et fréquence, ou diviser l'effectif total par l'effectif : revenir à « $4$ élèves sur $20$ ».
+    \item Confondre caractère qualitatif et quantitatif, donc diagramme en barres et diagramme en bâtons.
+    \item Angles d'un diagramme circulaire : oublier de diviser par l'effectif total ; toujours vérifier que la somme fait $360\dg$.
+}
+
+\begin{deroulement}
+\partie{I}{Vocabulaires de statistique (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, écrit la liste au tableau, laisse chercher la question 1.
+}{%
+  Premières idées des élèves : compter « un par un » (on oublie des réponses), barrer au fur et à mesure, faire un tableau avec une colonne par nombre de livres.\\
+  On garde les questions 2 et 3 pour la suite de la séance et pour la partie II.
+}{%
+  Lisent la liste, proposent une façon de compter, comparent leurs résultats.
+}{%
+  Combien d'élèves ont lu $1$ livre ? Tout le monde trouve-t-il $7$ ?
+}
+\phase{decouverte}{20}{%
+  Fait dépouiller la série en barrant chaque valeur, puis compléter le tableau et vérifier le total.
+}{%
+  \consigne{Activité 1.} Compléter le tableau, puis répondre aux questions 1 et 2.\\[0.5mm]
+  {\setlength{\tabcolsep}{1.6mm}\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+  Nombre de livres & $0$ & $1$ & $2$ & $3$ & $4$ & Total\\\hline
+  Nombre d'élèves & \reponse{4} & \reponse{7} & \reponse{5} & \reponse{3} & \reponse{1} & \reponse{20}\\\hline
+  \end{tabular}}\\[0.5mm]
+  Contrôle : $4+7+5+3+1=20$. Au moins deux livres : $5+3+1=9$ élèves.\\
+  Aucun livre : $4$ élèves sur $20$, soit $\dfrac{4}{20}=\dfrac{1}{5}=0{,}2$ de la classe.
+}{%
+  Barrent les valeurs comptées, complètent le tableau, contrôlent le total.
+}{%
+  Pourquoi la somme de la deuxième ligne doit-elle être $20$ ?
+}
+\phase{institution}{20}{%
+  Dicte le vocabulaire en s'appuyant sur la situation.
+}{%
+  \definition[Vocabulaire]{On étudie une \textbf{population} (par exemple les élèves d'une classe) ; chacun de ses éléments est un \textbf{individu}. La propriété étudiée est le \textbf{caractère} : il est \textbf{quantitatif} si ses valeurs sont des nombres (taille, nombre de frères et sœurs), \textbf{qualitatif} sinon (langue parlée, sport préféré).\\
+  Une \textbf{série statistique} est la liste des valeurs du caractère relevées dans la population.\\
+  L'\textbf{effectif} d'une valeur est le nombre de fois où cette valeur apparaît. L'\textbf{effectif total} est le nombre d'individus de la population.}
+  \exemple{Dans la situation : la population est formée des $20$ élèves de la classe ; le caractère est le nombre de livres lus (quantitatif) ; l'effectif de la valeur $1$ est $7$ ; l'effectif total est $20$.}
+}{%
+  Recopient, retrouvent chaque mot dans la situation.
+}{%
+  « Le sport préféré » est-il un caractère quantitatif ?
+}
+\phase{application}{15}{%
+  Fait classer des caractères et justifier chaque réponse.
+}{%
+  \consigne{Exercice d'application.} Qualitatif ou quantitatif ? a) la pointure ; b) la couleur des yeux ; c) le nombre de frères et sœurs ; d) le moyen de transport pour venir au collège ; e) la taille en cm ; f) la ville de naissance.\\
+  Réponses : quantitatifs : a), c), e) (valeurs numériques) ; qualitatifs : b), d), f).
+}{%
+  Répondent sur l'ardoise, justifient par « ses valeurs sont des nombres ».
+}{%
+  Erreur fréquente : classer la pointure en qualitatif (« c'est une taille de chaussure »).
+}
+\phase{institution}{20}{%
+  Revient à la question 2 de la situation, définit la fréquence et le pourcentage, traite l'exemple du cours.
+}{%
+  \definition[Fréquence]{La \textbf{fréquence} d'une valeur est le quotient de son effectif par l'effectif total : $\text{fréquence}=\dfrac{\text{effectif}}{\text{effectif total}}$.\\
+  Elle s'écrit en fraction, en nombre décimal (inférieur ou égal à $1$) ou en pourcentage.}
+  \remarque{Pourcentage $=$ fréquence $\times\,100$. \ Situation : aucun livre : $\dfrac{4}{20}=0{,}2$, soit $0{,}2\times100=20\,\%$ de la classe.}
+  \exemple{Nombre de frères et sœurs des $25$ élèves d'une classe :\\[0.5mm]
+  {\setlength{\tabcolsep}{1.4mm}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|c|c|c|c|c|}\hline
+  Frères et sœurs & $0$ & $1$ & $2$ & $3$ & $4$\\\hline
+  Effectif & $1$ & $7$ & $8$ & $8$ & $1$\\\hline
+  Fréquence & $\frac{1}{25}$ & $\frac{7}{25}$ & $\frac{8}{25}$ & $\frac{8}{25}$ & $\frac{1}{25}$\\\hline
+  Pourcentage & $4\,\%$ & $28\,\%$ & $32\,\%$ & $32\,\%$ & $4\,\%$\\\hline
+  \end{tabular}}\\[0.5mm]
+  Effectif total : $1+7+8+8+1=25$ ; \ par exemple $\dfrac{7}{25}\times100=28\,\%$.}
+}{%
+  Recopient, calculent les pourcentages du tableau, vérifient que leur somme fait $100\,\%$.
+}{%
+  Une fréquence peut-elle être plus grande que $1$ ?
+}
+\phase{application}{20}{%
+  Propose l'application du cours (les buts de l'équipe de Fatima).
+}{%
+  \consigne{Exercice d'application.} Fatima a noté le nombre de buts marqués par chacun des joueurs de son équipe préférée pendant la saison :\\
+  $0\ \ 1\ \ 3\ \ 5\ \ 2\ \ 2\ \ 0\ \ 1\ \ 2\ \ 4\ \ 3\ \ 1\ \ 1\ \ 0\ \ 5\ \ 3\ \ 1\ \ 0\ \ 0\ \ 2$\\
+  1) Population ? caractère ? nombre de valeurs prises ? effectif total ? \ 2) Tableau des effectifs. \ 3) Fréquence de chaque valeur. \ 4) Pourcentage des joueurs qui ont marqué $5$ buts.\\
+  Réponses : 1) les joueurs de l'équipe ; le nombre de buts (quantitatif) ; $6$ valeurs ($0$ à $5$) ; $20$.\\
+  2) et 3)\\[0.5mm]
+  {\setlength{\tabcolsep}{1.3mm}\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+  Buts & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+  Effectif & $5$ & $5$ & $4$ & $3$ & $1$ & $2$\\\hline
+  Fréquence & $0{,}25$ & $0{,}25$ & $0{,}2$ & $0{,}15$ & $0{,}05$ & $0{,}1$\\\hline
+  \end{tabular}}\\[0.5mm]
+  4) $\dfrac{2}{20}=0{,}1$, soit $10\,\%$.
+}{%
+  Dépouillent la série, complètent le tableau, calculent.
+}{%
+  Erreur fréquente : compter $5$ valeurs en oubliant la valeur $0$.
+}
+\phase{devoir}{10}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  On a demandé à $30$ élèves leur fruit préféré : pomme $6$, orange $9$, banane $12$, fraise $3$. Calculer la fréquence de chaque fruit en décimal et en pourcentage.\\
+  Réponses : $0{,}2$ ; $0{,}3$ ; $0{,}4$ ; $0{,}1$, soit $20\,\%$ ; $30\,\%$ ; $40\,\%$ ; $10\,\%$ (somme : $100\,\%$).
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Représentation d'une série statistique (2 h 30 min)}
+\phase{decouverte}{20}{%
+  Présente l'enquête du cours sur le moyen de transport, fait calculer les hauteurs puis tracer le diagramme.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 2.} On a demandé à $300$ collégiens leur moyen de transport : voiture $25$, bus $145$, deux-roues $35$, à pied $95$. Unité : $1\U{cm}$ pour $25$ élèves. Calculer la hauteur de chaque barre, puis tracer le diagramme.\\[0.5mm]
+  Réponses : $25\div25=1\U{cm}$ ; $145\div25=5{,}8\U{cm}$ ; $35\div25=1{,}4\U{cm}$ ; $95\div25=3{,}8\U{cm}$ (total : $12\U{cm}$ pour $300$ élèves).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=0.92mm,y=0.2mm,font=\scriptsize]
+    \foreach \v in {50,100,150}{\draw[filet,line width=0.3pt] (0,\v) -- (40,\v); \node[left,inner sep=1pt] at (0,\v) {$\v$};}
+    \foreach \x/\h/\n in {2/25/Voiture,12/145/Bus,22/35/2 roues,32/95/À pied}{%
+      \filldraw[fill=fondsarcelle,draw=sarcelle,line width=0.5pt] (\x,0) rectangle (\x+6,\h);
+      \node[below,inner sep=1.5pt] at (\x+3,0) {\n};}
+    \draw[line width=0.6pt] (0,0) -- (41,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (0,168);
+  \end{tikzpicture}\\[-0.5mm]
+  {\scriptsize Figure réduite de moitié.}
+  \end{minipage}
+}{%
+  Calculent les hauteurs, tracent les barres de même largeur sur papier quadrillé.
+}{%
+  Quelle barre est la plus haute ? Que représente-t-elle ?
+}
+\phase{institution}{15}{%
+  Dicte la définition du diagramme en barres et commente l'exemple du cours (barres horizontales).
+}{%
+  \definition[Diagramme en barres]{Pour un caractère \textbf{qualitatif}, chaque valeur est représentée par un rectangle (barre verticale ou horizontale). Les barres ont la même largeur ; la longueur de chaque barre est proportionnelle à l'effectif de la valeur.}
+  \begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\raggedright
+  \exemple{Options sport des élèves d'un collège : basket $58$, footing $32$, handball $26$, football $40$, escalade $45$, step $25$.\\
+  Sur la figure, $1\U{mm}$ représente $2$ élèves : la barre « basket » mesure $58\div2=29\U{mm}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=0.5mm,y=1mm,font=\scriptsize]
+    \foreach \v in {20,40,60}{\draw[filet,line width=0.3pt] (\v,0) -- (\v,30);}
+    \foreach \y/\v/\n in {27/58/Basket,22/32/Footing,17/26/Handball,12/40/Football,7/45/Escalade,2/25/Step}{%
+      \filldraw[fill=fondsarcelle,draw=sarcelle,line width=0.5pt] (0,\y-1.6) rectangle (\v,\y+1.6);
+      \node[left,inner sep=1.5pt] at (0,\y) {\n};}
+    \draw[line width=0.6pt] (0,0) -- (0,30);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (66,0);
+    \foreach \v in {0,20,40,60}{\node[below,inner sep=1pt] at (\v,0) {$\v$};}
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, lisent les effectifs sur la figure.
+}{%
+  Quelle option est la plus choisie ? la moins choisie ?
+}
+\phase{decouverte}{20}{%
+  Reprend l'enquête de l'Activité 2 : « comment partager un disque entre les réponses ? ». Fait calculer les angles par proportionnalité, puis construire le diagramme au rapporteur.
+}{%
+  \consigne{Activité 3.} Les $300$ élèves correspondent au disque entier, soit $360\dg$. Calculer l'angle de chaque secteur, construire le diagramme (rayon $3\U{cm}$), puis donner les angles d'un demi-disque ($180\dg$).\\
+  Réponses : $360\dg\div300=1{,}2\dg$ par élève. Voiture : $25\times1{,}2=30\dg$ ; bus : $145\times1{,}2=174\dg$ ; 2 roues : $35\times1{,}2=42\dg$ ; à pied : $95\times1{,}2=114\dg$ ; somme : $360\dg$.\\
+  Demi-disque (moitié) : $15\dg$ ; $87\dg$ ; $21\dg$ ; $57\dg$ ; somme : $180\dg$.
+}{%
+  Calculent, tracent les secteurs l'un après l'autre au rapporteur.
+}{%
+  Erreur fréquente : $\dfrac{145}{300}\times100$ (pourcentage) au lieu de $\times360$.
+}
+\phase{institution}{25}{%
+  Dicte la définition du diagramme circulaire, traite l'exemple du cours donné en pourcentages, puis la remarque.
+}{%
+  \definition[Diagramme circulaire]{Dans un diagramme circulaire, la mesure de l'angle de chaque secteur est proportionnelle à l'effectif de la valeur. L'effectif total correspond au disque entier, un tour complet de $360\dg$ :
+  \[\text{angle}=\frac{\text{effectif}}{\text{effectif total}}\times360\dg.\]}
+  \begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\raggedright
+  \exemple{Nombre de sorties au cinéma par mois d'un groupe d'adultes. Comme $100\,\%$ correspond à $360\dg$, $1\,\%$ correspond à $3{,}6\dg$.\\[0.5mm]
+  {\setlength{\tabcolsep}{1.1mm}\begin{tabular}{|l|c|c|c|c|c|}\hline
+  Sorties & $0$ & $1$ & $2$ & $3$ & $4$ et $+$\\\hline
+  \% & $50$ & $15$ & $20$ & $10$ & $5$\\\hline
+  Angle & $180\dg$ & $54\dg$ & $72\dg$ & $36\dg$ & $18\dg$\\\hline
+  \end{tabular}}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize]
+    \foreach \a/\b/\c in {90/270/fondsarcelle,270/324/orange,324/396/sarcelle,396/432/prune,432/450/filet}{%
+      \filldraw[fill=\c,draw=gris,line width=0.4pt] (0,0) -- ({9*cos(\a)},{9*sin(\a)}) arc[start angle=\a,end angle=\b,radius=9] -- cycle;}
+    \foreach \y/\c/\t in {8/fondsarcelle/Jamais,4/orange/1 fois,0/sarcelle/2 fois,-4/prune/3 fois,-8/filet/4 fois et $+$}{%
+      \filldraw[fill=\c,draw=gris,line width=0.3pt] (11,\y-1) rectangle (13,\y+1);
+      \node[right,inner sep=1pt] at (13.3,\y) {\t};}
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{Pour un diagramme \textbf{semi-circulaire}, l'effectif total correspond à un demi-disque, un angle de $180\dg$.}
+}{%
+  Recopient, calculent les angles, contrôlent que la somme fait $360\dg$.
+}{%
+  Quel angle correspond à $25\,\%$ ? ($90\dg$)
+}
+\phase{institution}{15}{%
+  Revient à la question 3 de la situation (caractère quantitatif), dicte la définition du diagramme en bâtons, traite l'exemple du cours.
+}{%
+  \definition[Diagramme en bâtons]{Pour un caractère \textbf{quantitatif}, les valeurs de la série sont placées sur l'axe horizontal. Au-dessus de chaque valeur, on trace un segment vertical (un bâton) dont la hauteur est proportionnelle à l'effectif (ou à la fréquence).}
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}\raggedright
+  \exemple{Notes d'un contrôle sur $5$ : note $1$ : $2$ élèves ; $2$ : $4$ ; $3$ : $3$ ; $4$ : $7$ ; $5$ : $8$. Unité : un carreau pour un élève.\\
+  Retour à la situation : l'affiche du bibliothécaire est un diagramme en bâtons de hauteurs $4$, $7$, $5$, $3$ et $1$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6mm,y=2.5mm,font=\scriptsize]
+    \draw[filet,line width=0.3pt,step=1] (0,0) grid (5.5,8);
+    \foreach \x/\h in {1/2,2/4,3/3,4/7,5/8}{\draw[sarcelle,line width=1.8pt] (\x,0) -- (\x,\h);}
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (5.9,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,0) -- (0,9);
+    \foreach \x in {1,...,5}{\node[below,inner sep=1pt] at (\x,0) {$\x$};}
+    \foreach \y in {2,4,6,8}{\node[left,inner sep=1pt] at (0,\y) {$\y$};}
+    \node[below left,inner sep=1pt] at (0,0) {$0$};
+    \node[right,inner sep=1pt] at (0,9) {Effectif};
+    \node[below,inner sep=1pt] at (5.5,-1.4) {Note};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, tracent les bâtons sur papier quadrillé.
+}{%
+  Pourquoi des bâtons et pas des barres pour les notes ?
+}
+\phase{application}{25}{%
+  Propose l'application du dé : dépouillement, tableau, diagramme en bâtons.
+}{%
+  \consigne{Exercice d'application.} On lance un dé $20$ fois et on note le nombre obtenu :\\
+  $4\ \ 2\ \ 6\ \ 1\ \ 4\ \ 3\ \ 2\ \ 4\ \ 6\ \ 5\ \ 3\ \ 4\ \ 2\ \ 6\ \ 1\ \ 4\ \ 2\ \ 3\ \ 6\ \ 5$\\
+  1) Faire le tableau des effectifs. \ 2) Représenter la série par un diagramme en bâtons ($1\U{cm}$ pour un lancer). \ 3) Quelle est la fréquence, en pourcentage, de la face $4$ ?\\
+  Réponses : 1) (total $20$)\\[0.5mm]
+  {\setlength{\tabcolsep}{1.4mm}\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+  Face & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+  Effectif & $2$ & $4$ & $3$ & $5$ & $2$ & $4$\\\hline
+  \end{tabular}}\\[0.5mm]
+  2) Six bâtons de hauteurs $2$ ; $4$ ; $3$ ; $5$ ; $2$ ; $4\U{cm}$. \ 3) $\dfrac{5}{20}=0{,}25$, soit $25\,\%$.
+}{%
+  Dépouillent, tracent les axes puis les bâtons.
+}{%
+  Erreur fréquente : bâtons de largeur variable ou barres collées.
+}
+\phase{evaluation}{20}{%
+  Propose un exercice court, corrige aussitôt.
+}{%
+  \consigne{Évaluation formative.} Les $24$ élèves d'une classe ont choisi leur sport : football $6$, basket $8$, handball $4$, natation $6$. 1) Quel diagramme convient ? 2) Calculer les angles du diagramme circulaire.\\
+  Réponses : 1) caractère qualitatif : diagramme en barres ou circulaire. 2) $360\dg\div24=15\dg$ par élève : $90\dg$ ; $120\dg$ ; $60\dg$ ; $90\dg$ (somme : $360\dg$).
+}{%
+  Répondent sur l'ardoise, puis tracent le diagramme.
+}{%
+  Relever les élèves qui ne vérifient pas la somme des angles.
+}
+\phase{devoir}{10}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Un fleuriste a vendu $40$ bouquets : roses $18$, tulipes $10$, lys $8$, autres $4$. Calculer les angles d'un diagramme semi-circulaire, puis le construire.\\
+  Réponses : $180\dg\div40=4{,}5\dg$ par bouquet : $81\dg$ ; $45\dg$ ; $36\dg$ ; $18\dg$ (somme : $180\dg$).
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une fiche-résumé du chapitre.
+}{%
+  Population, individu, caractère (quantitatif : des nombres ; qualitatif : des mots), série, effectif, effectif total.\\
+  Fréquence $=\dfrac{\text{effectif}}{\text{effectif total}}$ ; pourcentage $=$ fréquence $\times100$ ; somme des fréquences : $1$.\\
+  Qualitatif : barres ou diagramme circulaire (angle $=\dfrac{\text{effectif}}{\text{effectif total}}\times360\dg$, ou $\times180\dg$ en semi-circulaire). Quantitatif : bâtons.
+}{%
+  Complètent la fiche-résumé, donnent un exemple pour chaque ligne.
+}{%
+  Questions orales : « $3$ élèves sur $12$, quel pourcentage ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).} \textbf{Exercice 1.} Pointures des $25$ élèves d'une classe :\\
+  $38\ 37\ 39\ 38\ 36\ 38\ 40\ 37\ 38\ 39\ 37\ 38\ 38\ 40\ 39\ 37\ 36\ 38\ 39\ 37\ 38\ 40\ 39\ 38\ 37$
+  \begin{enumerate}
+    \item (1 pt) Donner la population et le caractère. Est-il qualitatif ou quantitatif ?
+    \item (2 pts) Dresser le tableau des effectifs.
+    \item (1 pt) Calculer la fréquence, en pourcentage, de la pointure $38$.
+    \item (2 pts) Représenter la série par un diagramme en bâtons.
+  \end{enumerate}
+  \textbf{Exercice 2.} (4 pts) Couleur préférée de $30$ élèves : rouge $9$, bleu $12$, vert $6$, jaune $3$. Calculer les angles, puis construire le diagramme circulaire.\\
+  Réponses : 1) les $25$ élèves ; la pointure ; quantitatif. 2) $36$ : $2$ ; $37$ : $6$ ; $38$ : $9$ ; $39$ : $5$ ; $40$ : $3$. 3) $\dfrac{9}{25}=36\,\%$. \ Exercice 2 : $12\dg$ par élève : $108\dg$ ; $144\dg$ ; $72\dg$ ; $36\dg$.
+}{%
+  Répondent individuellement, avec règle et rapporteur.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} $10$ élèves viennent au collège : à pied $5$, en bus $3$, à vélo $2$. Calculer la fréquence en pourcentage et l'angle de chaque secteur.\\
+  Réponses : $50\,\%$ ; $30\,\%$ ; $20\,\%$ ; \ $36\dg$ par élève : $180\dg$ ; $108\dg$ ; $72\dg$.\\
+  \consigne{Approfondissement.} Dans un diagramme circulaire, le secteur « football » mesure $144\dg$ et représente $12$ élèves. Quel est l'effectif total ?\\
+  Réponse : $144\dg\div12=12\dg$ par élève, donc $360\div12=30$ élèves.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

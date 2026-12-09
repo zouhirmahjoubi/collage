@@ -1,0 +1,266 @@
+% Fiche S1, chapitre 6 : Puissances d'un nombre relatif (5 h)
+% Vérification des calculs : verif/f06.py
+\begin{fiche}{1}{6}{Puissances d'un nombre relatif}{5}
+
+\cadre{%
+  \item Multiplication des nombres relatifs, règle des signes (chapitre 5).
+  \item Signe d'un produit de plusieurs facteurs.
+  \item Multiplication d'un décimal par $10$, $100$, $1\,000$.
+  \item Priorités opératoires.
+}{%
+  \item Écrire un produit de facteurs égaux sous forme de puissance et la calculer.
+  \item Déterminer le signe d'une puissance.
+  \item Utiliser les règles de calcul sur les puissances.
+  \item Écrire un nombre décimal en notation scientifique.
+}{%
+  \item Connaître la notation $a^n$ : base, exposant, $a^1=a$, $a^0=1$.
+  \item Distinguer $(-a)^n$ et $-a^n$.
+  \item Appliquer les règles : même base, même exposant, puissance d'une puissance.
+  \item Calculer avec les puissances de $10$.
+  \item Donner l'écriture scientifique d'un nombre décimal.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Calculatrice scientifique.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,57 à 66.
+}
+
+\ouverture{%
+  \rh{I}{Puissance d'un nombre relatif, signe d'une puissance}{1}
+  \rh{II}{Opérations sur les puissances}{1,5}
+  \rh{III}{Puissances de 10, écriture scientifique}{1}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Le 1\textsuperscript{er} jour, Salma raconte une nouvelle à 2 camarades. Le 2\textsuperscript{e} jour, chacun d'eux la raconte à 2 nouveaux camarades, et ainsi de suite : chaque élève qui vient d'apprendre la nouvelle la raconte le lendemain à 2 autres.
+  \begin{enumerate}
+    \item Combien d'élèves apprennent la nouvelle le 2\textsuperscript{e} jour ? le 3\textsuperscript{e} jour ? Écrire chaque nombre comme un produit.
+    \item Écrire le produit qui donne le nombre d'élèves qui l'apprennent le 10\textsuperscript{e} jour. Que remarque-t-on ?
+    \item Le collège compte $1\,000$ élèves. Est-ce possible le 10\textsuperscript{e} jour ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire sentir le besoin d'une écriture courte d'un produit de facteurs égaux : $2\times2\times\ldots\times2$ (10 facteurs) $=2^{10}=1\,024$ (partie I).}
+}
+
+\difficultes{%
+    \item Confondre $a^n$ et $a\times n$ ($2^3=6$) : faire écrire le produit $2\times2\times2$ avant de calculer.
+    \item Confondre $(-3)^2$ et $-3^2$ : l'exposant porte seulement sur ce qui est juste avant lui ; $-3^2=-(3\times3)=-9$.
+    \item Multiplier les exposants dans $2^3\times2^4$ : revenir au produit et compter les facteurs ($3+4=7$).
+    \item Inventer une règle pour la somme ($3^2+3^3=3^5$) : contre-exemple $9+27=36$ alors que $3^5=243$.
+}
+
+\begin{deroulement}
+\partie{I}{Puissance d'un nombre relatif, signe d'une puissance (1 h)}
+\phase{situation}{10}{%
+  Présente la situation-problème, fait chercher par binômes, recueille les écritures au tableau.
+}{%
+  1\textsuperscript{er} jour : $2$ ; \ 2\textsuperscript{e} jour : $2\times2=4$ ; \ 3\textsuperscript{e} jour : $2\times2\times2=8$.\\
+  10\textsuperscript{e} jour : $2\times2\times\ldots\times2$ (10 facteurs égaux à 2) : l'écriture est trop longue, on la note $2^{10}$.\\
+  $2^{10}=1\,024>1\,000$ : impossible dans ce collège.
+}{%
+  Calculent jour après jour, cherchent une écriture plus courte.
+}{%
+  Combien d'élèves le 5\textsuperscript{e} jour ? \ ($2^5=32$)
+}
+\phase{institution}{15}{%
+  Dicte la définition et le vocabulaire, insiste sur la priorité des puissances.
+}{%
+  \definition{Soit $a$ un nombre relatif et $n$ un entier naturel, $n\geqslant2$ : \quad $a^n=\underbrace{a\times a\times\ldots\times a}_{n\text{ facteurs}}$.\\
+  $a$ est la \textbf{base}, $n$ est l'\textbf{exposant} ; $a^n$ se lit « $a$ puissance $n$ » ou « $a$ exposant $n$ ».\\
+  De plus : $a^1=a$ \ et, pour $a\neq0$, \ $a^0=1$.}
+  \remarque{$a^2$ se lit « $a$ au carré », $a^3$ « $a$ au cube ». Sans parenthèses, les puissances passent avant $\times$ et $\div$ : $2\times3^2=2\times9=18$.}
+  \exemple[Exemples]{$5^2=25$ ; \ $2^5=32$ ; \ $(-3)^2=(-3)\times(-3)=9$ ; \ $(-2)^3=-8$ ; \ $-3^2=-(3\times3)=-9$.}
+}{%
+  Recopient, lisent à voix haute chaque puissance, nomment la base et l'exposant.
+}{%
+  Base et exposant de $(-1{,}5)^3$ ?
+}
+\phase{decouverte}{10}{%
+  Fait compléter un tableau de puissances de $-1$ et de $-2$, puis observer les signes.
+}{%
+  \renewcommand{\arraystretch}{1.15}\begin{tabular}{|c|c|c|c|c|c|}\hline
+  $n$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+  $(-1)^n$ & $-1$ & $1$ & $-1$ & $1$ & $-1$\\\hline
+  $(-2)^n$ & $-2$ & $4$ & $-8$ & $16$ & $-32$\\\hline
+  \end{tabular}
+}{%
+  Complètent en multipliant chaque fois par la base, relient le signe à la parité de $n$.
+}{%
+  Signe de $(-2)^6$ ? \ (positif)
+}
+\phase{institution}{10}{%
+  Énonce la règle des signes d'une puissance et la mise en garde sur les parenthèses.
+}{%
+  \regle[Signe d'une puissance]{Une puissance est \textbf{négative} si sa base est négative et son exposant impair. Elle est positive dans les autres cas.}
+  \remarque{Si $n$ est pair : $(-a)^n=a^n$. \ Attention : $(-4)^2=16$ mais $-4^2=-16$.}
+}{%
+  Recopient, donnent un exemple pour chaque cas.
+}{%
+  Signe de $(-7)^5$ et de $7^{33}$ ?
+}
+\phase{application}{15}{%
+  Distribue l'exercice, fait corriger au tableau en écrivant le produit.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $2^4$ ; \ $3^3$ ; \ $(-5)^2$ ; \ $(-2)^5$ ; \ $0{,}2^3$ ; \ $(-1)^{13}$ ; \ $7^1$ ; \ $(-8{,}6)^0$ ; \ $(-10)^4$.\\[1mm]
+  Réponses : $16$ ; $27$ ; $25$ ; $-32$ ; $0{,}008$ ; $-1$ ; $7$ ; $1$ ; $10\,000$.\\
+  Sans calculer, donner le signe : \ $(-7)^{12}$ ; \ $(-3{,}1)^9$ ; \ $-6^4$ ; \ $(-1)^{2027}$.\\
+  Réponses : positif ; négatif ; négatif ; négatif.
+}{%
+  Écrivent le produit, puis calculent ; justifient le signe par la règle.
+}{%
+  Erreur fréquente : $0{,}2^3=0{,}8$ ou $0{,}6$.
+}
+
+\partie{II}{Opérations sur les puissances (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait écrire chaque puissance comme un produit, puis compter les facteurs.
+}{%
+  $2^4\times2^3=(2\times2\times2\times2)\times(2\times2\times2)=2^7$\\
+  $\frac{2^5}{2^3}=\frac{2\times2\times2\times2\times2}{2\times2\times2}=2^2$ \qquad $(2^3)^2=2^3\times2^3=2^6$\\
+  $2^3\times5^3=(2\times2\times2)\times(5\times5\times5)=(2\times5)^3=10^3$
+}{%
+  Développent, simplifient, conjecturent une règle pour chaque cas.
+}{%
+  Écrire $3^4\times3^5$ sous la forme $3^{\ldots}$.
+}
+\phase{institution}{15}{%
+  Énonce les règles pour deux puissances de même base.
+}{%
+  \regle[Puissances de même base]{Pour $a$ non nul et $m$, $n$ entiers naturels :\\[0.5mm]
+  $a^m\times a^n=a^{m+n}$ \qquad et \qquad $\dfrac{a^m}{a^n}=a^{m-n}$ \ (si $m\geqslant n$).}
+  \exemple[Exemples]{$5^5\times5^8=5^{13}$ ; \ $(-21)^2\times(-21)^7=(-21)^9$ ; \ $\frac{6^5}{6^3}=6^2$ ; \ $\frac{(-4)^7}{(-4)^3}=(-4)^4$.}
+}{%
+  Recopient, vérifient un exemple en développant.
+}{%
+  $\frac{3^{11}}{3^2}=3^{\ldots}$ \ ($3^9$)
+}
+\phase{institution}{15}{%
+  Énonce les règles pour le même exposant et pour la puissance d'une puissance.
+}{%
+  \regle[Même exposant, puissance d'une puissance]{Pour $a$, $b$ non nuls et $m$, $n$ entiers naturels :\\[0.5mm]
+  $a^n\times b^n=(a\times b)^n$ \qquad $\dfrac{a^n}{b^n}=\Big(\dfrac ab\Big)^n$ \qquad $(a^m)^n=a^{m\times n}$}
+  \exemple[Exemples]{$5^5\times6^5=30^5$ ; \ $(-3)^2\times(-2)^2=6^2$ ; \ $\frac{(-4)^5}{2^5}=(-2)^5$ ; \ $\big[(-3)^5\big]^3=(-3)^{15}$ ; \ $(5^6)^2=5^{12}$.}
+}{%
+  Recopient, distinguent : on additionne, on soustrait ou on multiplie les exposants.
+}{%
+  $(2^4)^3=2^{\ldots}$ \ ($2^{12}$)
+}
+\phase{application}{25}{%
+  Donne l'exercice, fait nommer la règle utilisée à chaque ligne.
+}{%
+  \consigne{Exercice d'application.} Écrire sous la forme d'une seule puissance :\\
+  $A=5^3\times5^4$ ; \ $B=(-2)^6\times(-2)^5$ ; \ $C=7\times7^8$ ; \ $D=\frac{6^9}{6^4}$ ; \ $E=\frac{(-3)^{12}}{(-3)^5}$ ;\\
+  $F=2^5\times5^5$ ; \ $G=\frac{15^6}{5^6}$ ; \ $H=(3^4)^2$ ; \ $I=\big[(-2)^3\big]^5$.\\[1mm]
+  Réponses : $A=5^7$ ; $B=(-2)^{11}$ ; $C=7^9$ ; $D=6^5$ ; $E=(-3)^7$ ;\\ $F=10^5$ ; $G=3^6$ ; $H=3^8$ ; $I=(-2)^{15}$.
+}{%
+  Travaillent individuellement, puis comparent avec leur voisin.
+}{%
+  Pour $C$ : penser que $7=7^1$.
+}
+\phase{evaluation}{20}{%
+  Propose un vrai ou faux ; chaque réponse fausse est corrigée par la bonne écriture.
+}{%
+  Vrai ou faux ?\\
+  1) $2^3\times2^4=2^{12}$ \quad 2) $3^2+3^3=3^5$ \quad 3) $(-5)^2=-25$\\
+  4) $2^5\times5^5=10^5$ \quad 5) $(2^3)^2=2^9$ \quad 6) $4^0=0$\\[1mm]
+  Réponses : 1) faux, $2^7$ ; \ 2) faux, $9+27=36$ et $3^5=243$ ; \ 3) faux, $25$ ; \ 4) vrai ; \ 5) faux, $2^6$ ; \ 6) faux, $1$.
+}{%
+  Répondent sur l'ardoise, justifient oralement.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{III}{Puissances de 10, écriture scientifique (1 h)}
+\phase{decouverte}{10}{%
+  Fait calculer $45\,000\times1\,500\,000$ à la calculatrice, puis sans calculatrice ; fait interpréter l'affichage.
+}{%
+  La calculatrice affiche $6{,}75\mathrm{E}10$.\\
+  $45\,000\times1\,500\,000=45\times15\times10^3\times10^5=675\times10^8=67\,500\,000\,000$, \ soit $6{,}75\times10^{10}$.
+}{%
+  Comptent les zéros, décalent la virgule.
+}{%
+  Combien de zéros dans $10^8$ ? \ (8)
+}
+\phase{institution}{15}{%
+  Énonce la règle des puissances de 10, puis la définition de l'écriture scientifique.
+}{%
+  \regle[Puissances de 10]{Pour $n$ entier naturel non nul, $10^n$ s'écrit avec le chiffre 1 suivi de $n$ zéros : $10^3=1\,000$ ; \ $10^6=1\,000\,000$ ; \ $10^0=1$.\\
+  Multiplier par $10^n$ décale la virgule de $n$ rangs vers la droite : $3{,}7\times10^4=37\,000$.}
+  \definition[Écriture scientifique]{L'écriture scientifique d'un nombre décimal positif est $a\times10^n$ avec $1\leqslant a<10$.\\
+  $912\,000=9{,}12\times10^5$ ; \ $38\times10^4=3{,}8\times10\times10^4=3{,}8\times10^5$.}
+  \remarque{On note aussi $10^{-n}=0{,}0\ldots01$ ($n$ chiffres après la virgule) : \ $0{,}0235=2{,}35\times10^{-2}$.}
+}{%
+  Recopient, placent la virgule après le premier chiffre non nul.
+}{%
+  $38\times10^4$ est-il en écriture scientifique ? \ (non)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, organise la correction au tableau.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Écrire sous la forme d'une puissance de 10 : \ $100\,000$ ; \ $10^3\times10^4$ ; \ $(10^2)^5$ ; \ $\frac{10^9}{10^4}$.\\
+  2) Donner l'écriture scientifique : \ $45\,000$ ; \ $380$ ; \ $64{,}5\times10^5$ ; \ $300\,000\,000$.\\[1mm]
+  Réponses : 1) $10^5$ ; $10^7$ ; $10^{10}$ ; $10^5$. \ 2) $4{,}5\times10^4$ ; $3{,}8\times10^2$ ; $6{,}45\times10^6$ ; $3\times10^8$.
+}{%
+  Appliquent les règles de la partie II avec la base 10.
+}{%
+  Erreur fréquente : $64{,}5\times10^5=6{,}45\times10^4$.
+}
+\phase{devoir}{15}{%
+  Donne le problème à la maison, explique les données et vérifie que la consigne est comprise.
+}{%
+  La lumière parcourt environ $300\,000\U{km}$ par seconde. La distance Terre-Soleil est environ $150\,000\,000\U{km}$.\\
+  1) Écritures scientifiques. \ 2) Durée du trajet de la lumière du Soleil à la Terre.\\
+  Réponses : $3\times10^5\U{km}$ et $1{,}5\times10^8\U{km}$ ; \ $\frac{1{,}5\times10^8}{3\times10^5}=0{,}5\times10^3=500\U{s}$, soit $8\U{min}\,20\U{s}$.
+}{%
+  Notent le travail demandé dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale des règles du chapitre.
+}{%
+  $a^n$ : $n$ facteurs égaux à $a$ ; \ $a^1=a$ ; \ $a^0=1$ ($a\neq0$) ; \ signe : base négative et exposant impair, puissance négative ;\\
+  $a^m\times a^n=a^{m+n}$ ; \ $\frac{a^m}{a^n}=a^{m-n}$ ; \ $a^n\times b^n=(ab)^n$ ; \ $\frac{a^n}{b^n}=\big(\frac ab\big)^n$ ; \ $(a^m)^n=a^{mn}$ ;\\
+  écriture scientifique : $a\times10^n$ avec $1\leqslant a<10$.
+}{%
+  Complètent la carte mentale dans leur cahier.
+}{%
+  Questions orales rapides sur chaque règle.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) Calculer : $(-2)^4$ ; \ $-2^4$ ; \ $(-1)^7$ ; \ $0{,}3^2$. \hfill $16$ ; $-16$ ; $-1$ ; $0{,}09$
+    \item (1 pt) Signe de $(-5)^{11}$ et de $(-0{,}7)^8$. \hfill négatif ; positif
+    \item (4 pts) Écrire sous la forme d'une seule puissance : $7^3\times7^5$ ; $\frac{(-4)^9}{(-4)^2}$ ; $3^4\times2^4$ ; $(5^2)^3$.\par\hfill $7^8$ ; $(-4)^7$ ; $6^4$ ; $5^6$
+    \item (2 pts) Écriture scientifique de $52\,000$ et de $75\times10^3$.\par\hfill $5{,}2\times10^4$ ; $7{,}5\times10^4$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Calculer $2\times3^2$ et $(2\times3)^2$. \ Réponses : $18$ ; $36$.\\
+  \consigne{Approfondissement.} Trouver l'entier naturel $n$ : \ $2^n=256$ ; \ $(-3)^n=-243$ ; \ $4^n=2^{10}$.\\
+  Réponses : $n=8$ ; $n=5$ ; $n=5$ (car $4^n=2^{2n}$).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

@@ -1,0 +1,408 @@
+% Fiche S2, chapitre 17 : Le cercle (6 h)
+% Vérification des calculs et des figures : verif/f17.py
+\begin{fiche}{2}{17}{Le cercle}{6}
+
+\cadre{%
+  \item Distance entre deux points, segment, milieu d'un segment.
+  \item Droites perpendiculaires : tracé à l'équerre.
+  \item Utilisation du compas ; médiatrice d'un segment.
+  \item Périmètre du cercle (chapitre « Périmètres et aires »).
+}{%
+  \item Reconnaître et utiliser le vocabulaire du cercle : centre, rayon, corde, diamètre, arc.
+  \item Situer un point par rapport à un cercle.
+  \item Construire la tangente à un cercle en un de ses points.
+  \item Déterminer la position d'une droite par rapport à un cercle.
+}{%
+  \item Définir le cercle de centre $O$ et de rayon $r$.
+  \item Utiliser $d=2\times r$ et $r=d\div2$.
+  \item Comparer $OM$ et $r$ : intérieur, sur le cercle, extérieur.
+  \item Tracer la tangente : perpendiculaire au rayon en son extrémité.
+  \item Comparer $OH$ et $r$ : 0, 1 ou 2 points communs.
+}{%
+  \item Tableau, compas et équerre du tableau.
+  \item Règle, compas, équerre.
+  \item Crayons de couleur, papier calque.
+  \item Manuel de l'élève, fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,168 à 175.
+}
+
+\ouverture{%
+  \rh{I}{Le cercle}{1}
+  \rh{II}{Vocabulaire : rayon, corde, diamètre, arc, intérieur et extérieur}{2}
+  \rh{III}{La tangente à un cercle}{1}
+  \rh{IV}{La droite et le cercle}{0,5}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Une antenne de téléphone installée près d'Essaouira couvre tous les lieux situés à $4\U{km}$ au plus de l'antenne. Les douars $A$, $B$ et $C$ sont à $3{,}5\U{km}$, $4\U{km}$ et $6{,}2\U{km}$ de l'antenne.
+  \begin{enumerate}
+    \item Quelle figure limite la zone couverte ? Quels douars reçoivent le signal ?
+    \item Une route droite passe à $3\U{km}$ de l'antenne, une autre à $5\U{km}$. Combien de points de la limite de la zone chaque route traverse-t-elle ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire émerger le cercle comme ensemble des points à la même distance d'un point (partie I), puis comparer une distance au rayon pour un point (partie II) et pour une droite (partie IV).}
+}
+
+\difficultes{%
+    \item Confondre rayon et diamètre : mesurer les deux sur la même figure, écrire $d=2\times r$ à côté.
+    \item Croire qu'une corde passe toujours par le centre : faire tracer plusieurs cordes issues d'un même point.
+    \item Décider « à l'œil » qu'un point est sur le cercle : mesurer $OM$ et le comparer au rayon.
+    \item Tracer la tangente sans angle droit : poser l'équerre sur le rayon $\seg{OA}$, pas sur le cercle.
+}
+
+\begin{deroulement}
+\partie{I}{Le cercle (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait représenter l'antenne et les douars à l'échelle $1\U{cm}$ pour $1\U{km}$.
+}{%
+  On place l'antenne $O$, puis tous les points à $4\U{km}$ de $O$ (à $4\U{cm}$ sur le dessin) : on obtient un \textbf{cercle}.\\
+  $A$ ($3{,}5\U{km}$) et $C$ ($6{,}2\U{km}$) sont placés à la règle depuis $O$. Les réponses complètes viendront dans les parties II et IV.
+}{%
+  Placent au compas plusieurs points à $4\U{cm}$ de $O$, constatent qu'ils forment un cercle.
+}{%
+  Combien de points sont à $4\U{cm}$ du point $O$ ? (une infinité)
+}
+\phase{decouverte}{15}{%
+  Fait tracer un cercle de centre $I$ et de rayon $2\U{cm}$, fait comparer les distances de $I$ à plusieurs points du cercle.
+}{%
+  \consigne{Activité 1.} $(\mathcal{C})$ est le cercle de centre $I$ et de rayon $2\U{cm}$ ; $M$, $N$, $P$ sont des points du cercle.\\
+  1) Comparer $IM$, $IN$ et $IP$. \ 2) Placer un point $A$ tel que $IA=1{,}5\U{cm}$ : est-il sur le cercle ?\\
+  Constats : $IM=IN=IP=2\U{cm}$ ; $A$ n'est pas sur le cercle, il est plus près de $I$.
+}{%
+  Mesurent, comparent, placent $A$ dans plusieurs directions.
+}{%
+  Un point $B$ vérifie $IB=2\U{cm}$ : où est-il ?
+}
+\phase{institution}{15}{%
+  Dicte la définition, la notation, puis la remarque.
+}{%
+  \definition{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  Le \textbf{cercle} de centre $O$ et de rayon $r$ est l'ensemble des points situés à la distance $r$ du point $O$.\\
+  On le note $\mathcal{C}(O\,;\,r)$.\\
+  $M$ est sur ce cercle signifie que $OM=r$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (O) at (0,0); \coordinate (M) at ({1.1*cos(35)},{1.1*sin(35)});
+    \draw[line width=0.6pt] (O) circle (1.1);
+    \draw[sarcelle,line width=0.6pt] (O) -- (M) node[midway,above left,inner sep=1pt] {$r$};
+    \fill (O) circle (0.8pt) (M) circle (0.8pt);
+    \node[below] at (O) {$O$}; \node[above right] at (M) {$M$};
+    \node at (-0.95,-1.05) {$(\mathcal{C})$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \exemple{$M_1$, $M_2$, $M_3$ sont sur $\mathcal{C}(O\,;\,2\U{cm})$ : $OM_1=OM_2=OM_3=2\U{cm}$.}
+}{%
+  Recopient, tracent un cercle et écrivent l'égalité $OM=r$ pour un point $M$.
+}{%
+  Que signifie $\mathcal{C}(E\,;\,3\U{cm})$ ?
+}
+\phase{application}{15}{%
+  Donne l'exercice, vérifie les tracés au compas.
+}{%
+  \consigne{Exercice d'application.} Tracer $\mathcal{C}(O\,;\,3\U{cm})$. Placer $A$ tel que $OA=3\U{cm}$, $B$ tel que $OB=2\U{cm}$ et $C$ tel que $OC=4{,}5\U{cm}$. Quels points sont sur le cercle ?\\
+  Réponse : seul $A$ est sur le cercle ($OA=3\U{cm}$, le rayon) ; $OB\neq3$ et $OC\neq3$.\\
+  \consigne{Retour à la situation.} La zone couverte est limitée par le cercle de centre l'antenne et de rayon $4\U{km}$.
+}{%
+  Tracent au compas, mesurent à la règle depuis $O$.
+}{%
+  Erreur fréquente : écarter le compas de $6\U{cm}$ (confusion avec le diamètre).
+}
+
+\partie{II}{Vocabulaire : rayon, corde, diamètre, arc, intérieur et extérieur (2 h)}
+\phase{decouverte}{15}{%
+  Fait tracer des cordes de longueur donnée issues d'un même point du cercle.
+}{%
+  \consigne{Activité 2.} Tracer $\mathcal{C}(O\,;\,5\U{cm})$ et un point $A$ du cercle. Tracer les segments $\seg{AM}$, avec $M$ sur le cercle, de longueur $7\U{cm}$, puis $10\U{cm}$, puis $11\U{cm}$.\\
+  Constats : deux segments de $7\U{cm}$ ; un seul de $10\U{cm}$, il passe par $O$ ; aucun de $11\U{cm}$.
+}{%
+  Tracent au compas (centre $A$), comptent les points obtenus sur le cercle.
+}{%
+  Pourquoi n'y a-t-il aucun segment de $11\U{cm}$ ?
+}
+\phase{institution}{25}{%
+  Dicte les définitions sur une figure, met en couleur chaque élément.
+}{%
+  \definition[Définitions]{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{rayon} est un segment qui joint le centre à un point du cercle : $\seg{OE}$.\\
+  Une \textbf{corde} est un segment qui joint deux points du cercle : $\seg{CD}$.\\
+  Un \textbf{diamètre} est une corde qui passe par le centre : $\seg{AB}$.\\
+  Un \textbf{arc} est une partie du cercle comprise entre deux de ses points : l'arc $\overset{\frown}{BC}$ en couleur.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at ({1.3*cos(200)},{1.3*sin(200)}); \coordinate (B) at ({1.3*cos(20)},{1.3*sin(20)});
+    \coordinate (C) at ({1.3*cos(100)},{1.3*sin(100)}); \coordinate (D) at ({1.3*cos(150)},{1.3*sin(150)});
+    \coordinate (E) at ({1.3*cos(290)},{1.3*sin(290)});
+    \draw[line width=0.6pt] (O) circle (1.3);
+    \draw[sarcelle,line width=1.6pt] (B) arc[start angle=20,end angle=100,radius=1.3];
+    \draw[line width=0.6pt] (A) -- (B) (C) -- (D) (O) -- (E);
+    \foreach \p in {O,A,B,C,D,E}{\fill (\p) circle (0.8pt);}
+    \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+    \node[above left] at (D) {$D$}; \node[below] at (E) {$E$}; \node[above] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \propriete[Propriété]{Le diamètre $d$ est le double du rayon $r$ : \ $d=2\times r$ \ et \ $r=d\div2$.}
+  \remarque{Le diamètre est la plus grande corde du cercle (activité 2 : aucune corde de $11\U{cm}$ quand $d=10\U{cm}$).}
+}{%
+  Recopient, repassent chaque élément de la couleur choisie.
+}{%
+  Un rayon est-il une corde ? (non : le centre n'est pas sur le cercle)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait justifier chaque réponse par une définition.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice 1.} $(\mathcal{C})$ a pour centre $O$ ; $A$, $O$, $B$ sont alignés. Nommer trois rayons, un diamètre et une corde qui n'est pas un diamètre.\\
+  Réponses : rayons $\seg{OA}$, $\seg{OB}$, $\seg{OE}$ ; diamètre $\seg{AB}$ ; corde $\seg{CD}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at ({1.2*cos(200)},{1.2*sin(200)}); \coordinate (B) at ({1.2*cos(20)},{1.2*sin(20)});
+    \coordinate (C) at ({1.2*cos(110)},{1.2*sin(110)}); \coordinate (D) at ({1.2*cos(330)},{1.2*sin(330)});
+    \coordinate (E) at ({1.2*cos(250)},{1.2*sin(250)});
+    \draw[line width=0.6pt] (O) circle (1.2);
+    \draw[line width=0.6pt] (A) -- (B) (C) -- (D) (O) -- (E);
+    \foreach \p in {O,A,B,C,D,E}{\fill (\p) circle (0.8pt);}
+    \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+    \node[below right] at (D) {$D$}; \node[below] at (E) {$E$}; \node[above left] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  \consigne{Exercice 2.} Compléter le tableau (réponses surlignées).\\[0.5mm]
+  {\setlength{\tabcolsep}{1.4mm}\begin{tabular}{|l|c|c|c|c|c|}\hline
+  Rayon $r$ & $3{,}5\U{cm}$ & \reponse{4{,}5\U{cm}} & $0{,}8\U{m}$ & \reponse{6{,}3\U{m}} & $12{,}25\U{cm}$\\\hline
+  Diamètre $d$ & \reponse{7\U{cm}} & $9\U{cm}$ & \reponse{1{,}6\U{m}} & $12{,}6\U{m}$ & \reponse{24{,}5\U{cm}}\\\hline
+  \end{tabular}}
+}{%
+  Nomment les segments, calculent avec $d=2\times r$ ou $r=d\div2$.
+}{%
+  Erreur fréquente : $r=2\times d$.
+}
+\phase{institution}{15}{%
+  Dicte les trois positions d'un point par rapport à un cercle.
+}{%
+  \propriete[Position d'un point par rapport à un cercle]{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  $(\mathcal{C})$ est le cercle de centre $O$ et de rayon $r$.\\
+  Si $OM<r$, $M$ est à l'\textbf{intérieur} du cercle : $F$.\\
+  Si $OM=r$, $M$ est \textbf{sur} le cercle : $B$.\\
+  Si $OM>r$, $M$ est à l'\textbf{extérieur} du cercle : $E$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (O) at (0,0); \coordinate (B) at ({0.8*cos(60)},{0.8*sin(60)});
+    \coordinate (F) at (-0.3,0.35); \coordinate (E) at (1.2,-0.3);
+    \draw[line width=0.6pt] (O) circle (0.8);
+    \foreach \p in {O,B,F,E}{\fill (\p) circle (0.8pt);}
+    \node[below] at (O) {$O$}; \node[above right] at (B) {$B$}; \node[left] at (F) {$F$}; \node[right] at (E) {$E$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, placent un point de chaque sorte sur leur figure.
+}{%
+  $OM=4{,}1\U{cm}$ et $r=4\U{cm}$ : où est $M$ ?
+}
+\phase{application}{25}{%
+  Donne les deux exercices, fait construire le second en vraie grandeur, puis revient à la question 1 de la situation.
+}{%
+  \consigne{Exercice 3.} $(\mathcal{C})$ a pour centre $O$ et pour rayon $4\U{cm}$ ; $OA=3\U{cm}$, $OB=4\U{cm}$, $OC=5{,}2\U{cm}$, $OE=4{,}1\U{cm}$. Situer chaque point.\\
+  Réponses : $A$ à l'intérieur ($3<4$) ; $B$ sur le cercle ; $C$ à l'extérieur ($5{,}2>4$) ; $E$ à l'extérieur ($4{,}1>4$).\\
+  \consigne{Exercice 4.} Tracer un segment $\seg{AB}$ de $6\U{cm}$, puis le cercle $(\mathcal{C})$ de diamètre $\seg{AB}$. Quels sont son centre et son rayon ?\\
+  Réponse : le centre est le milieu $I$ de $\seg{AB}$ et le rayon est $6\div2=3\U{cm}$.\\
+  \consigne{Retour à la situation.} $3{,}5<4$ : $A$ reçoit le signal ; $4=4$ : $B$ est à la limite, il le reçoit ; $6{,}2>4$ : $C$ ne le reçoit pas.
+}{%
+  Comparent chaque distance au rayon, construisent le milieu à la règle.
+}{%
+  Erreur fréquente : prendre $6\U{cm}$ comme rayon dans l'exercice 4.
+}
+\phase{evaluation}{15}{%
+  Propose un vrai ou faux, corrige aussitôt.
+}{%
+  \consigne{Évaluation formative.} Vrai ou faux ? \ 1) Un diamètre est une corde. \ 2) Toute corde est un diamètre. \ 3) Le diamètre d'un cercle de rayon $2{,}6\U{cm}$ mesure $5{,}2\U{cm}$. \ 4) Si $OM=6\U{cm}$, $M$ est à l'intérieur du cercle de centre $O$ et de diamètre $10\U{cm}$.\\
+  Réponses : 1) vrai ; 2) faux ; 3) vrai ($2\times2{,}6=5{,}2$) ; 4) faux : $r=5\U{cm}$ et $6>5$, $M$ est à l'extérieur.
+}{%
+  Répondent sur l'ardoise, justifient les phrases fausses.
+}{%
+  Relever les erreurs pour le soutien.
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Tracer $\mathcal{C}(O\,;\,2{,}5\U{cm})$, un diamètre $\seg{EF}$ et une corde $\seg{EG}$ de $3\U{cm}$. Calculer $EF$.\\
+  Réponse : $EF=2\times2{,}5=5\U{cm}$.
+}{%
+  Notent le travail.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{La tangente à un cercle (1 h)}
+\phase{decouverte}{15}{%
+  Fait tracer la perpendiculaire à un rayon en son extrémité et chercher les points communs avec le cercle.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 3.} Tracer un cercle de centre $O$ et un point $A$ du cercle. Construire la droite $(\Delta)$ perpendiculaire à $\dte{OA}$ en $A$. Existe-t-il un autre point commun à $(\Delta)$ et au cercle ?\\
+  Constat : non, $(\Delta)$ « touche » le cercle seulement en $A$ ; tous ses autres points sont à l'extérieur.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (O) at (0,0); \coordinate (A) at ({0.85*cos(40)},{0.85*sin(40)});
+    \coordinate (T1) at ($(A)+({0.85*cos(130)},{0.85*sin(130)})$); \coordinate (T2) at ($(A)+({-0.85*cos(130)},{-0.85*sin(130)})$);
+    \draw[line width=0.6pt] (O) circle (0.85);
+    \draw[line width=0.6pt] (O) -- (A);
+    \draw[sarcelle,line width=0.8pt] (T1) -- (T2) node[right] {$(\Delta)$};
+    \angledroit{O}{A}{T1}
+    \fill (O) circle (0.8pt) (A) circle (0.8pt);
+    \node[below] at (O) {$O$}; \node[above right] at (A) {$A$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent à l'équerre, déplacent la règle pour vérifier.
+}{%
+  Une droite peut-elle avoir un seul point commun avec un cercle ?
+}
+\phase{institution}{20}{%
+  Dicte la définition et les deux propriétés.
+}{%
+  \definition{La \textbf{tangente} à un cercle en un point $A$ du cercle est la droite qui a le seul point $A$ en commun avec le cercle.}
+  \propriete[Propriétés]{Si $(\Delta)$ est tangente en $A$ au cercle de centre $O$, alors $(\Delta)\perp\dte{OA}$.\\
+  Réciproquement, si $(\Delta)\perp\dte{OA}$ en $A$, alors $(\Delta)$ est la tangente au cercle en $A$ (figure de l'activité 3).}
+}{%
+  Recopient, construisent deux tangentes en deux points du cercle.
+}{%
+  Combien de tangentes peut-on tracer en un point du cercle ? (une seule)
+}
+\phase{application}{20}{%
+  Construit une tangente au tableau avec la méthode, puis fait construire la figure de l'exercice.
+}{%
+  \methode[Construire la tangente en $A$]{On trace le rayon $\seg{OA}$, puis, à l'équerre, la perpendiculaire à $\dte{OA}$ passant par $A$.}
+  \consigne{Exercice d'application.} $(\mathcal{C})$ a pour centre $O$ et pour diamètre $AB=6\U{cm}$. Construire la tangente $(d_1)$ en $A$ et la tangente $(d_2)$ en $B$. Que dire de $(d_1)$ et $(d_2)$ ?\\
+  Réponse : $(d_1)\perp\dte{AB}$ et $(d_2)\perp\dte{AB}$ (tangentes perpendiculaires aux rayons $\seg{OA}$ et $\seg{OB}$, portés par $\dte{AB}$). Deux droites perpendiculaires à une même droite sont parallèles : $(d_1)\parallel(d_2)$.
+}{%
+  Construisent le cercle de rayon $3\U{cm}$, tracent les tangentes à l'équerre, rédigent.
+}{%
+  Erreur fréquente : écarter le compas de $6\U{cm}$.
+}
+\phase{evaluation}{5}{%
+  Pose une question rapide sur une figure.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  $(T)$ est tangente en $A$ au cercle de centre $O$, $B$ est sur $(T)$ et $\ang{AOB}=50\dg$. Calculer $\ang{OAB}$ puis $\ang{OBA}$.\\
+  Réponses : $\ang{OAB}=90\dg$ (tangente $\perp$ rayon) ; $\ang{OBA}=180\dg-90\dg-50\dg=40\dg$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (O) at (0,0); \coordinate (A) at (0,0.9); \coordinate (B) at ({0.9*tan(50)},0.9);
+    \draw[line width=0.6pt] (O) circle (0.9);
+    \draw[line width=0.6pt] (-0.9,0.9) -- (1.6,0.9) node[right] {$(T)$};
+    \draw[line width=0.6pt] (O) -- (A) (O) -- (B);
+    \pic[draw,"$50\dg$",angle radius=3.5mm,angle eccentricity=1.75] {angle=B--O--A};
+    \node[above] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Répondent par écrit, justifient l'angle droit.
+}{%
+  Correction immédiate.
+}
+
+\partie{IV}{La droite et le cercle (30 min)}
+\phase{decouverte}{10}{%
+  Fait tracer trois droites : une qui coupe le cercle en deux points, une qui le touche en un point, une qui ne le coupe pas. Fait mesurer la distance du centre à chaque droite.
+}{%
+  \consigne{Activité 4.} $\mathcal{C}(E\,;\,2{,}5\U{cm})$ : tracer $(\Delta_1)$ qui coupe le cercle en deux points, $(\Delta_2)$ qui le touche en un seul point, $(\Delta_3)$ qui ne le coupe pas. Mesurer la distance de $E$ à chaque droite (le long de la perpendiculaire).
+}{%
+  Tracent, mesurent la distance avec l'équerre et la règle, comparent à $2{,}5\U{cm}$.
+}{%
+  Pour $(\Delta_2)$, quelle distance trouve-t-on ? (le rayon)
+}
+\phase{institution}{10}{%
+  Dicte les trois cas avec la figure.
+}{%
+  \propriete[Positions d'une droite et d'un cercle]{%
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}\raggedright
+  $(\mathcal{C})$ a pour centre $O$ et pour rayon $r$ ; $H$ est le pied de la perpendiculaire à la droite menée de $O$.\\
+  $OH<r$ : deux points communs, la droite est \textbf{sécante} au cercle : $(d_1)$.\\
+  $OH=r$ : un seul point commun, la droite est \textbf{tangente} au cercle : $(d_2)$.\\
+  $OH>r$ : aucun point commun : $(d_3)$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+    \coordinate (O) at (0,0);
+    \coordinate (H1) at (0,-0.667); \coordinate (P1) at (1,-0.667);
+    \coordinate (H2) at (1,0); \coordinate (P2) at (1,1);
+    \coordinate (H3) at ({1.5*cos(135)},{1.5*sin(135)}); \coordinate (P3) at ($(H3)+({0.6*cos(45)},{0.6*sin(45)})$);
+    \draw[line width=0.6pt] (O) circle (1);
+    \draw[line width=0.6pt] (-1.35,-0.667) -- (1.35,-0.667) node[right] {$(d_1)$};
+    \draw[line width=0.6pt] (1,-1.2) -- (1,1.2) node[above] {$(d_2)$};
+    \draw[line width=0.6pt] ($(H3)+({-0.75*cos(45)},{-0.75*sin(45)})$) -- ($(H3)+({0.75*cos(45)},{0.75*sin(45)})$) node[above] {$(d_3)$};
+    \draw[dashed,line width=0.4pt] (O) -- (H1) (O) -- (H2) (O) -- (H3);
+    \angledroit{O}{H1}{P1} \angledroit{O}{H2}{P2} \angledroit{O}{H3}{P3}
+    \fill (O) circle (0.8pt);
+    \node[below left] at (O) {$O$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, complètent un tableau : distance, nombre de points communs, nom.
+}{%
+  $OH=r$ : quel nom porte la droite ?
+}
+\phase{application}{10}{%
+  Fait traiter l'exercice puis la question 2 de la situation.
+}{%
+  \consigne{Exercice d'application.} Le cercle a pour centre $O$ et pour rayon $3\U{cm}$ ; $OH_1=2\U{cm}$, $OH_2=3\U{cm}$, $OH_3=4{,}5\U{cm}$ (figure ci-dessus, réduite au tiers).\\
+  Réponses : $2<3$ : $(d_1)$ sécante, deux points ; $3=3$ : $(d_2)$ tangente, un point ; $4{,}5>3$ : $(d_3)$, aucun point.\\
+  \consigne{Retour à la situation.} $3<4$ : la première route traverse la limite en deux points ; $5>4$ : la seconde ne la traverse pas.
+}{%
+  Comparent chaque distance au rayon, concluent.
+}{%
+  Erreur fréquente : comparer $OH$ au diamètre.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau récapitulatif du chapitre.
+}{%
+  Cercle $\mathcal{C}(O\,;\,r)$ : $OM=r$ ; rayon, corde, diamètre ($d=2\times r$), arc. Point $M$ : $OM<r$ intérieur ; $OM=r$ sur ; $OM>r$ extérieur.\\
+  Tangente en $A$ : perpendiculaire au rayon $\seg{OA}$ en $A$. Droite à la distance $OH$ de $O$ : $OH<r$ sécante (2 points) ; $OH=r$ tangente (1 point) ; $OH>r$ aucun.
+}{%
+  Complètent le tableau, donnent un exemple pour chaque ligne.
+}{%
+  Questions orales : « $r=3\U{cm}$, $OH=2\U{cm}$ : combien de points communs ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Diamètre si $r=4{,}5\U{cm}$ ? Rayon si $d=7\U{cm}$ ?
+    \item (3 pts) $(\mathcal{C})$ a pour centre $O$ et pour rayon $5\U{cm}$ ; $OA=4{,}9\U{cm}$, $OB=5\U{cm}$, $OC=5{,}1\U{cm}$. Situer $A$, $B$ et $C$.
+    \item (2 pts) Tracer $\mathcal{C}(O\,;\,3\U{cm})$, placer $A$ sur le cercle et construire la tangente en $A$. Expliquer.
+    \item (3 pts) $r=2{,}5\U{cm}$ ; distances du centre à trois droites : $1{,}5\U{cm}$, $2{,}5\U{cm}$, $3{,}2\U{cm}$. Nombre de points communs avec le cercle ?
+  \end{enumerate}
+  Réponses : 1) $9\U{cm}$ ; $3{,}5\U{cm}$. \ 2) $A$ intérieur, $B$ sur le cercle, $C$ extérieur. \ 3) perpendiculaire à $\dte{OA}$ en $A$. \ 4) deux (sécante), un (tangente), aucun.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Rappel : périmètre du cercle $P=2\times\pi\times r=\pi\times d$, avec la valeur approchée $\pi\approx3{,}14$. Une roue de vélo a un diamètre de $60\U{cm}$ : quelle distance parcourt-elle en un tour ? Réponse : $P\approx3{,}14\times60=188{,}4\U{cm}$.\\
+  \consigne{Approfondissement.} On a perdu le centre d'une assiette ronde. Comment le retrouver ? Réponse : on trace deux cordes non parallèles ; leurs médiatrices passent par le centre, qui est leur point d'intersection.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

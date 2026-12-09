@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cours : puissance d’un nombre relatif, 1 APIC</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Gochi+Hand&family=Nunito:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="serie.css">
+<link rel="stylesheet" href="cours.css">
+<link rel="stylesheet" href="puissances.css">
+</head>
+<body class="cours">
+
+<!-- Pictogrammes -->
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="10.4" cy="10.4" r="6.4" fill="var(--paper)"/>
+        <path d="M15.3 15.3l5.2 5.2" fill="none" stroke-width="2.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--pencil)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="8" r="4.6" fill="var(--sky)"/>
+        <path d="M11.3 11.3l8.6 8.6M15.8 15.8l2.5-2.5M18.6 18.6l1.9-1.9" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M12 6.4C9.7 4.8 6.6 4.3 2.8 4.9v13.6c3.8-.6 6.9-.1 9.2 1.5z" fill="var(--lilac)"/>
+        <path d="M12 6.4c2.3-1.6 5.4-2.1 9.2-1.5v13.6c-3.8-.6-6.9-.1-9.2 1.5z" fill="var(--paper)"/>
+      </g>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8a6.6 6.6 0 0 0-3.9 11.9c.7.6 1 1.2 1 2.1h5.8c0-.9.3-1.5 1-2.1A6.6 6.6 0 0 0 12 2.8z" fill="var(--pencil)"/>
+        <path d="M9.7 19.4h4.6M10.7 21.6h2.6" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M4 20l1.3-4.7L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.7 18.7z" fill="var(--pencil)"/>
+        <path d="M4 20l4.7-1.3-3.4-3.4z" fill="var(--wood)"/>
+        <path d="M14.5 6.1l3.4 3.4" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.6">
+        <circle cx="12" cy="12" r="9.2" fill="var(--paper)"/>
+        <circle cx="12" cy="12" r="5.4" fill="var(--sky)"/>
+        <circle cx="12" cy="12" r="1.6" fill="var(--ink)"/>
+      </g>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.2" fill="var(--mint)"/>
+        <path d="M7.6 12.5l3 3 5.8-6.5" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.6l9.4 16.4H2.6z" fill="var(--pencil)"/>
+        <path d="M12 9.8v4.8M12 17.3h.01" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-pow" viewBox="0 0 24 24">
+      <g stroke-width="1.6" stroke-linejoin="round">
+        <rect x="2.4" y="8.6" width="12.6" height="12.6" rx="3.2" fill="var(--paper)" stroke="var(--sky-d)"/>
+        <rect x="15.4" y="2.6" width="6.4" height="6.4" rx="1.8" fill="var(--pencil)" stroke="var(--ink)"/>
+      </g>
+    </symbol>
+    <symbol id="i-pm" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.4" fill="var(--paper)" stroke="var(--sky-d)" stroke-width="1.6"/>
+      <path d="M8.4 5.6v6.4M5.2 8.8h6.4M12.6 15.6h6.4" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M16.2 6.2L7.8 17.8" fill="none" stroke="var(--dots)" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-times" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.4" fill="var(--paper)" stroke="var(--sky-d)" stroke-width="1.6"/>
+      <path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-ten" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.4" fill="var(--paper)" stroke="var(--sky-d)" stroke-width="1.6"/>
+      <path d="M7.4 8.6l2-1.4v9.6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="15" cy="12" rx="2.9" ry="4.8" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24">
+      <g transform="rotate(45 12 12)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M12 2.4c2.7 2.3 3.9 5.3 3.9 8.7v5.2H8.1v-5.2c0-3.4 1.2-6.4 3.9-8.7z" fill="var(--paper)"/>
+        <circle cx="12" cy="9.6" r="1.8" fill="var(--sky)"/>
+        <path d="M8.1 12.4l-2.7 2.7v3.3l2.7-2zM15.9 12.4l2.7 2.7v3.3l-2.7-2z" fill="var(--eraser)"/>
+        <path d="M10 16.3h4l-2 5z" fill="var(--pencil)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== Page 1 ===================== -->
+<main class="sheet">
+
+
+
+
+  <header>
+    <div class="band key">
+      <div class="school">
+        <strong>Lycée Collégial Ibno Sina</strong>
+        <span>Année scolaire : 2026/2027</span>
+        <span>Niveau : 1 APIC</span>
+        <span>Prof : Zouhir Mahjoubi</span>
+      </div>
+
+      <div class="title">
+        <svg class="mascot" viewBox="0 0 52 100" aria-hidden="true">
+          <g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+            <path d="M12 16a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v8H12z" fill="var(--eraser)"/>
+            <rect x="12" y="24" width="28" height="7" fill="var(--paper)"/>
+            <rect x="12" y="31" width="28" height="42" fill="var(--pencil)"/>
+            <path d="M12 73h28L26 96z" fill="var(--wood)"/>
+            <path d="M21.6 88.8h8.8L26 96z" fill="var(--ink)"/>
+          </g>
+          <circle cx="20" cy="46" r="2.4" fill="var(--ink)"/>
+          <circle cx="32" cy="46" r="2.4" fill="var(--ink)"/>
+          <path d="M22.5 51.5q3.5 4 7 0" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="16.5" cy="52" rx="2.6" ry="1.7" fill="var(--blush)"/>
+          <ellipse cx="35.5" cy="52" rx="2.6" ry="1.7" fill="var(--blush)"/>
+        </svg>
+        <h1>Cours</h1>
+        <p class="chips"><span class="chip">Mathématiques</span><span class="chip">Semestre 01</span></p>
+      </div>
+    </div>
+    <svg class="scallop" viewBox="0 0 192 4" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="sc" width="8" height="4" patternUnits="userSpaceOnUse"><circle cx="4" cy="0" r="4" fill="var(--sky)"/></pattern></defs>
+      <rect width="192" height="4" fill="url(#sc)"/>
+    </svg>
+    <p class="topic">Puissance d’un nombre relatif</p>
+  </header>
+
+  <div class="stack">
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 1</h2><span class="tag">Des facteurs tous égaux</span></div>
+      <div class="cols2 rule">
+        <div class="q">
+          <span class="n">1</span>
+          <div class="t">
+            <p>On considère le produit <b class="m">3 × 3 × 3</b>.</p>
+            <ol class="abc gap-s">
+              <li>Combien y a-t-il de facteurs dans ce produit&nbsp;? <i class="bl pw-sm"></i></li>
+              <li>Comment sont ces facteurs&nbsp;?<br><i class="bl pw-w48"></i></li>
+              <li>Compléter&nbsp;: 3 × 3 × 3 est le produit de <i class="bl pw-sm"></i> facteurs égaux à <i class="bl pw-sm"></i>.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="q">
+          <span class="n">2</span>
+          <div class="t">
+            <p>On considère le produit <b class="m">3 × 3 × 3 × 3 × 3 × 3</b>.</p>
+            <ol class="abc gap-s">
+              <li>Combien y a-t-il de facteurs dans ce produit&nbsp;? <i class="bl pw-sm"></i></li>
+              <li>Comment sont ces facteurs&nbsp;?<br><i class="bl pw-w48"></i></li>
+              <li>Compléter&nbsp;: 3 × 3 × 3 × 3 × 3 × 3 est le produit de <i class="bl pw-sm"></i> facteurs égaux à <i class="bl pw-sm"></i>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="q gap-m"><span class="n">3</span><span class="t">Écrire le produit de 100 facteurs égaux à 3. Quel est l’obstacle que tu as trouvé dans cette écriture&nbsp;?</span></p>
+      <p class="l pw-ans"><i></i></p>
+      <p class="l pw-ans"><i></i></p>
+      <p class="pw-say">Pour surmonter cet obstacle, on écrit ce produit sous la forme <b class="m">3<sup>100</sup></b>. Le nombre 3<sup>100</sup> est une <mark>puissance</mark> du nombre 3&nbsp;; il se lit «&nbsp;3 à la puissance 100&nbsp;».</p>
+      <p class="q gap-s"><span class="n">4</span><span class="t">Écrire le produit de 25 facteurs égaux à 3&nbsp;: <i class="bl pw-md"></i></span></p>
+      <p class="q gap-s"><span class="n">5</span><span class="t">En utilisant l’écriture sous forme d’une puissance, écrire le produit de 15 facteurs égaux à (−2)&nbsp;: <i class="bl pw-md"></i></span></p>
+    </section>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 2</h2><span class="tag">Le tableau des neuf cases</span></div>
+      <div class="pw-tabs">
+        <figure>
+          <figcaption>On considère le tableau suivant&nbsp;:</figcaption>
+          <div class="tw"><table class="pw-cells">
+            <tr><td><b>1</b><span class="pw-v">2</span><i></i><i></i></td><td><b>2</b><span class="pw-v">4</span><i></i><i></i></td><td><b>3</b><span class="pw-v">8</span><i></i><i></i></td></tr>
+            <tr><td><b>4</b><span class="pw-v">16</span><i></i><i></i></td><td><b>5</b><span class="pw-v"></span><i></i><i></i></td><td><b>6</b><span class="pw-v"></span><i></i><i></i></td></tr>
+            <tr><td><b>7</b><span class="pw-v"></span><i></i><i></i></td><td><b>8</b><span class="pw-v"></span><i></i><i></i></td><td><b>9</b><span class="pw-v"></span><i></i><i></i></td></tr>
+          </table></div>
+        </figure>
+        <figure>
+          <figcaption>Pour la question 5, avec le nombre (−2)&nbsp;:</figcaption>
+          <div class="tw"><table class="pw-cells">
+            <tr><td><b>1</b><span class="pw-v">−2</span><i></i><i></i></td><td><b>2</b><span class="pw-v"></span><i></i><i></i></td><td><b>3</b><span class="pw-v"></span><i></i><i></i></td></tr>
+            <tr><td><b>4</b><span class="pw-v"></span><i></i><i></i></td><td><b>5</b><span class="pw-v"></span><i></i><i></i></td><td><b>6</b><span class="pw-v"></span><i></i><i></i></td></tr>
+            <tr><td><b>7</b><span class="pw-v"></span><i></i><i></i></td><td><b>8</b><span class="pw-v"></span><i></i><i></i></td><td><b>9</b><span class="pw-v"></span><i></i><i></i></td></tr>
+          </table></div>
+        </figure>
+      </div>
+      <div class="cols2 rule gap-m">
+        <div>
+          <p class="q"><span class="n">1</span><span class="t">Trouver la règle qui permet de remplir les trois premières cases, puis compléter le tableau.</span></p>
+          <p class="q gap-s"><span class="n">2</span><span class="t">À partir de la case 2, écrire chaque nombre à l’aide du nombre qui le précède (1<sup>re</sup> ligne sous le nombre).</span></p>
+          <p class="q gap-s"><span class="n">3</span><span class="t">Le nombre 8 s’écrit sous la forme <b class="m">2<sup>3</sup></b>. Écrire les autres nombres de la même façon (2<sup>e</sup> ligne sous le nombre).</span></p>
+        </div>
+        <div>
+          <p class="q"><span class="n">4</span><span class="t">Dans l’écriture 2<sup>3</sup>, le nombre 3 s’appelle l’<mark>exposant</mark> de la <mark>puissance</mark> 2<sup>3</sup>. Quelle puissance du nombre 2 se trouve dans la case 7&nbsp;? <i class="bl pw-sm"></i></span></p>
+          <p class="q gap-s"><span class="n">5</span><span class="t">Remplir à nouveau le tableau en utilisant cette fois les puissances du nombre (−2), dans le tableau de droite (mêmes lignes qu’aux questions 2 et 3).</span></p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot"><span></span><span></span><span class="pg">1 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 2 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <h2 class="sec"><span class="rn">I</span>Puissance d’un nombre relatif<svg class="deco" aria-hidden="true"><use href="#i-pow"/></svg></h2>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Pour commencer</p>
+      <p>On considère le produit <b class="m"><var>A</var> = 2 × 2 × 2 × 2 × 2</b>. Ce produit comporte 5 facteurs égaux à 2.</p>
+      <p class="gap-s">On appelle ce produit la <mark>cinquième puissance</mark> du nombre 2 et on écrit&nbsp;: <b class="m">2<sup>5</sup></b>.</p>
+      <p class="gap-s">Le nombre 2<sup>5</sup> se lit «&nbsp;2 à la puissance 5&nbsp;» ou encore «&nbsp;2 exposant 5&nbsp;».</p>
+    </div>
+
+    <div class="box def">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Définition</p>
+      <div class="split mid">
+        <div class="side">
+          <p>Soit <var>a</var> un nombre décimal relatif et <var>n</var>&nbsp;un nombre entier naturel supérieur ou égal à 2.</p>
+          <p class="gap-s">De plus&nbsp;: <b class="m"><var>a</var><sup>1</sup> = <var>a</var></b> et, pour <var>a</var> non nul, <b class="m"><var>a</var><sup>0</sup> = 1</b>.</p>
+        </div>
+        <p class="formula fix"><var>a</var><sup><var>n</var></sup> = <span class="pw-ub"><span><var>a</var> × <var>a</var> × <var>a</var> × … × <var>a</var></span><svg class="pw-br"></svg><small><var>n</var> facteurs</small></span></p>
+      </div>
+    </div>
+
+    <div class="box meth">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Vocabulaire</p>
+      <div class="split pw-vocab">
+        <figure class="pw-cap fix">
+          <figcaption>L’écriture <var>a</var><sup><var>n</var></sup>&nbsp;:</figcaption>
+          <svg class="pw-fig" width="96mm" height="36mm" viewBox="0 0 96 36" role="img" aria-label="L’écriture a puissance n : a est la base, n est l’exposant. Elle se lit la puissance n de a, a exposant n ou a puissance n.">
+          <defs><marker id="ah" viewBox="0 0 4 4" refX="3.6" refY="2" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L4 2L0 4z" fill="context-stroke"/></marker></defs>
+          <text x="36" y="12" text-anchor="end" font-size="3.6">la puissance <tspan class="pw-it">n</tspan> de <tspan class="pw-it">a</tspan></text>
+          <text x="36" y="20.6" text-anchor="end" font-size="3.6"><tspan class="pw-it">a</tspan> exposant <tspan class="pw-it">n</tspan></text>
+          <text x="36" y="29.2" text-anchor="end" font-size="3.6"><tspan class="pw-it">a</tspan> puissance <tspan class="pw-it">n</tspan></text>
+          <path class="pw-line" d="M37.8 8.6H39.6V30.4H37.8M39.6 19.5H44.6" marker-end="url(#ah)" stroke="var(--ink)"/>
+          <rect class="pw-frame" x="46" y="4.6" width="25.4" height="28.4" rx="4"/>
+          <text class="pw-it pw-base" x="49.4" y="29.6" font-size="21">a</text>
+          <text class="pw-it pw-exp" x="62" y="16.6" font-size="11.5">n</text>
+          <path class="pw-exp-l" d="M80 13.4H70.6" marker-end="url(#ah)"/>
+          <text class="pw-exp" x="80.8" y="14.8" font-size="4">L’exposant</text>
+          <path class="pw-base-l" d="M80 24.6H62.8" marker-end="url(#ah)"/>
+          <text class="pw-base" x="80.8" y="26" font-size="4">La base</text>
+          </svg>
+        </figure>
+        <div class="side">
+          <p class="pw-capt">Si <var>a</var> est un nombre décimal relatif, alors&nbsp;:</p>
+          <ul class="dot gap-s">
+          <li><var>a</var><sup><var>n</var></sup> se lit <span class="pw-nw">«&nbsp;<var>a</var> à la puissance <var>n</var>&nbsp;»</span> ou encore <span class="pw-nw">«&nbsp;<var>a</var> exposant <var>n</var>&nbsp;»</span>.</li>
+          <li>Le nombre <var>a</var> est la <mark>base</mark> et le nombre <var>n</var> est l’<mark>exposant</mark>.</li>
+          <li><var>a</var><sup>2</sup> se lit <span class="pw-nw">«&nbsp;<var>a</var> exposant 2&nbsp;»</span>, <span class="pw-nw">«&nbsp;<var>a</var> puissance 2&nbsp;»</span> ou <span class="pw-nw">«&nbsp;<var>a</var> au carré&nbsp;»</span>.</li>
+          <li><var>a</var><sup>3</sup> se lit <span class="pw-nw">«&nbsp;<var>a</var> exposant 3&nbsp;»</span>, <span class="pw-nw">«&nbsp;<var>a</var> puissance 3&nbsp;»</span> ou <span class="pw-nw">«&nbsp;<var>a</var> au cube&nbsp;»</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="box rem">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>Remarque</p>
+      <p>La puissance <b class="m">0<sup>0</sup></b> <mark>n’existe pas</mark>.</p>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>5<sup>2</sup> = 5 × 5 = 25</li>
+        <li>2<sup>5</sup> = 2 × 2 × 2 × 2 × 2 = 32</li>
+        <li>(−3)<sup>2</sup> = (−3) × (−3) = 9</li>
+        <li>(−2)<sup>3</sup> = (−2) × (−2) × (−2) = −8</li>
+        <li>−3<sup>2</sup> = −(3 × 3) = −9</li>
+        <li>−4<sup>3</sup> = −(4 × 4 × 4) = −64</li>
+      </ul>
+    </div>
+
+    <p class="warn"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg><b>Attention&nbsp;!</b><span>En l’absence de parenthèses, les puissances sont prioritaires sur les multiplications et les divisions&nbsp;: 2 × 3<sup>2</sup> = 2 × 9 = 18. De même, −3<sup>2</sup> = −(3 × 3) = −9&nbsp;: la base est 3, alors que dans (−3)<sup>2</sup> la base est −3.</span></p>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 1</h2><span class="tag">À toi de jouer</span></div>
+      <p>Calculer les puissances suivantes&nbsp;:</p>
+      <div class="pw-a3">
+        <span>2<sup>3</sup> = <i class="bl pw-w20"></i></span>
+        <span>1<sup>12</sup> = <i class="bl pw-w20"></i></span>
+        <span>(−1)<sup>4</sup> = <i class="bl pw-w20"></i></span>
+        <span>(−544)<sup>0</sup> = <i class="bl pw-w20"></i></span>
+        <span>0<sup>45</sup> = <i class="bl pw-w20"></i></span>
+        <span>4<sup>0</sup> = <i class="bl pw-w20"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g6">
+        <span>2<sup>3</sup> = 8</span>
+        <span>1<sup>12</sup> = 1</span>
+        <span>(−1)<sup>4</sup> = 1</span>
+        <span>(−544)<sup>0</sup> = 1</span>
+        <span>0<sup>45</sup> = 0</span>
+        <span>4<sup>0</sup> = 1</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Puissance d’un nombre relatif</span><span></span><span class="pg">2 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 3 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <h2 class="sec"><span class="rn">II</span>Signe d’une puissance<svg class="deco" aria-hidden="true"><use href="#i-pm"/></svg></h2>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 3</h2><span class="tag">Positive ou négative&nbsp;?</span></div>
+      <p class="q"><span class="n">1</span><span class="t">Compléter le tableau suivant&nbsp;:</span></p>
+      <div class="tw"><table class="tbl pw-t">
+        <colgroup><col style="width:26mm"><col span="6"></colgroup>
+        <tr><th class="ch pw-c"><var>n</var></th><th class="ch pw-c">1</th><th class="ch pw-c">2</th><th class="ch pw-c">3</th><th class="ch pw-c">4</th><th class="ch pw-c">5</th><th class="ch pw-c">6</th></tr>
+        <tr><th class="pw-c">(0,1)<sup><var>n</var></sup></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th class="pw-c">(−1)<sup><var>n</var></sup></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th class="pw-c">(−2)<sup><var>n</var></sup></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div>
+      <p class="q gap-m"><span class="n">2</span><span class="t">En déduire à quelles conditions la puissance <var>a</var><sup><var>n</var></sup> est négative (<var>a</var>&nbsp;est un nombre décimal relatif et <var>n</var>&nbsp;un nombre entier naturel).</span></p>
+      <p class="l pw-ans"><i></i></p>
+      <p class="l pw-ans"><i></i></p>
+    </section>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <p>Une puissance est <mark>négative</mark> si sa <mark>base est négative</mark> et son <mark>exposant est impair</mark>.</p>
+      <p>Elle est <mark>positive</mark> dans les autres cas.</p>
+    </div>
+
+    <svg class="pw-fig pw-tree" width="150mm" height="45mm" viewBox="0 0 150 45" role="img" aria-label="Le signe de a puissance n : si a est positif, a puissance n est positive. Si a est négatif : quand n est pair, a puissance n est positive ; quand n est impair, a puissance n est négative.">
+      <defs><marker id="tr" viewBox="0 0 4 4" refX="3.6" refY="2" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L4 2L0 4z" fill="var(--ink)"/></marker></defs>
+      <path class="pw-line" d="M75 8.2V10.6H22V12.6" marker-end="url(#tr)"/>
+      <path class="pw-line" d="M75 10.6H104V12.6" marker-end="url(#tr)"/>
+      <path class="pw-line" d="M22 20.2V36.6" marker-end="url(#tr)"/>
+      <path class="pw-line" d="M104 20.2V22.6H79V24.6" marker-end="url(#tr)"/>
+      <path class="pw-line" d="M104 22.6H129V24.6" marker-end="url(#tr)"/>
+      <path class="pw-line" d="M79 32.2V36.6" marker-end="url(#tr)"/>
+      <path class="pw-line" d="M129 32.2V36.6" marker-end="url(#tr)"/>
+      <rect class="nd root" x="53" y="1" width="44" height="7.2" rx="3.6"/>
+      <text x="75" y="6" text-anchor="middle" font-size="3.8">Le signe de <tspan class="pw-it">a</tspan><tspan class="pw-it" dy="-1.4" font-size="2.7">n</tspan></text>
+      <rect class="nd base" x="5" y="13" width="34" height="7.2" rx="3.6"/>
+      <text x="22" y="18" text-anchor="middle" font-size="3.6"><tspan class="pw-it">a</tspan> est positif</text>
+      <rect class="nd base" x="86" y="13" width="36" height="7.2" rx="3.6"/>
+      <text x="104" y="18" text-anchor="middle" font-size="3.6"><tspan class="pw-it">a</tspan> est négatif</text>
+      <rect class="nd expo" x="65" y="25" width="28" height="7.2" rx="3.6"/>
+      <text x="79" y="30" text-anchor="middle" font-size="3.6"><tspan class="pw-it">n</tspan> est pair</text>
+      <rect class="nd expo" x="114" y="25" width="30" height="7.2" rx="3.6"/>
+      <text x="129" y="30" text-anchor="middle" font-size="3.6"><tspan class="pw-it">n</tspan> est impair</text>
+      <rect class="nd plus" x="4" y="37" width="36" height="7.2" rx="3.6"/>
+      <text x="22" y="42" text-anchor="middle" font-size="3.6"><tspan class="pw-it">a</tspan><tspan class="pw-it" dy="-1.3" font-size="2.6">n</tspan><tspan dy="1.3"> est positive</tspan></text>
+      <rect class="nd plus" x="61" y="37" width="36" height="7.2" rx="3.6"/>
+      <text x="79" y="42" text-anchor="middle" font-size="3.6"><tspan class="pw-it">a</tspan><tspan class="pw-it" dy="-1.3" font-size="2.6">n</tspan><tspan dy="1.3"> est positive</tspan></text>
+      <rect class="nd minus" x="111" y="37" width="36" height="7.2" rx="3.6"/>
+      <text x="129" y="42" text-anchor="middle" font-size="3.6"><tspan class="pw-it">a</tspan><tspan class="pw-it" dy="-1.3" font-size="2.6">n</tspan><tspan dy="1.3"> est négative</tspan></text>
+    </svg>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="dot">
+        <li>La puissance <b class="m">(−11)<sup>4</sup></b> est positive car la base −11 est négative et l’exposant 4 est pair.</li>
+        <li>La puissance <b class="m">(−7)<sup>5</sup></b> est négative car la base −7 est négative et l’exposant 5 est impair.</li>
+        <li>La puissance <b class="m">7<sup>33</sup></b> est positive car la base 7 est positive.</li>
+        <li>La puissance <b class="m">5<sup>2</sup></b> est positive car la base 5 est positive.</li>
+      </ul>
+    </div>
+
+    <p class="warn"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg><b>Attention&nbsp;!</b><span>Si <var>a</var> est un nombre décimal relatif non nul et <var>n</var>&nbsp;un nombre entier naturel <mark>pair</mark>, alors <b class="m">(−<var>a</var>)<sup><var>n</var></sup> = <var>a</var><sup><var>n</var></sup></b>. Par exemple&nbsp;: (−3)<sup>2</sup> = 3<sup>2</sup> = 9.</span></p>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 2</h2><span class="tag">À toi de jouer</span></div>
+      <p>Déterminer le signe des puissances suivantes&nbsp;:</p>
+      <div class="pw-a4">
+        <span>(−3)<sup>2</sup>&nbsp;: <i class="bl pw-md"></i></span>
+        <span>(−2)<sup>15</sup>&nbsp;: <i class="bl pw-md"></i></span>
+        <span>5<sup>3</sup>&nbsp;: <i class="bl pw-md"></i></span>
+        <span>(−7)<sup>15</sup>&nbsp;: <i class="bl pw-md"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g4">
+        <span>(−3)<sup>2</sup>&nbsp;: positive</span>
+        <span>(−2)<sup>15</sup>&nbsp;: négative</span>
+        <span>5<sup>3</sup>&nbsp;: positive</span>
+        <span>(−7)<sup>15</sup>&nbsp;: négative</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Puissance d’un nombre relatif</span><span></span><span class="pg">3 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 4 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <h2 class="sec"><span class="rn">III</span>Opérations sur les puissances<svg class="deco" aria-hidden="true"><use href="#i-times"/></svg></h2>
+
+    <h3 class="sub"><span class="n">1</span>Produit de deux puissances de même base</h3>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 4</h2><span class="tag">On compte les facteurs</span></div>
+      <p>Observer l’exemple suivant, puis compléter&nbsp;:</p>
+      <div class="pw-rows pw-3c">
+        <span class="pw-k">2<sup>4</sup> × 2<sup>3</sup></span><span>=</span>
+        <span><span class="pw-ub"><span>(2 × 2 × 2 × 2)</span><svg class="pw-br"></svg><small>4 facteurs</small></span> × <span class="pw-ub"><span>(2 × 2 × 2)</span><svg class="pw-br"></svg><small>3 facteurs</small></span> = <span class="pw-ub"><span>(2 × 2 × 2 × 2 × 2 × 2 × 2)</span><svg class="pw-br"></svg><small>4 + 3 facteurs</small></span> = <span class="res">2<sup>7</sup></span></span>
+
+        <span class="pw-k">3<sup>4</sup> × 3<sup>5</sup></span><span>=</span>
+        <span><span class="pw-ub"><span>(<i class="bl pw-w42"></i>)</span><svg class="pw-br"></svg><small><i class="bl pw-xs"></i> facteurs</small></span> × <span class="pw-ub"><span>(<i class="bl pw-w42"></i>)</span><svg class="pw-br"></svg><small><i class="bl pw-xs"></i> facteurs</small></span></span>
+        <span></span><span>=</span>
+        <span><span class="pw-ub"><span>(<i class="bl pw-w84"></i>)</span><svg class="pw-br"></svg><small><i class="bl pw-xs"></i> + <i class="bl pw-xs"></i> facteurs</small></span> = <i class="bl pw-w20"></i></span>
+
+        <span class="pw-k"><var>a</var><sup><var>m</var></sup> × <var>a</var><sup><var>n</var></sup></span><span>=</span>
+        <span><span class="pw-ub"><span>(<i class="bl pw-w42"></i>)</span><svg class="pw-br"></svg><small><i class="bl pw-xs"></i> facteurs</small></span> × <span class="pw-ub"><span>(<i class="bl pw-w42"></i>)</span><svg class="pw-br"></svg><small><i class="bl pw-xs"></i> facteurs</small></span></span>
+        <span></span><span>=</span>
+        <span><span class="pw-ub"><span>(<i class="bl pw-w84"></i>)</span><svg class="pw-br"></svg><small><i class="bl pw-xs"></i> + <i class="bl pw-xs"></i> facteurs</small></span> = <i class="bl pw-w20"></i></span>
+      </div>
+    </section>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <div class="split mid">
+        <p class="side">Soit <var>a</var> un nombre décimal relatif non nul, et <var>m</var> et <var>n</var>&nbsp;deux nombres entiers naturels. Pour multiplier deux puissances de <mark>même base</mark>, on garde la base et on <mark>additionne les exposants</mark>&nbsp;:</p>
+        <p class="formula fix"><var>a</var><sup><var>m</var></sup> × <var>a</var><sup><var>n</var></sup> = <var>a</var><sup><var>m</var> + <var>n</var></sup></p>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>5<sup>5</sup> × 5<sup>8</sup> = 5<sup>5 + 8</sup> = 5<sup>13</sup></li>
+        <li>12<sup>3</sup> × 12<sup>5</sup> = 12<sup>3 + 5</sup> = 12<sup>8</sup></li>
+        <li>(−21)<sup>2</sup> × (−21)<sup>7</sup> = (−21)<sup>2 + 7</sup> = (−21)<sup>9</sup></li>
+        <li>(−12)<sup>4</sup> × (−12)<sup>15</sup> = (−12)<sup>4 + 15</sup> = (−12)<sup>19</sup></li>
+      </ul>
+    </div>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 3</h2><span class="tag">À toi de jouer</span></div>
+      <p>Écrire sous la forme d’une seule puissance&nbsp;:</p>
+      <div class="pw-a2">
+        <span><var>A</var> = 2<sup>4</sup> × 2<sup>6</sup> = <i class="bl pw-md"></i></span>
+        <span><var>B</var> = (−4,5)<sup>4</sup> × (−4,5)<sup>3</sup> × (−4,5)<sup>2</sup> = <i class="bl pw-md"></i></span>
+        <span><var>C</var> = (−4)<sup>7</sup> × (−4)<sup>4</sup> = <i class="bl pw-md"></i></span>
+        <span><var>D</var> = 9<sup>3</sup> × 9<sup>2</sup> × 9 = <i class="bl pw-md"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g4">
+        <span><var>A</var> = 2<sup>4 + 6</sup> = 2<sup>10</sup></span>
+        <span><var>B</var> = (−4,5)<sup>4 + 3 + 2</sup> = (−4,5)<sup>9</sup></span>
+        <span><var>C</var> = (−4)<sup>7 + 4</sup> = (−4)<sup>11</sup></span>
+        <span><var>D</var> = 9<sup>3 + 2 + 1</sup> = 9<sup>6</sup> <small class="hint">(car 9 = 9<sup>1</sup>)</small></span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Puissance d’un nombre relatif</span><span></span><span class="pg">4 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 5 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <h3 class="sub"><span class="n">2</span>Produit de deux puissances de même exposant</h3>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 5</h2><span class="tag">Produit, même exposant</span></div>
+      <p>Soient <var>a</var> et <var>b</var> deux nombres décimaux relatifs tels que <b class="m"><var>a</var> = 2</b> et <b class="m"><var>b</var> = 3</b>. Compléter le tableau suivant&nbsp;:</p>
+      <div class="split mid gap-s">
+        <div class="tw fix pw-w124"><table class="tbl pw-t">
+          <colgroup><col style="width:14mm"><col span="5"></colgroup>
+          <tr><th class="ch pw-c"><var>n</var></th><th class="ch pw-c"><var>a</var><sup><var>n</var></sup></th><th class="ch pw-c"><var>b</var><sup><var>n</var></sup></th><th class="ch pw-c"><var>a</var><sup><var>n</var></sup> × <var>b</var><sup><var>n</var></sup></th><th class="ch pw-c"><var>a</var> × <var>b</var></th><th class="ch pw-c">(<var>a</var> × <var>b</var>)<sup><var>n</var></sup></th></tr>
+          <tr><th class="pw-c">2</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th class="pw-c">3</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th class="pw-c">4</th><td></td><td></td><td></td><td></td><td></td></tr>
+        </table></div>
+        <div class="side">
+          <p>Que remarques-tu&nbsp;?</p>
+          <p class="l"><i></i></p>
+          <p class="l"><i></i></p>
+          <p class="l"><i></i></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <div class="split mid">
+        <p class="side">Soient <var>a</var> et <var>b</var> deux nombres décimaux relatifs non nuls, et <var>n</var>&nbsp;un nombre entier naturel. Pour multiplier deux puissances de <mark>même exposant</mark>, on multiplie les bases et on garde l’exposant&nbsp;:</p>
+        <p class="formula fix"><var>a</var><sup><var>n</var></sup> × <var>b</var><sup><var>n</var></sup> = (<var>a</var> × <var>b</var>)<sup><var>n</var></sup></p>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>5<sup>5</sup> × 6<sup>5</sup> = (5 × 6)<sup>5</sup> = 30<sup>5</sup></li>
+        <li>2<sup>3</sup> × 10<sup>3</sup> = (2 × 10)<sup>3</sup> = 20<sup>3</sup></li>
+        <li>(−3)<sup>2</sup> × (−2)<sup>2</sup> = [(−3) × (−2)]<sup>2</sup> = 6<sup>2</sup></li>
+        <li>(−12)<sup>4</sup> × (−2)<sup>4</sup> = [(−12) × (−2)]<sup>4</sup> = 24<sup>4</sup></li>
+      </ul>
+    </div>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 4</h2><span class="tag">À toi de jouer</span></div>
+      <p>Écrire sous la forme d’une seule puissance&nbsp;:</p>
+      <div class="pw-a2">
+        <span><var>A</var> = 2<sup>3</sup> × 6<sup>3</sup> = <i class="bl pw-md"></i></span>
+        <span><var>B</var> = (−4)<sup>2</sup> × (−5)<sup>2</sup> = <i class="bl pw-md"></i></span>
+        <span><var>C</var> = 11<sup>7</sup> × 12<sup>7</sup> = <i class="bl pw-md"></i></span>
+        <span><var>D</var> = 9<sup>3</sup> × (−3)<sup>3</sup> = <i class="bl pw-md"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g2">
+        <span><var>A</var> = (2 × 6)<sup>3</sup> = 12<sup>3</sup></span>
+        <span><var>B</var> = [(−4) × (−5)]<sup>2</sup> = 20<sup>2</sup></span>
+        <span><var>C</var> = (11 × 12)<sup>7</sup> = 132<sup>7</sup></span>
+        <span><var>D</var> = [9 × (−3)]<sup>3</sup> = (−27)<sup>3</sup></span>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="n">3</span>Quotient de deux puissances de même base</h3>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 6</h2><span class="tag">On simplifie</span></div>
+      <p>Observer l’exemple suivant, puis compléter&nbsp;:</p>
+      <div class="pw-rows center">
+        <span class="f"><span>2<sup>5</sup></span><span>2<sup>3</sup></span></span><span>=</span>
+        <span class="f"><span><span class="x">2</span> × <span class="x">2</span> × <span class="x">2</span> × 2 × 2</span><span><span class="x">2</span> × <span class="x">2</span> × <span class="x">2</span></span></span><span>=</span>
+        <span>2 × 2</span><span>=</span><span class="res">2<sup>2</sup></span>
+
+        <span class="f"><span>3<sup>4</sup></span><span>3<sup>3</sup></span></span><span>=</span>
+        <span class="f"><span>3 × 3 × 3 × 3</span><span>3 × 3 × 3</span></span><span>=</span>
+        <i class="bl pw-w32"></i><span>=</span><i class="bl pw-w20"></i>
+
+        <span class="f"><span>10<sup>5</sup></span><span>10<sup>3</sup></span></span><span>=</span>
+        <span class="f"><span><i class="bl pw-w48"></i></span><span><i class="bl pw-w48"></i></span></span><span>=</span>
+        <i class="bl pw-w32"></i><span>=</span><i class="bl pw-w20"></i>
+
+        <span class="f"><span><var>a</var><sup><var>m</var></sup></span><span><var>a</var><sup><var>n</var></sup></span></span><span>=</span>
+        <span class="f"><span><i class="bl pw-w48"></i></span><span><i class="bl pw-w48"></i></span></span><span>=</span>
+        <i class="bl pw-w32"></i><span>=</span><i class="bl pw-w20"></i>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot"><span class="run">Puissance d’un nombre relatif</span><span></span><span class="pg">5 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 6 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <div class="split mid">
+        <p class="side">Soit <var>a</var> un nombre décimal relatif non nul, et <var>m</var> et <var>n</var>&nbsp;deux nombres entiers naturels avec <var>m</var> &gt; <var>n</var>. Pour diviser deux puissances de <mark>même base</mark>, on garde la base et on <mark>soustrait les exposants</mark>&nbsp;:</p>
+        <p class="formula fix"><span class="f"><span><var>a</var><sup><var>m</var></sup></span><span><var>a</var><sup><var>n</var></sup></span></span> = <var>a</var><sup><var>m</var> − <var>n</var></sup></p>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs pw-mid">
+        <li><span class="f"><span>6<sup>5</sup></span><span>6<sup>3</sup></span></span> = 6<sup>5 − 3</sup> = 6<sup>2</sup></li>
+        <li><span class="f"><span>3<sup>11</sup></span><span>3<sup>2</sup></span></span> = 3<sup>11 − 2</sup> = 3<sup>9</sup></li>
+        <li><span class="f"><span>(−4)<sup>7</sup></span><span>(−4)<sup>3</sup></span></span> = (−4)<sup>7 − 3</sup> = (−4)<sup>4</sup></li>
+        <li><span class="f"><span>(−1)<sup>5</sup></span><span>(−1)<sup>3</sup></span></span> = (−1)<sup>5 − 3</sup> = (−1)<sup>2</sup></li>
+      </ul>
+    </div>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 5</h2><span class="tag">À toi de jouer</span></div>
+      <p>Écrire sous la forme d’une seule puissance&nbsp;:</p>
+      <div class="pw-a4 pw-fit">
+        <span><var>A</var> = <span class="f"><span>4<sup>7</sup></span><span>4<sup>3</sup></span></span> = <i class="bl pw-w20"></i></span>
+        <span><var>B</var> = <span class="f"><span>6<sup>6</sup></span><span>6<sup>2</sup></span></span> = <i class="bl pw-w20"></i></span>
+        <span><var>C</var> = <span class="f"><span>(−3)<sup>13</sup></span><span>(−3)<sup>7</sup></span></span> = <i class="bl pw-w20"></i></span>
+        <span><var>D</var> = <span class="f"><span>(−7)<sup>7</sup></span><span>(−7)<sup>6</sup></span></span> = <i class="bl pw-w20"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g4">
+        <span><var>A</var> = 4<sup>7 − 3</sup> = 4<sup>4</sup></span>
+        <span><var>B</var> = 6<sup>6 − 2</sup> = 6<sup>4</sup></span>
+        <span><var>C</var> = (−3)<sup>13 − 7</sup> = (−3)<sup>6</sup></span>
+        <span><var>D</var> = (−7)<sup>7 − 6</sup> = (−7)<sup>1</sup> = −7</span>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="n">4</span>Quotient de deux puissances de même exposant</h3>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 7</h2><span class="tag">Quotient, même exposant</span></div>
+      <p>Soient <var>a</var> et <var>b</var> deux nombres décimaux relatifs tels que <b class="m"><var>a</var> = 8</b> et <b class="m"><var>b</var> = 2</b>. Compléter le tableau suivant&nbsp;:</p>
+      <div class="split mid gap-s">
+        <div class="tw fix pw-w124"><table class="tbl pw-t">
+          <colgroup><col style="width:14mm"><col span="5"></colgroup>
+          <tr class="pw-tall"><th class="ch pw-c"><var>n</var></th><th class="ch pw-c"><var>a</var><sup><var>n</var></sup></th><th class="ch pw-c"><var>b</var><sup><var>n</var></sup></th><th class="ch pw-c"><span class="f"><span><var>a</var><sup><var>n</var></sup></span><span><var>b</var><sup><var>n</var></sup></span></span></th><th class="ch pw-c"><span class="f"><span><var>a</var></span><span><var>b</var></span></span></th><th class="ch pw-c"><span class="pw-pp"><span class="par">(</span><span class="f"><span><var>a</var></span><span><var>b</var></span></span><span class="par">)</span><sup><var>n</var></sup></span></th></tr>
+          <tr><th class="pw-c">2</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th class="pw-c">3</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th class="pw-c">4</th><td></td><td></td><td></td><td></td><td></td></tr>
+        </table></div>
+        <div class="side">
+          <p>Que remarques-tu&nbsp;?</p>
+          <p class="l"><i></i></p>
+          <p class="l"><i></i></p>
+          <p class="l"><i></i></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <div class="split mid">
+        <p class="side">Soient <var>a</var> et <var>b</var> deux nombres décimaux relatifs non nuls, et <var>n</var>&nbsp;un nombre entier naturel. Pour diviser deux puissances de <mark>même exposant</mark>, on divise les bases et on garde l’exposant&nbsp;:</p>
+        <p class="formula fix"><span class="f"><span><var>a</var><sup><var>n</var></sup></span><span><var>b</var><sup><var>n</var></sup></span></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span><var>a</var></span><span><var>b</var></span></span><span class="par">)</span><sup><var>n</var></sup></span></p>
+      </div>
+      <p class="gap-s pw-frac-def">Comme pour un nombre décimal, si <var>n</var>&nbsp;est supérieur ou égal à 2, la puissance <span class="pw-pp"><span class="par">(</span><span class="f"><span><var>a</var></span><span><var>b</var></span></span><span class="par">)</span><sup><var>n</var></sup></span> est le produit de <var>n</var>&nbsp;facteurs égaux à <span class="f"><span><var>a</var></span><span><var>b</var></span></span>&nbsp;; de plus, <span class="pw-pp"><span class="par">(</span><span class="f"><span><var>a</var></span><span><var>b</var></span></span><span class="par">)</span><sup>1</sup></span> = <span class="f"><span><var>a</var></span><span><var>b</var></span></span> et <span class="pw-pp"><span class="par">(</span><span class="f"><span><var>a</var></span><span><var>b</var></span></span><span class="par">)</span><sup>0</sup></span> = 1.</p>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs pw-mid">
+        <li><span class="f"><span>3<sup>7</sup></span><span>19<sup>7</sup></span></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>3</span><span>19</span></span><span class="par">)</span><sup>7</sup></span></li>
+        <li><span class="f"><span>3<sup>11</sup></span><span>9<sup>11</sup></span></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>3</span><span>9</span></span><span class="par">)</span><sup>11</sup></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>1</span><span>3</span></span><span class="par">)</span><sup>11</sup></span></li>
+        <li><span class="f"><span>(−4)<sup>5</sup></span><span>2<sup>5</sup></span></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>−4</span><span>2</span></span><span class="par">)</span><sup>5</sup></span> = (−2)<sup>5</sup></li>
+        <li><span class="f"><span>6<sup>3</sup></span><span>(−3)<sup>3</sup></span></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>6</span><span>−3</span></span><span class="par">)</span><sup>3</sup></span> = (−2)<sup>3</sup></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Puissance d’un nombre relatif</span><span></span><span class="pg">6 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 7 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 6</h2><span class="tag">À toi de jouer</span></div>
+      <p>Écrire sous la forme d’une seule puissance&nbsp;:</p>
+      <div class="pw-a4 pw-fit">
+        <span><var>A</var> = <span class="f"><span>5<sup>7</sup></span><span>4<sup>7</sup></span></span> = <i class="bl pw-w20"></i></span>
+        <span><var>B</var> = <span class="f"><span>11<sup>17</sup></span><span>121<sup>17</sup></span></span> = <i class="bl pw-w20"></i></span>
+        <span><var>C</var> = <span class="f"><span>(−3)<sup>4</sup></span><span>(−5)<sup>4</sup></span></span> = <i class="bl pw-w20"></i></span>
+        <span><var>D</var> = <span class="f"><span>(−2)<sup>3</sup></span><span>5<sup>3</sup></span></span> = <i class="bl pw-w20"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g4">
+        <span><var>A</var> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>5</span><span>4</span></span><span class="par">)</span><sup>7</sup></span></span>
+        <span><var>B</var> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>11</span><span>121</span></span><span class="par">)</span><sup>17</sup></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>1</span><span>11</span></span><span class="par">)</span><sup>17</sup></span></span>
+        <span><var>C</var> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>−3</span><span>−5</span></span><span class="par">)</span><sup>4</sup></span> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>3</span><span>5</span></span><span class="par">)</span><sup>4</sup></span></span>
+        <span><var>D</var> = <span class="pw-pp"><span class="par">(</span><span class="f"><span>−2</span><span>5</span></span><span class="par">)</span><sup>3</sup></span></span>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="n">5</span>Puissance d’une puissance</h3>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 8</h2><span class="tag">Des carrés et des rectangles</span></div>
+      <div class="split mid">
+        <div class="side pw-steps">
+          <div class="q"><span class="n">1</span><div class="t"><p>Un rectangle a pour dimensions 3<sup>2</sup> et 3<sup>3</sup>. Exprimer l’aire de ce rectangle sous la forme d’une puissance de 3.</p><p class="l"><i></i></p></div></div>
+          <div class="q">
+            <span class="n">2</span>
+            <ol class="abc t">
+              <li>Calculer de deux façons l’aire du carré <var>EFGH</var> <span class="pw-nw">ci-contre</span> (chaque petit carré a pour côté <var>a</var>).<p class="l"><i></i></p><p class="l"><i></i></p></li>
+              <li>En déduire que <b class="m">(4<var>a</var>)<sup>2</sup> = 4<sup>2</sup> × <var>a</var><sup>2</sup></b>.<p class="l"><i></i></p></li>
+            </ol>
+          </div>
+          <div class="q">
+            <span class="n">3</span>
+            <ol class="abc t">
+              <li>Montrer que <b class="m">(2<sup>2</sup>)<sup>3</sup> = 2 × 2 × 2 × 2 × 2 × 2</b>.<p class="l"><i></i></p></li>
+              <li>En déduire que <b class="m">(2<sup>2</sup>)<sup>3</sup> = 2<sup>6</sup></b>.<p class="l"><i></i></p></li>
+            </ol>
+          </div>
+        </div>
+        <svg class="pw-fig pw-grid fix" width="42mm" height="40mm" viewBox="0 0 42 40" role="img" aria-label="Le carré EFGH est formé de 4 rangées de 4 petits carrés de côté a.">
+          <g>
+            <rect class="cell" x="8" y="7" width="6.4" height="6.4"/><rect class="cell" x="14.4" y="7" width="6.4" height="6.4"/><rect class="cell" x="20.8" y="7" width="6.4" height="6.4"/><rect class="cell" x="27.2" y="7" width="6.4" height="6.4"/>
+            <rect class="cell" x="8" y="13.4" width="6.4" height="6.4"/><rect class="cell" x="14.4" y="13.4" width="6.4" height="6.4"/><rect class="cell" x="20.8" y="13.4" width="6.4" height="6.4"/><rect class="cell" x="27.2" y="13.4" width="6.4" height="6.4"/>
+            <rect class="cell" x="8" y="19.8" width="6.4" height="6.4"/><rect class="cell" x="14.4" y="19.8" width="6.4" height="6.4"/><rect class="cell" x="20.8" y="19.8" width="6.4" height="6.4"/><rect class="cell" x="27.2" y="19.8" width="6.4" height="6.4"/>
+            <rect class="cell" x="8" y="26.2" width="6.4" height="6.4"/><rect class="cell" x="14.4" y="26.2" width="6.4" height="6.4"/><rect class="cell" x="20.8" y="26.2" width="6.4" height="6.4"/><rect class="cell" x="27.2" y="26.2" width="6.4" height="6.4"/>
+          </g>
+          <rect class="edge" x="8" y="7" width="25.6" height="25.6"/>
+          <path class="dim" d="M8 4.2H14.4M8 3.2V5.2M14.4 3.2V5.2M5.2 7V13.4M4.2 7H6.2M4.2 13.4H6.2"/>
+          <text class="pw-it dimt" x="11.2" y="2.6" text-anchor="middle" font-size="3.4">a</text>
+          <text class="pw-it dimt" x="2.6" y="11.4" text-anchor="middle" font-size="3.4">a</text>
+          <text x="5" y="5.8" text-anchor="middle" font-size="3.8">E</text>
+          <text x="35.6" y="6" text-anchor="middle" font-size="3.8">F</text>
+          <text x="35.6" y="36" text-anchor="middle" font-size="3.8">G</text>
+          <text x="6" y="36" text-anchor="middle" font-size="3.8">H</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <div class="split mid">
+        <p class="side">Soit <var>a</var> un nombre décimal relatif non nul, et <var>m</var> et <var>n</var>&nbsp;deux nombres entiers naturels. Pour calculer la puissance d’une puissance, on garde la base et on <mark>multiplie les exposants</mark>&nbsp;:</p>
+        <p class="formula fix">(<var>a</var><sup><var>m</var></sup>)<sup><var>n</var></sup> = <var>a</var><sup><var>m</var> × <var>n</var></sup></p>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>[(−3)<sup>5</sup>]<sup>3</sup> = (−3)<sup>5 × 3</sup> = (−3)<sup>15</sup></li>
+        <li>(5<sup>6</sup>)<sup>2</sup> = 5<sup>6 × 2</sup> = 5<sup>12</sup></li>
+      </ul>
+    </div>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 7</h2><span class="tag">À toi de jouer</span></div>
+      <p>Écrire sous la forme d’une seule puissance&nbsp;:</p>
+      <div class="pw-a2">
+        <span><var>A</var> = (2<sup>4</sup>)<sup>3</sup> = <i class="bl pw-md"></i></span>
+        <span><var>B</var> = (3<sup>5</sup>)<sup>2</sup> = <i class="bl pw-md"></i></span>
+        <span><var>C</var> = [(−2)<sup>3</sup>]<sup>6</sup> = <i class="bl pw-md"></i></span>
+        <span><var>D</var> = [(−6)<sup>2</sup>]<sup>4</sup> × [(0,5)<sup>4</sup>]<sup>2</sup> = <i class="bl pw-w42"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g3">
+        <span><var>A</var> = 2<sup>4 × 3</sup> = 2<sup>12</sup></span>
+        <span><var>B</var> = 3<sup>5 × 2</sup> = 3<sup>10</sup></span>
+        <span><var>C</var> = (−2)<sup>3 × 6</sup> = (−2)<sup>18</sup></span>
+      </div>
+      <p class="gap-s"><b class="m"><var>D</var> = (−6)<sup>8</sup> × (0,5)<sup>8</sup> = [(−6) × 0,5]<sup>8</sup> = (−3)<sup>8</sup></b></p>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Puissance d’un nombre relatif</span><span></span><span class="pg">7 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 8 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <h2 class="sec"><span class="rn">IV</span>Puissance de 10<svg class="deco" aria-hidden="true"><use href="#i-ten"/></svg></h2>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <div class="split mid">
+        <p class="side">Soit <var>n</var> un nombre entier naturel non nul. La puissance 10<sup><var>n</var></sup> s’écrit avec le chiffre 1 suivi de <var>n</var> zéros&nbsp;:</p>
+        <p class="formula fix">10<sup><var>n</var></sup> = 1<span class="pw-ub"><span>00…0</span><svg class="pw-br"></svg><small><var>n</var> zéros</small></span></p>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs four">
+        <li>10<sup>3</sup> = 1&#8239;000</li>
+        <li>10<sup>7</sup> = 10&#8239;000&#8239;000</li>
+        <li>10<sup>2</sup> = 100</li>
+        <li>10<sup>5</sup> = 100&#8239;000</li>
+      </ul>
+    </div>
+
+    <div class="box rem">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>Remarque</p>
+      <p>Pour un exposant négatif, on écrit le chiffre 1 à la <var>n</var>-ième place après la virgule&nbsp;: <b class="m">10<sup>−<var>n</var></sup> = 0,0…01</b> avec <var>n</var> chiffres après la virgule.</p>
+      <p class="gap-s"><b class="m">10<sup>−1</sup> = 0,1</b>&nbsp;; <b class="m">10<sup>−2</sup> = 0,01</b>&nbsp;; <b class="m">10<sup>−3</sup> = 0,001</b>.</p>
+    </div>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 8</h2><span class="tag">À toi de jouer</span></div>
+      <p>Écrire à l’aide d’une puissance de 10&nbsp;:</p>
+      <div class="pw-a2">
+        <span><var>A</var> = 10&#8239;000 = <i class="bl pw-md"></i></span>
+        <span><var>B</var> = 100 = <i class="bl pw-md"></i></span>
+        <span><var>C</var> = (70 + 30) × 100&#8239;000 = <i class="bl pw-md"></i></span>
+        <span><var>D</var> = (250 × 40) × 10&#8239;000 = <i class="bl pw-md"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="pw-g2">
+        <span><var>A</var> = 10<sup>4</sup></span>
+        <span><var>B</var> = 10<sup>2</sup></span>
+        <span><var>C</var> = 100 × 100&#8239;000 = 10<sup>2</sup> × 10<sup>5</sup> = 10<sup>7</sup></span>
+        <span><var>D</var> = 10&#8239;000 × 10&#8239;000 = 10<sup>4</sup> × 10<sup>4</sup> = 10<sup>8</sup></span>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="rn">V</span>La notation (écriture) scientifique d’un nombre décimal<svg class="deco" aria-hidden="true"><use href="#i-rocket"/></svg></h2>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 9</h2><span class="tag">Ce qu’affiche la calculatrice</span></div>
+      <div class="q"><span class="n">1</span><div class="t"><p>Calculer le produit <b class="m">45&#8239;000 × 1&#8239;500&#8239;000</b>&nbsp;:</p><p class="l"><span>à l’aide d’une calculatrice&nbsp;:</span><i></i></p><p class="l"><span>sans calculatrice&nbsp;:</span><i></i></p></div></div>
+      <div class="q gap-s"><span class="n">2</span><div class="t"><p>La calculatrice affiche <span class="pw-lcd">6,75E10</span> ou <span class="pw-lcd">6,75 × 10<sup>10</sup></span>. Que signifient ces écritures&nbsp;?</p><p class="l"><i></i></p><p class="l"><i></i></p></div></div>
+    </section>
+
+    <div class="box def">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Définition</p>
+      <p>Soit <var>b</var> un nombre décimal strictement positif tel que <b class="m"><var>b</var> = <var>a</var> × 10<sup><var>n</var></sup></b>, où <b class="m">1 <svg class="pw-le" viewBox="0 0 10 12" role="img" aria-label="inférieur ou égal à"><path d="M8.6 1.4L1.6 5.1l7 3.7M1.6 10.6h7"/></svg> <var>a</var> &lt; 10</b> et <var>n</var> est un nombre entier relatif.</p>
+      <p class="gap-s">L’écriture <b class="m"><var>a</var> × 10<sup><var>n</var></sup></b> est la <mark>notation scientifique</mark>, ou l’<mark>écriture scientifique</mark>, du nombre <var>b</var>.</p>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Puissance d’un nombre relatif</span><span></span><span class="pg">8 / 9</span></footer>
+</main>
+
+<!-- ===================== Page 9 ===================== -->
+<main class="sheet">
+
+
+  <div class="stack">
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="dot">
+        <li>La notation scientifique de <b class="m">912&#8239;000</b> est <b class="m">9,12 × 10<sup>5</sup></b>.</li>
+        <li>La notation scientifique de <b class="m">0,0235</b> est <b class="m">2,35 × 10<sup>−2</sup></b>.</li>
+      </ul>
+    </div>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application 9</h2><span class="tag">À toi de jouer</span></div>
+      <p>Donner la notation scientifique des nombres suivants&nbsp;:</p>
+      <div class="pw-a2">
+        <span><var>A</var> = 5 × 10<sup>3</sup> − 2 × 10<sup>2</sup> = <i class="bl pw-md"></i></span>
+        <span><var>B</var> = 64,5 × 10<sup>8</sup> + 631 × 10<sup>7</sup> = <i class="bl pw-md"></i></span>
+        <span><var>C</var> = 300&#8239;000&#8239;000 = <i class="bl pw-md"></i></span>
+        <span><var>D</var> = 602&#8239;000&#8239;000&#8239;000&#8239;000&#8239;000&#8239;000&#8239;000 = <i class="bl pw-md"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <ul class="dot">
+        <li><b class="m"><var>A</var> = 5&#8239;000 − 200 = 4&#8239;800 = 4,8 × 10<sup>3</sup></b>.</li>
+        <li><b class="m"><var>B</var> = 6&#8239;450&#8239;000&#8239;000 + 6&#8239;310&#8239;000&#8239;000 = 12&#8239;760&#8239;000&#8239;000 = 1,276 × 10<sup>10</sup></b>.</li>
+        <li><b class="m"><var>C</var> = 3 × 10<sup>8</sup></b> (en m/s, c’est à peu près la vitesse de la lumière).</li>
+        <li><b class="m"><var>D</var> = 6,02 × 10<sup>23</sup></b> (c’est à peu près le nombre d’atomes dans un gramme d’hydrogène).</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <span class="run">Puissance d’un nombre relatif</span>
+    <div class="bye">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--pencil)" stroke="var(--ink)" stroke-width="1.1" stroke-linejoin="round"/>
+        <circle cx="10" cy="11.4" r=".9" fill="var(--ink)"/><circle cx="14" cy="11.4" r=".9" fill="var(--ink)"/>
+        <path d="M10.6 13.4q1.4 1.5 2.8 0" fill="none" stroke="var(--ink)" stroke-width=".8" stroke-linecap="round"/>
+      </svg>
+      Bon travail&nbsp;!
+    </div>
+    <span class="pg">9 / 9</span>
+  </footer>
+</main>
+
+<script src="braces.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+% banc d'essai : 20 blocs de séance, variantes \avecbabel / \sansespacement
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=15mm]{geometry}
+\usepackage{fontspec}
+\ifdefined\avecbabel
+  \usepackage[bidi=default,french]{babel}
+  \babelprovide[import]{arabic}
+\fi
+\setmainfont{FiraSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,Numbers={Lining}]
+\newfontfamily\FLight{FiraSans}[Extension=.otf,UprightFont=*-Light,Numbers={Lining}]
+\newfontfamily\FBook{FiraSans}[Extension=.otf,UprightFont=*-Book,Numbers={Lining}]
+\newfontfamily\FMed{FiraSans}[Extension=.otf,UprightFont=*-Medium,Numbers={Lining}]
+\ifdefined\sansespacement
+  \newfontfamily\FCaps{FiraSans}[Extension=.otf,UprightFont=*-Medium,Numbers={Lining}]
+\else
+  \newfontfamily\FCaps{FiraSans}[Extension=.otf,UprightFont=*-Medium,Numbers={Lining},LetterSpace=9]
+\fi
+\usepackage{xcolor}
+\definecolor{encre}{HTML}{1D2430}\definecolor{gris}{HTML}{646C79}\definecolor{grisclair}{HTML}{98A0AB}
+\definecolor{trait}{HTML}{C9CED6}\definecolor{filet}{HTML}{E2E5EA}\definecolor{rouge}{HTML}{C0392B}
+\colorlet{cl}{teal}
+\usepackage{tikz}
+\ifdefined\avecbabel\usetikzlibrary{babel}\fi
+\tikzset{lab/.style={font=\FCaps\fontsize{5.8}{7}\selectfont,text=grisclair,inner sep=0,anchor=base west},
+  ligne/.style={trait,line width=0.5pt,dash pattern=on 0.5pt off 1.5pt}}
+\def\bW{174}\def\bH{47.6}\def\bR{27}\def\bD{127}
+\newcommand\seancebloc[6]{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (\bW,-\bH);
+    \begin{scope}\clip[rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);\fill[cl!7] (0,0) rectangle (\bR,-\bH);\end{scope}
+    \draw[trait,line width=0.5pt,rounded corners=2.4mm] (0,0) rectangle (\bW,-\bH);
+    \node[font=\FCaps\fontsize{6.3}{7}\selectfont,text=cl] at (\bR/2,-5.6) {\MakeUppercase{#1}};
+    \node[font=\FLight\fontsize{25}{25}\selectfont,text=encre] at (\bR/2,-14.6) {#2};
+    \node[font=\FBook\fontsize{7.4}{8}\selectfont,text=gris] at (\bR/2,-22.6) {#3};
+    \node[fill=cl,text=white,rounded corners=1.7mm,minimum width=19.5mm,minimum height=4.8mm,font=\FMed\fontsize{7.6}{8}\selectfont] at (\bR/2,-31.2) {#4};
+    \node[font=\FBook\fontsize{6.4}{7}\selectfont,text=grisclair] at (\bR/2,-\bH+4.6) {Séance #5};
+    \node[lab] at (\bR+4,-9) {LEÇON};
+    \draw[ligne] (\bR+15.5,-9) -- (\bD-3.5,-9);
+    \foreach \y in {-16,-23,-30,-37} \draw[ligne] (\bR+4,\y) -- (\bD-3.5,\y);
+    \foreach \t [count=\i from 0] in {Activité,Cours,Exercices,Correction,Évaluation,Soutien}{
+      \draw[grisclair,line width=0.45pt,rounded corners=0.35mm] (\bR+4+\i*15.6,-44.15) rectangle ++(2.3,2.3);
+      \node[anchor=base west,inner sep=0,font=\FBook\fontsize{6.4}{7}\selectfont,text=gris] at (\bR+7.4+\i*15.6,-44.05) {\t};}
+    \draw[filet,line width=0.5pt] (\bD,-3.5) -- (\bD,-\bH+3.5);
+    \node[lab] at (\bD+4,-9) {TRAVAIL À FAIRE};
+    \foreach \y in {-16,-23,-30} \draw[ligne] (\bD+4,\y) -- (\bW-4,\y);
+    \node[lab] at (\bD+4,-37) {POUR LE};
+    \draw[ligne] (\bD+17,-37) -- (\bW-4,-37);
+  \end{tikzpicture}\par\vspace{2.3mm}}
+\begin{document}
+\seancebloc{lundi}{7}{septembre}{14h–15h}{0}{}
+\directlua{bench_t0 = os.clock()}
+\seancebloc{lundi}{7}{septembre}{14h–15h}{1}{}\seancebloc{mardi}{8}{septembre}{8h–9h}{2}{}
+\seancebloc{lundi}{7}{septembre}{14h–15h}{3}{}\seancebloc{mardi}{8}{septembre}{8h–9h}{4}{}
+\seancebloc{lundi}{7}{septembre}{14h–15h}{5}{}\seancebloc{mardi}{8}{septembre}{8h–9h}{6}{}
+\seancebloc{lundi}{7}{septembre}{14h–15h}{7}{}\seancebloc{mardi}{8}{septembre}{8h–9h}{8}{}
+\seancebloc{lundi}{7}{septembre}{14h–15h}{9}{}\seancebloc{mardi}{8}{septembre}{8h–9h}{10}{}
+\directlua{texio.write_nl("BENCH 10 blocs : " .. string.format("\csstring\%.2f", os.clock() - bench_t0) .. " s")}
+\end{document}

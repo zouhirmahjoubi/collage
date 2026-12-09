@@ -1,0 +1,484 @@
+% Fiche S2, chapitre 6 : Fonction linéaire et fonction affine (14 h)
+% Vérification des calculs : verif/f15.py
+\begin{fiche}{2}{6}{Fonction linéaire et fonction affine}{14}
+% repère quadrillé local à la fiche : \repereXV{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repereXV}[4]{%
+  \draw[filet!80,line width=0.15pt,step=1] (#1,#3) grid (#2,#4);
+  \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (#1,0) -- (#2+0.5,0);
+  \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (0,#3) -- (0,#4+0.5);
+  \node[font=\tiny,below left,inner sep=0.8pt] at (0,0) {$O$};
+  \node[font=\tiny,below,inner sep=1pt] at (1,0) {$1$};
+  \node[font=\tiny,left,inner sep=1pt] at (0,1) {$1$};}
+
+\cadre{%
+  \item Proportionnalité : tableau, coefficient, pourcentages.
+  \item Équations du premier degré à une inconnue.
+  \item Repère, équation réduite d'une droite, pente (chapitre 4).
+  \item Calcul sur les fractions et les relatifs.
+}{%
+  \item Reconnaître une fonction linéaire, une fonction affine.
+  \item Calculer l'image d'un nombre et déterminer un antécédent.
+  \item Déterminer une fonction linéaire ou affine à partir d'images données.
+  \item Représenter graphiquement une fonction linéaire, une fonction affine.
+  \item Utiliser ces fonctions pour résoudre des problèmes.
+}{%
+  \item Lier fonction linéaire et proportionnalité.
+  \item Calculer $a=\frac{f(x)}{x}$ et $a=\frac{f(x_1)-f(x_2)}{x_1-x_2}$.
+  \item Utiliser $f(x+x')=f(x)+f(x')$ et $f(kx)=kf(x)$.
+  \item Tracer les droites $y=ax$ et $y=ax+b$, lire une image ou un antécédent sur le graphique.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Papier quadrillé, règle.
+  \item Calculatrice.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,66 à 69.
+}
+
+\ouverture{%
+  \rh{I}{Fonction linéaire : image et antécédent}{2}
+  \rh{II}{Coefficient et propriétés de la fonction linéaire}{2}
+  \rh{III}{Représentation graphique d'une fonction linéaire}{2}
+  \rh{IV}{Fonction affine : image et antécédent}{2}
+  \rh{V}{Coefficient d'une fonction affine}{2}
+  \rh{VI}{Représentation graphique d'une fonction affine}{2,5}
+  \rh{VII}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Une salle de sport propose deux formules. Formule A : $30\U{DH}$ la séance. Formule B : abonnement de $120\U{DH}$ par mois plus $15\U{DH}$ la séance.
+  \begin{enumerate}
+    \item Calculer le prix payé par mois avec chaque formule pour 2, 5 puis 10 séances.
+    \item Exprimer le prix en fonction du nombre $x$ de séances pour chaque formule.
+    \item À partir de combien de séances par mois la formule B est-elle plus avantageuse ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : rencontrer une fonction linéaire ($30x$) et une fonction affine ($15x+120$), puis les comparer graphiquement (partie VI).}
+}
+
+\difficultes{%
+    \item Confondre image et antécédent : l'image se calcule ($f(2)$), l'antécédent se trouve en résolvant $f(x)=k$.
+    \item Croire que $x\mapsto x+3$ est linéaire : faire tester la proportionnalité ($f(0)=3\neq0$).
+    \item Inverser le quotient : $a=\frac{x_1-x_2}{f(x_1)-f(x_2)}$. Écrire « différence des images sur différence des nombres ».
+    \item Tracer $y=ax+b$ en partant de $\coord{b}{0}$ : rappeler que $b=f(0)$, la droite passe par $\coord{0}{b}$.
+}
+
+\begin{deroulement}
+\partie{I}{Fonction linéaire : définition, image et antécédent (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait compléter le tableau des prix par binômes.
+}{%
+  \begin{tabular}{|c|c|c|c|}\hline
+  Séances & 2 & 5 & 10\\\hline
+  Formule A & 60 & 150 & 300\\\hline
+  Formule B & 150 & 195 & 270\\\hline
+  \end{tabular}\\[0.8mm]
+  Avec A, le prix est proportionnel au nombre de séances ; avec B, non.
+}{%
+  Calculent les prix, comparent les deux formules.
+}{%
+  Prix avec la formule A pour 7 séances ?
+}
+\phase{decouverte}{20}{%
+  Fait calculer le quotient prix / séances pour la formule A, rappelle le coefficient de proportionnalité.
+}{%
+  $\frac{60}{2}=\frac{150}{5}=\frac{300}{10}=30$ : coefficient de proportionnalité 30.\\
+  À chaque nombre $x$ de séances, on associe le prix $30x$ : on note $p(x)=30x$.
+}{%
+  Calculent les quotients, écrivent la formule $30\times x$.
+}{%
+  Combien de séances pour $450\U{DH}$ ?
+}
+\phase{institution}{30}{%
+  Dicte la définition et le vocabulaire, traite les exemples 1 et 2.
+}{%
+  \definition{Soit $a$ un nombre réel. La fonction qui à tout nombre $x$ associe le nombre $ax$ est une \textbf{fonction linéaire} de coefficient $a$. On note $f : x\mapsto ax$ ou $f(x)=ax$.\\
+  $f(x)$ est l'\textbf{image} de $x$ ; $x$ est un \textbf{antécédent} de $f(x)$.}
+  \exemple[Exemples]{$x\mapsto3x$ ; \ $x\mapsto-2x$ ; \ $x\mapsto\frac x4$ (coefficient $\frac14$) ; \ $x\mapsto\sqrt2\,x$ sont linéaires. \ $x\mapsto x+3$ et $x\mapsto x^2$ ne le sont pas.}
+  \exemple[Exemples 1 et 2]{$f(x)=3x$ : \ $f(2)=6$ ; \ $f(-5)=-15$ ; \ $f\left(\frac23\right)=2$. \ Antécédent de 12 : $3x=12$, $x=4$ ; antécédent de $-7$ : $-\frac73$.}
+}{%
+  Recopient, calculent les images, résolvent l'équation pour l'antécédent.
+}{%
+  Image de $-1$ et antécédent de $9$ par $f$.
+}
+\phase{application}{35}{%
+  Distribue l'exercice, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Parmi $x\mapsto7x$, \ $x\mapsto x+7$, \ $x\mapsto-x$, \ $x\mapsto x^2$, \ $x\mapsto\frac x3$, lesquelles sont linéaires ?
+    \item $g(x)=-4x$. Calculer les images de $3$ ; $-2$ ; $\frac12$ ; $\sqrt3$, puis les antécédents de $20$ ; $-6$ ; $0$.
+  \end{enumerate}
+  Réponses : 1) $7x$, $-x$ (coefficient $-1$), $\frac x3$. \ 2) $-12$ ; $8$ ; $-2$ ; $-4\sqrt3$. \ Antécédents : $-5$ ; $\frac32$ ; $0$.
+}{%
+  Travaillent individuellement, puis comparent avec leur voisin.
+}{%
+  Erreur fréquente : antécédent de 20 égal à $-80$ (calcul de l'image).
+}
+\phase{evaluation}{20}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  $f(x)=5x$. Calculer $f(-3)$ et l'antécédent de $35$. \quad Réponses : $-15$ ; \ $7$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les confusions image / antécédent.
+}
+
+\pagebreak
+\partie{II}{Coefficient et propriétés de la fonction linéaire (2 h)}
+\phase{decouverte}{20}{%
+  Avec $f(x)=3x$, fait comparer $f(2)+f(3)$ et $f(5)$, puis $f(8)$ et $4f(2)$, puis $\frac{f(4)}{4}$ et 3.
+}{%
+  $f(2)+f(3)=6+9=15=f(5)$ ; \ $f(8)=24=4\times f(2)$ ; \ $\frac{f(4)}{4}=\frac{12}4=3$.
+}{%
+  Calculent, formulent les régularités.
+}{%
+  Comparer $f(10)$ et $f(4)+f(6)$.
+}
+\phase{institution}{35}{%
+  Énonce les deux propriétés, les applique sur un exemple.
+}{%
+  \propriete[Coefficient d'une fonction linéaire]{Si $f$ est linéaire, pour tout $x\neq0$ : \ $a=\dfrac{f(x)}{x}$.}
+  \exemple{$f$ linéaire et $f(3)=-12$ : $a=\frac{-12}{3}=-4$, donc $f(x)=-4x$.}
+  \propriete[Propriété 1]{Si $f$ est linéaire, pour tous réels $x$, $x'$ et $k$ :\\
+  $f(x+x')=f(x)+f(x')$ \quad et \quad $f(kx)=k\,f(x)$.}
+  \exemple{$f$ linéaire, $f(2)=7$ et $f(5)=17{,}5$ : \ $f(7)=f(2)+f(5)=24{,}5$ ; \ $f(6)=3\,f(2)=21$.}
+}{%
+  Recopient, justifient chaque calcul par la propriété utilisée.
+}{%
+  $f(4)=10$ : calculer $f(8)$ sans chercher $a$.
+}
+\phase{application}{40}{%
+  Distribue l'exercice ; la question 3 relie la fonction linéaire aux pourcentages.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item $f$ est linéaire et $f(5)=-15$. Déterminer $f(x)$, puis $f(-4)$ et l'antécédent de $9$.
+    \item $g$ est linéaire et $g(3)=4$. Calculer $g(6)$, $g(9)$ et $g(-3)$.
+    \item Écrire la fonction d'une hausse de $20\,\%$ et d'une baisse de $15\,\%$. Prix d'un article de $250\U{DH}$ après chacune.
+  \end{enumerate}
+  Réponses : 1) $f(x)=-3x$ ; $12$ ; $-3$. \ 2) $g(x)=\frac43x$ ; $8$ ; $12$ ; $-4$. \ 3) $x\mapsto1{,}2x$ et $x\mapsto0{,}85x$ ; $300\U{DH}$ et $212{,}5\U{DH}$.
+}{%
+  Calculent le coefficient, utilisent les propriétés, vérifient à la calculatrice.
+}{%
+  Erreur fréquente : baisse de $15\,\%$ notée $x\mapsto0{,}15x$.
+}
+\phase{evaluation}{25}{%
+  Petit test écrit de deux questions, corrigé aussitôt.
+}{%
+  $f$ linéaire et $f(-2)=8$. 1) Déterminer $f(x)$. \ 2) Calculer $f(3)$ et l'antécédent de $2$.\\
+  Réponses : 1) $f(x)=-4x$. \ 2) $f(3)=-12$ ; antécédent de 2 : $-\frac12$.
+}{%
+  Répondent seuls puis s'autocorrigent.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{III}{Représentation graphique d'une fonction linéaire (2 h)}
+\phase{decouverte}{20}{%
+  Fait placer dans un repère les points $\coord{x}{f(x)}$ pour $f(x)=2x$.
+}{%
+  \begin{tabular}{|c|c|c|c|c|}\hline
+  $x$ & $-1$ & $0$ & $1$ & $2$\\\hline
+  $f(x)=2x$ & $-2$ & $0$ & $2$ & $4$\\\hline
+  \end{tabular}\\[0.8mm]
+  Les points sont alignés avec l'origine $O$ du repère.
+}{%
+  Placent les points, constatent l'alignement.
+}{%
+  Le point $\coord{3}{6}$ est-il sur cette droite ?
+}
+\phase{institution}{35}{%
+  Énonce la propriété 2, trace deux exemples, commente les remarques.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+  \propriete[Propriété 2]{Dans un repère, la représentation graphique de $f : x\mapsto ax$ est la droite d'équation $y=ax$ ; elle passe par $O$ et par $A\coord{1}{a}$. Le coefficient $a$ est sa pente.}
+  \exemple{$f(x)=2x$ : $O$ et $\coord{1}{2}$. \ $g(x)=-\frac12x$ : $O$ et $\coord{2}{-1}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.6mm,y=3.6mm]
+    \repereXV{-2}{3}{-2}{4}
+    \draw[marine,line width=0.7pt,domain=-1:2,samples=2] plot (\x,{2*\x}) node[font=\tiny,right,inner sep=1pt] {$\mathcal{C}_f$};
+    \draw[rouge,line width=0.7pt,domain=-2:3,samples=2] plot (\x,{-0.5*\x}) node[font=\tiny,below,inner sep=1.5pt] {$\mathcal{C}_g$};
+    \fill (1,2) circle (0.9pt); \fill (2,-1) circle (0.9pt);
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque[Remarques importantes]{$M\coord{x}{y}$ est sur la droite si et seulement si $y=ax$. Pour tracer, il suffit de $O$ et d'un autre point. Toute droite passant par $O$, non parallèle à l'axe des ordonnées, représente une fonction linéaire.}
+}{%
+  Recopient, tracent les deux droites sur papier quadrillé.
+}{%
+  Quel point simple utiliser pour tracer $y=-3x$ ?
+}
+\phase{application}{40}{%
+  Distribue l'exercice ; la question 3 se fait par lecture graphique sur la figure projetée.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Tracer $f(x)=3x$ et $g(x)=-\frac23x$.
+    \item La droite d'une fonction linéaire $h$ passe par $A\coord{2}{-6}$. Déterminer $h$. Le point $B\coord{-1}{3}$ est-il sur cette droite ?
+    \item Ci-contre, $\dte{\Delta}$ représente $k$. Lire $k(3)$, puis l'antécédent de $-2$ ; en déduire $k(x)$.
+  \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm]
+    \repereXV{-3}{4}{-2}{3}
+    \draw[marine,line width=0.7pt,domain=-3:4.4,samples=2] plot (\x,{2/3*\x}) node[font=\tiny,above left,inner sep=1pt] {$\Delta$};
+    \draw[densely dashed,line width=0.4pt] (3,0) -- (3,2) -- (0,2);
+    \draw[densely dashed,line width=0.4pt] (-3,0) -- (-3,-2) -- (0,-2);
+    \fill (3,2) circle (0.9pt); \fill (-3,-2) circle (0.9pt);
+  \end{tikzpicture}
+  \end{minipage}\\[0.6mm]
+  Réponses : 1) points $\coord{1}{3}$ et $\coord{3}{-2}$. \ 2) $a=\frac{-6}{2}=-3$, $h(x)=-3x$ ; $h(-1)=3$ : oui. \ 3) $k(3)=2$ ; antécédent de $-2$ : $-3$ ; $k(x)=\frac23x$.
+}{%
+  Tracent, calculent le coefficient, lisent sur le graphique.
+}{%
+  Erreur fréquente : lire l'antécédent sur l'axe des ordonnées.
+}
+\phase{evaluation}{25}{%
+  Question écrite courte, ramasse quelques copies.
+}{%
+  La droite $\dte{D}$ passe par $O$ et $E\coord{4}{2}$. Quelle fonction linéaire représente-t-elle ? Le point $F\coord{-2}{-1}$ est-il sur $\dte{D}$ ?\\
+  Réponses : $f(x)=\frac12x$ ; \ $f(-2)=-1$ : oui.
+}{%
+  Répondent seuls sur une feuille.
+}{%
+  Contrôler la pente : $\frac24=\frac12$.
+}
+
+\partie{IV}{Fonction affine : définition, image et antécédent (2 h)}
+\phase{decouverte}{20}{%
+  Revient à la formule B, fait vérifier que le prix n'est pas proportionnel au nombre de séances.
+}{%
+  $B(x)=15x+120$ : \ $B(0)=120$ ; $B(2)=150$ ; $B(5)=195$ ; $B(10)=270$.\\
+  $\frac{150}{2}=75$ et $\frac{195}{5}=39$ : pas de proportionnalité. On ajoute 120 à une fonction linéaire.
+}{%
+  Calculent les prix, comparent les quotients.
+}{%
+  Prix avec B pour 4 séances ?
+}
+\phase{institution}{35}{%
+  Dicte la définition, présente les cas particuliers et les exemples.
+}{%
+  \definition{Soient $a$ et $b$ deux réels. La fonction $f : x\mapsto ax+b$ est une \textbf{fonction affine} ; $a$ est son coefficient, $b$ son terme constant.\\
+  Si $b=0$, $f$ est linéaire ; si $a=0$, $f$ est constante.}
+  \exemple[Exemples]{$f(x)=2x-3$ ($a=2$, $b=-3$) ; \ $g(x)=-x+5$ ; \ $h(x)=4$ (constante) ; \ $k(x)=3x$ (linéaire).}
+  \exemple[Exemples 1 et 2]{$f(x)=2x-3$ : \ $f(0)=-3$ ; \ $f(4)=5$ ; \ $f\left(-\frac12\right)=-4$. \ Antécédent de 7 : $2x-3=7$, $2x=10$, $x=5$.}
+}{%
+  Recopient, identifient $a$ et $b$, calculent images et antécédent.
+}{%
+  $a$ et $b$ pour $x\mapsto5-x$ ?
+}
+\phase{application}{40}{%
+  Distribue l'exercice, fait passer des élèves au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Parmi $x\mapsto3-2x$, \ $x\mapsto7x$, \ $x\mapsto4$, \ $x\mapsto x^2$, \ $x\mapsto\frac1x$, lesquelles sont affines ? Donner $a$ et $b$.
+    \item $g(x)=-3x+2$. Calculer $g(0)$, $g(2)$, $g(-1)$, $g\left(\frac13\right)$, puis les antécédents de $11$ et de $0$.
+  \end{enumerate}
+  Réponses : 1) $3-2x$ ($a=-2$, $b=3$) ; $7x$ ($a=7$, $b=0$) ; $4$ ($a=0$, $b=4$). \ 2) $2$ ; $-4$ ; $5$ ; $1$ ; antécédents : $-3$ et $\frac23$.
+}{%
+  Travaillent individuellement, résolvent les équations.
+}{%
+  Erreur fréquente : $g(-1)=-3-1+2$.
+}
+\phase{evaluation}{25}{%
+  Question flash, puis devoir court annoncé.
+}{%
+  $h(x)=\frac12x+1$. Calculer $h(4)$ et l'antécédent de $-2$. \quad Réponses : $3$ ; \ $-6$.\\
+  À la maison : $f(x)=5x-4$ ; $f(-2)$, $f\left(\frac15\right)$ et l'antécédent de $21$ ($-14$ ; $-3$ ; $5$).
+}{%
+  Répondent sur l'ardoise, notent le travail.
+}{%
+  Correction du travail en début de séance.
+}
+
+\partie{V}{Coefficient d'une fonction affine (2 h)}
+\phase{decouverte}{20}{%
+  Avec $f(x)=3x+1$, fait calculer le quotient des différences pour deux couples de valeurs.
+}{%
+  $\dfrac{f(5)-f(2)}{5-2}=\dfrac{16-7}{3}=3$ \quad et \quad $\dfrac{f(4)-f(-1)}{4-(-1)}=\dfrac{13-(-2)}{5}=3$.\\
+  On retrouve le coefficient $a=3$.
+}{%
+  Calculent les quotients, conjecturent la propriété.
+}{%
+  Le résultat dépend-il des valeurs choisies ?
+}
+\phase{institution}{35}{%
+  Énonce la propriété du coefficient et la méthode pour déterminer une fonction affine.
+}{%
+  \propriete[Coefficient de la fonction affine ; propriété 3]{Si $f(x)=ax+b$, pour tous réels $x_1\neq x_2$ : \ $a=\dfrac{f(x_1)-f(x_2)}{x_1-x_2}$.\\
+  Une fonction affine est donc déterminée par deux nombres et leurs images : on calcule $a$, puis $b=f(x_1)-a\,x_1$.}
+  \exemple{$f$ affine, $f(1)=5$ et $f(3)=9$ : \ $a=\frac{9-5}{3-1}=2$ ; \ $5=2\times1+b$, $b=3$ ; \ $f(x)=2x+3$.}
+}{%
+  Recopient, refont l'exemple en contrôlant avec $f(3)$.
+}{%
+  Vérifier $f(3)=2\times3+3=9$.
+}
+\phase{application}{35}{%
+  Distribue l'exercice, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item $g$ affine, $g(-1)=7$ et $g(2)=-2$. Déterminer $g(x)$.
+    \item $h$ affine, $h(0)=-1$ et $h(4)=1$. Déterminer $h(x)$ et calculer $h(10)$.
+    \item Un taxi demande $7\U{DH}$ de prise en charge et $2{,}5\U{DH}$ par kilomètre. Exprimer le prix $T(x)$ pour $x\U{km}$, calculer $T(12)$, puis la distance pour $32\U{DH}$.
+  \end{enumerate}
+  Réponses : 1) $a=-3$, $g(x)=-3x+4$. \ 2) $h(x)=\frac12x-1$ ; $h(10)=4$. \ 3) $T(x)=2{,}5x+7$ ; $37\U{DH}$ ; $10\U{km}$.
+}{%
+  Calculent $a$, puis $b$, contrôlent avec la deuxième image.
+}{%
+  Erreur fréquente : $a=\frac{2-(-1)}{-2-7}$ (quotient inversé).
+}
+\phase{evaluation}{15}{%
+  Question écrite rapide.
+}{%
+  $f$ affine, $f(2)=1$ et $f(5)=10$. Déterminer $f(x)$. \quad Réponse : $a=3$, $b=-5$, $f(x)=3x-5$.
+}{%
+  Répondent seuls.
+}{%
+  Contrôle : $f(5)=15-5=10$.
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison.
+}{%
+  $k$ affine, $k(-2)=0$ et $k(2)=6$. Déterminer $k(x)$ et l'antécédent de $12$.\\
+  Réponses : $k(x)=\frac32x+3$ ; antécédent de 12 : $6$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{VI}{Représentation graphique d'une fonction affine (2 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait tracer dans un même repère $x\mapsto2x$ et $x\mapsto2x-3$ à partir de tableaux de valeurs.
+}{%
+  \begin{tabular}{|c|c|c|c|}\hline
+  $x$ & $0$ & $1$ & $2$\\\hline
+  $2x$ & $0$ & $2$ & $4$\\\hline
+  $2x-3$ & $-3$ & $-1$ & $1$\\\hline
+  \end{tabular}\\[0.8mm]
+  Chaque image diminue de 3 : les points sont alignés sur une droite parallèle à celle de $x\mapsto2x$.
+}{%
+  Placent les points, tracent les deux droites, comparent.
+}{%
+  Où la droite de $x\mapsto2x-3$ coupe-t-elle l'axe des ordonnées ?
+}
+\phase{institution}{35}{%
+  Énonce la propriété 4, explique le rôle de $a$ et de $b$, commente les remarques.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+  \propriete[Propriété 4]{Dans un repère, la représentation graphique de $f : x\mapsto ax+b$ est la droite d'équation $y=ax+b$, de pente $a$ et d'ordonnée à l'origine $b$ : elle passe par $\coord{0}{b}$.}
+  \exemple{$f(x)=2x-3$ : points $\coord{0}{-3}$ et $\coord{2}{1}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.6mm,y=3.6mm]
+    \repereXV{-1}{3}{-3}{4}
+    \draw[filet,line width=0.6pt,densely dashed,domain=-1:2,samples=2] plot (\x,{2*\x}) node[font=\tiny,left,inner sep=1pt,text=gris] {$y=2x$};
+    \draw[marine,line width=0.7pt,domain=0:3.5,samples=2] plot (\x,{2*\x-3}) node[font=\tiny,right,inner sep=1pt] {$\mathcal{C}_f$};
+    \fill (0,-3) circle (0.9pt); \fill (2,1) circle (0.9pt);
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque[Remarques importantes]{$M\coord{x}{y}$ est sur la droite si et seulement si $y=ax+b$. Si $a=0$, la droite $y=b$ est parallèle à l'axe des abscisses. Les droites de $x\mapsto ax+b$ et de $x\mapsto ax$ sont parallèles (même pente).}
+}{%
+  Recopient, tracent la droite avec deux points dont $\coord{0}{b}$.
+}{%
+  Pente et ordonnée à l'origine de la droite de $x\mapsto-x+4$ ?
+}
+\phase{application}{35}{%
+  Distribue l'exercice, contrôle la précision des tracés.
+}{%
+  \consigne{Exercice d'application.} $f(x)=\frac12x+1$ et $g(x)=-x+4$.
+  \begin{enumerate}
+    \item Tracer les droites de $f$ et de $g$ dans un même repère.
+    \item Le point $A\coord{4}{3}$ est-il sur la droite de $f$ ?
+    \item Lire les coordonnées du point d'intersection des deux droites, puis vérifier par le calcul.
+  \end{enumerate}
+  Réponses : 1) $f$ : $\coord{0}{1}$, $\coord{2}{2}$ ; \ $g$ : $\coord{0}{4}$, $\coord{4}{0}$. \ 2) $f(4)=3$ : oui. \ 3) $\coord{2}{2}$ : $\frac12x+1=-x+4$ donne $x=2$.
+}{%
+  Tracent, lisent puis résolvent l'équation $f(x)=g(x)$.
+}{%
+  Erreur fréquente : placer $\coord{1}{0}$ au lieu de $\coord{0}{1}$.
+}
+\phase{application}{35}{%
+  Revient à la situation-problème : fait tracer les deux formules et lire la réponse.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+  $A(x)=30x$ (linéaire) et $B(x)=15x+120$ (affine).\\
+  Les droites se coupent au point $\coord{8}{240}$ : $30x=15x+120$, $x=8$.\\
+  Pour moins de 8 séances, A est moins chère ; pour 8 séances, même prix ($240\U{DH}$) ; au-delà, B est plus avantageuse.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.8mm,y=0.08mm]
+    \foreach \k in {2,4,...,12} {\draw[filet!80,line width=0.15pt] (\k,0) -- (\k,360);}
+    \foreach \k in {60,120,...,360} {\draw[filet!80,line width=0.15pt] (0,\k) -- (12,\k);}
+    \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (0,0) -- (13,0) node[font=\tiny,above left,inner sep=1pt] {séances};
+    \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (0,0) -- (0,400) node[font=\tiny,right,inner sep=1pt] {DH};
+    \foreach \k in {4,8,12} {\node[font=\tiny,below,inner sep=1pt] at (\k,0) {$\k$};}
+    \foreach \k in {120,240,360} {\node[font=\tiny,left,inner sep=1pt] at (0,\k) {$\k$};}
+    \draw[marine,line width=0.7pt] (0,0) -- (12,360) node[font=\tiny,left,inner sep=1.5pt] {A};
+    \draw[rouge,line width=0.7pt] (0,120) -- (12,300) node[font=\tiny,below,inner sep=1.5pt] {B};
+    \draw[densely dashed,line width=0.4pt] (8,0) -- (8,240) -- (0,240);
+    \fill (8,240) circle (1pt);
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Tracent avec une échelle adaptée, comparent les prix sur le graphique.
+}{%
+  Quelle formule choisir pour 10 séances ? (B : $270\U{DH}$ contre $300\U{DH}$)
+}
+\phase{evaluation}{25}{%
+  Question écrite, ramasse quelques copies.
+}{%
+  La droite d'une fonction affine $f$ passe par $C\coord{0}{-1}$ et $D\coord{2}{3}$. Déterminer $f(x)$, puis tracer la droite.\\
+  Réponse : $b=-1$ ; $a=\frac{3-(-1)}{2-0}=2$ ; \ $f(x)=2x-1$.
+}{%
+  Répondent seuls sur une feuille.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{VII}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau comparatif des deux fonctions.
+}{%
+  Linéaire : $f(x)=ax$, \ $a=\frac{f(x)}{x}$, \ droite passant par $O$, \ $f(x+x')=f(x)+f(x')$, \ $f(kx)=kf(x)$.\\
+  Affine : $f(x)=ax+b$, \ $a=\frac{f(x_1)-f(x_2)}{x_1-x_2}$, \ $b=f(0)$, \ droite de pente $a$ passant par $\coord{0}{b}$.
+}{%
+  Complètent le tableau dans leur cahier.
+}{%
+  Questions orales : image, antécédent, coefficient.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $f$ linéaire et $f(-3)=12$. Déterminer $f(x)$ et calculer $f(5)$. \hfill $f(x)=-4x$ ; $-20$
+    \item (2 pts) $g(x)=3x-2$. Calculer $g(-1)$ et l'antécédent de 10. \hfill $-5$ ; $4$
+    \item (3 pts) $h$ affine, $h(1)=4$ et $h(3)=0$. Déterminer $h(x)$. \hfill $h(x)=-2x+6$
+    \item (3 pts) Tracer la droite de $h$. Le point $E\coord{2}{2}$ est-il sur cette droite ? Où coupe-t-elle l'axe des abscisses ? \hfill oui ; $\coord{3}{0}$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un problème d'approfondissement.
+}{%
+  \consigne{Soutien.} $f(x)=2x$ : image de 4, antécédent de $-6$, tracé ($8$ ; $-3$ ; points $O$ et $\coord{1}{2}$).\\
+  \consigne{Approfondissement.} Offre 1 : $1\U{DH}$ la minute ; offre 2 : $40\U{DH}$ plus $0{,}5\U{DH}$ la minute. À partir de quelle durée l'offre 2 est-elle avantageuse ? ($x=0{,}5x+40$ donne $80\U{min}$ : au-delà de 80 minutes.)
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

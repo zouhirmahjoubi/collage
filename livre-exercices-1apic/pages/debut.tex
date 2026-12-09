@@ -1,0 +1,91 @@
+% Pages de début : page de titre, avant-propos et mode d'emploi, sommaire.
+% ---------------------------------------------------------------------
+%  Page de titre
+% ---------------------------------------------------------------------
+\thispagestyle{vide}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[marine] ([yshift=-14mm]current page.north west) rectangle ([yshift=-16mm]current page.north east);
+  \fill[orange] ([yshift=-16mm]current page.north west) rectangle ([yshift=-17.2mm,xshift=60mm]current page.north west);
+\end{tikzpicture}
+\vspace*{38mm}
+\begin{center}
+{\sffamily\small\color{gris}\textsc{Lycée Collégial Ibno Sina}\enspace·\enspace Essaouira}\par
+\vspace{26mm}
+{\sffamily\bfseries\fontsize{38}{44}\selectfont\color{marine}Mathématiques}\par
+\vspace{5mm}
+{\sffamily\fontsize{20}{24}\selectfont\color{gris}Exercices et corrigés}\par
+\vspace{6mm}
+{\color{orange}\rule{36mm}{1.6pt}}\par
+\vspace{6mm}
+{\sffamily\large 1\textsuperscript{re} année du cycle secondaire collégial (1APIC)}\par
+\vspace{2mm}
+{\sffamily\color{gris}Semestre 1 et semestre 2\enspace·\enspace \nbchapitres{} chapitres\enspace·\enspace \nbexercices{} exercices corrigés}\par
+\vspace{30mm}
+\IfFileExists{couverture/embleme-ibno-sina.pdf}{\includegraphics[width=34mm]{couverture/embleme-ibno-sina.pdf}\par}{}
+\vfill
+{\sffamily\bfseries\large Pr. Zouhir Mahjoubi}\par
+\vspace{1mm}
+{\sffamily\small\color{gris}Année scolaire 2026 / 2027}\par
+\end{center}
+\clearpage
+
+% ---------------------------------------------------------------------
+%  Avant-propos et mode d'emploi
+% ---------------------------------------------------------------------
+\thispagestyle{simple}
+\phantomsection\label{mode-emploi}%
+\bookmark[level=0,dest=\csname @currentHref\endcsname]{Comment utiliser ce livre}%
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{marine}Comment utiliser ce livre}\par
+\vspace{2mm}{\color{orange}\rule{28mm}{1.4pt}}\par\vspace{7mm}
+
+Ce livre réunit \nbexercices{} exercices originaux couvrant tout le programme de mathématiques
+de la première année du collège, dans l'ordre de la progression de l'année. Chaque exercice est suivi,
+à la fin de son chapitre, d'un corrigé complet.
+
+\vspace{6mm}
+{\sffamily\bfseries\large\color{marine}Un chapitre, trois temps}\par\vspace{3mm}
+\begin{tabularx}{\linewidth}{@{}>{\leavevmode\color{marine}\sffamily\bfseries}p{38mm}X@{}}
+L'ouverture & Les objectifs du chapitre et \emph{l'essentiel du cours} : les définitions, règles et
+propriétés à connaître avant de commencer.\\[3mm]
+Les exercices & Rangés en trois niveaux de difficulté. Le titre de chaque exercice indique la compétence
+travaillée, et un lien renvoie à la page de son corrigé.\\[3mm]
+Les corrigés & Regroupés à la fin du chapitre. Les étapes sont détaillées, les propriétés utilisées
+sont citées, et les résultats sont mis en évidence comme ceci : \rep{$A=27$}.\\
+\end{tabularx}
+
+\vspace{7mm}
+{\sffamily\bfseries\large\color{marine}Trois niveaux}\par\vspace{3mm}
+\begin{tabularx}{\linewidth}{@{}p{16mm}>{\sffamily\bfseries}p{40mm}X@{}}
+\etoiles{1} & Je m'entraîne & Appliquer directement une règle ou une méthode du cours.\\[3mm]
+\etoiles{2} & J'approfondis & Enchaîner plusieurs étapes, résoudre un problème simple, justifier.\\[3mm]
+\etoiles{3} & Je relève le défi & Raisonner, démontrer, chercher : pour aller plus loin.\\
+\end{tabularx}
+
+\vspace{7mm}
+{\sffamily\bfseries\large\color{marine}Conseils de travail}\par\vspace{3mm}
+\begin{itemize}[itemsep=4pt]
+\item Relis \emph{l'essentiel du cours} avant de commencer les exercices du chapitre.
+\item Cherche chaque exercice seul, au brouillon, avant de regarder le corrigé.
+\item Si tu bloques, relis l'énoncé et l'aide éventuelle, puis lis seulement le début du corrigé.
+\item Compare ensuite ta rédaction avec le corrigé : la justification compte autant que le résultat.
+\item Vérifie tes calculs : un ordre de grandeur ou un calcul inverse permet souvent de repérer une erreur.
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=fond,colframe=fond,arc=2mm,left=5mm,right=5mm,top=3mm,bottom=3mm]
+\small Dans les figures, les longueurs sont en centimètres sauf indication contraire. Lorsqu'une
+figure n'est pas en vraie grandeur, l'énoncé le précise. On prend $\pi\approx3,14$ quand un calcul
+numérique est demandé.
+\end{tcolorbox}
+\clearpage
+
+% ---------------------------------------------------------------------
+%  Sommaire
+% ---------------------------------------------------------------------
+\thispagestyle{simple}
+\phantomsection\label{sommaire}%
+\bookmark[level=0,dest=\csname @currentHref\endcsname]{Sommaire}%
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{marine}Sommaire}\par
+\vspace{2mm}
+\input{gen/sommaire.tex}
+\clearpage

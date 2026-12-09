@@ -1,0 +1,404 @@
+% Fiche S2, chapitre 18 : Prisme droit et cylindre (8 h)
+% Vérification des calculs et des figures : verif/f18.py (valeur approchée de pi : 3,14)
+\begin{fiche}{2}{18}{Prisme droit et cylindre}{8}
+
+\cadre{%
+  \item Droites et plans parallèles ou perpendiculaires (observation).
+  \item Aires du rectangle, du carré, du triangle et du disque.
+  \item Périmètres ; périmètre du cercle $2\times\pi\times r$.
+  \item Conversions d'unités de longueur et d'aire.
+}{%
+  \item Reconnaître un prisme droit et un cylindre de révolution, et utiliser leur vocabulaire.
+  \item Reconnaître et construire le patron d'un cube, d'un pavé droit, d'un prisme droit, d'un cylindre.
+  \item Calculer l'aire latérale, l'aire totale et le volume d'un prisme droit et d'un cylindre.
+  \item Convertir des unités de volume et de contenance.
+}{%
+  \item Nommer bases, faces latérales, arêtes latérales et hauteur d'un prisme droit.
+  \item Construire un patron en vraie grandeur.
+  \item Utiliser $\mathcal{A}_L=P_B\times h$, $\mathcal{A}_T=\mathcal{A}_L+2\times\mathcal{A}_B$ et $V=\mathcal{A}_B\times h$.
+  \item Utiliser $\pi\approx3{,}14$ pour le cylindre.
+  \item Utiliser $1\U{dm^3}=1\U{L}=1\,000\U{cm^3}$.
+}{%
+  \item Solides et boîtes (pavé, prisme, cylindre).
+  \item Patrons à découper, colle, ciseaux.
+  \item Règle, équerre, compas, calculatrice.
+  \item Manuel de l'élève, fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,176 à 190.
+}
+
+\ouverture{%
+  \rh{I}{Le prisme droit : vocabulaire et patrons}{2}
+  \rh{II}{L'aire latérale et le volume d'un prisme droit}{2,5}
+  \rh{III}{Cylindre de révolution : patron, aire latérale et volume}{2}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour arroser le jardin du collège, on hésite entre deux réservoirs : un réservoir en forme de pavé droit de $1\U{m}$ sur $0{,}8\U{m}$ et de hauteur $0{,}5\U{m}$, et une citerne cylindrique de rayon $0{,}5\U{m}$ et de hauteur $1\U{m}$.
+  \begin{enumerate}
+    \item Lequel contient le plus d'eau ? Combien de litres ?
+    \item On peint la paroi latérale de chacun. Quelle surface faut-il peindre ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : nommer les deux solides (parties I et III), puis faire sentir le besoin des formules de l'aire latérale et du volume (parties II et III), avec $\pi\approx3{,}14$.}
+}
+
+\difficultes{%
+    \item Confondre aire latérale et aire totale : colorier les deux bases d'une autre couleur sur le patron.
+    \item Multiplier trois longueurs pour tout prisme : écrire d'abord l'aire de la base, puis $V=\mathcal{A}_B\times h$.
+    \item Erreurs d'unités ($1\U{dm^3}=100\U{cm^3}$) : construire le tableau de conversion des volumes, trois chiffres par unité.
+    \item Patron du cylindre : prendre le diamètre comme longueur du rectangle ; dérouler une boîte pour voir le périmètre.
+}
+
+\begin{deroulement}
+\partie{I}{Le prisme droit : vocabulaire et patrons (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, montre une boîte en forme de pavé et une boîte cylindrique, recueille les estimations.
+}{%
+  Le réservoir est un \textbf{pavé droit}, la citerne un \textbf{cylindre}. Pour comparer, il faut calculer leurs volumes (partie II et partie III) et leurs aires latérales.\\
+  Estimations des élèves notées au tableau.
+}{%
+  Nomment les solides, proposent une réponse sans calcul.
+}{%
+  Quelle grandeur mesure « ce que contient » un réservoir ?
+}
+\phase{decouverte}{20}{%
+  Fait observer trois boîtes (sucre, fromage triangulaire, chocolat hexagonal) et compléter le tableau.
+}{%
+  \consigne{Activité 1.} Compter les faces, les sommets et les arêtes.\\[0.5mm]
+  \begin{tabular}{|l|c|c|c|}\hline
+  Solide & faces & sommets & arêtes\\\hline
+  pavé (base à 4 côtés) & 6 & 8 & 12\\\hline
+  prisme à base triangulaire & 5 & 6 & 9\\\hline
+  prisme à base hexagonale & 8 & 12 & 18\\\hline
+  \end{tabular}\\[0.5mm]
+  Chaque solide a deux faces superposables et parallèles ; les autres faces sont des rectangles.
+}{%
+  Manipulent, comptent, comparent par groupes.
+}{%
+  Quelles faces sont « pareilles » et face à face ?
+}
+\phase{institution}{25}{%
+  Dicte la définition et le vocabulaire sur la figure en perspective.
+}{%
+  \definition[Définition : prisme droit]{%
+  \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{prisme droit} est un solide qui a :\\
+  deux \textbf{bases} : deux polygones superposables situés dans des plans parallèles ;\\
+  des \textbf{faces latérales} qui sont des rectangles ;\\
+  des \textbf{arêtes latérales} parallèles et de même longueur, appelée la \textbf{hauteur} $h$ du prisme.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,line join=round,font=\scriptsize]
+    \coordinate (A) at (0,0); \coordinate (B) at (1.8,0); \coordinate (C) at (0.8,0.55);
+    \coordinate (D) at (0,1.5); \coordinate (E) at (1.8,1.5); \coordinate (F) at (0.8,2.05);
+    \fill[fondsarcelle] (D) -- (E) -- (F) -- cycle;
+    \draw[line width=0.6pt] (A) -- (B) -- (E) -- (D) -- cycle (D) -- (F) -- (E);
+    \draw[line width=0.5pt,dashed] (A) -- (C) -- (B) (C) -- (F);
+    \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$}; \node[right] at (E) {$E$}; \node[above] at (F) {$F$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \exemple{$ABCDEF$ est un prisme droit à base triangulaire : bases $ABC$ et $DEF$ ; arêtes latérales $\seg{AD}$, $\seg{BE}$, $\seg{CF}$ ; faces latérales $ABED$, $BCFE$, $ACFD$.}
+  \remarque{Le nombre de faces latérales est égal au nombre de côtés de la base. Le pavé droit (six faces rectangulaires) et le cube (six faces carrées) sont des prismes droits.}
+}{%
+  Recopient, repassent en couleur les bases et les arêtes latérales.
+}{%
+  Combien de faces latérales a un prisme à base pentagonale ? (5)
+}
+\phase{application}{20}{%
+  Fait répondre sur la figure du prisme $ABCDEF$, puis compléter une ligne du tableau.
+}{%
+  \consigne{Exercice d'application.} Sur le prisme $ABCDEF$ : citer deux arêtes parallèles, deux arêtes perpendiculaires, deux faces parallèles, une face perpendiculaire à la base $ABC$. Combien de faces, de sommets et d'arêtes a un prisme droit à base pentagonale ?\\
+  Réponses : $\seg{AD}$ et $\seg{BE}$ ; $\seg{AB}$ et $\seg{AD}$ ; $ABC$ et $DEF$ ; $ABED$. \ Base à 5 côtés : $5+2=7$ faces, $2\times5=10$ sommets, $3\times5=15$ arêtes.
+}{%
+  Repèrent les éléments sur la figure et sur un modèle en carton.
+}{%
+  Erreur fréquente : compter les arêtes cachées deux fois ou les oublier.
+}
+\phase{institution}{20}{%
+  Déplie une boîte cubique devant la classe, dicte la définition du patron.
+}{%
+  \definition[Définition : patron]{%
+  \begin{minipage}[t]{0.72\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{patron} d'un solide est un dessin qui permet de fabriquer ce solide par pliage, sans que deux faces se superposent.\\
+  Patron d'un \textbf{cube} : six carrés superposables (ci-contre).\\
+  Patron d'un \textbf{pavé droit} : six rectangles, égaux deux à deux (faces opposées).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.25\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4.5mm,y=4.5mm,line join=round]
+    \foreach \y in {0,1,2,3}{\draw[line width=0.6pt,fill=fondsarcelle] (1,\y) rectangle (2,\y+1);}
+    \draw[line width=0.6pt,fill=fondsarcelle] (0,2) rectangle (1,3) (2,2) rectangle (3,3);
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Deux côtés qui se rejoignent au pliage doivent avoir la même longueur.}
+}{%
+  Recopient, découpent et plient un patron de cube distribué.
+}{%
+  Combien de faces a le patron d'un cube ? (6)
+}
+\phase{application}{15}{%
+  Fait trouver les dimensions des faces, puis construire le patron en vraie grandeur.
+}{%
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} Construire un patron d'un pavé droit de longueur $4\U{cm}$, de largeur $3\U{cm}$ et de hauteur $2\U{cm}$.\\
+  Réponse : six rectangles : deux de $4\U{cm}$ sur $3\U{cm}$, deux de $4\U{cm}$ sur $2\U{cm}$, deux de $3\U{cm}$ sur $2\U{cm}$. Un patron possible est ci-contre (réduit au quart).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.27\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.5mm,y=2.5mm,line join=round,font=\scriptsize]
+    \draw[line width=0.5pt,fill=fondsarcelle] (2,0) rectangle (6,2) (2,2) rectangle (6,5) (2,5) rectangle (6,7) (2,7) rectangle (6,10) (0,2) rectangle (2,5) (6,2) rectangle (8,5);
+    \node[below] at (4,0) {$4$}; \node[right] at (6,1) {$2$}; \node[right] at (6,8.5) {$3$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Calculent les dimensions, construisent à la règle et à l'équerre.
+}{%
+  Les côtés qui se rejoignent ont-ils la même longueur ?
+}
+\phase{devoir}{5}{%
+  Donne le patron à construire à la maison.
+}{%
+  Construire un patron d'un cube d'arête $3\U{cm}$, le découper et le plier. Quelle est l'aire du patron ?\\
+  Réponse : six carrés de $3\U{cm}$ de côté : $6\times3\times3=54\U{cm^2}$.
+}{%
+  Notent le travail.
+}{%
+  Contrôle des cubes à la séance suivante.
+}
+
+\partie{II}{L'aire latérale et le volume d'un prisme droit (2 h 30 min)}
+\phase{decouverte}{15}{%
+  Distribue le patron du prisme, fait calculer l'aire de chaque face latérale.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 2.} Patron d'un prisme droit de hauteur $6\U{cm}$ ; sa base est un triangle rectangle de côtés $3\U{cm}$, $4\U{cm}$ et $5\U{cm}$ (figure réduite au quart).\\
+  Faces latérales : $3\times6=18$ ; \ $4\times6=24$ ; \ $5\times6=30$ ; \ total : $72\U{cm^2}$.\\
+  On remarque : $(3+4+5)\times6=12\times6=72$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.5mm,y=2.5mm,line join=round,font=\scriptsize]
+    \draw[line width=0.5pt,fill=fondsarcelle] (0,0) rectangle (3,6) (3,0) rectangle (7,6) (7,0) rectangle (12,6);
+    \draw[line width=0.5pt,fill=fondorange] (3,6) -- (7,6) -- (3,9) -- cycle (3,0) -- (7,0) -- (3,-3) -- cycle;
+    \node at (1.5,3) {$3$}; \node at (5,3) {$4$}; \node at (9.5,3) {$5$}; \node[right] at (12,3) {$6$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Calculent les trois aires, remarquent le lien avec le périmètre de la base.
+}{%
+  Que représente $3+4+5$ ? (le périmètre de la base)
+}
+\phase{institution}{20}{%
+  Énonce la propriété de l'aire latérale et la formule de l'aire totale.
+}{%
+  \propriete[Aire latérale et aire totale d'un prisme droit]{L'aire latérale est la somme des aires des faces latérales :\\
+  $\mathcal{A}_L=P_B\times h$ \quad (périmètre de la base $\times$ hauteur).\\
+  L'aire totale : \ $\mathcal{A}_T=\mathcal{A}_L+2\times\mathcal{A}_B$ \quad ($\mathcal{A}_B$ : aire d'une base).}
+  \exemple{Prisme de l'activité 2 : $\mathcal{A}_L=12\times6=72\U{cm^2}$ ; $\mathcal{A}_B=\frac{3\times4}{2}=6\U{cm^2}$ ; $\mathcal{A}_T=72+2\times6=84\U{cm^2}$.}
+}{%
+  Recopient, colorient la surface latérale et les deux bases sur le patron.
+}{%
+  Pourquoi ajoute-t-on deux fois l'aire de la base ?
+}
+\phase{application}{25}{%
+  Donne l'exercice, puis revient à la question 2 pour le réservoir.
+}{%
+  \consigne{Exercice d'application.} Calculer l'aire latérale et l'aire totale :\\
+  1) prisme de hauteur $7\U{cm}$, base triangle rectangle de côtés $3$, $4$ et $5\U{cm}$ ;\\
+  2) prisme de hauteur $6\U{cm}$, base carré de côté $2{,}5\U{cm}$.\\
+  Réponses : 1) $\mathcal{A}_L=12\times7=84\U{cm^2}$ ; $\mathcal{A}_T=84+2\times6=96\U{cm^2}$. \ 2) $\mathcal{A}_L=10\times6=60\U{cm^2}$ ; $\mathcal{A}_T=60+2\times6{,}25=72{,}5\U{cm^2}$.\\
+  \consigne{Retour à la situation.} Réservoir : $P_B=2\times(1+0{,}8)=3{,}6\U{m}$, $\mathcal{A}_L=3{,}6\times0{,}5=1{,}8\U{m^2}$ à peindre.
+}{%
+  Calculent le périmètre de la base, puis les aires.
+}{%
+  Erreur fréquente : $\mathcal{A}_T=\mathcal{A}_L+\mathcal{A}_B$ (une seule base).
+}
+\phase{decouverte}{15}{%
+  Montre un cube de $1\U{dm}$ d'arête rempli de cubes de $1\U{cm}$, fait compter.
+}{%
+  \consigne{Activité 3.} Un cube de $1\U{cm}$ d'arête contient $10\times10\times10=1\,000$ cubes de $1\U{mm}$ : $1\U{cm^3}=1\,000\U{mm^3}$.\\
+  De même $1\U{dm^3}=1\,000\U{cm^3}$ et $1\U{m^3}=1\,000\U{dm^3}$.\\
+  Un pavé de $5\U{cm}$ sur $3\U{cm}$ et de hauteur $2\U{cm}$ contient $5\times3=15$ cubes par couche et 2 couches : $15\times2=30\U{cm^3}$.
+}{%
+  Comptent par couches, complètent les égalités.
+}{%
+  Combien de cubes de $1\U{cm}$ dans un pavé de $4\times2\times3\U{cm}$ ? (24)
+}
+\phase{institution}{20}{%
+  Énonce la formule du volume et le tableau des unités.
+}{%
+  \propriete[Volume d'un prisme droit]{$V=\mathcal{A}_B\times h$ \quad (aire de la base $\times$ hauteur).\\
+  Pavé droit : $V=L\times\ell\times h$. \quad Cube d'arête $a$ : $V=a\times a\times a$.}
+  \regle[Unités de volume et de contenance]{$1\U{m^3}=1\,000\U{dm^3}$ ; \ $1\U{dm^3}=1\,000\U{cm^3}$ ; \ $1\U{cm^3}=1\,000\U{mm^3}$.\\
+  $1\U{L}=1\U{dm^3}$ ; \ $1\U{mL}=1\U{cm^3}$ ; \ $1\U{L}=100\U{cL}=1\,000\U{mL}$.}
+}{%
+  Recopient, construisent le tableau de conversion (trois colonnes par unité).
+}{%
+  $1\U{m^3}$ correspond à combien de litres ? ($1\,000\U{L}$)
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait écrire chaque fois l'aire de la base avant le volume.
+}{%
+  \consigne{Exercice d'application.} 1) Calculer le volume : pavé de $6$, $4$ et $2{,}5\U{cm}$ ; cube d'arête $3\U{cm}$ ; prisme de hauteur $10\U{cm}$, base triangle rectangle de côtés de l'angle droit $6$ et $4\U{cm}$ ; prisme de hauteur $8\U{cm}$, base d'aire $15{,}5\U{cm^2}$.\\
+  2) Convertir : $2{,}5\U{dm^3}$ en $\mathrm{cm^3}$ ; $750\U{cm^3}$ en L ; $3{,}2\U{m^3}$ en L ; $33\U{cL}$ en mL.\\
+  Réponses : 1) $60\U{cm^3}$ ; $27\U{cm^3}$ ; $\frac{6\times4}{2}\times10=120\U{cm^3}$ ; $124\U{cm^3}$. \ 2) $2\,500\U{cm^3}$ ; $0{,}75\U{L}$ ; $3\,200\U{L}$ ; $330\U{mL}$.\\
+  \consigne{Retour à la situation.} Réservoir : $V=1\times0{,}8\times0{,}5=0{,}4\U{m^3}=400\U{L}$.
+}{%
+  Calculent, convertissent avec le tableau.
+}{%
+  Erreur fréquente : $6\times4\times10$ pour le prisme triangulaire (oubli de diviser par 2).
+}
+\phase{evaluation}{20}{%
+  Propose le problème du bassin, corrige au tableau.
+}{%
+  \consigne{Évaluation formative.} Un bassin a la forme d'un pavé droit de $2{,}5\U{m}$ sur $1{,}2\U{m}$ et de profondeur $0{,}8\U{m}$. Calculer son volume en $\mathrm{m^3}$, puis sa contenance en litres.\\
+  Réponse : $V=2{,}5\times1{,}2\times0{,}8=2{,}4\U{m^3}=2\,400\U{dm^3}=2\,400\U{L}$.
+}{%
+  Résolvent seuls, comparent leurs conversions.
+}{%
+  Relever les erreurs de conversion pour le soutien.
+}
+\phase{devoir}{10}{%
+  Donne le problème de l'aquarium.
+}{%
+  Un aquarium a la forme d'un pavé droit de $50\U{cm}$ sur $30\U{cm}$ et de hauteur $40\U{cm}$. Combien de litres contient-il quand il est plein ?\\
+  Réponse : $V=50\times30\times40=60\,000\U{cm^3}=60\U{dm^3}=60\U{L}$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Cylindre de révolution : patron, aire latérale et volume (2 h)}
+\phase{decouverte}{25}{%
+  Fait construire le patron d'une tirelire à partir d'un rectangle de $15\U{cm}$ sur $8\U{cm}$, enroulé pour former la surface latérale.
+}{%
+  \consigne{Activité 4.} Le rectangle de $15\U{cm}$ sur $8\U{cm}$ est enroulé : la hauteur de la tirelire est $8\U{cm}$ et le périmètre de sa base est $15\U{cm}$.\\
+  Diamètre de la base : $d=15\div\pi\approx15\div3{,}14\approx4{,}78\U{cm}$ (au centième), rayon $\approx2{,}39\U{cm}$.\\
+  On trace les deux disques de base contre le rectangle, on découpe et on assemble.
+}{%
+  Enroulent le rectangle, calculent le diamètre, tracent les disques au compas.
+}{%
+  La longueur du rectangle correspond à quoi sur la tirelire ?
+}
+\phase{institution}{20}{%
+  Dicte la définition, le vocabulaire et la description du patron.
+}{%
+  \definition[Définition : cylindre de révolution]{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{cylindre de révolution} est un solide qui a deux \textbf{bases} : deux disques superposables de rayon $r$, dans des plans parallèles ; sa surface latérale est un rectangle enroulé autour des bases.\\
+  La \textbf{hauteur} $h$ est la longueur du segment $\seg{OO'}$ qui joint les centres des bases.\\
+  \textbf{Patron} : un rectangle de longueur $2\times\pi\times r$ (le périmètre de la base) et de largeur $h$, et deux disques de rayon $r$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,line join=round,font=\scriptsize]
+    \fill[fondsarcelle] (0,1.8) ellipse[x radius=0.6,y radius=0.2];
+    \draw[line width=0.6pt] (0,1.8) ellipse[x radius=0.6,y radius=0.2];
+    \draw[line width=0.5pt,dashed] (0.6,0) arc[start angle=0,end angle=180,x radius=0.6,y radius=0.2];
+    \draw[line width=0.6pt] (-0.6,0) arc[start angle=180,end angle=360,x radius=0.6,y radius=0.2];
+    \draw[line width=0.6pt] (-0.6,0) -- (-0.6,1.8) (0.6,0) -- (0.6,1.8);
+    \draw[line width=0.5pt,dashed] (0,0) -- (0,1.8);
+    \draw[line width=0.5pt] (0,1.8) -- (0.6,1.8) node[midway,above] {$r$};
+    \fill (0,0) circle (0.7pt) (0,1.8) circle (0.7pt);
+    \node[below] at (0,-0.2) {$O$}; \node at (-0.24,1.8) {$O'$};
+    \draw[<->,line width=0.4pt] (0.85,0) -- (0.85,1.8) node[midway,right] {$h$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, repèrent bases, hauteur et rayon sur une boîte de conserve.
+}{%
+  Quelle est la forme de la surface latérale dépliée ?
+}
+\phase{institution}{20}{%
+  Énonce les formules, insiste sur la valeur approchée de $\pi$, traite l'exemple.
+}{%
+  \propriete[Aire latérale et volume d'un cylindre]{$\mathcal{A}_L=P_B\times h=2\times\pi\times r\times h$ \qquad $\mathcal{A}_T=\mathcal{A}_L+2\times\mathcal{A}_B$\\
+  $V=\mathcal{A}_B\times h=\pi\times r\times r\times h$ \qquad on prend $\pi\approx3{,}14$ (résultats approchés).}
+  \exemple{$r=3\U{cm}$, $h=5\U{cm}$ : $P_B\approx2\times3{,}14\times3=18{,}84\U{cm}$ ; $\mathcal{A}_L\approx18{,}84\times5=94{,}2\U{cm^2}$ ; $\mathcal{A}_B\approx3{,}14\times3\times3=28{,}26\U{cm^2}$ ; $V\approx28{,}26\times5=141{,}3\U{cm^3}$.}
+}{%
+  Recopient, refont l'exemple à la calculatrice.
+}{%
+  Pourquoi écrit-on « $\approx$ » ?
+}
+\phase{application}{30}{%
+  Donne l'exercice, puis fait terminer la situation-problème.
+}{%
+  \consigne{Exercice d'application.} Un cylindre a pour rayon $3\U{cm}$ et pour hauteur $10\U{cm}$. Calculer le périmètre d'une base, l'aire latérale, l'aire totale et le volume.\\
+  Réponses : $P_B\approx18{,}84\U{cm}$ ; $\mathcal{A}_L\approx188{,}4\U{cm^2}$ ; $\mathcal{A}_T\approx188{,}4+2\times28{,}26=244{,}92\U{cm^2}$ ; $V\approx282{,}6\U{cm^3}$.\\
+  \consigne{Retour à la situation.} Citerne : $\mathcal{A}_L\approx2\times3{,}14\times0{,}5\times1=3{,}14\U{m^2}$ ; $V\approx3{,}14\times0{,}5\times0{,}5\times1=0{,}785\U{m^3}=785\U{L}$.\\
+  Conclusion : la citerne contient le plus ($785\U{L}>400\U{L}$) ; à peindre : $1{,}8\U{m^2}$ et environ $3{,}14\U{m^2}$.
+}{%
+  Calculent à la calculatrice, arrondissent si besoin, concluent.
+}{%
+  Erreur fréquente : $\pi\times r\times2\times h$ confondu avec $\pi\times r\times r\times h$.
+}
+\phase{evaluation}{15}{%
+  Propose l'exercice, corrige aussitôt.
+}{%
+  \consigne{Évaluation formative.} Un cylindre a pour rayon $AM=4\U{cm}$ et pour hauteur $AB=7\U{cm}$. Calculer son aire latérale, son aire totale et son volume ($\pi\approx3{,}14$).\\
+  Réponses : $\mathcal{A}_L\approx2\times3{,}14\times4\times7=175{,}84\U{cm^2}$ ; $\mathcal{A}_B\approx50{,}24\U{cm^2}$ ; $\mathcal{A}_T\approx276{,}32\U{cm^2}$ ; $V\approx351{,}68\U{cm^3}$.
+}{%
+  Répondent seuls, puis s'autocorrigent.
+}{%
+  Relever les confusions entre aire et volume.
+}
+\phase{devoir}{10}{%
+  Donne le problème de la boîte de conserve.
+}{%
+  Une boîte de conserve a un diamètre de $8\U{cm}$ et une hauteur de $11\U{cm}$. Calculer l'aire de son étiquette (surface latérale) et son volume.\\
+  Réponses : $\mathcal{A}_L\approx3{,}14\times8\times11=276{,}32\U{cm^2}$ ; $V\approx3{,}14\times4\times4\times11=552{,}64\U{cm^3}$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau comparatif prisme droit / cylindre.
+}{%
+  \begin{tabular}{|l|c|c|}\hline
+  & prisme droit & cylindre de révolution\\\hline
+  bases & deux polygones & deux disques de rayon $r$\\\hline
+  aire latérale & $P_B\times h$ & $2\times\pi\times r\times h$\\\hline
+  aire totale & \multicolumn{2}{c|}{$\mathcal{A}_L+2\times\mathcal{A}_B$}\\\hline
+  volume & $\mathcal{A}_B\times h$ & $\pi\times r\times r\times h$\\\hline
+  \end{tabular}\\[0.5mm]
+  Unités : $1\U{L}=1\U{dm^3}=1\,000\U{cm^3}$ ; $1\U{m^3}=1\,000\U{L}$.
+}{%
+  Complètent le tableau, donnent un exemple pour chaque ligne.
+}{%
+  Questions orales : « aire en $\mathrm{cm^2}$ ou volume en $\mathrm{cm^3}$ ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Prisme droit à base pentagonale : faces, sommets, arêtes ?
+    \item (3 pts) Pavé droit de $5\U{cm}$ sur $4\U{cm}$, de hauteur $3\U{cm}$ : $\mathcal{A}_L$, $\mathcal{A}_T$ et $V$ ?
+    \item (2 pts) Convertir : $1{,}2\U{dm^3}$ en $\mathrm{cm^3}$ ; $2\,500\U{L}$ en $\mathrm{m^3}$.
+    \item (3 pts) Cylindre de rayon $3\U{cm}$, de hauteur $4\U{cm}$ : $\mathcal{A}_L$ et $V$ ($\pi\approx3{,}14$) ?
+  \end{enumerate}
+  Réponses : 1) 7 ; 10 ; 15. \ 2) $18\times3=54\U{cm^2}$ ; $54+2\times20=94\U{cm^2}$ ; $60\U{cm^3}$. \ 3) $1\,200\U{cm^3}$ ; $2{,}5\U{m^3}$. \ 4) $\approx75{,}36\U{cm^2}$ ; $\approx113{,}04\U{cm^3}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Un cube a pour arête $5\U{cm}$ : calculer son aire totale et son volume.\\
+  Réponses : $\mathcal{A}_T=6\times5\times5=150\U{cm^2}$ ; $V=5\times5\times5=125\U{cm^3}$.\\
+  \consigne{Approfondissement.} On double l'arête d'un cube de $2\U{cm}$. Par combien son volume est-il multiplié ?\\
+  Réponse : $2\times2\times2=8\U{cm^3}$ et $4\times4\times4=64\U{cm^3}$ : le volume est multiplié par $8$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

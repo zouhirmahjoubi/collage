@@ -1,0 +1,256 @@
+% Fiche S1, chapitre 3 : Les puissances (6 h)
+% Vérification des calculs : verif/f03.py
+\begin{fiche}{1}{3}{Les puissances}{6}
+
+\cadre{%
+  \item Puissances d'exposant naturel (2\textsuperscript{e} année).
+  \item Règles des signes dans un produit.
+  \item Fractions : produit, quotient, inverse.
+  \item Nombres décimaux, multiplication et division par 10, 100, 1\,000.
+}{%
+  \item Reconnaître et calculer une puissance d'exposant entier relatif.
+  \item Déterminer le signe d'une puissance.
+  \item Utiliser les propriétés des puissances pour calculer et simplifier.
+  \item Écrire un nombre décimal sous forme scientifique.
+}{%
+  \item Définir $a^n$ et $a^{-n}$ pour $a\neq0$ et $n$ entier naturel.
+  \item Connaître les cas particuliers $a^1=a$, $a^0=1$, $1^n=1$.
+  \item Appliquer les règles $a^n\times a^m$, $\frac{a^n}{a^m}$, $(a^n)^m$, $(ab)^n$, $\left(\frac ab\right)^n$.
+  \item Passer de l'écriture décimale à l'écriture scientifique et inversement.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Calculatrice scientifique.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,9 à 11.
+}
+
+\ouverture{%
+  \rh{I}{Puissance d'un nombre réel}{1,5}
+  \rh{II}{Les opérations sur les puissances}{1,5}
+  \rh{III}{L'écriture scientifique}{1,5}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour un exposé de SVT, Salma note : « le Maroc compte environ $37\,000\,000$ habitants » et « un globule rouge mesure environ $0{,}000\,007\U{m}$ ».
+  \begin{enumerate}
+    \item Écrire $37\,000\,000$ sous la forme $37\times10^n$. Peut-on écrire $0{,}000\,007$ sous la forme $7\times10^n$ ?
+    \item Chaque habitant consomme en moyenne $100$ litres d'eau par jour. Calculer la consommation du pays en un jour.
+    \item La calculatrice affiche {\sans 3.7E9}. Que signifie cet affichage ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : donner un sens à $10^n$ et à $10^{-n}$, puis écrire $3\,700\,000\,000=3{,}7\times10^9$ (partie III).}
+}
+
+\difficultes{%
+    \item Confondre $-2^4$ et $(-2)^4$ : $-2^4=-16$ mais $(-2)^4=16$. Faire écrire les facteurs.
+    \item Multiplier les exposants : $2^3\times2^4=2^{12}$. Revenir aux facteurs : $2^3\times2^4=2^7$.
+    \item Écrire $10^{-3}=-1\,000$ : rappeler $10^{-3}=\frac1{10^3}=0{,}001$ (exposant négatif, nombre positif).
+    \item Laisser $35\times10^4$ comme écriture scientifique : vérifier $1\le a<10$, écrire $3{,}5\times10^5$.
+}
+
+\begin{deroulement}
+\partie{I}{Puissance d'un nombre réel (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait compter les zéros, recueille les écritures proposées.
+}{%
+  $37\,000\,000=37\times1\,000\,000=37\times10^6$.\\
+  $0{,}000\,007=\frac{7}{1\,000\,000}=\frac{7}{10^6}$ : il faut donner un sens à $10^{-6}$.
+}{%
+  Comptent les zéros, écrivent $1\,000\,000$ comme produit de facteurs $10$.
+}{%
+  Écrire $1\,000$ sous la forme $10^n$.
+}
+\phase{rappel}{15}{%
+  Fait calculer des puissances simples et observer leur signe.
+}{%
+  $2^5=32$ \quad $(-3)^2=9$ \quad $(-3)^3=-27$ \quad $(-1)^{10}=1$ \quad $0^4=0$ \quad $\left(\frac23\right)^3=\frac{8}{27}$
+}{%
+  Calculent, comparent les signes selon la parité de l'exposant.
+}{%
+  Signe de $(-2)^7$ ?
+}
+\phase{institution}{25}{%
+  Dicte la définition, les cas particuliers et la propriété du signe.
+}{%
+  \definition{Soit $a$ un nombre réel et $n$ un entier naturel non nul. $a^n=\underbrace{a\times a\times\cdots\times a}_{n\text{ facteurs}}$ ; $a$ est la \textbf{base}, $n$ l'\textbf{exposant}.}
+  \remarque[Remarques et cas particuliers]{$a^1=a$ ; \ $a^0=1$ ($a\neq0$) ; \ $1^n=1$ ; \ $0^n=0$ ($n\ge1$) ; \ $\left(\frac ab\right)^n=\frac{a^n}{b^n}$ ($b\neq0$).}
+  \propriete[Le signe d'une puissance]{Si $a>0$, alors $a^n>0$. \ Si $a<0$ : $a^n>0$ si $n$ est pair, $a^n<0$ si $n$ est impair.}
+  \remarque[Remarque importante]{$(-2)^4=16$ mais $-2^4=-(2^4)=-16$.}
+  \exemple[Exemples]{$(-2)^5=-32$ ; \ $(-5)^2=25$ ; \ $(-1)^{2027}=-1$ ; \ $7^0=1$.}
+}{%
+  Recopient, justifient chaque signe par la parité de l'exposant.
+}{%
+  Comparer $(-3)^2$ et $-3^2$.
+}
+\phase{institution}{15}{%
+  Prolonge la définition aux exposants négatifs à partir de $\frac{7}{10^6}$.
+}{%
+  \definition[Puissance à exposant négatif]{Soit $a$ un nombre réel non nul et $n$ un entier naturel : \quad $a^{-n}=\dfrac{1}{a^n}$.}
+  \exemple[Exemples]{$2^{-3}=\frac18$ ; \ $10^{-2}=0{,}01$ ; \ $(-3)^{-1}=-\frac13$ ; \ $\left(\frac23\right)^{-2}=\frac94$ ; \ $0{,}000\,007=7\times10^{-6}$.}
+}{%
+  Recopient, calculent chaque exemple en passant par l'inverse.
+}{%
+  Calculer $5^{-2}$.
+}
+\phase{application}{20}{%
+  Distribue l'exercice, circule, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $3^4$ ; \ $(-2)^3$ ; \ $-3^2$ ; \ $(-1)^{100}$ ; \ $5^0$ ; \ $4^{-2}$ ; \ $(-2)^{-3}$ ; \ $\left(\frac12\right)^{-3}$.\\
+  Donner le signe sans calculer : $(-7)^{12}$ ; \ $(-3{,}5)^7$.\\[1mm]
+  Réponses : $81$ ; $-8$ ; $-9$ ; $1$ ; $1$ ; $\frac1{16}$ ; $-\frac18$ ; $8$. \ $(-7)^{12}>0$ ; \ $(-3{,}5)^7<0$.
+}{%
+  Calculent individuellement, puis passent au tableau.
+}{%
+  Erreur fréquente : $4^{-2}=-16$.
+}
+
+\partie{II}{Les opérations sur les puissances (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait écrire les produits en facteurs, puis compter les facteurs.
+}{%
+  $2^3\times2^4=(2\times2\times2)\times(2\times2\times2\times2)=2^7$ ; \ $(2^3)^2=2^3\times2^3=2^6$ ;\\
+  $\frac{2^5}{2^2}=\frac{2\times2\times2\times2\times2}{2\times2}=2^3$ ; \ $(2\times5)^3=2^3\times5^3=1\,000$.
+}{%
+  Écrivent les facteurs, conjecturent les règles sur les exposants.
+}{%
+  $3^2\times3^5=3^{?}$
+}
+\phase{institution}{25}{%
+  Énonce les propriétés, insiste sur la condition « même base » ou « même exposant ».
+}{%
+  \propriete[Propriétés]{Pour tous nombres réels non nuls $a$ et $b$ et tous entiers relatifs $n$ et $m$ :\\
+  $a^n\times a^m=a^{n+m}$ \quad $\frac{a^n}{a^m}=a^{n-m}$ \quad $(a^n)^m=a^{n\times m}$ \quad $(ab)^n=a^nb^n$ \quad $\left(\frac ab\right)^n=\frac{a^n}{b^n}$\\
+  Attention : pas de règle pour une somme, $2^2+2^3=12$ alors que $2^5=32$.}
+  \exemple[Exemples]{$5^3\times5^{-5}=5^{-2}$ ; \ $\frac{7^4}{7^6}=7^{-2}$ ; \ $(3^{-2})^3=3^{-6}$ ; \ $2^5\times5^5=10^5$ ; \ $(-2)^3\times(-2)^4=(-2)^7=-128$.}
+}{%
+  Recopient, vérifient une propriété sur un exemple numérique.
+}{%
+  $2^3\times3^2$ peut-il s'écrire $6^5$ ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait passer cinq élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Écrire sous la forme d'une seule puissance ($a\neq0$, $b\neq0$) :\\
+  $A=3^5\times3^{-2}$ ; \ $B=(2^3)^{-2}$ ; \ $C=\frac{6^4}{6^{-1}}$ ; \ $D=2^4\times5^4$ ; \ $E=\frac{3^2\times3^{-5}}{3^{-4}}$.\\
+  Simplifier $F=(a^2b)^3\times a^{-4}b^{-2}$ ; calculer $G=\frac{2^7\times2^{-5}}{2^3}$.\\[1mm]
+  Réponses : $A=3^3$ ; \ $B=2^{-6}$ ; \ $C=6^5$ ; \ $D=10^4$ ; \ $E=3^1=3$ ; \ $F=a^2b$ ; \ $G=2^{-1}=\frac12$.
+}{%
+  Appliquent une propriété à chaque étape, l'écrivent en marge.
+}{%
+  Erreur fréquente : $\frac{6^4}{6^{-1}}=6^3$ (signe de l'exposant).
+}
+\phase{evaluation}{20}{%
+  Propose un « vrai ou faux » sur l'ardoise, fait justifier chaque réponse.
+}{%
+  1) $2^3\times2^2=2^6$ : faux ($2^5$). \quad 2) $(-5)^2=-25$ : faux ($25$).\\
+  3) $10^{-2}=0{,}01$ : vrai. \quad 4) $3^2\times4^2=12^2$ : vrai.
+}{%
+  Répondent sur l'ardoise, justifient oralement.
+}{%
+  Relever les erreurs pour le soutien.
+}
+
+\pagebreak
+\partie{III}{L'écriture scientifique (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait écrire les puissances de 10 en écriture décimale et observer la place du chiffre 1.
+}{%
+  $10^3=1\,000$ ; \ $10^1=10$ ; \ $10^0=1$ ; \ $10^{-1}=0{,}1$ ; \ $10^{-3}=0{,}001$.\\
+  $3{,}7\times10^4=37\,000$ ; \ $3{,}7\times10^{-2}=0{,}037$.
+}{%
+  Complètent un tableau, décrivent le déplacement de la virgule.
+}{%
+  Écrire $10^{-4}$ en écriture décimale.
+}
+\phase{institution}{20}{%
+  Énonce la propriété des puissances de 10.
+}{%
+  \propriete[Puissances de 10]{Pour tout entier naturel $n$ : $10^n=1\underbrace{0\ldots0}_{n\text{ zéros}}$ \ et \ $10^{-n}=0{,}\underbrace{0\ldots0}_{n-1\text{ zéros}}1$ ($n\ge1$).\\
+  Les règles de la partie II s'appliquent : $10^n\times10^m=10^{n+m}$ ; \ $\frac{10^n}{10^m}=10^{n-m}$ ; \ $(10^n)^m=10^{nm}$.}
+  \exemple[Exemples]{$10^6=1\,000\,000$ ; \ $10^{-4}=0{,}000\,1$ ; \ $10^5\times10^{-8}=10^{-3}$ ; \ $\frac{10^7}{10^{-2}}=10^9$ ; \ $(10^3)^{-2}=10^{-6}$.}
+}{%
+  Recopient, vérifient en comptant les zéros.
+}{%
+  $10^{-5}$ a-t-il 5 zéros après la virgule ?
+}
+\phase{institution}{20}{%
+  Définit l'écriture scientifique, donne la méthode, revient à la situation-problème.
+}{%
+  \definition[Écriture scientifique]{L'écriture scientifique d'un nombre décimal positif non nul est $a\times10^p$, où $a$ est un décimal tel que $1\le a<10$ et $p$ un entier relatif. Pour un nombre négatif, on écrit $-a\times10^p$.}
+  \methode{On place la virgule après le premier chiffre non nul ; $p$ compte les rangs du déplacement (positif si le nombre est $\ge10$, négatif s'il est $<1$).\\
+  Ex. : $37\,000\,000=3{,}7\times10^7$ ; $0{,}000\,007=7\times10^{-6}$ ; $452{,}3=4{,}523\times10^2$ ; $-0{,}008\,5=-8{,}5\times10^{-3}$ ; $35\times10^4=3{,}5\times10^5$ ; $0{,}24\times10^{-3}=2{,}4\times10^{-4}$.}
+  Retour à la situation : $37\,000\,000\times100=3\,700\,000\,000=3{,}7\times10^9$ litres.
+}{%
+  Recopient, comptent les rangs de déplacement de la virgule.
+}{%
+  Écriture scientifique de $5\,000$ ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait utiliser la calculatrice pour vérifier.
+}{%
+  \consigne{Exercice d'application.} Donner l'écriture scientifique :\\
+  $52\,000$ ; \ $0{,}000\,31$ ; \ $725\times10^3$ ; \ $0{,}06\times10^{-2}$ ;\\
+  $A=(3\times10^5)\times(4\times10^{-2})$ ; \ $B=\dfrac{8\times10^{-3}\times5\times10^6}{2\times10^2}$.\\[1mm]
+  Réponses : $5{,}2\times10^4$ ; \ $3{,}1\times10^{-4}$ ; \ $7{,}25\times10^5$ ; \ $6\times10^{-4}$ ;\\
+  $A=12\times10^3=1{,}2\times10^4$ ; \ $B=20\times10^1=2\times10^2$.
+}{%
+  Regroupent les décimaux et les puissances de 10, puis ajustent $a$.
+}{%
+  Erreur fréquente : laisser $12\times10^3$.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison et annonce l'évaluation.
+}{%
+  La lumière parcourt $300\,000\U{km}$ par seconde : distance parcourue en une minute ?\\
+  Écriture scientifique de $0{,}000\,045$ et de $12\,300\,000$.\\
+  Réponses : $1{,}8\times10^7\U{km}$ ; \ $4{,}5\times10^{-5}$ ; \ $1{,}23\times10^7$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale du chapitre.
+}{%
+  $a^{-n}=\frac1{a^n}$ ; \ $a^0=1$ ; \ signe de $a^n$ selon la parité de $n$ si $a<0$ ;\\
+  $a^na^m=a^{n+m}$ ; \ $\frac{a^n}{a^m}=a^{n-m}$ ; \ $(a^n)^m=a^{nm}$ ; \ $(ab)^n=a^nb^n$ ; \ écriture scientifique $a\times10^p$, $1\le a<10$.
+}{%
+  Complètent la carte mentale dans leur cahier.
+}{%
+  Questions orales rapides sur chaque règle.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Calculer $(-3)^3$ ; \ $-2^4$ ; \ $5^{-2}$ ; \ $(-1)^{2027}$. \hfill $-27$ ; $-16$ ; $\frac1{25}$ ; $-1$
+    \item (3 pts) Écrire sous la forme $a^n$ : $7^3\times7^{-5}$ ; \ $(2^{-2})^3$ ; \ $\frac{5^4}{5^{-3}}$. \hfill $7^{-2}$ ; \ $2^{-6}$ ; \ $5^7$
+    \item (3 pts) Écriture scientifique de $640\,000$, $0{,}000\,72$ et $(3\times10^4)\times(5\times10^{-7})$. \hfill $6{,}4\times10^5$ ; \ $7{,}2\times10^{-4}$ ; \ $1{,}5\times10^{-2}$
+    \item (2 pts) Simplifier $E=\dfrac{2^3\times3^2}{2\times3^4}$. \hfill $E=\frac{2^2}{3^2}=\frac49$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Calculer $2^{-1}+2^{-2}$ ($=\frac34$) ; écrire $0{,}005$ sous forme scientifique ($5\times10^{-3}$).\\
+  \consigne{Approfondissement.} Comparer $2^{30}$ et $3^{20}$. \ Réponse : $2^{30}=8^{10}$ et $3^{20}=9^{10}$, donc $2^{30}<3^{20}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

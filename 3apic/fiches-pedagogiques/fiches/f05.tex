@@ -1,0 +1,275 @@
+% Fiche S1, chapitre 5 : Théorème de Pythagore (3 h)
+% Vérification des calculs et des figures : verif/f05.py
+\begin{fiche}{1}{5}{Théorème de Pythagore}{3}
+
+\cadre{%
+  \item Triangle rectangle, hypoténuse, hauteur d'un triangle.
+  \item Théorème de Pythagore (2\textsuperscript{e} année).
+  \item Racines carrées : $\sqrt{a^2\times b}=a\sqrt b$ (chapitre 1).
+  \item Aire d'un triangle.
+  \item Résolution de $x^2=a$ avec $a>0$.
+}{%
+  \item Reconnaître l'hypoténuse d'un triangle rectangle.
+  \item Utiliser le théorème de Pythagore pour calculer une longueur.
+  \item Utiliser la réciproque pour démontrer qu'un triangle est rectangle ou que deux droites sont perpendiculaires.
+  \item Utiliser les relations métriques dans un triangle rectangle.
+}{%
+  \item Énoncer le théorème direct et l'appliquer pour calculer l'hypoténuse ou un côté de l'angle droit.
+  \item Donner une longueur en valeur exacte ($a\sqrt b$) et en valeur approchée.
+  \item Énoncer la réciproque et la distinguer du théorème direct.
+  \item Montrer qu'un triangle n'est pas rectangle.
+  \item Connaître et utiliser les quatre relations métriques.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Calculatrice scientifique.
+  \item Manuel de l'élève.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,15 à 17.
+}
+
+\ouverture{%
+  \rh{I}{Théorème de Pythagore direct}{0,5}
+  \rh{II}{Théorème réciproque de Pythagore}{0,5}
+  \rh{III}{Les relations métriques}{0,5}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour repeindre le mur de la bibliothèque du collège, un ouvrier pose une échelle de $5\U{m}$ contre le mur ; le pied de l'échelle est à $1{,}4\U{m}$ du mur.
+  \begin{enumerate}
+    \item À quelle hauteur le haut de l'échelle touche-t-il le mur ?
+    \item Pour vérifier que le mur est perpendiculaire au sol, le maçon marque un point à $60\U{cm}$ du coin sur le mur et un point à $80\U{cm}$ du coin sur le sol. Il mesure $1\U{m}$ entre les deux marques. Que peut-il conclure ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : réactiver le théorème de Pythagore vu en 2\textsuperscript{e} année (question 1) et faire émerger sa réciproque, utilisée par les maçons pour contrôler un angle droit (question 2).}
+}
+
+\difficultes{%
+    \item Mal repérer l'hypoténuse : la colorier d'abord (côté opposé à l'angle droit, le plus long).
+    \item Écrire $BC=AB+AC$ ou $\sqrt{3^2+4^2}=3+4$ : faire calculer les deux membres ($5\neq7$).
+    \item Appliquer la réciproque sans prendre le plus grand côté : commencer par calculer le carré du plus grand côté.
+    \item Confondre théorème direct et réciproque dans la rédaction : écrire « on sait que ..., donc d'après ... ».
+}
+
+\begin{deroulement}
+\partie{I}{Théorème de Pythagore direct (30 min)}
+\phase{situation}{5}{%
+  Présente la situation-problème, fait construire le triangle de l'activité 1 et fait mesurer l'angle avec l'équerre.
+}{%
+  \consigne{Activité 1.} $AB=3\U{cm}$, $AC=4\U{cm}$, $BC=5\U{cm}$ : l'équerre montre que $ABC$ est rectangle en $A$, et $AB^2+AC^2=9+16=25=BC^2$.
+}{%
+  Construisent le triangle au compas, contrôlent l'angle droit, comparent les carrés.
+}{%
+  Quel est le plus grand côté ? Quel angle lui fait face ?
+}
+\phase{institution}{10}{%
+  Rappelle le théorème, fait colorier l'hypoténuse, écrit les deux autres formes de l'égalité.
+}{%
+  \propriete[Propriété 1 : théorème de Pythagore direct]{%
+  \begin{minipage}[t]{0.67\linewidth}\vspace{0pt}\raggedright
+  Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des longueurs des côtés de l'angle droit.\\
+  Si $ABC$ est rectangle en $A$, alors : \ $BC^2=AB^2+AC^2$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (0,3); \coordinate (C) at (4,0);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=1.4pt] (B) -- (C);
+    \angledroit{B}{A}{C}
+    \node[left,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$}; \node[right,font=\small] at (C) {$C$};
+    \path (B) -- (C) node[midway,sloped,above,font=\scriptsize,text=orangefonce,inner sep=1pt] {hypoténuse};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque[Remarques]{\begin{itemize}
+    \item On en déduit : $AB^2=BC^2-AC^2$ \ et \ $AC^2=BC^2-AB^2$.
+    \item Le théorème direct sert à calculer une longueur dans un triangle rectangle.
+  \end{itemize}}
+}{%
+  Recopient la propriété, repèrent l'hypoténuse sur plusieurs triangles dessinés dans différentes positions.
+}{%
+  $MNP$ est rectangle en $N$ : écrire l'égalité de Pythagore.
+}
+\phase{application}{10}{%
+  Traite l'exemple au tableau, puis fait résoudre la question 1 de la situation-problème.
+}{%
+  \exemple{$EFG$ est rectangle en $E$, $EF=5$ et $EG=3$. \ $FG^2=EF^2+EG^2=25+9=34$, \ donc $FG=\sqrt{34}$.}
+  \begin{minipage}[t]{0.74\linewidth}\vspace{0pt}\raggedright
+  \consigne{Retour à la situation.} Le triangle formé par le mur, le sol et l'échelle est rectangle au pied du mur :\\
+  $h^2=5^2-1{,}4^2=25-1{,}96=23{,}04$, \ donc $h=4{,}8\U{m}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.22\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.9mm,y=2.9mm,line join=round]
+    \fill[fond] (-0.5,-0.35) rectangle (2.4,0); \fill[fond] (-0.5,0) rectangle (0,5.3);
+    \draw[line width=0.5pt] (-0.5,0) -- (2.4,0); \draw[line width=0.5pt] (0,0) -- (0,5.3);
+    \draw[sarcelle,line width=1.2pt] (1.4,0) -- (0,4.8);
+    \coordinate (O) at (0,0); \coordinate (P) at (1.4,0); \coordinate (H) at (0,4.8);
+    \angledroit{P}{O}{H}
+    \node[right,font=\scriptsize] at (0.7,2.6) {$5$};
+    \node[below,font=\scriptsize] at (0.7,-0.3) {$1{,}4$};
+    \node[left,font=\scriptsize] at (-0.5,2.4) {$h$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Rédigent la solution sur le modèle : « $EFG$ est rectangle en $E$, donc d'après le théorème de Pythagore ... ».
+}{%
+  Erreur fréquente : $h^2=5^2+1{,}4^2$ (l'échelle est l'hypoténuse).
+}
+\phase{devoir}{5}{%
+  Donne l'exercice d'application du cahier de cours à terminer à la maison.
+}{%
+  \consigne{Exercice.} $ABC$ est isocèle et rectangle en $A$, $AB=4\U{cm}$ ; $M$ est le milieu de $[BC]$. Calculer $BC$, puis $AM$.\\
+  Réponses : $BC=4\sqrt2\U{cm}$ ; $BM=2\sqrt2$, $AM^2=16-8=8$, $AM=2\sqrt2\U{cm}$.
+}{%
+  Notent l'exercice, commencent la figure en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Théorème réciproque de Pythagore (30 min)}
+\phase{decouverte}{8}{%
+  Pose la question 2 de la situation-problème : on connaît les trois côtés, on veut savoir si l'angle est droit.
+}{%
+  \consigne{Activité 2.} Triangle du maçon : $0{,}6\U{m}$, $0{,}8\U{m}$, $1\U{m}$ ; \ $0{,}6^2+0{,}8^2=0{,}36+0{,}64=1=1^2$.\\
+  À l'échelle 1/10 (côtés $6$, $8$, $10\U{cm}$), l'équerre montre un angle droit.
+}{%
+  Calculent les carrés, construisent le triangle à l'échelle, contrôlent l'angle droit.
+}{%
+  Quelle condition sur les longueurs semble assurer l'angle droit ?
+}
+\phase{institution}{10}{%
+  Énonce la réciproque, insiste sur le rôle du plus grand côté, puis donne la remarque.
+}{%
+  \propriete[Propriété 2 : théorème réciproque de Pythagore]{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  Dans un triangle, si le carré de la longueur du plus grand côté est égal à la somme des carrés des longueurs des deux autres côtés, alors ce triangle est rectangle.\\
+  Si $BC^2=AB^2+AC^2$, alors $ABC$ est rectangle en $A$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.2mm,y=3.2mm,line join=round]
+    \coordinate (G) at (0,0); \coordinate (F) at (8,0); \coordinate (E) at (0,6);
+    \draw[line width=0.6pt] (E) -- (F) -- (G) -- cycle;
+    \angledroit{E}{G}{F}
+    \node[left,font=\small] at (G) {$G$}; \node[right,font=\small] at (F) {$F$}; \node[left,font=\small] at (E) {$E$};
+    \node[left,font=\scriptsize] at (0,3) {$6$}; \node[below,font=\scriptsize] at (4,0) {$8$};
+    \node[above right,font=\scriptsize,inner sep=1pt] at (4,3) {$10$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Si $BC^2\neq AB^2+AC^2$ (avec $[BC]$ le plus grand côté), le triangle $ABC$ n'est pas rectangle. La réciproque sert à démontrer qu'un triangle est rectangle, donc que deux droites sont perpendiculaires.}
+}{%
+  Recopient, comparent l'énoncé avec celui du théorème direct (hypothèse et conclusion échangées).
+}{%
+  Quelle est la différence entre « si ... alors » du théorème direct et de la réciproque ?
+}
+\phase{application}{12}{%
+  Fait rédiger l'exemple, puis l'exercice et le contre-exemple au tableau.
+}{%
+  \exemple{$EG=6$, $FG=8$, $EF=10$ : \ $EG^2+FG^2=36+64=100=EF^2$, donc $EFG$ est rectangle en $G$ (figure ci-dessus).}
+  \consigne{Exercice d'application.} 1) $AB=2\sqrt2$, $AC=\sqrt3$, $BC=\sqrt5$ : $ABC$ est-il rectangle ?\\
+  2) $IJ=4$, $JK=5$, $IK=6$ : $IJK$ est-il rectangle ?\\[1mm]
+  Réponses : 1) $AC^2+BC^2=3+5=8=AB^2$ : rectangle en $C$. \ 2) $IK^2=36$ et $IJ^2+JK^2=16+25=41$ : $36\neq41$, $IJK$ n'est pas rectangle.
+}{%
+  Repèrent le plus grand côté, calculent séparément les deux membres, concluent.
+}{%
+  Erreur fréquente : conclure « rectangle en $A$ » dans 1) au lieu de « en $C$ » (sommet opposé au plus grand côté).
+}
+
+\partie{III}{Les relations métriques (30 min)}
+\phase{decouverte}{10}{%
+  Propose un triangle rectangle et sa hauteur, fait calculer l'aire de deux façons puis les longueurs $BH$ et $CH$.
+}{%
+  \consigne{Activité 3.} $ABC$ est rectangle en $A$, $AB=6$, $AC=8$, $BC=10$ ; $H$ est le pied de la hauteur issue de $A$.\\
+  Aire : $\frac{AB\times AC}{2}=24=\frac{AH\times BC}{2}$, donc $AH=4{,}8$.\\
+  Dans $ABH$ rectangle en $H$ : $BH^2=36-23{,}04=12{,}96$, $BH=3{,}6$ ; \ $CH=10-3{,}6=6{,}4$.\\
+  On constate : $BH\times BC=36=AB^2$ ; \ $CH\times BC=64=AC^2$ ; \ $BH\times CH=23{,}04=AH^2$.
+}{%
+  Calculent par groupes, chaque groupe vérifie une des égalités.
+}{%
+  Pourquoi le triangle $ABH$ est-il rectangle ?
+}
+\phase{institution}{10}{%
+  Énonce les quatre relations, montre sur la figure les triangles utilisés.
+}{%
+  \propriete[Relations métriques dans le triangle rectangle]{%
+  \begin{minipage}[t]{0.5\linewidth}\vspace{0pt}\raggedright
+  $ABC$ est un triangle rectangle en $A$ et $H$ est le projeté orthogonal de $A$ sur $(BC)$. Alors :
+  \begin{enumerate}
+    \item $AB\times AC=AH\times BC$
+    \item $AB^2=BH\times BC$
+    \item $AC^2=CH\times BC$
+    \item $AH^2=BH\times CH$
+  \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (10,0); \coordinate (A) at (3.6,4.8); \coordinate (H) at (3.6,0);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[sarcelle,line width=0.6pt] (A) -- (H);
+    \angledroit{B}{A}{C} \angledroit{A}{H}{C}
+    \node[above,font=\small] at (A) {$A$}; \node[left,font=\small] at (B) {$B$};
+    \node[right,font=\small] at (C) {$C$}; \node[below,font=\small] at (H) {$H$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient les relations, les relient aux calculs de l'activité.
+}{%
+  Laquelle des relations vient de l'aire du triangle ?
+}
+\phase{application}{10}{%
+  Donne l'exercice, fait choisir la bonne relation pour chaque longueur.
+}{%
+  \consigne{Exercice d'application.} $ABC$ est rectangle en $A$, $H$ est le pied de la hauteur issue de $A$, $BH=4$ et $CH=9$. Calculer $AH$, $BC$, $AB$ et $AC$.\\[1mm]
+  Réponses : $AH^2=4\times9=36$, $AH=6$ ; \ $BC=13$ ; \ $AB^2=4\times13=52$, $AB=2\sqrt{13}$ ; \ $AC^2=9\times13=117$, $AC=3\sqrt{13}$.\\
+  Contrôle : $AB\times AC=78=AH\times BC$.
+}{%
+  Choisissent la relation adaptée, simplifient les racines carrées.
+}{%
+  Erreur fréquente : $AB^2=BH\times CH$. Faire relire la relation sur la figure.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau « je veux ... / j'utilise ... » pour le chapitre.
+}{%
+  Calculer une longueur dans un triangle rectangle : théorème direct.\\
+  Montrer qu'un triangle est rectangle : réciproque ($[BC]$ plus grand côté, $BC^2=AB^2+AC^2$).\\
+  Montrer qu'il n'est pas rectangle : $BC^2\neq AB^2+AC^2$.\\
+  Hauteur dans un triangle rectangle : les quatre relations métriques.
+}{%
+  Complètent le tableau, citent un exemple pour chaque ligne.
+}{%
+  Questions orales : « $EF^2=ED^2+DF^2$ : rectangle en quel point ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $RST$ est rectangle en $S$, $RS=5$, $ST=12$. Calculer $RT$.
+    \item (2 pts) $KLM$ est rectangle en $K$, $LM=7$, $KL=3$. Calculer $KM$.
+    \item (2 pts) $EF=9$, $FG=12$, $EG=15$ : $EFG$ est-il rectangle ?
+    \item (2 pts) $PQ=5$, $QR=6$, $PR=8$ : $PQR$ est-il rectangle ?
+    \item (2 pts) $ABC$ est rectangle en $A$, $H$ est le pied de la hauteur issue de $A$, $BH=1{,}8$ et $BC=5$. Calculer $AB$.
+  \end{enumerate}
+  Réponses : 1) $RT=13$ ; \ 2) $KM=\sqrt{40}=2\sqrt{10}$ ; \ 3) oui, en $F$ ($81+144=225$) ; \ 4) non ($25+36=61\neq64$) ; \ 5) $AB^2=1{,}8\times5=9$, $AB=3$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent la démonstration d'une relation métrique.
+}{%
+  \consigne{Soutien.} Un carré a pour côté $1$ : calculer sa diagonale ($\sqrt2$). Le triangle de côtés $7$, $24$, $25$ est-il rectangle ? (oui : $49+576=625$)\\
+  \consigne{Approfondissement.} Avec Pythagore dans $ABH$, $ACH$ et $ABC$, montrer que $AH^2=BH\times CH$ :\\
+  $(AH^2+BH^2)+(AH^2+CH^2)=(BH+CH)^2$, donc $2AH^2=2\,BH\times CH$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

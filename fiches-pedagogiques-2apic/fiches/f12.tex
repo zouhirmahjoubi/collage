@@ -1,0 +1,370 @@
+% Fiche S2, chapitre 12 : Équations (8 h)
+% Vérification des calculs : verif/f12.py
+\begin{fiche}{2}{12}{Équations}{8}
+
+\cadre{%
+  \item Calcul littéral : réduire, développer, factoriser (chapitre 8).
+  \item Opérations sur les nombres rationnels.
+  \item Équations simples de 1\textsuperscript{re} année : $x+a=b$, $ax=b$.
+  \item Périmètre d'un rectangle.
+}{%
+  \item Résoudre des équations du premier degré à une inconnue.
+  \item Résoudre des équations simples qui se ramènent au premier degré.
+  \item Mathématiser un problème par une équation du premier degré à une inconnue.
+  \item Résoudre ce problème et interpréter le résultat.
+}{%
+  \item Reconnaître une équation du premier degré, tester une solution.
+  \item Utiliser les propriétés des égalités (ajouter, multiplier par un nombre non nul).
+  \item Résoudre $ax+b=cx+d$, des équations avec parenthèses ou fractions.
+  \item Résoudre une équation produit $(ax+b)(cx+d)=0$.
+  \item Rédiger les quatre étapes de la résolution d'un problème.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Balance à plateaux (réelle ou dessinée).
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial (2\textsuperscript{e} année).
+  \item Manuel EspritMATHS 2AC, chapitre 9.
+}
+
+\ouverture{%
+  \rh{I}{Équation du premier degré et solution}{1}
+  \rh{II}{Égalités et opérations : $ax+b=cx+d$}{1,5}
+  \rh{III}{Équations avec parenthèses ou fractions}{1,5}
+  \rh{IV}{Équation produit}{1}
+  \rh{V}{Mise en équation d'un problème}{1,5}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Sur la corniche d'Essaouira, deux loueurs de vélos proposent leurs tarifs. Loueur A : $30$ DH à l'inscription, puis $8$ DH par heure. Loueur B : $14$ DH par heure, sans inscription.
+  \begin{enumerate}
+    \item Calculer le prix payé chez chaque loueur pour $3$ heures.
+    \item On note $x$ le nombre d'heures de location. Écrire le prix chez chaque loueur en fonction de $x$.
+    \item Pour quelle durée les deux prix sont-ils égaux ? Quel loueur choisir pour une journée de $8$ heures ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : écrire et résoudre une équation de la forme $ax+b=cx+d$ (partie II), puis interpréter la solution (partie V).}
+}
+
+\difficultes{%
+    \item « Faire passer » un terme sans changer son signe ($3x+5=11$ donne $3x=11+5$) : revenir à la propriété (on soustrait $5$ aux deux membres) et vérifier.
+    \item $4x=12$ donne $x=12-4$ ou $x=\frac4{12}$ : on divise les deux membres par $4$, le coefficient de $x$.
+    \item Avec des fractions, ne multiplier qu'une partie des termes par le dénominateur commun : mettre chaque membre entre parenthèses.
+    \item $(x-3)(2x+1)=0$ : une seule solution trouvée ; ou un résultat impossible accepté dans un problème : vérifier et conclure par une phrase.
+}
+
+\begin{deroulement}
+\partie{I}{Équation du premier degré et solution (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait traiter les questions 1 et 2 par binômes, garde la question 3 pour la partie II.
+}{%
+  Pour $3$ heures : loueur A : $30+8\times3=54$ DH ; \ loueur B : $14\times3=42$ DH.\\
+  Pour $x$ heures : loueur A : $30+8x$ ; \ loueur B : $14x$.\\
+  Question 3 : on cherche $x$ tel que $30+8x=14x$ : c'est une \textbf{équation}.
+}{%
+  Calculent les prix, écrivent les expressions en fonction de $x$.
+}{%
+  Prix chez A pour $1$ heure ? \ ($38$ DH)
+}
+\phase{rappel}{10}{%
+  Fait réduire, développer et calculer une valeur sur l'ardoise.
+}{%
+  $-5x+3x=-2x$ ; \ $5(2-x)=10-5x$ ; \ $3x-4$ pour $x=-2$ : $-10$ ; \ $-(x-7)=-x+7$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Erreur fréquente : $5(2-x)=10-x$.
+}
+\phase{institution}{20}{%
+  Dicte les définitions, montre comment tester une valeur.
+}{%
+  \definition{Une \textbf{équation} est une égalité dans laquelle figure un nombre inconnu, désigné par une lettre : l'\textbf{inconnue}. Une équation est du \textbf{premier degré à une inconnue} si on peut l'écrire sous la forme $ax+b=0$, où $a$ et $b$ sont des nombres connus et $a\neq0$.\\
+  Une \textbf{solution} est une valeur de l'inconnue pour laquelle l'égalité est vraie. \textbf{Résoudre} une équation, c'est trouver toutes ses solutions.}
+  \exemple{$2x-8=0$ a pour solution $4$, car $2\times4-8=0$. Dans $30+8x=14x$, le premier membre est $30+8x$, le second est $14x$.}
+}{%
+  Recopient, nomment les membres de plusieurs équations.
+}{%
+  $x+y=5$ est-elle une équation à une inconnue ?
+}
+\phase{application}{15}{%
+  Fait tester des valeurs, exige le calcul séparé des deux membres.
+}{%
+  \consigne{Exercice d'application.} 1) Les nombres $-1$, $0$ et $4$ sont-ils solutions de $4x-3=2x+5$ ?\\
+  2) $\frac23$ est-il solution de $3x-2=0$ ?\\[1mm]
+  Réponses : 1) $-1$ : $-7\neq3$ ; \ $0$ : $-3\neq5$ ; \ $4$ : $13=13$, seul $4$ est solution. \ 2) Oui : $3\times\frac23-2=0$.
+  \remarque{$x(x+1)=6$ n'est pas du premier degré : elle a deux solutions, $2$ et $-3$.}
+}{%
+  Remplacent $x$ dans chaque membre, comparent.
+}{%
+  Erreur fréquente : calculer un seul membre.
+}
+
+\partie{II}{Égalités et opérations : résoudre $ax+b=cx+d$ (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Dessine une balance en équilibre : $5$ boîtes identiques et $2$ kg à gauche, $3$ boîtes et $8$ kg à droite. Fait chercher ce qu'on peut enlever sans déséquilibrer.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  $5x+2=3x+8$.\\
+  On enlève $3$ boîtes de chaque côté : $2x+2=8$.\\
+  On enlève $2$ kg de chaque côté : $2x=6$.\\
+  On partage en deux : $x=3$ ; une boîte pèse $3$ kg.\\
+  Vérification : $5\times3+2=17$ et $3\times3+8=17$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=0.92mm,y=0.92mm]
+    \fill[gris] (20,0) -- (24,0) -- (22,16) -- cycle;
+    \draw[line width=0.9pt] (0.8,16) -- (43.2,16);
+    \draw[line width=0.4pt] (0.8,6) -- (0.8,16) (19.2,6) -- (19.2,16) (24.8,6) -- (24.8,16) (43.2,6) -- (43.2,16);
+    \draw[line width=0.9pt] (0.5,6) -- (19.5,6) (24.5,6) -- (43.5,6);
+    \foreach \i in {0,...,4}{\draw[fill=fondsarcelle] (1.5+2.8*\i,6) rectangle (3.9+2.8*\i,8.4); \node[font=\tiny] at (2.7+2.8*\i,7.2) {$x$};}
+    \foreach \i in {0,1,2}{\draw[fill=fondsarcelle] (25.5+2.8*\i,6) rectangle (27.9+2.8*\i,8.4); \node[font=\tiny] at (26.7+2.8*\i,7.2) {$x$};}
+    \draw[fill=fondorange] (15.6,6) rectangle (18.8,9.2); \node[font=\tiny] at (17.2,7.6) {$2$};
+    \draw[fill=fondorange] (34.4,6) rectangle (42.4,10); \node[font=\tiny] at (38.4,8) {$8$ kg};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Proposent d'enlever des boîtes ou des masses, écrivent chaque nouvelle égalité.
+}{%
+  Peut-on enlever $3$ boîtes à gauche seulement ?
+}
+\phase{institution}{25}{%
+  Énonce les deux propriétés des égalités, puis la méthode de résolution.
+}{%
+  \propriete[Propriété 1]{Si $a=b$, alors $a+c=b+c$ et $a-c=b-c$ : on peut ajouter ou soustraire un même nombre aux deux membres d'une égalité.}
+  \propriete[Propriété 2]{Si $a=b$ et $c\neq0$, alors $a\times c=b\times c$ et $\dfrac ac=\dfrac bc$ : on peut multiplier ou diviser les deux membres par un même nombre non nul.}
+  \methode[Résoudre $ax+b=cx+d$]{On regroupe les termes en $x$ dans un membre et les nombres dans l'autre, puis on divise par le coefficient de $x$. On vérifie.\\
+  $7x-4=3x+10$ \ donc \ $7x-3x=10+4$ \ donc \ $4x=14$ \ donc \ $x=\frac{14}{4}=\frac72$.}
+}{%
+  Recopient, écrivent à côté de chaque ligne l'opération faite sur les deux membres.
+}{%
+  Résoudre $x-5=-2$ \ ($x=3$).
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait vérifier chaque solution trouvée.
+}{%
+  \consigne{Exercice d'application.} Résoudre :\\
+  a) $x+9=4$ ; \ b) $-3x=12$ ; \ c) $\frac25x=6$ ; \ d) $5x-7=2x+8$ ;\\
+  e) $3-4x=x+13$ ; \ f) $6x+1=2x-2$.\\[1mm]
+  Réponses : a) $x=-5$ ; b) $x=-4$ ; c) $x=6\times\frac52=15$ ; d) $3x=15$, $x=5$ ;\\
+  e) $-5x=10$, $x=-2$ ; f) $4x=-3$, $x=-\frac34$.
+}{%
+  Résolvent seuls, vérifient en remplaçant $x$.
+}{%
+  Pour c) : multiplier par $\frac52$, l'inverse de $\frac25$.
+}
+\phase{evaluation}{20}{%
+  Revient à la question 3 de la situation-problème, puis propose une équation flash.
+}{%
+  $30+8x=14x$ \ donc \ $30=6x$ \ donc \ $x=5$ : pour $5$ heures, on paie $70$ DH chez les deux loueurs.\\
+  Pour $8$ heures : A : $30+64=94$ DH ; \ B : $112$ DH. Le loueur A est moins cher.\\
+  Flash : $2x+7=5x-2$ \ ($x=3$).
+}{%
+  Résolvent, comparent les prix, rédigent la réponse.
+}{%
+  Pour $2$ heures, quel loueur est le moins cher ? \ (B : $28<46$)
+}
+
+\partie{III}{Équations avec parenthèses ou fractions (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Rania pense à un nombre, lui ajoute $4$ et multiplie le résultat par $3$. Karim multiplie le même nombre par $5$ et retranche $2$. Ils trouvent le même résultat : fait chercher le nombre.
+}{%
+  $3(x+4)=5x-2$ \ donc \ $3x+12=5x-2$ \ donc \ $14=2x$ \ donc \ $x=7$.\\
+  Vérification : $3\times(7+4)=33$ et $5\times7-2=33$.
+}{%
+  Traduisent les phrases, développent, résolvent.
+}{%
+  Erreur fréquente : $3(x+4)=3x+4$.
+}
+\phase{institution}{20}{%
+  Présente la méthode pour les parenthèses, puis les deux cas particuliers.
+}{%
+  \methode[Équation avec parenthèses]{On développe et on réduit chaque membre, puis on résout comme en partie II.\\
+  $2(x-3)-(x+1)=4x+2$ \ donc \ $x-7=4x+2$ \ donc \ $-9=3x$ \ donc \ $x=-3$.}
+  \remarque[Cas particuliers]{$2(x+1)=2x+5$ donne $0x=3$ : pas de solution.\\
+  $3(x-1)+x=4x-3$ donne $4x-3=4x-3$ : tout nombre est solution.}
+  \exemple[Se ramène au premier degré]{$(x+1)(x+4)=(x+2)(x+5)$ : \ $x^2+5x+4=x^2+7x+10$, les $x^2$ s'éliminent : $-6=2x$, \ $x=-3$.}
+}{%
+  Recopient, vérifient la solution $-3$ dans les deux exemples.
+}{%
+  Résoudre $2(x+4)=10$ \ ($x=1$).
+}
+\phase{institution}{20}{%
+  Montre comment chasser les dénominateurs en multipliant les deux membres par un dénominateur commun.
+}{%
+  \methode[Équation avec fractions]{On multiplie les deux membres par un dénominateur commun, en mettant des parenthèses, puis on résout.\\
+  $\frac x2+\frac13=\frac{3x}4-1$ ; \ on multiplie par $12$ : $6x+4=9x-12$ \ donc \ $16=3x$ \ donc \ $x=\frac{16}{3}$.\\
+  $\frac{x+1}{3}=\frac{x-2}{2}$ ; \ on multiplie par $6$ : $2(x+1)=3(x-2)$ \ donc \ $2x+2=3x-6$ \ donc \ $x=8$.}
+}{%
+  Cherchent le plus petit dénominateur commun, multiplient chaque terme.
+}{%
+  Erreur fréquente : $6x+\frac13=9x-1$.
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait passer plusieurs élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Résoudre :\\
+  a) $4(x-2)=x+7$ ; \ b) $5-(2x+3)=3(x-1)$ ; \ c) $(x-2)(x+3)=x(x-1)$ ;\\
+  d) $\frac x3-1=\frac x4$ ; \ e) $\frac{2x-1}{5}=\frac{x+3}{2}$.\\[1mm]
+  Réponses : a) $x=5$ ; \ b) $2-2x=3x-3$, $x=1$ ; \ c) $x^2+x-6=x^2-x$, $x=3$ ;\\
+  d) $4x-12=3x$, $x=12$ ; \ e) $4x-2=5x+15$, $x=-17$.
+}{%
+  Développent ou chassent les dénominateurs, vérifient.
+}{%
+  Pour b) : $-(2x+3)=-2x-3$.
+}
+\phase{devoir}{10}{%
+  Donne deux équations à résoudre à la maison.
+}{%
+  $3(2x+1)-2(x-4)=5x$ ; \ $\frac12x+\frac23=\frac56$.\\
+  Réponses : $4x+11=5x$, $x=11$ ; \ $3x+4=5$, $x=\frac13$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{IV}{Équation produit (1 h)}
+\phase{decouverte}{15}{%
+  Fait compléter des produits nuls, puis tester des valeurs dans $(x-3)(x+5)=0$.
+}{%
+  $7\times\ldots=0$ ; \ $\ldots\times(-3)=0$ ; \ si $a\times b=0$, alors $a=0$ ou $b=0$.\\
+  $(x-3)(x+5)=0$ : \ $x=3$ donne $0\times8=0$ ; \ $x=-5$ donne $(-8)\times0=0$ ; \ $x=0$ donne $-15\neq0$.
+}{%
+  Complètent, testent, remarquent qu'il faut annuler un facteur.
+}{%
+  Trouver deux solutions de $(x-1)(x-2)=0$.
+}
+\phase{institution}{20}{%
+  Énonce la propriété du produit nul et la méthode, traite deux exemples.
+}{%
+  \propriete[Produit nul]{Un produit de facteurs est nul si et seulement si l'un au moins de ses facteurs est nul :\\
+  $A\times B=0$ \ signifie \ $A=0$ ou $B=0$.}
+  \methode{$(ax+b)(cx+d)=0$ \ signifie \ $ax+b=0$ \ ou \ $cx+d=0$ : on résout deux équations du premier degré.}
+  \exemple[Exemples]{$(2x-3)(x+4)=0$ : \ $2x-3=0$ ou $x+4=0$, \ donc $x=\frac32$ ou $x=-4$.\\
+  $x^2-5x=0$ : on factorise, $x(x-5)=0$, \ donc $x=0$ ou $x=5$.}
+}{%
+  Recopient, écrivent le mot « ou » entre les deux équations.
+}{%
+  Combien de solutions a $(x+2)(x-7)=0$ ? \ (deux : $-2$ et $7$)
+}
+\phase{application}{25}{%
+  Distribue l'exercice, fait factoriser avant de résoudre pour d) et e).
+}{%
+  \consigne{Exercice d'application.} Résoudre :\\
+  a) $(x-6)(x+1)=0$ ; \ b) $(3x+2)(5-x)=0$ ; \ c) $x(4x-1)=0$ ;\\
+  d) $x^2+7x=0$ ; \ e) $(x+2)(x-1)+4(x+2)=0$.\\[1mm]
+  Réponses : a) $6$ ou $-1$ ; b) $-\frac23$ ou $5$ ; c) $0$ ou $\frac14$ ; d) $x(x+7)=0$ : $0$ ou $-7$ ;\\
+  e) $(x+2)(x+3)=0$ : $-2$ ou $-3$.
+}{%
+  Écrivent les deux équations, vérifient une solution.
+}{%
+  Erreur fréquente : $x-6=0$ donne $x=-6$.
+}
+
+\partie{V}{Mise en équation d'un problème (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Au marché de Meknès, Salma achète $3$ kg de tomates et $2$ kg d'oranges ; le kilo d'oranges coûte $4$ DH de plus que le kilo de tomates. Elle paie $38$ DH. Fait chercher le prix d'un kilo de tomates.
+}{%
+  Les élèves essaient des prix : $5$ DH donne $15+18=33$ ; \ $6$ DH donne $18+20=38$.\\
+  Avec une équation : $3x+2(x+4)=38$ \ donc \ $5x+8=38$ \ donc \ $x=6$.
+}{%
+  Essaient des valeurs, puis écrivent l'équation.
+}{%
+  Pourquoi écrire $x+4$ pour les oranges ?
+}
+\phase{institution}{20}{%
+  Dégage les quatre étapes à partir de l'exemple des tomates.
+}{%
+  \methode[Résoudre un problème]{1) \textbf{Choix de l'inconnue} : $x$ est le prix d'un kilo de tomates (en DH).\\
+  2) \textbf{Mise en équation} : $3x+2(x+4)=38$.\\
+  3) \textbf{Résolution} : $5x+8=38$, \ $5x=30$, \ $x=6$.\\
+  4) \textbf{Vérification et conclusion} : $3\times6+2\times10=38$. Le kilo de tomates coûte $6$ DH et le kilo d'oranges $10$ DH.}
+  \remarque{On vérifie que la solution convient au problème (un nombre de personnes est un entier positif, une longueur est positive).}
+}{%
+  Recopient la méthode, soulignent chaque étape d'une couleur.
+}{%
+  Quelle est l'unité de $x$ ?
+}
+\phase{application}{30}{%
+  Distribue trois problèmes, fait rédiger les quatre étapes du premier.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Un père a $41$ ans et sa fille $9$ ans. Dans combien d'années l'âge du père sera-t-il le triple de celui de sa fille ?\\
+  2) Un terrain de sport rectangulaire a un périmètre de $132$ m ; sa longueur dépasse sa largeur de $24$ m. Calculer ses dimensions.\\
+  3) Ahmed dépense le tiers de son argent de poche pour un livre, puis le quart pour un cadeau. Il lui reste $50$ DH. Combien avait-il ?\\[1mm]
+  Réponses : 1) $41+x=3(9+x)$, $x=7$ ans \ ($48=3\times16$).\\
+  2) $2(x+x+24)=132$ : largeur $21$ m, longueur $45$ m.\\
+  3) $x-\frac x3-\frac x4=50$, \ $\frac{5x}{12}=50$, \ $x=120$ DH.
+}{%
+  Choisissent l'inconnue, écrivent l'équation, résolvent, rédigent une phrase.
+}{%
+  Pour 1) : les deux âges augmentent de $x$.
+}
+\phase{evaluation}{15}{%
+  Propose un problème dont la solution ne convient pas, fait interpréter le résultat.
+}{%
+  Une classe de $34$ élèves compte $5$ filles de plus que de garçons. Combien y a-t-il de garçons ?\\
+  $x+(x+5)=34$ \ donc \ $2x=29$ \ donc \ $x=14{,}5$ : impossible, l'énoncé est faux.\\
+  Avec $35$ élèves : $2x=30$, $x=15$ garçons et $20$ filles.
+}{%
+  Résolvent, discutent le sens de $14{,}5$ élèves.
+}{%
+  Une solution de l'équation est-elle toujours une réponse au problème ?
+}
+\phase{devoir}{10}{%
+  Donne un problème à rédiger à la maison.
+}{%
+  Trois cartons contiennent $89$ livres. Le deuxième contient $5$ livres de plus que le premier, le troisième le double du premier. Combien de livres dans chaque carton ?\\
+  Réponse : $x+(x+5)+2x=89$, $4x=84$, $x=21$ : \ $21$, $26$ et $42$ livres.
+}{%
+  Notent le problème, font un schéma.
+}{%
+  Correction en début de séance.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe le résumé du chapitre, avec un exemple pour chaque cas.
+}{%
+  Propriétés : ajouter (soustraire) un même nombre aux deux membres ; multiplier (diviser) par un même nombre non nul.\\
+  Parenthèses : développer et réduire. Fractions : multiplier par un dénominateur commun.\\
+  $A\times B=0$ signifie $A=0$ ou $B=0$. \ Problème : inconnue, équation, résolution, vérification et phrase.
+}{%
+  Complètent le résumé dans leur cahier.
+}{%
+  Un exemple oral pour chaque propriété.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (1 pt) Le nombre $-2$ est-il solution de $3x+4=x$ ?
+    \item (4 pts) Résoudre : a) $6x-5=2x+7$ ; \ b) $2(x+3)-5=7-x$ ;\\ c) $\frac x2+\frac x3=10$.
+    \item (2 pts) Résoudre $(x-4)(3x+6)=0$.
+    \item (3 pts) Au cinéma, une place adulte coûte $40$ DH et une place enfant $25$ DH. Un groupe de $12$ personnes paie $390$ DH. Combien y a-t-il d'enfants ?
+  \end{enumerate}
+  Réponses : 1) oui, $3\times(-2)+4=-2$. \ 3) $x=4$ ou $x=-2$.\\
+  2) a) $x=3$ ; \ b) $2x+1=7-x$, $x=2$ ; \ c) $5x=60$, $x=12$.\\
+  4) $25x+40(12-x)=390$, $-15x=-90$, $x=6$ : $6$ enfants et $6$ adultes.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Résoudre $x-7=-3$ ; \ $5x=-35$ ; \ $2x+3=11$.\\
+  Réponses : $4$ ; \ $-7$ ; \ $4$.\\
+  \consigne{Approfondissement.} Montrer que tout nombre est solution de $4(x+2)-x=3(x+1)+5$, puis inventer une équation qui n'a pas de solution.\\
+  Réponse : les deux membres valent $3x+8$ ; \ par exemple $x+1=x+2$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

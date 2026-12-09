@@ -1,0 +1,359 @@
+% Fiche S1, chapitre 1 : Les racines carrées (10 h)
+% Vérification des calculs : verif/f01.py
+\begin{fiche}{1}{1}{Les racines carrées}{10}
+
+\cadre{%
+  \item Carrés parfaits : $1, 4, 9, \dots, 144$.
+  \item Puissances d'exposant 2, priorités opératoires.
+  \item Fractions : simplification, produit, quotient.
+  \item Développement et identité $(a+b)(a-b)=a^2-b^2$ (2\textsuperscript{e} année).
+  \item Théorème de Pythagore (2\textsuperscript{e} année).
+}{%
+  \item Reconnaître et calculer la racine carrée d'un nombre positif.
+  \item Utiliser les propriétés $\sqrt{ab}=\sqrt a\sqrt b$ et $\sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}$ pour simplifier.
+  \item Résoudre une équation du type $x^2=a$.
+  \item Rendre rationnel le dénominateur d'une écriture fractionnaire.
+}{%
+  \item Définir $\sqrt a$ pour $a\ge0$ et connaître $(\sqrt a)^2=a$ et $\sqrt{a^2}=a$ ($a\ge0$).
+  \item Discuter le nombre de solutions de $x^2=a$ selon le signe de $a$.
+  \item Écrire un radical sous la forme $a\sqrt b$ ($b$ entier le plus petit possible).
+  \item Réduire des sommes de radicaux semblables.
+  \item Supprimer la racine d'un dénominateur, à l'aide du conjugué si besoin.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Calculatrice scientifique.
+  \item Fiche d'exercices.
+  \item Papier quadrillé.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,1 à 4.
+}
+
+\ouverture{%
+  \rh{I}{La racine carrée d'un nombre réel positif}{2}
+  \rh{II}{L'équation $x^2=a$}{1,5}
+  \rh{III}{Racine carrée et produit}{2}
+  \rh{IV}{Racine carrée et quotient}{1,5}
+  \rh{V}{Rendre rationnel le dénominateur}{1,5}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Le jardinier du collège veut semer du gazon sur un carré d'aire $50\U{m^2}$.
+  \begin{enumerate}
+    \item Quelle doit être la longueur du côté de ce carré ? La calculatrice affiche $7{,}0710678\ldots$ : est-ce la valeur exacte ?
+    \item Un deuxième carré a pour côté $5\U{m}$. Calculer la longueur de sa diagonale avec le théorème de Pythagore.
+    \item Comparer les deux résultats. Comment écrire ces longueurs de façon exacte et simple ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire sentir le besoin d'un nombre dont le carré vaut 50, puis montrer que $\sqrt{50}=5\sqrt2$ (partie III).}
+}
+
+\difficultes{%
+    \item Écrire $\sqrt{-9}=-3$ : revenir à la définition (un carré n'est jamais négatif).
+    \item Écrire $\sqrt{a+b}=\sqrt a+\sqrt b$ : contre-exemple $\sqrt{9+16}\neq7$.
+    \item Oublier $-\sqrt a$ dans $x^2=a$ : faire vérifier les deux valeurs par substitution.
+    \item Mal choisir le carré parfait ($\sqrt{72}=2\sqrt{18}$) : chercher le plus grand carré qui divise le nombre.
+}
+
+\begin{deroulement}
+\partie{I}{La racine carrée d'un nombre réel positif (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, laisse chercher par binômes, recueille les propositions au tableau.
+}{%
+  Côté du carré : on cherche un nombre positif $c$ tel que $c^2=50$.\\
+  Diagonale du carré de côté 5 : $d^2=5^2+5^2=50$.\\
+  Les deux longueurs ont pour carré 50 : on les note $\sqrt{50}$.
+}{%
+  Cherchent, testent des valeurs à la calculatrice ($7^2=49$, $7{,}1^2=50{,}41$), proposent un encadrement.
+}{%
+  Encadrer $c$ entre deux décimaux d'ordre 1 : $7<c<7{,}1$.
+}
+\phase{rappel}{10}{%
+  Fait réciter les carrés parfaits jusqu'à $15^2$ et le carré d'un nombre négatif.
+}{%
+  $(-6)^2=36$ \quad $6^2=36$ \quad $0{,}3^2=0{,}09$ \quad $\left(\frac23\right)^2=\frac49$
+}{%
+  Répondent oralement, corrigent les erreurs du type $(-6)^2=-36$.
+}{%
+  Calcul mental : $12^2$, $(-0{,}5)^2$, $\left(\frac{3}{7}\right)^2$.
+}
+\phase{decouverte}{20}{%
+  Demande de trouver tous les nombres dont le carré vaut 49, puis 0, puis $-9$. Fait remarquer qu'un carré n'est jamais négatif.
+}{%
+  $x^2=49$ : $x=7$ ou $x=-7$. Le nombre positif est 7.\\
+  $x^2=0$ : $x=0$.\\
+  $x^2=-9$ : aucun nombre, car un carré est toujours positif.
+}{%
+  Travaillent en binômes, comparent leurs réponses, formulent la condition « $a\ge0$ ».
+}{%
+  Le carré d'un nombre peut-il être égal à $-4$ ? Justifier.
+}
+\phase{institution}{30}{%
+  Dicte la définition, écrit les remarques avec la craie de couleur.
+}{%
+  \definition{Soit $a$ un nombre réel positif. La \textbf{racine carrée} de $a$ est le nombre \textbf{positif} dont le carré est égal à $a$. On la note $\sqrt a$.\\
+  Pour $a\ge0$ : \quad $\sqrt a\ge0$ \quad et \quad $(\sqrt a)^2=a$.}
+  \remarque[Remarques]{\begin{itemize}
+    \item $\sqrt{a}$ n'existe pas si $a<0$ : $\sqrt{-4}$ n'a pas de sens.
+    \item $\sqrt0=0$ et $\sqrt1=1$.
+    \item Si $a\ge0$ : $\sqrt{a^2}=a$ ; si $a\le0$ : $\sqrt{a^2}=-a$.
+  \end{itemize}}
+  \exemple[Exemples]{$\sqrt{49}=7$ ; \ $\sqrt{0{,}25}=0{,}5$ ; \ $\sqrt{\frac{9}{16}}=\frac34$ ; \ $\sqrt{1{,}44}=1{,}2$ ; \ $(\sqrt7)^2=7$ ; \ $\sqrt{(-5)^2}=5$.}
+}{%
+  Recopient, justifient chaque exemple par un carré : $0{,}5^2=0{,}25$.
+}{%
+  Pourquoi $\sqrt{(-5)^2}\neq-5$ ?
+}
+\phase{application}{25}{%
+  Distribue l'exercice, circule, aide les élèves en difficulté, fait corriger au tableau.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $\sqrt{81}$ ; \ $\sqrt{0{,}09}$ ; \ $\sqrt{\frac{25}{36}}$ ; \ $\sqrt{3^2}$ ; \ $\sqrt{(-6)^2}$ ; \ $(\sqrt{11})^2$ ; \ $(2\sqrt5)^2$.\\[1mm]
+  Réponses : $9$ ; $0{,}3$ ; $\frac56$ ; $3$ ; $6$ ; $11$ ; $20$.
+}{%
+  Calculent individuellement, puis passent au tableau.
+}{%
+  Erreur fréquente : $(2\sqrt5)^2=10$. Faire écrire $2^2\times(\sqrt5)^2$.
+}
+\phase{application}{20}{%
+  Pose la question 1 de la situation-problème, fait utiliser la calculatrice pour une valeur approchée.
+}{%
+  Le côté du carré d'aire $50\U{m^2}$ est $c=\sqrt{50}\U{m}$, \ $\sqrt{50}\approx7{,}07\U{m}$ (au centième).
+  \remarque{$\sqrt{50}$ est la valeur exacte ; $7{,}07$ est une valeur approchée.}
+}{%
+  Utilisent la touche $\sqrt{\ }$, arrondissent au centième.
+}{%
+  Valeur approchée au dixième de $\sqrt{30}$ : $5{,}5$.
+}
+
+\partie{II}{Résolution de l'équation $x^2=a$ (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Propose trois équations, demande le nombre de solutions de chacune.
+}{%
+  $x^2=16$ \quad $x^2=0$ \quad $x^2=-25$
+}{%
+  Cherchent les solutions, remarquent qu'il y en a 2, 1 ou 0.
+}{%
+  Combien de solutions a $x^2=7$ ?
+}
+\phase{institution}{25}{%
+  Énonce la règle en distinguant les trois cas du signe de $a$.
+}{%
+  \regle{Soit $a$ un nombre réel.
+  \begin{itemize}
+    \item Si $a>0$ : l'équation $x^2=a$ a deux solutions, $\sqrt a$ et $-\sqrt a$.
+    \item Si $a=0$ : l'équation $x^2=0$ a une seule solution, $0$.
+    \item Si $a<0$ : l'équation $x^2=a$ n'a pas de solution.
+  \end{itemize}}
+  \exemple[Exemples]{$x^2=16$ : $x=4$ ou $x=-4$. \ $x^2=7$ : $x=\sqrt7$ ou $x=-\sqrt7$. \ $x^2=-9$ : pas de solution.\\
+  $(x-1)^2=9$ : $x-1=3$ ou $x-1=-3$, donc $x=4$ ou $x=-2$.}
+}{%
+  Recopient la règle, rédigent la résolution sur le modèle.
+}{%
+  Résoudre $x^2=100$.
+}
+\phase{application}{30}{%
+  Donne l'exercice, insiste sur la mise sous la forme $x^2=a$ avant de conclure.
+}{%
+  \consigne{Exercice d'application.} Résoudre :\\
+  $x^2=25$ ; \ $x^2=13$ ; \ $x^2+4=0$ ; \ $2x^2=18$ ; \ $x^2-5=0$ ; \ $(x+2)^2=16$.\\[1mm]
+  Réponses : $\pm5$ ; \ $\pm\sqrt{13}$ ; \ pas de solution ($x^2=-4$) ; \ $\pm3$ ; \ $\pm\sqrt5$ ; \ $2$ ou $-6$.
+}{%
+  Isolent $x^2$, appliquent la règle, vérifient une solution par substitution.
+}{%
+  Erreur fréquente : oublier la solution négative.
+}
+\phase{evaluation}{20}{%
+  Propose une question flash, puis corrige collectivement.
+}{%
+  Un carré a une aire de $64\U{cm^2}$. Quelle est la longueur de son côté ?\\
+  Réponse : $8\U{cm}$ (on rejette $-8$ : une longueur est positive).
+}{%
+  Répondent sur l'ardoise ou le cahier de brouillon.
+}{%
+  Résoudre $x^2=49$ et $x^2=-1$.
+}
+
+\partie{III}{Racine carrée et produit (2 h)}
+\phase{decouverte}{20}{%
+  Fait comparer $\sqrt{4\times9}$ et $\sqrt4\times\sqrt9$, puis $\sqrt{9+16}$ et $\sqrt9+\sqrt{16}$.
+}{%
+  $\sqrt{4\times9}=\sqrt{36}=6$ \ et \ $\sqrt4\times\sqrt9=2\times3=6$.\\
+  $\sqrt{9+16}=\sqrt{25}=5$ \ mais \ $\sqrt9+\sqrt{16}=3+4=7$.
+}{%
+  Calculent, constatent l'égalité pour le produit et pas pour la somme.
+}{%
+  Comparer $\sqrt{16\times25}$ et $\sqrt{16}\times\sqrt{25}$.
+}
+\phase{institution}{25}{%
+  Énonce la propriété 1 et la mise en garde sur la somme.
+}{%
+  \propriete[Propriété 1]{Pour tous nombres réels positifs $a$ et $b$ : \quad $\sqrt{a\times b}=\sqrt a\times\sqrt b$.}
+  \remarque{En général $\sqrt{a+b}\neq\sqrt a+\sqrt b$.}
+  \exemple[Exemples]{$\sqrt2\times\sqrt8=\sqrt{16}=4$ ; \ $\sqrt3\times\sqrt{12}=\sqrt{36}=6$ ; \ $\sqrt{5}\times\sqrt{20}=10$.}
+}{%
+  Recopient, justifient chaque exemple.
+}{%
+  Calculer $\sqrt{2}\times\sqrt{18}$.
+}
+\phase{institution}{20}{%
+  Montre comment extraire le plus grand carré parfait d'un radical.
+}{%
+  \propriete[Propriété 2 : extraire un carré parfait]{Pour $a\ge0$ et $b\ge0$ : \quad $\sqrt{a^2\times b}=a\sqrt b$.}
+  \exemple[Exemples]{$\sqrt{50}=\sqrt{25\times2}=5\sqrt2$ ; \ $\sqrt{12}=2\sqrt3$ ; \ $\sqrt{72}=6\sqrt2$ ; \ $\sqrt{75}=5\sqrt3$.\\
+  $3\sqrt2+\sqrt8-\sqrt{50}=3\sqrt2+2\sqrt2-5\sqrt2=0$.}
+  Retour à la situation : $\sqrt{50}=5\sqrt2$, le côté et la diagonale ont la même longueur.
+}{%
+  Décomposent le nombre sous le radical avec le plus grand carré parfait.
+}{%
+  Écrire $\sqrt{18}$ sous la forme $a\sqrt b$.
+}
+\phase{application}{35}{%
+  Distribue l'exercice, fait corriger au tableau en précisant chaque étape.
+}{%
+  \consigne{Exercice d'application.} Simplifier :\\
+  $A=\sqrt{18}$ ; \ $B=\sqrt{27}+\sqrt{12}$ ; \ $C=2\sqrt{20}-\sqrt{45}$ ;\\
+  $D=\sqrt5\times\sqrt{20}$ ; \ $E=2\sqrt3\times5\sqrt6$.\\[1mm]
+  Réponses : $A=3\sqrt2$ ; \ $B=5\sqrt3$ ; \ $C=\sqrt5$ ; \ $D=10$ ; \ $E=30\sqrt2$.
+}{%
+  Travaillent individuellement, puis comparent avec leur voisin.
+}{%
+  Erreur fréquente : $\sqrt{27}+\sqrt{12}=\sqrt{39}$.
+}
+\phase{devoir}{20}{%
+  Donne les exercices du manuel, explique la consigne et vérifie qu'elle est comprise.
+}{%
+  Simplifier $\sqrt{48}$, $\sqrt{98}$, $\sqrt{200}$, puis $F=\sqrt{32}-3\sqrt8+\sqrt{2}$.\\
+  Réponses : $4\sqrt3$ ; $7\sqrt2$ ; $10\sqrt2$ ; $F=-\sqrt2$.
+}{%
+  Notent le travail demandé dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Racine carrée et quotient (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait comparer $\sqrt{\frac{36}{4}}$ et $\frac{\sqrt{36}}{\sqrt4}$.
+}{%
+  $\sqrt{\frac{36}{4}}=\sqrt9=3$ \ et \ $\frac{\sqrt{36}}{\sqrt4}=\frac62=3$.
+}{%
+  Calculent les deux expressions, conjecturent la propriété.
+}{%
+  Comparer $\sqrt{\frac{100}{25}}$ et $\frac{\sqrt{100}}{\sqrt{25}}$.
+}
+\phase{institution}{25}{%
+  Énonce la propriété, la fait utiliser dans les deux sens.
+}{%
+  \propriete{Pour $a\ge0$ et $b>0$ : \quad $\sqrt{\dfrac ab}=\dfrac{\sqrt a}{\sqrt b}$.}
+  \exemple[Exemples]{$\sqrt{\frac{16}{25}}=\frac45$ ; \ $\sqrt{\frac34}=\frac{\sqrt3}{2}$ ; \ $\frac{\sqrt{50}}{\sqrt2}=\sqrt{25}=5$ ; \ $\sqrt{0{,}49}=0{,}7$.}
+}{%
+  Recopient, appliquent la propriété de droite à gauche.
+}{%
+  Calculer $\frac{\sqrt{27}}{\sqrt3}$.
+}
+\phase{application}{30}{%
+  Distribue l'exercice et organise la correction.
+}{%
+  \consigne{Exercice d'application.} Calculer ou simplifier :\\
+  $\sqrt{\frac{49}{81}}$ ; \ $\frac{\sqrt{72}}{\sqrt8}$ ; \ $\sqrt{\frac59}$ ; \ $\sqrt{\frac{1}{100}}$ ; \ $\sqrt{\frac{8}{50}}$.\\[1mm]
+  Réponses : $\frac79$ ; \ $3$ ; \ $\frac{\sqrt5}{3}$ ; \ $\frac1{10}$ ; \ $\frac25$.
+}{%
+  Calculent, simplifient la fraction sous le radical quand c'est utile.
+}{%
+  Penser à simplifier $\frac{8}{50}=\frac{4}{25}$ d'abord.
+}
+\phase{evaluation}{20}{%
+  Petit test écrit de 4 questions, corrigé aussitôt.
+}{%
+  1) $\sqrt{0{,}64}=0{,}8$ \quad 2) $\sqrt{\frac{9}{49}}=\frac37$ \quad 3) $\sqrt{45}=3\sqrt5$ \quad 4) $\frac{\sqrt{12}}{\sqrt3}=2$
+}{%
+  Répondent seuls puis s'autocorrigent.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{V}{Rendre rationnel le dénominateur (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Demande une valeur approchée de $\frac{1}{\sqrt2}$ sans calculatrice, puis de $\frac{\sqrt2}{2}$. Fait constater l'égalité.
+}{%
+  $\frac{1}{\sqrt2}=\frac{1\times\sqrt2}{\sqrt2\times\sqrt2}=\frac{\sqrt2}{2}$, \ plus facile à calculer : $\frac{1{,}414}{2}=0{,}707$.
+}{%
+  Multiplient numérateur et dénominateur par $\sqrt2$.
+}{%
+  Écrire $\frac{1}{\sqrt3}$ sans racine au dénominateur.
+}
+\phase{institution}{30}{%
+  Présente les deux cas et la notion de conjugué.
+}{%
+  \methode[Cas 1 : le dénominateur est $\sqrt b$ ou $c\sqrt b$]{On multiplie le numérateur et le dénominateur par $\sqrt b$ :\quad $\dfrac{a}{\sqrt b}=\dfrac{a\sqrt b}{b}$.\\
+  Exemples : $\frac{6}{\sqrt3}=\frac{6\sqrt3}{3}=2\sqrt3$ ; \ $\frac{5}{2\sqrt5}=\frac{5\sqrt5}{10}=\frac{\sqrt5}{2}$.}
+  \definition[Définition : le conjugué]{Le conjugué de $a+\sqrt b$ est $a-\sqrt b$ (et inversement). On a : $(a+\sqrt b)(a-\sqrt b)=a^2-b$.}
+  \methode[Cas 2 : le dénominateur contient $+$ ou $-$]{On multiplie le numérateur et le dénominateur par le conjugué du dénominateur.\\
+  Exemples : $\frac{1}{\sqrt3+1}=\frac{\sqrt3-1}{3-1}=\frac{\sqrt3-1}{2}$ ; \ $\frac{2}{3-\sqrt5}=\frac{2(3+\sqrt5)}{9-5}=\frac{3+\sqrt5}{2}$ ;\\ $\frac{4}{\sqrt7-\sqrt3}=\frac{4(\sqrt7+\sqrt3)}{7-3}=\sqrt7+\sqrt3$.}
+}{%
+  Recopient, identifient le conjugué de chaque dénominateur.
+}{%
+  Donner le conjugué de $\sqrt5-2$.
+}
+\phase{application}{30}{%
+  Donne l'exercice, fait passer quatre élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Rendre rationnel le dénominateur :\\
+  $\frac{3}{\sqrt6}$ ; \ $\frac{10}{\sqrt5}$ ; \ $\frac{1}{\sqrt2-1}$ ; \ $\frac{6}{\sqrt5+\sqrt2}$.\\[1mm]
+  Réponses : $\frac{\sqrt6}{2}$ ; \ $2\sqrt5$ ; \ $\sqrt2+1$ ; \ $2(\sqrt5-\sqrt2)$.
+}{%
+  Choisissent le bon cas, développent le dénominateur avec $(a+b)(a-b)=a^2-b^2$.
+}{%
+  Erreur fréquente : multiplier seulement le dénominateur.
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  Rendre rationnel : $\frac{4}{\sqrt2}$ ; \ $\frac{3}{2\sqrt3}$ ; \ $\frac{2}{\sqrt3-1}$.\\
+  Réponses : $2\sqrt2$ ; \ $\frac{\sqrt3}{2}$ ; \ $\sqrt3+1$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale des propriétés du chapitre.
+}{%
+  Pour $a\ge0$, $b\ge0$ : \ $(\sqrt a)^2=a$ ; \ $\sqrt{a^2}=a$ ; \ $\sqrt{ab}=\sqrt a\sqrt b$ ; \ $\sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}$ ($b\neq0$) ; \ $x^2=a$ selon le signe de $a$ ; \ conjugué : $(a+\sqrt b)(a-\sqrt b)=a^2-b$.
+}{%
+  Complètent la carte mentale dans leur cahier.
+}{%
+  Questions orales rapides sur chaque propriété.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) Simplifier $A=\sqrt{48}-2\sqrt{27}+\sqrt{75}$. \hfill $A=3\sqrt3$
+    \item (2 pts) Calculer $B=(\sqrt5-2)(\sqrt5+2)$. \hfill $B=1$
+    \item (2 pts) Résoudre $x^2=12$. \hfill $x=2\sqrt3$ ou $x=-2\sqrt3$
+    \item (3 pts) Rendre rationnel : $\frac{4}{\sqrt2}$ et $\frac{1}{\sqrt5-2}$. \hfill $2\sqrt2$ ; \ $\sqrt5+2$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Calculer $\sqrt{(-7)^2}$ ; simplifier $\sqrt{8}+\sqrt{18}$ ($=5\sqrt2$).\\
+  \consigne{Approfondissement.} Montrer que $\frac{1}{\sqrt2+1}+\frac{1}{\sqrt2-1}=2\sqrt2$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

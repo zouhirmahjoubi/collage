@@ -1,0 +1,414 @@
+% Fiche S1, chapitre 3 : Somme et différence des nombres rationnels (10 h)
+% Vérification des calculs : verif/f03.py
+\begin{fiche}{1}{3}{Somme et différence des nombres rationnels}{10}
+
+\cadre{%
+  \item Rationnels : signe, égalité, simplification (chapitre 1).
+  \item Addition des relatifs, $a-b=a+(-b)$.
+  \item Multiples communs, critères de divisibilité.
+  \item Somme de fractions (1\textsuperscript{re} année).
+}{%
+  \item Additionner et soustraire des rationnels de même dénominateur.
+  \item Additionner et soustraire des rationnels de dénominateurs différents.
+  \item Supprimer des parenthèses dans une somme algébrique.
+  \item Calculer des expressions avec des rationnels.
+}{%
+  \item Appliquer $\frac ac+\frac bc=\frac{a+b}{c}$.
+  \item Choisir un dénominateur commun.
+  \item Soustraire en ajoutant l'opposé.
+  \item Traduire un problème par une somme algébrique.
+}{%
+  \item Tableau, craies de couleur.
+  \item Calculatrice (touche fraction).
+  \item Bandes de papier.
+  \item Manuel, fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques, cycle collégial.
+  \item Manuel EspritMATHS 2AC, chapitre 2.
+}
+
+\ouverture{%
+  \rh{I}{Somme et différence : même dénominateur}{2}
+  \rh{II}{Somme et différence : dénominateurs différents}{2,5}
+  \rh{III}{Somme algébrique, suppression des parenthèses}{2}
+  \rh{IV}{Calcul d'expressions et problèmes}{2}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  On relève chaque semaine la variation du niveau d'eau d'un barrage du Moyen Atlas : $+\frac54\U{m}$ la 1\textsuperscript{re} semaine, $-\frac76\U{m}$ la 2\textsuperscript{e}, $-\frac23\U{m}$ la 3\textsuperscript{e}.
+  \begin{enumerate}
+    \item De combien le niveau a-t-il varié en deux semaines ?
+    \item Et en trois semaines ? Le niveau a-t-il monté ou baissé ?
+    \item Écrire le calcul de la question 2 en une seule expression.
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : additionner des rationnels de dénominateurs différents (partie II), puis écrire et calculer une somme algébrique (parties III et IV).}
+}
+
+\difficultes{%
+    \item Additionner numérateurs et dénominateurs : $\frac12+\frac13=\frac25$. Contre-exemple : $\frac12+\frac12$ donnerait $\frac24$.
+    \item Changer le dénominateur sans changer le numérateur : $\frac34=\frac{3}{12}$. Revenir à $\frac ab=\frac{a\times k}{b\times k}$.
+    \item Ne changer que le premier signe : $-\left(\frac13-\frac25\right)=-\frac13-\frac25$. On ajoute l'opposé de chaque terme.
+    \item Se tromper de signe sur les numérateurs : $-\frac34-\frac14=-\frac24$. Calculer d'abord $-3-1=-4$.
+}
+
+\begin{deroulement}
+\partie{I}{Somme et différence : même dénominateur (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait traduire chaque semaine par un nombre rationnel, laisse chercher par binômes.
+}{%
+  Une montée s'écrit avec $+$, une baisse avec $-$.\\
+  Question 1 : on doit calculer $\frac54+\left(-\frac76\right)$. Les dénominateurs sont différents : on ne sait pas encore le faire directement (partie II).\\
+  On commence par des rationnels de même dénominateur.
+}{%
+  Proposent des méthodes : valeurs décimales approchées, dessins.
+}{%
+  La 2\textsuperscript{e} semaine, le niveau a-t-il monté ?
+}
+\phase{rappel}{10}{%
+  Fait rappeler l'addition des relatifs et l'écriture d'un rationnel avec un dénominateur positif.
+}{%
+  \rappel{$(-7)+3=-4$ ; \ $-5-6=-11$ ; \ $4-(-9)=4+9=13$.\\
+  $\frac{3}{-5}=\frac{-3}{5}=-\frac35$ ; \ $\frac{-12}{16}=-\frac34$.}
+}{%
+  Répondent oralement.
+}{%
+  Calculer $-8+13$ et $-2-(-6)$.
+}
+\phase{decouverte}{20}{%
+  Fait tracer une droite graduée d'unité $8$ carreaux : partir de $\frac38$ et avancer de $\frac78$, puis partir de $\frac58$ et reculer de $\frac98$.
+}{%
+  \consigne{Activité 1.} On avance de $7$ huitièmes : $\frac38+\frac78=\frac{3+7}{8}=\frac{10}{8}=\frac54$.\\
+  On recule de $9$ huitièmes : $\frac58-\frac98=\frac{5-9}{8}=\frac{-4}{8}=-\frac12$.\\
+  Vérification décimale : $0{,}375+0{,}875=1{,}25$ et $0{,}625-1{,}125=-0{,}5$.
+}{%
+  Comptent les carreaux sur la droite, écrivent les égalités.
+}{%
+  Pourquoi le dénominateur reste-t-il $8$ ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété, traite les exemples au tableau.
+}{%
+  \propriete[Même dénominateur]{Soient $a$, $b$ et $c$ trois relatifs avec $c\neq0$ :
+  \quad $\dfrac ac+\dfrac bc=\dfrac{a+b}{c}$ \quad et \quad $\dfrac ac-\dfrac bc=\dfrac{a-b}{c}$.}
+  \exemple[Exemples]{$\frac{-7}{3}+\frac23=\frac{-7+2}{3}=-\frac53$ ; \ $\frac18-\frac58=\frac{-4}{8}=-\frac12$ ; \ $-\frac49-\frac29=\frac{-6}{9}=-\frac23$.}
+  \remarque{Un dénominateur négatif est d'abord rendu positif : $\frac{5}{-6}+\frac16=\frac{-5}{6}+\frac16=\frac{-4}{6}=-\frac23$.}
+}{%
+  Recopient, refont un exemple seuls.
+}{%
+  Calculer $\frac{-2}{7}+\frac57$ \ ($\frac37$).
+}
+\phase{application}{25}{%
+  Distribue l'exercice, exige un résultat irréductible.
+}{%
+  \consigne{Exercice d'application.} Calculer :\\
+  $A=\frac47+\frac{-9}{7}$ ; \ $B=-\frac{5}{12}-\frac{7}{12}$ ; \ $C=\frac{11}{10}-\frac{-3}{10}$ ;\\
+  $D=\frac{2}{-15}+\frac{-8}{15}$ ; \ $E=\frac{-1}{6}+\frac56-\frac76$.\\[1mm]
+  Réponses : $A=-\frac57$ ; \ $B=\frac{-12}{12}=-1$ ; \ $C=\frac{14}{10}=\frac75$ ; \ $D=\frac{-10}{15}=-\frac23$ ; \ $E=\frac{-3}{6}=-\frac12$.
+}{%
+  Calculent seuls, puis corrigent au tableau.
+}{%
+  Erreur fréquente : $C=\frac{8}{10}$.
+}
+\phase{application}{15}{%
+  Propose deux calculs avec un entier et un écart de températures.
+}{%
+  \consigne{Exercice d'application.} 1) Calculer $2-\frac53$ et $-1+\frac49$.\\
+  2) À l'aube, il fait $-\frac74\dg\mathrm{C}$ à Azrou ; à midi, $\frac54\dg\mathrm{C}$. De combien la température a-t-elle monté ?\\[1mm]
+  Réponses : 1) $\frac63-\frac53=\frac13$ ; \ $\frac{-9}{9}+\frac49=-\frac59$. \ 2) $\frac54-\left(-\frac74\right)=\frac{12}{4}=3\dg\mathrm{C}$.
+}{%
+  Écrivent l'entier avec le dénominateur voulu.
+}{%
+  Écrire $-1$ en neuvièmes.
+}
+\phase{evaluation}{10}{%
+  Question flash sur l'ardoise, correction immédiate.
+}{%
+  $\frac{-3}{5}+\frac15=-\frac25$ ; \ $\frac74-\frac94=\frac{-2}{4}=-\frac12$ ; \ $1-\frac83=\frac33-\frac83=-\frac53$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Repérer qui oublie de simplifier.
+}
+\phase{devoir}{5}{%
+  Donne le travail à la maison.
+}{%
+  $\frac{3}{11}-\frac{8}{11}$ ; \ $\frac{-5}{4}+\frac{-7}{4}$. \ Réponses : $-\frac{5}{11}$ ; \ $-3$.
+}{%
+  Notent le travail.
+}{%
+  Correction en début de séance.
+}
+
+\partie{II}{Somme et différence : dénominateurs différents (2 h 30 min)}
+\phase{decouverte}{20}{%
+  Distribue des bandes de papier partagées en $6$ ; fait calculer $\frac12+\frac13$, puis $-\frac34+\frac16$ en cherchant un dénominateur commun.
+}{%
+  \consigne{Activité 2.} $\frac12=\frac36$ et $\frac13=\frac26$, donc $\frac12+\frac13=\frac36+\frac26=\frac56$ (et non $\frac25$).\\
+  Multiples de $4$ : $4$, $8$, $12$ ; multiples de $6$ : $6$, $12$. Donc\\
+  $-\frac34+\frac16=\frac{-9}{12}+\frac{2}{12}=-\frac{7}{12}$.
+}{%
+  Colorient les bandes, cherchent le plus petit multiple commun.
+}{%
+  Pourquoi ne pas répondre $\frac25$ ?
+}
+\phase{institution}{25}{%
+  Énonce la règle et la formule générale, traite deux exemples en détaillant chaque étape.
+}{%
+  \regle[Dénominateurs différents]{Pour additionner (ou soustraire) deux rationnels de dénominateurs différents, on les écrit avec un même dénominateur (un multiple commun des dénominateurs), puis on applique la règle de la partie I.\\
+  Pour $b\neq0$ et $d\neq0$ : \ $\dfrac ab+\dfrac cd=\dfrac{a\times d+b\times c}{b\times d}$ \ et \ $\dfrac ab-\dfrac cd=\dfrac{a\times d-b\times c}{b\times d}$.}
+  \exemple[Exemples]{$\frac23-\frac34=\frac{8}{12}-\frac{9}{12}=-\frac{1}{12}$ ; \ $\frac{-5}{6}+\frac38=\frac{-20}{24}+\frac{9}{24}=-\frac{11}{24}$.}
+}{%
+  Recopient, refont le second exemple sans regarder.
+}{%
+  Calculer $\frac15-\frac12$ \ ($-\frac{3}{10}$).
+}
+\phase{institution}{15}{%
+  Présente les conseils pour choisir le dénominateur commun.
+}{%
+  \methode[Choisir le dénominateur commun]{\begin{itemize}
+    \item Si un dénominateur est un multiple de l'autre, on le prend : $\frac{7}{10}-\frac45=\frac{7}{10}-\frac{8}{10}=-\frac{1}{10}$.
+    \item Sinon, on prend le plus petit multiple commun : $\frac56-\frac79=\frac{15}{18}-\frac{14}{18}=\frac{1}{18}$.
+    \item On simplifie d'abord si possible : $\frac{-6}{8}+\frac{5}{12}=\frac{-9}{12}+\frac{5}{12}=-\frac13$.
+  \end{itemize}}
+}{%
+  Repèrent le cas, cherchent le plus petit multiple commun.
+}{%
+  Quel dénominateur pour $\frac{3}{8}$ et $\frac{5}{12}$ ? \ ($24$)
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait passer plusieurs élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Calculer et donner un résultat irréductible :\\
+  $A=\frac34+\frac{-5}{8}$ ; \ $B=\frac{-2}{3}-\frac16$ ; \ $C=\frac56+\frac{-3}{4}$ ;\\
+  $D=-\frac{7}{10}-\frac{8}{15}$ ; \ $E=\frac{-4}{9}+\frac{5}{12}$ ; \ $F=3-\frac{11}{4}$.\\[1mm]
+  Réponses : $A=\frac68-\frac58=\frac18$ ; \ $B=\frac{-4}{6}-\frac16=-\frac56$ ; \ $C=\frac{10}{12}-\frac{9}{12}=\frac{1}{12}$ ;\\
+  $D=\frac{-21}{30}-\frac{16}{30}=-\frac{37}{30}$ ; \ $E=\frac{-16}{36}+\frac{15}{36}=-\frac{1}{36}$ ; \ $F=\frac{12}{4}-\frac{11}{4}=\frac14$.
+}{%
+  Choisissent le dénominateur commun, rédigent les étapes.
+}{%
+  Erreur fréquente : $D=\frac{-15}{25}$ (numérateurs et dénominateurs additionnés).
+}
+\phase{application}{25}{%
+  Revient à la situation-problème, puis propose un problème de partage.
+}{%
+  Situation, question 1 : $\frac54+\left(-\frac76\right)=\frac{15}{12}-\frac{14}{12}=\frac{1}{12}\U{m}$ : le niveau a monté de $\frac{1}{12}\U{m}$.\\
+  \consigne{Problème.} Dans un douar, une parcelle est plantée aux $\frac25$ d'oliviers et aux $\frac{3}{10}$ d'amandiers ; le reste est en légumes. Quelle fraction reste pour les légumes ?\\
+  Réponse : $1-\frac25-\frac{3}{10}=\frac{10}{10}-\frac{4}{10}-\frac{3}{10}=\frac{3}{10}$.
+}{%
+  Traduisent l'énoncé par un calcul, représentent la parcelle par $10$ cases.
+}{%
+  Pourquoi écrire la parcelle entière $\frac{10}{10}$ ?
+}
+\phase{evaluation}{20}{%
+  Petit test écrit, corrigé collectivement.
+}{%
+  $\frac12-\frac56=\frac36-\frac56=-\frac13$ ; \ $\frac{-3}{10}+\frac25=\frac{-3}{10}+\frac{4}{10}=\frac{1}{10}$ ; \ $\frac74-\frac23=\frac{21}{12}-\frac{8}{12}=\frac{13}{12}$.
+}{%
+  Rédigent seuls sur le cahier.
+}{%
+  Relever les erreurs pour le soutien.
+}
+\phase{devoir}{15}{%
+  Donne les calculs à faire à la maison, vérifie que la consigne est comprise.
+}{%
+  $\frac58-\frac56$ ; \ $-2+\frac79$ ; \ $\frac{-1}{12}-\frac38$.\\
+  Réponses : $\frac{15}{24}-\frac{20}{24}=-\frac{5}{24}$ ; \ $\frac{-18}{9}+\frac79=-\frac{11}{9}$ ; \ $\frac{-2}{24}-\frac{9}{24}=-\frac{11}{24}$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+
+\partie{III}{Somme algébrique, suppression des parenthèses (2 h)}
+\phase{rappel}{15}{%
+  Fait rappeler les règles de suppression des parenthèses vues avec les décimaux relatifs.
+}{%
+  \rappel{Parenthèses précédées de $+$ : on les supprime sans changer les signes. Parenthèses précédées de $-$ : on change le signe de chaque terme.\\
+  $7+(-3+5{,}5)=7-3+5{,}5=9{,}5$ ; \ $7-(3-5{,}5)=7-3+5{,}5=9{,}5$.}
+}{%
+  Énoncent les règles, refont les exemples.
+}{%
+  Écrire sans parenthèses $10-(4+1{,}5)$ ($=4{,}5$).
+}
+\phase{decouverte}{20}{%
+  Fait calculer la même expression de deux façons par deux moitiés de la classe, puis compare les résultats.
+}{%
+  \consigne{Activité 3.} $A=\frac23-\left(\frac16-\frac56\right)$.\\
+  Groupe 1 (parenthèses d'abord) : $\frac16-\frac56=-\frac46=-\frac23$, donc $A=\frac23-\left(-\frac23\right)=\frac43$.\\
+  Groupe 2 (sans parenthèses) : $A=\frac23-\frac16+\frac56=\frac46-\frac16+\frac56=\frac86=\frac43$.\\
+  Même résultat : les règles des relatifs restent valables pour les rationnels.
+}{%
+  Calculent, comparent, expliquent pourquoi $-\frac56$ devient $+\frac56$.
+}{%
+  Quelle méthode est la plus rapide ?
+}
+\phase{institution}{25}{%
+  Dicte la définition et les règles, traite l'exemple au tableau.
+}{%
+  \definition[Somme algébrique]{Une \textbf{somme algébrique} est une suite d'additions et de soustractions. Comme $a-b=a+(-b)$, c'est une somme de termes : $\frac12-\frac34+\frac13=\frac12+\left(-\frac34\right)+\frac13$.}
+  \regle[Suppression des parenthèses]{Pour $a$, $b$, $c$ rationnels :\\
+  $a+(b+c)=a+b+c$ ; \ $a+(b-c)=a+b-c$ ; \ $a-(b+c)=a-b-c$ ; \ $a-(b-c)=a-b+c$.}
+  \exemple{$\frac12-\left(\frac34-\frac13\right)=\frac12-\frac34+\frac13=\frac{6}{12}-\frac{9}{12}+\frac{4}{12}=\frac{1}{12}$.}
+}{%
+  Recopient, colorient les signes qui changent.
+}{%
+  Écrire sans parenthèses $-\left(\frac25-\frac17\right)$.
+}
+\phase{institution}{15}{%
+  Présente une méthode en quatre étapes sur un exemple complet.
+}{%
+  \methode[Calculer une somme algébrique]{1) Supprimer les parenthèses ; 2) réduire au même dénominateur ; 3) regrouper les termes positifs et les termes négatifs ; 4) simplifier.\\
+  $B=-\frac56+\left(\frac23-\frac14\right)-\left(-\frac12+\frac34\right)=-\frac56+\frac23-\frac14+\frac12-\frac34$\\
+  $B=\frac{-10+8-3+6-9}{12}=\frac{14-22}{12}=\frac{-8}{12}=-\frac23$.}
+}{%
+  Suivent les étapes, regroupent les termes de même signe.
+}{%
+  Combien de termes négatifs dans $B$ ?
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait corriger au tableau en détaillant chaque étape.
+}{%
+  \consigne{Exercice d'application.} Écrire sans parenthèses, puis calculer :\\
+  $A=\frac35-\left(\frac15-\frac45\right)$ ; \ $B=\left(\frac12-\frac23\right)-\left(\frac16-1\right)$ ;\\
+  $C=-\frac74-\left(-\frac38+\frac12\right)$ ; \ $D=2-\left(\frac56+\frac34\right)+\frac13$.\\[1mm]
+  Réponses : $A=\frac35-\frac15+\frac45=\frac65$ ; \ $B=\frac36-\frac46-\frac16+\frac66=\frac46=\frac23$ ;\\
+  $C=-\frac{14}{8}+\frac38-\frac48=-\frac{15}{8}$ ; \ $D=\frac{24}{12}-\frac{10}{12}-\frac{9}{12}+\frac{4}{12}=\frac{9}{12}=\frac34$.
+}{%
+  Travaillent individuellement, puis comparent avec leur voisin.
+}{%
+  Erreur fréquente : $C=-\frac74+\frac38+\frac12$.
+}
+\phase{evaluation}{15}{%
+  Propose un vrai ou faux et un calcul, corrige aussitôt.
+}{%
+  Vrai ou faux ? \ 1) $\frac12-\left(\frac13+\frac14\right)=\frac12-\frac13+\frac14$. \ 2) $-\left(\frac25-\frac17\right)=-\frac25+\frac17$.\\
+  Calculer $\frac13-\left(\frac12-\frac56\right)$.\\
+  Réponses : 1) faux ; \ 2) vrai ; \ $\frac26-\frac36+\frac56=\frac46=\frac23$.
+}{%
+  Répondent sur l'ardoise, justifient.
+}{%
+  Relever qui ne change qu'un signe.
+}
+
+\partie{IV}{Calcul d'expressions et problèmes (2 h)}
+\phase{decouverte}{20}{%
+  Raconte la plongée d'un pêcheur d'Essaouira, fait traduire chaque mouvement par un rationnel.
+}{%
+  \consigne{Activité 4.} Un plongeur est à $\frac92\U{m}$ sous la surface : altitude $-\frac92\U{m}$. Il remonte de $\frac53\U{m}$, puis descend de $\frac34\U{m}$. Quelle est sa nouvelle altitude ?\\
+  $-\frac92+\frac53-\frac34=\frac{-54+20-9}{12}=-\frac{43}{12}\U{m}$, soit environ $3{,}58\U{m}$ sous la surface.\\
+  Situation, question 2 : $\frac54-\frac76-\frac23=\frac{15-14-8}{12}=-\frac{7}{12}\U{m}$ : le niveau a baissé.
+}{%
+  Écrivent l'expression, la calculent, interprètent le signe.
+}{%
+  Le résultat est négatif : que signifie-t-il ?
+}
+\phase{institution}{20}{%
+  Présente la méthode des parenthèses emboîtées et le calcul d'une expression pour des valeurs données.
+}{%
+  \methode[Parenthèses emboîtées]{On calcule d'abord les parenthèses les plus intérieures, ou on supprime les parenthèses de l'intérieur vers l'extérieur.\\
+  $E=1-\left[\frac12-\left(\frac13-\frac14\right)\right]=1-\left[\frac12-\frac{1}{12}\right]=1-\frac{5}{12}=\frac{7}{12}$.}
+  \exemple{Pour $x=-\frac23$, $y=\frac56$, $z=-\frac14$ :\\
+  $x+y-z=-\frac23+\frac56+\frac14=\frac{-8+10+3}{12}=\frac{5}{12}$.}
+}{%
+  Recopient, remplacent chaque lettre par sa valeur entre parenthèses.
+}{%
+  Calculer $x-y$ \ ($-\frac32$).
+}
+\phase{application}{30}{%
+  Distribue l'exercice, fait passer quatre élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} 1) Calculer :\\
+  $A=1-\left[\frac34-\left(\frac12-\frac58\right)\right]$ ; \ $B=\left(-\frac25+\frac12\right)-\left[\frac{3}{10}-\left(1-\frac45\right)\right]$.\\
+  2) $a=\frac34$ et $b=-\frac56$ : calculer $a+b$, $a-b$ et $b-a$.\\[1mm]
+  Réponses : 1) $A=1-\left[\frac34+\frac18\right]=1-\frac78=\frac18$ ; \ $B=\frac{1}{10}-\left[\frac{3}{10}-\frac15\right]=\frac{1}{10}-\frac{1}{10}=0$.\\
+  2) $a+b=\frac{9}{12}-\frac{10}{12}=-\frac{1}{12}$ ; \ $a-b=\frac{9}{12}+\frac{10}{12}=\frac{19}{12}$ ; \ $b-a=-\frac{19}{12}$.
+}{%
+  Calculent étape par étape, contrôlent avec la calculatrice.
+}{%
+  Comparer $a-b$ et $b-a$ : que remarque-t-on ?
+}
+\phase{application}{25}{%
+  Propose un problème de températures, le fait traduire par une seule expression.
+}{%
+  \consigne{Problème.} À Ifrane, lundi matin, il fait $-\frac14\dg\mathrm{C}$. Les variations jusqu'à jeudi soir sont : $-\frac32$ ; $+\frac54$ ; $-\frac78$ ; $+\frac12$ (en $\dg\mathrm{C}$).\\
+  1) Quelle est la variation totale ? \ 2) Quelle est la température jeudi soir ?\\[1mm]
+  Réponses : 1) $-\frac32+\frac54-\frac78+\frac12=\frac{-12+10-7+4}{8}=-\frac58\dg\mathrm{C}$.\\
+  2) $-\frac14+\left(-\frac58\right)=-\frac28-\frac58=-\frac78\dg\mathrm{C}$.
+}{%
+  Écrivent une seule expression, la calculent avec le dénominateur $8$.
+}{%
+  Erreur fréquente : oublier la température de départ.
+}
+\phase{evaluation}{15}{%
+  Question écrite, corrigée aussitôt.
+}{%
+  Calculer $\frac56-\left(\frac13-\frac34\right)$.\\
+  Réponse : $\frac{10}{12}-\frac{4}{12}+\frac{9}{12}=\frac{15}{12}=\frac54$.
+}{%
+  Répondent sur le cahier.
+}{%
+  Relever les erreurs de signe.
+}
+\phase{devoir}{10}{%
+  Donne le travail à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  $C=-\frac12+\left(\frac35-\frac{7}{10}\right)-\left(-\frac45\right)$.\\
+  Réponse : $C=\frac{-5+6-7+8}{10}=\frac{2}{10}=\frac15$.
+}{%
+  Notent le travail.
+}{%
+  Correction en début de séance.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un résumé du chapitre au tableau.
+}{%
+  Même dénominateur : $\frac ac\pm\frac bc=\frac{a\pm b}{c}$ ; dénominateurs différents : réduire au même dénominateur (le plus petit multiple commun) ; $a-b=a+(-b)$ ;
+  parenthèses précédées de $-$ : changer le signe de chaque terme ; résultat irréductible.
+}{%
+  Complètent le résumé, donnent un exemple pour chaque règle.
+}{%
+  Questions orales rapides.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) Calculer : $A=\frac{-5}{9}+\frac29$ ; \ $B=\frac34-\frac56$ ; \ $C=-2+\frac75$.
+    \item (3 pts) Supprimer les parenthèses et calculer : $D=\frac12-\left(\frac23-\frac56\right)$ ; \ $E=-\frac38-\left(\frac14-1\right)+\frac12$.
+    \item (4 pts) Le réservoir d'eau d'un collège de Ouarzazate est plein aux $\frac56$. Lundi, on utilise $\frac14$ du réservoir ; mardi, on ajoute $\frac13$ du réservoir ; mercredi, on utilise $\frac38$ du réservoir. Quelle fraction du réservoir est remplie mercredi soir ? Y a-t-il plus ou moins d'eau qu'au départ ?
+  \end{enumerate}
+  Réponses : 1) $-\frac13$ ; $-\frac{1}{12}$ ; $-\frac35$. \ 2) $D=\frac23$ ; $E=\frac78$.\\ 3) $\frac56-\frac14+\frac13-\frac38=\frac{20-6+8-9}{24}=\frac{13}{24}$ : moins qu'au départ ($\frac{20}{24}$).
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Forme deux groupes selon les erreurs relevées ; les élèves avancés relèvent le défi.
+}{%
+  \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}\raggedright
+  \consigne{Groupe 1.} $\frac{7}{10}-\frac{9}{10}$ ; \ $\frac14+\frac{-1}{2}$. \ Réponses : $-\frac15$ ; $-\frac14$.\\
+  \consigne{Groupe 2.} $-\left(\frac23-\frac15\right)+\frac{1}{15}$. \ Réponse : $\frac{-10+3+1}{15}=-\frac25$.\\
+  \consigne{Défi.} Compléter le carré magique : chaque ligne, chaque colonne et chaque diagonale a la même somme.\\
+  Réponses : somme $0$ ; ligne 1 : $\frac23$ ; ligne 2 : $-\frac13$ et $\frac13$ ; ligne 3 : $-\frac23$ et $\frac16$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}\vspace{0pt}\centering
+  {\renewcommand{\arraystretch}{1.6}\setlength{\tabcolsep}{1.2mm}%
+  \begin{tabular}{|c|c|c|}\hline
+  $-\frac16$ & $\ldots$ & $-\frac12$\\\hline
+  $\ldots$ & $0$ & $\ldots$\\\hline
+  $\frac12$ & $\ldots$ & $\ldots$\\\hline
+  \end{tabular}}
+  \end{minipage}
+}{%
+  Travaillent en petits groupes, expliquent leur démarche au tableau.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

@@ -1,0 +1,533 @@
+@chapitre 17
+@titre Le cercle
+@semestre 2
+@domaine geo
+@objectifs
+\item Connaître le vocabulaire du cercle : centre, rayon, corde, diamètre, arc.
+\item Utiliser la relation $d=2\times r$ entre le diamètre et le rayon.
+\item Situer un point par rapport à un cercle en comparant sa distance au centre et le rayon.
+\item Construire la tangente à un cercle en un point.
+\item Trouver le nombre de points communs à une droite et à un cercle.
+\item Calculer le périmètre d'un cercle.
+@essentiel
+\begin{minipage}[c]{0.3\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (O) at (0,0); \coordinate (A) at ({2.4*cos(200)},{2.4*sin(200)}); \coordinate (B) at ({2.4*cos(20)},{2.4*sin(20)});
+\coordinate (C) at ({2.4*cos(100)},{2.4*sin(100)}); \coordinate (D) at ({2.4*cos(150)},{2.4*sin(150)});
+\coordinate (E) at ({2.4*cos(290)},{2.4*sin(290)});
+\coordinate (T1) at ($(E)+({1.6*cos(20)},{1.6*sin(20)})$); \coordinate (T2) at ($(E)+({-1.6*cos(20)},{-1.6*sin(20)})$);
+\draw[trait] (O) circle (2.4);
+\draw[trait] (A)--(B) (C)--(D) (O)--(E);
+\draw[trait] (T1)--(T2);
+\pic[draw,angle radius=1.8mm,line width=0.5pt]{right angle=O--E--T1};
+\point[left]{A}{A}\point[right]{B}{B}\point[above]{C}{C}\point[above left]{D}{D}\point[below]{E}{E}\point[above]{O}{O}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.68\linewidth}
+\regle{Le cercle et son vocabulaire}
+Le cercle de centre $O$ et de rayon $r$ est formé de tous les points $M$ tels que $OM=r$.
+Sur la figure : $\seg{OE}$ est un \textbf{rayon}, $\seg{CD}$ est une \textbf{corde}, $\seg{AB}$ est un \textbf{diamètre} (une corde qui passe par le centre). Une partie du cercle comprise entre deux de ses points est un \textbf{arc}.
+\[d=2\times r\qquad\text{et}\qquad r=d\div2.\]
+\end{minipage}
+\regle{Intérieur et extérieur}
+Si $OM<r$, le point $M$ est à l'\textbf{intérieur} du cercle ; si $OM=r$, $M$ est \textbf{sur} le cercle ; si $OM>r$, $M$ est à l'\textbf{extérieur} du cercle.
+\regle{La tangente}
+La tangente au cercle en un point $E$ du cercle est la droite \textbf{perpendiculaire au rayon} $\seg{OE}$ en $E$. Elle n'a qu'un point commun avec le cercle.
+\regle{Une droite et un cercle}
+On note $OH$ la distance du centre $O$ à la droite ($H$ est le pied de la perpendiculaire).\\
+Si $OH>r$ : aucun point commun. Si $OH=r$ : un seul point commun, la droite est tangente. Si $OH<r$ : deux points communs, la droite est sécante au cercle.
+\regle{Le périmètre du cercle}
+$P=2\times\pi\times r=\pi\times d$, avec $\pi\approx3,14$.
+@exo 1 | Le vocabulaire du cercle
+$(\mathcal{C})$ est le cercle de centre $O$ ci-dessous. Les points $A$, $O$ et $B$ sont alignés.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (O) at (0,0); \coordinate (A) at ({2*cos(200)},{2*sin(200)}); \coordinate (B) at ({2*cos(20)},{2*sin(20)});
+\coordinate (C) at ({2*cos(110)},{2*sin(110)}); \coordinate (D) at ({2*cos(330)},{2*sin(330)}); \coordinate (E) at ({2*cos(250)},{2*sin(250)});
+\coordinate (M) at (3,1.2); \coordinate (N) at (-0.6,0.9);
+\draw[trait] (O) circle (2);
+\draw[trait] (A)--(B) (C)--(D) (O)--(E);
+\point[left]{A}{A}\point[right]{B}{B}\point[above]{C}{C}\point[below right]{D}{D}\point[below]{E}{E}\point[below right]{O}{O}
+\point[right]{M}{M}\point[above]{N}{N}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Nomme trois rayons, un diamètre et une corde qui n'est pas un diamètre.
+\item Le point $M$ est-il à l'intérieur ou à l'extérieur de $(\mathcal{C})$ ? Et le point $N$ ?
+\item Repasse en couleur l'arc d'extrémités $B$ et $C$ qui ne contient pas $A$.
+\end{questions}
+@sol
+\begin{questions}
+\item Rayons : \rep{$\seg{OA}$, $\seg{OB}$, $\seg{OE}$}. Diamètre : \rep{$\seg{AB}$} (il passe par $O$). Corde : \rep{$\seg{CD}$}.
+\item $M$ est \rep{à l'extérieur} ($OM$ est plus grand que le rayon) ; $N$ est \rep{à l'intérieur} ($ON$ est plus petit que le rayon).
+\item Voici l'arc en couleur :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (O) at (0,0); \coordinate (A) at ({2*cos(200)},{2*sin(200)}); \coordinate (B) at ({2*cos(20)},{2*sin(20)});
+\coordinate (C) at ({2*cos(110)},{2*sin(110)});
+\draw[trait] (O) circle (2);
+\draw[chap,line width=1.6pt] (B) arc[start angle=20,end angle=110,radius=2];
+\point[left]{A}{A}\point[right]{B}{B}\point[above]{C}{C}\point[below right]{O}{O}
+\end{tikzpicture}
+\end{center}
+\end{questions}
+@exo 1 | Rayon et diamètre
+Recopie et complète le tableau.
+\begin{center}
+\begin{tabular}{|l|C{16mm}|C{16mm}|C{16mm}|C{16mm}|C{16mm}|}
+\hline
+\tabcolor Rayon $r$ & $3,5\U{cm}$ & & $0,8\U{m}$ & & $12,25\U{cm}$\\ \hline
+Diamètre $d$ & & $9\U{cm}$ & & $12,6\U{m}$ & \\ \hline
+\end{tabular}
+\end{center}
+@sol
+On utilise $d=2\times r$ et $r=d\div2$.
+\begin{center}
+\begin{tabular}{|l|C{16mm}|C{16mm}|C{16mm}|C{16mm}|C{16mm}|}
+\hline
+\tabcolor Rayon $r$ & $3,5\U{cm}$ & \rep{$4,5\U{cm}$} & $0,8\U{m}$ & \rep{$6,3\U{m}$} & $12,25\U{cm}$\\ \hline
+Diamètre $d$ & \rep{$7\U{cm}$} & $9\U{cm}$ & \rep{$1,6\U{m}$} & $12,6\U{m}$ & \rep{$24,5\U{cm}$}\\ \hline
+\end{tabular}
+\end{center}
+@exo 1 | Dedans, dehors ou sur
+$(\mathcal{C})$ est le cercle de centre $O$ et de rayon $4\U{cm}$. On donne $OA=3\U{cm}$, $OB=4\U{cm}$, $OC=5,2\U{cm}$, $OE=4,1\U{cm}$, et le point $D$ est confondu avec $O$.
+Pour chaque point, dis s'il est à l'intérieur, sur ou à l'extérieur de $(\mathcal{C})$. Justifie.
+@sol
+On compare la distance au centre avec le rayon $r=4\U{cm}$.
+\begin{itemize}
+\item $OA=3<4$ : $A$ est \rep{à l'intérieur}.
+\item $OB=4$ : $B$ est \rep{sur le cercle}.
+\item $OC=5,2>4$ : $C$ est \rep{à l'extérieur}.
+\item $OD=0<4$ : $D$, le centre, est \rep{à l'intérieur}.
+\item $OE=4,1>4$ : $E$ est \rep{à l'extérieur}, tout près du cercle.
+\end{itemize}
+@exo 1 | Placer des points
+\begin{questions}
+\item Trace un cercle $(\mathcal{C})$ de centre $O$ et de rayon $3\U{cm}$.
+\item Place un point $A$ tel que $OA=3\U{cm}$, un point $B$ tel que $OB=2\U{cm}$ et un point $C$ tel que $OC=4,5\U{cm}$.
+\item Place deux points $E$ et $F$ du cercle tels que $\seg{EF}$ soit un diamètre. Calcule $EF$.
+\end{questions}
+@sol
+\begin{questions}
+\item et 2. On place $A$ sur le cercle, $B$ à l'intérieur et $C$ à l'extérieur (on mesure à la règle depuis $O$).
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (O) at (0,0); \coordinate (A) at ({3*cos(60)},{3*sin(60)}); \coordinate (B) at ({2*cos(150)},{2*sin(150)});
+\coordinate (C) at ({4.5*cos(330)},{4.5*sin(330)}); \coordinate (E) at ({3*cos(220)},{3*sin(220)}); \coordinate (F) at ({3*cos(40)},{3*sin(40)});
+\draw[trait] (O) circle (3);
+\draw[constr] (O)--(A) (O)--(B) (O)--(C);
+\draw[trait] (E)--(F);
+\point[above right]{A}{A}\point[above]{B}{B}\point[right]{C}{C}\point[below left]{E}{E}\point[right]{F}{F}\point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\setcounter{questionsi}{2}
+\item $\seg{EF}$ passe par $O$ : $EF=2\times3=\rep{$6\U{cm}$}$.
+\end{questions}
+@exo 1 | Vrai ou faux
+Dis si chaque phrase est vraie ou fausse. Justifie.
+\begin{questions}
+\item Un diamètre est une corde.
+\item Toute corde est un diamètre.
+\item Un rayon est une corde.
+\item Le diamètre d'un cercle de rayon $2,6\U{cm}$ mesure $5,2\U{cm}$.
+\item Si $OM=6\U{cm}$, alors $M$ est à l'intérieur du cercle de centre $O$ et de diamètre $10\U{cm}$.
+\end{questions}
+@sol
+\begin{questions}
+\item \vf{Vrai} : un diamètre relie deux points du cercle, c'est une corde qui passe par le centre.
+\item \vf{Faux} : une corde qui ne passe pas par le centre n'est pas un diamètre.
+\item \vf{Faux} : une corde relie deux points du cercle, mais le centre n'est pas sur le cercle.
+\item \vf{Vrai} : $d=2\times2,6=5,2\U{cm}$.
+\item \vf{Faux} : le rayon vaut $10\div2=5\U{cm}$ et $6>5$, donc $M$ est \rep{à l'extérieur}.
+\end{questions}
+@exo 1 | Tracer une tangente
+\begin{questions}
+\item Trace un cercle de centre $O$ et de rayon $2,5\U{cm}$, et place un point $A$ sur ce cercle.
+\item Construis la tangente $(T)$ au cercle en $A$. Explique ta méthode.
+\item Combien de points communs ont $(T)$ et le cercle ?
+\end{questions}
+@sol
+\begin{questions}
+\item et 2. On trace le rayon $\seg{OA}$, puis, avec l'équerre, la droite $(T)$ perpendiculaire à $\dte{OA}$ passant par $A$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (O) at (0,0); \coordinate (A) at ({2.5*cos(40)},{2.5*sin(40)});
+\coordinate (T1) at ($(A)+({2.2*cos(130)},{2.2*sin(130)})$); \coordinate (T2) at ($(A)+({-2.2*cos(130)},{-2.2*sin(130)})$);
+\draw[trait] (O) circle (2.5);
+\draw[trait] (O)--(A);
+\draw[trait,chap] (T1)--(T2) node[right] {$(T)$};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--A--T1};
+\point[above right]{A}{A}\point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\setcounter{questionsi}{2}
+\item La tangente n'a qu'\rep{un seul point commun} avec le cercle : le point $A$.
+\end{questions}
+@exo 1 | Une droite et un cercle
+Le cercle a pour centre $O$ et pour rayon $3\U{cm}$. Les points $H_1$, $H_2$, $H_3$ sont les pieds des perpendiculaires menées de $O$ aux droites $(d_1)$, $(d_2)$, $(d_3)$, avec $OH_1=2\U{cm}$, $OH_2=3\U{cm}$ et $OH_3=4,5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55]
+\coordinate (O) at (0,0);
+\coordinate (H1) at (0,-2); \coordinate (P1) at (3.6,-2);
+\coordinate (H2) at (3,0); \coordinate (P2) at (3,3);
+\coordinate (H3) at ({4.5*cos(135)},{4.5*sin(135)}); \coordinate (P3) at ($(H3)+({2*cos(45)},{2*sin(45)})$);
+\draw[trait] (O) circle (3);
+\draw[trait] (-4.2,-2)--(4.2,-2) node[right] {$(d_1)$};
+\draw[trait] (3,-3.6)--(3,3.6) node[above] {$(d_2)$};
+\draw[trait] ($(H3)+({-2.6*cos(45)},{-2.6*sin(45)})$)--($(H3)+({2.6*cos(45)},{2.6*sin(45)})$) node[above] {$(d_3)$};
+\draw[constr] (O)--(H1) (O)--(H2) (O)--(H3);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--H1--P1};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--H2--P2};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--H3--P3};
+\point[below left]{H1}{H_1}\point[below right]{H2}{H_2}\point[left]{H3}{H_3}\point[below right]{O}{O}
+\end{tikzpicture}
+\end{center}
+Pour chaque droite, donne le nombre de points communs avec le cercle et précise si elle est sécante, tangente ou extérieure au cercle.
+@sol
+On compare la distance du centre à la droite avec le rayon $r=3\U{cm}$.
+\begin{itemize}
+\item $OH_1=2<3$ : $(d_1)$ coupe le cercle en \rep{deux points}, elle est sécante.
+\item $OH_2=3$ : $(d_2)$ a \rep{un seul point commun} ($H_2$) avec le cercle, elle est tangente.
+\item $OH_3=4,5>3$ : $(d_3)$ n'a \rep{aucun point commun} avec le cercle.
+\end{itemize}
+@exo 1 | Calculer des périmètres
+Calcule le périmètre de chaque cercle (prends $\pi\approx3,14$).
+\begin{questions}
+\item Un cercle de rayon $5\U{cm}$.
+\item Un cercle de diamètre $12\U{cm}$.
+\item Un cercle de rayon $2,5\U{cm}$.
+\item Un cercle de diamètre $0,8\U{m}$.
+\end{questions}
+@sol
+On utilise $P=2\times\pi\times r$ ou $P=\pi\times d$.
+\begin{questions}
+\item $P\approx2\times3,14\times5=\rep{$31,4\U{cm}$}$.
+\item $P\approx3,14\times12=\rep{$37,68\U{cm}$}$.
+\item $P\approx2\times3,14\times2,5=\rep{$15,7\U{cm}$}$.
+\item $P\approx3,14\times0,8=\rep{$2,512\U{m}$}$.
+\end{questions}
+@exo 2 | Le cercle passant par trois points
+\begin{questions}
+\item Construis un triangle $ABC$ tel que $BC=6\U{cm}$, $AB=5\U{cm}$ et $AC=4\U{cm}$.
+\item Construis le cercle qui passe par $A$, $B$ et $C$. Explique ta méthode.
+\item Mesure son rayon.
+\end{questions}
+\aide{le centre $O$ cherché vérifie $OA=OB=OC$.}
+@sol
+\begin{questions}
+\item \begin{minipage}[t]{0.52\linewidth}
+et 2. Le centre $O$ vérifie $OB=OC$ : il est sur la médiatrice de $\seg{BC}$. De même $OA=OB$ : il est sur la médiatrice de $\seg{AB}$. On trace ces deux médiatrices ; elles se coupent en $O$. On trace le cercle de centre $O$ passant par $A$ : il passe aussi par $B$ et $C$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.6,baseline={([yshift=-2ex]current bounding box.north)}]
+\coordinate (B) at (0,0); \coordinate (C) at (6,0); \coordinate (A) at (3.75,{sqrt(25-3.75*3.75)});
+\coordinate (O) at (3,{2.5/(2*sqrt(25-3.75*3.75))});
+\draw[constr,dashed] (3,-3.4)--(3,3.6);
+\draw[constr,dashed] ($(O)+({3.4*3.3072/5},{-3.4*3.75/5})$)--($(O)+({-3.4*3.3072/5},{3.4*3.75/5})$);
+\draw[trait] (A)--(B)--(C)--cycle;
+\draw[trait,chap] (O) circle ({sqrt(9+(2.5/(2*sqrt(25-3.75*3.75)))^2)});
+\point[above]{A}{A}\point[below left]{B}{B}\point[below right]{C}{C}\point[below right]{O}{O}
+\end{tikzpicture}
+\end{minipage}
+\setcounter{questionsi}{2}
+\item On mesure un rayon d'environ \rep{$3\U{cm}$}.
+\end{questions}
+@exo 2 | L'antenne relais
+Une antenne de téléphone installée près d'Essaouira couvre tous les lieux situés à $4\U{km}$ au plus de l'antenne. Les douars $A$, $B$, $C$ et $D$ sont respectivement à $3,5\U{km}$, $4\U{km}$, $6,2\U{km}$ et $0,9\U{km}$ de l'antenne.
+\begin{questions}
+\item Quelle figure géométrique limite la zone couverte ?
+\item Quels douars sont couverts ? Justifie.
+\item Une route rectiligne passe à $3\U{km}$ de l'antenne (distance la plus courte). Combien de points de la limite de la zone couverte cette route traverse-t-elle ?
+\item Une autre route passe à $5\U{km}$ de l'antenne. Est-elle couverte quelque part ?
+\end{questions}
+@sol
+\begin{questions}
+\item La zone est limitée par le \rep{cercle} de centre l'antenne et de rayon $4\U{km}$.
+\item On compare chaque distance à $4\U{km}$ : $3,5<4$, $4=4$ et $0,9<4$, donc \rep{$A$, $B$ et $D$} sont couverts ($B$ est juste à la limite). $6,2>4$ : $C$ n'est pas couvert.
+\item $3<4$ : la route est sécante au cercle, elle le traverse en \rep{deux points}.
+\item $5>4$ : la route n'a aucun point commun avec le cercle et reste à l'extérieur : \rep{non}.
+\end{questions}
+@exo 2 | Tangente et angles
+$(\mathcal{C})$ est un cercle de centre $O$ et de rayon $2,5\U{cm}$, $A$ un point de $(\mathcal{C})$ et $(T)$ la tangente en $A$. $B$ est un point de $(T)$ tel que $\ang{AOB}=50\dg$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (O) at (0,0); \coordinate (A) at (0,2.5); \coordinate (B) at ({2.5*tan(50)},2.5);
+\draw[trait] (O) circle (2.5);
+\draw[trait] (-2.4,2.5)--(4.2,2.5) node[right] {$(T)$};
+\draw[trait] (O)--(A) (O)--(B);
+\pic[draw,"$50\dg$",angle radius=8mm,angle eccentricity=1.4] {angle=B--O--A};
+\point[above]{A}{A}\point[above]{B}{B}\point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Quelle est la mesure de $\ang{OAB}$ ? Justifie.
+\item Calcule $\ang{OBA}$.
+\item Le point $B$ est-il à l'intérieur ou à l'extérieur du cercle ?
+\end{questions}
+@sol
+\begin{questions}
+\item La tangente en $A$ est perpendiculaire au rayon $\seg{OA}$ : $\ang{OAB}=\rep{$90\dg$}$.
+\item Dans le triangle $OAB$ : $\ang{OBA}=180\dg-(90\dg+50\dg)=\rep{$40\dg$}$.
+\item $OA$ est la distance de $O$ à la droite $(T)$, c'est la plus courte : $OB>OA=2,5\U{cm}$. Donc $B$ est \rep{à l'extérieur} du cercle. (Seul $A$ est commun à $(T)$ et au cercle.)
+\end{questions}
+@exo 2 | Les tangentes aux bouts d'un diamètre
+$\seg{AB}$ est un diamètre d'un cercle de centre $O$. On trace la tangente $(T_1)$ au cercle en $A$ et la tangente $(T_2)$ en $B$.
+\begin{questions}
+\item Fais une figure.
+\item Démontre que $(T_1)$ et $(T_2)$ sont parallèles.
+\item Une droite $(\Delta)$ est perpendiculaire à $(T_1)$. Que peux-tu dire de $(\Delta)$ et $(T_2)$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item Figure :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (O) at (0,0); \coordinate (A) at (-2.2,0); \coordinate (B) at (2.2,0);
+\coordinate (A1) at (-2.2,1); \coordinate (B1) at (2.2,1);
+\draw[trait] (O) circle (2.2);
+\draw[trait] (A)--(B);
+\draw[trait,chap] (-2.2,-2.8)--(-2.2,2.8) node[above] {$(T_1)$};
+\draw[trait,chap] (2.2,-2.8)--(2.2,2.8) node[above] {$(T_2)$};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--A--A1};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--B--B1};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\item La tangente en $A$ est perpendiculaire au rayon $\seg{OA}$, donc $(T_1)\perp\dte{AB}$. De même $(T_2)\perp\dte{AB}$. Deux droites perpendiculaires à une même droite sont parallèles : \rep{$(T_1)\parallel(T_2)$}.
+\item $(T_1)\parallel(T_2)$ et $(\Delta)\perp(T_1)$ : une droite perpendiculaire à l'une de deux parallèles est perpendiculaire à l'autre, donc \rep{$(\Delta)\perp(T_2)$}.
+\end{questions}
+@exo 2 | Un hexagone dans un cercle
+\begin{questions}
+\item Trace un cercle de centre $O$ et de rayon $2,5\U{cm}$ et place un point $A$ sur ce cercle. Sans changer l'écartement du compas ($2,5\U{cm}$), reporte cette longueur six fois de suite sur le cercle à partir de $A$ : tu obtiens $A$, $B$, $C$, $D$, $E$, $F$.
+\item Quelle est la nature du triangle $OAB$ ? Déduis-en $\ang{AOB}$.
+\item Calcule le périmètre de l'hexagone $ABCDEF$ et celui du cercle. Compare.
+\end{questions}
+@sol
+\begin{questions}
+\item Figure terminée :
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (O) at (0,0);
+\foreach \n/\a in {A/0,B/60,C/120,D/180,E/240,F/300} \coordinate (\n) at ({2.5*cos(\a)},{2.5*sin(\a)});
+\draw[trait] (O) circle (2.5);
+\draw[trait,chap] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+\draw[constr] (O)--(A) (O)--(B);
+\point[right]{A}{A}\point[above right]{B}{B}\point[above left]{C}{C}\point[left]{D}{D}\point[below left]{E}{E}\point[below right]{F}{F}\point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\item $OA=OB=2,5\U{cm}$ (rayons) et $AB=2,5\U{cm}$ (écartement du compas) : $OAB$ est \rep{équilatéral}, donc $\ang{AOB}=\rep{$60\dg$}$. On retrouve que six angles de $60\dg$ font le tour de $O$ : $6\times60\dg=360\dg$.
+\item Hexagone : $6\times2,5=\rep{$15\U{cm}$}$. Cercle : $2\times3,14\times2,5=\rep{$15,7\U{cm}$}$. Le cercle est un peu plus long que l'hexagone : \rep{$15<15,7$}.
+\end{questions}
+@exo 2 | Le diamètre, la plus longue corde
+$(\mathcal{C})$ est un cercle de centre $O$ et de rayon $3\U{cm}$. $\seg{CD}$ est une corde qui ne passe pas par $O$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55]
+\coordinate (O) at (0,0); \coordinate (C) at ({3*cos(160)},{3*sin(160)}); \coordinate (D) at ({3*cos(55)},{3*sin(55)});
+\coordinate (A) at ({3*cos(200)},{3*sin(200)}); \coordinate (B) at ({3*cos(20)},{3*sin(20)});
+\draw[trait] (O) circle (3);
+\draw[trait] (C)--(D) (A)--(B);
+\draw[constr] (O)--(C) (O)--(D);
+\point[left]{C}{C}\point[above right]{D}{D}\point[left]{A}{A}\point[right]{B}{B}\point[below]{O}{O}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Combien mesure le diamètre $\seg{AB}$ ?
+\item Dans le triangle $OCD$, compare $CD$ et $OC+OD$. Déduis-en que $CD<6\U{cm}$.
+\item Quelle est la plus longue corde d'un cercle de rayon $3\U{cm}$ ?
+\end{questions}
+\aide{dans un triangle, chaque côté est plus court que la somme des deux autres.}
+@sol
+\begin{questions}
+\item $AB=2\times3=\rep{$6\U{cm}$}$.
+\item $O$, $C$, $D$ ne sont pas alignés (la corde ne passe pas par $O$), donc $OCD$ est un triangle et $CD<OC+OD=3+3=6\U{cm}$ : \rep{$CD<6\U{cm}$}.
+\item Toute corde qui n'est pas un diamètre mesure moins de $6\U{cm}$ : la plus longue corde est \rep{un diamètre}, de longueur $6\U{cm}$.
+\end{questions}
+@exo 2 | La roue de vélo
+La roue du vélo de Hamza a un diamètre de $66\U{cm}$.
+\begin{questions}
+\item Calcule le périmètre de la roue (prends $\pi\approx3,14$).
+\item Quelle distance parcourt le vélo quand la roue fait $50$ tours ? Donne le résultat en mètres.
+\item Combien de tours environ fait la roue pour parcourir $1\U{km}$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item $P\approx3,14\times66=\rep{$207,24\U{cm}$}$.
+\item $50\times207,24=10\,362\U{cm}=\rep{$103,62\U{m}$}$.
+\item $1\U{km}=100\,000\U{cm}$ et $100\,000\div207,24\approx482,5$ : la roue fait environ \rep{$483$ tours} (un peu plus de $482$ tours).
+\end{questions}
+@exo 2 | Le rond-point
+Un rond-point de Marrakech est un cercle de rayon $15\U{m}$.
+\begin{questions}
+\item Calcule le périmètre de ce rond-point.
+\item Yassine fait $5$ tours en courant. Quelle distance a-t-il parcourue ?
+\item Un autre rond-point a un périmètre de $62,8\U{m}$. Calcule son rayon.
+\end{questions}
+@sol
+\begin{questions}
+\item $P\approx2\times3,14\times15=\rep{$94,2\U{m}$}$.
+\item $5\times94,2=\rep{$471\U{m}$}$.
+\item $2\times3,14\times r=62,8$, soit $6,28\times r=62,8$, donc $r=62,8\div6,28=\rep{$10\U{m}$}$.
+\end{questions}
+@exo 2 | Quel rayon choisir
+$(d)$ est une droite et $O$ un point tel que la distance de $O$ à $(d)$ est $OH=2,5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55]
+\coordinate (O) at (0,0); \coordinate (H) at (0,-2.5); \coordinate (P) at (2,-2.5);
+\draw[trait] (O) circle (2) (O) circle (2.5) (O) circle (4);
+\draw[trait] (-5,-2.5)--(5,-2.5) node[right] {$(d)$};
+\draw[constr] (O)--(H);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--H--P};
+\node[font=\footnotesize] at ({2*cos(135)+0.45},{2*sin(135)-0.3}) {$\mathcal{C}_1$};
+\node[font=\footnotesize] at ({2.5*cos(120)-0.45},{2.5*sin(120)+0.2}) {$\mathcal{C}_2$};
+\node[font=\footnotesize] at ({4*cos(45)+0.45},{4*sin(45)+0.3}) {$\mathcal{C}_3$};
+\point[below]{H}{H}\point[above]{O}{O}
+\end{tikzpicture}
+\end{center}
+On trace les cercles $\mathcal{C}_1$, $\mathcal{C}_2$ et $\mathcal{C}_3$ de centre $O$ et de rayons $2\U{cm}$, $2,5\U{cm}$ et $4\U{cm}$.
+\begin{questions}
+\item Donne le nombre de points communs de $(d)$ avec chaque cercle. Justifie.
+\item Quel est le plus petit rayon d'un cercle de centre $O$ qui touche la droite $(d)$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item On compare $OH=2,5\U{cm}$ avec chaque rayon.\\
+$\mathcal{C}_1$ : $2,5>2$, \rep{aucun point commun}.\\
+$\mathcal{C}_2$ : $2,5=2,5$, \rep{un point} ($H$) : $(d)$ est tangente à $\mathcal{C}_2$.\\
+$\mathcal{C}_3$ : $2,5<4$, \rep{deux points}.
+\item Il faut $r\geq OH$ ; le plus petit rayon est \rep{$2,5\U{cm}$} : c'est le cercle $\mathcal{C}_2$, tangent à $(d)$ en $H$.
+\end{questions}
+@exo 3 | Démontrer qu'une droite est tangente
+$(\mathcal{C})$ est le cercle de centre $O$ et de rayon $2,5\U{cm}$. $(d)$ est une droite et $H$ le pied de la perpendiculaire à $(d)$ passant par $O$, avec $OH=2,5\U{cm}$. $M$ est un point de $(d)$ tel que $HM=6\U{cm}$ ; on mesure $OM=6,5\U{cm}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (O) at (0,0); \coordinate (H) at (0,-2.5); \coordinate (M) at (6,-2.5);
+\draw[trait] (O) circle (2.5);
+\draw[trait] (-3.5,-2.5)--(7,-2.5) node[right] {$(d)$};
+\draw[trait] (O)--(H); \draw[constr] (O)--(M);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--H--M};
+\point[below]{H}{H}\point[below]{M}{M}\point[above]{O}{O}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Démontre que $H$ est un point du cercle.
+\item Démontre que $(d)$ est la tangente au cercle en $H$.
+\item Le point $M$ est-il sur le cercle ? Explique pourquoi $H$ est le seul point commun à $(d)$ et au cercle.
+\end{questions}
+@sol
+\begin{questions}
+\item $OH=2,5\U{cm}$, c'est le rayon : \rep{$H$ est sur le cercle}.
+\item $(d)$ passe par le point $H$ du cercle et elle est perpendiculaire au rayon $\seg{OH}$ en $H$ : c'est \rep{la tangente en $H$}.
+\item $OM=6,5\U{cm}>2,5\U{cm}$ : $M$ est \rep{à l'extérieur} du cercle. Plus généralement, $OH$ est la distance de $O$ à $(d)$, c'est la plus courte : pour tout point $N$ de $(d)$ autre que $H$, $ON>OH=r$, donc $N$ est à l'extérieur. Seul $H$ est commun à $(d)$ et au cercle.
+\end{questions}
+@exo 3 | Retrouver le centre perdu
+Imane a tracé un cercle avec une assiette : elle ne connaît pas son centre.
+\begin{questions}
+\item Place trois points $A$, $B$, $C$ sur le cercle. Pourquoi le centre $O$ est-il sur la médiatrice de $\seg{AB}$ ?
+\item Explique comment retrouver $O$ avec la règle et le compas, puis fais-le.
+\item Comment vérifier ensuite que le point trouvé est bien le centre ?
+\end{questions}
+@sol
+\begin{questions}
+\item $A$ et $B$ sont sur le cercle, donc $OA=OB$ (ce sont deux rayons) : $O$ est à la même distance de $A$ et de $B$, il est \rep{sur la médiatrice de $\seg{AB}$}.
+\item De même, $O$ est sur la médiatrice de $\seg{BC}$. On construit au compas les médiatrices de $\seg{AB}$ et de $\seg{BC}$ : leur point d'intersection est \rep{le centre $O$}.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.55]
+\coordinate (O) at (0,0); \coordinate (A) at ({3*cos(200)},{3*sin(200)}); \coordinate (B) at ({3*cos(290)},{3*sin(290)}); \coordinate (C) at ({3*cos(30)},{3*sin(30)});
+\draw[trait] (O) circle (3);
+\draw[trait] (A)--(B)--(C);
+\draw[constr,dashed] ({-1.4*cos(245)},{-1.4*sin(245)})--({2.9*cos(245)},{2.9*sin(245)});
+\draw[constr,dashed] ({-1.4*cos(340)},{-1.4*sin(340)})--({2.8*cos(340)},{2.8*sin(340)});
+\point[left]{A}{A}\point[below]{B}{B}\point[right]{C}{C}\point[above]{O}{O}
+\end{tikzpicture}
+\end{center}
+\item On mesure $OA$, $OB$ et $OC$ : elles doivent être égales ($OA=OB=OC$, c'est le rayon).
+\end{questions}
+@exo 3 | Deux tangentes issues d'un point
+$(\mathcal{C})$ est le cercle de centre $O$ et de rayon $2,5\U{cm}$. Les tangentes au cercle en $T$ et en $T'$ se coupent en $P$, avec $OP=5\U{cm}$ et $\ang{TOP}=\ang{T'OP}=60\dg$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (O) at (0,0); \coordinate (P) at (5,0);
+\coordinate (T) at ({2.5*cos(60)},{2.5*sin(60)}); \coordinate (T2) at ({2.5*cos(60)},{-2.5*sin(60)});
+\draw[trait] (O) circle (2.5);
+\draw[trait] ($1.35*(T)-0.35*(P)$) -- (P);
+\draw[trait] (O)--(P) (O)--(T) (O)--(T2);
+\draw[trait] (T2)--(P);
+\pic[draw,"$60\dg$",angle radius=6mm,angle eccentricity=1.6] {angle=P--O--T};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--T--P};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=P--T2--O};
+\point[above]{T}{T}\point[below]{T2}{T'}\point[right]{P}{P}\point[left]{O}{O}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Pourquoi les triangles $OTP$ et $OT'P$ sont-ils rectangles ? Calcule $\ang{OPT}$ et $\ang{OPT'}$.
+\item Calcule $\ang{TOT'}$ et $\ang{TPT'}$.
+\item On admet que $PT=PT'$. Quelle est la nature du triangle $TPT'$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item Une tangente est perpendiculaire au rayon au point de contact : $\ang{OTP}=\ang{OT'P}=90\dg$. Donc $\ang{OPT}=180\dg-(90\dg+60\dg)=\rep{$30\dg$}$ et de même $\ang{OPT'}=\rep{$30\dg$}$.
+\item $\ang{TOT'}=60\dg+60\dg=\rep{$120\dg$}$ et $\ang{TPT'}=30\dg+30\dg=\rep{$60\dg$}$.
+\item $TPT'$ est isocèle en $P$ avec un angle au sommet de $60\dg$ ; ses angles à la base mesurent $(180\dg-60\dg)\div2=60\dg$. Ses trois angles mesurent $60\dg$ : il est \rep{équilatéral}.
+\end{questions}
+@exo 3 | Une corde autour de la Terre
+On prend $\pi\approx3,14$.
+\begin{questions}
+\item Calcule le périmètre d'un cercle de rayon $5\U{m}$, puis celui d'un cercle de rayon $6\U{m}$. De combien a-t-il augmenté ?
+\item Montre, avec la distributivité, que si le rayon $r$ augmente de $1\U{m}$, le périmètre augmente toujours de $6,28\U{m}$.
+\item On entoure la Terre (rayon $6\,400\U{km}$) d'une corde, puis on l'écarte de $1\U{m}$ du sol tout autour. De combien faut-il rallonger la corde ?
+\end{questions}
+@sol
+\begin{questions}
+\item $2\times3,14\times5=\rep{$31,4\U{m}$}$ et $2\times3,14\times6=\rep{$37,68\U{m}$}$. Augmentation : $37,68-31,4=\rep{$6,28\U{m}$}$.
+\item $2\times3,14\times(r+1)=2\times3,14\times r+2\times3,14\times1=2\times3,14\times r+6,28$ : le périmètre augmente de \rep{$6,28\U{m}$}, quel que soit $r$.
+\item Le rayon passe de $r$ à $r+1$ (en mètres) : il suffit de rallonger la corde de \rep{$6,28\U{m}$} seulement, même autour de la Terre.
+\end{questions}
+@exo 3 | Deux cercles de même centre
+$\mathcal{C}_1$ et $\mathcal{C}_2$ sont deux cercles de centre $O$ et de rayons $2\U{cm}$ et $3,5\U{cm}$.
+\begin{questions}
+\item $(d)$ est tangente à $\mathcal{C}_1$ en $T$. Combien de points communs a-t-elle avec $\mathcal{C}_2$ ?
+\item $(d')$ est tangente à $\mathcal{C}_2$. Combien de points communs a-t-elle avec $\mathcal{C}_1$ ?
+\item Une droite $(d'')$ est à $3\U{cm}$ de $O$. Combien de points communs a-t-elle avec chaque cercle ?
+\end{questions}
+@sol
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (O) at (0,0); \coordinate (T) at (0,2); \coordinate (T2) at (0,-3.5); \coordinate (P) at (1,2); \coordinate (Q) at (1,-3.5);
+\draw[trait] (O) circle (2) (O) circle (3.5);
+\draw[trait,chap] (-4.6,2)--(4.6,2) node[right] {$(d)$};
+\draw[trait,chap] (-4.6,-3.5)--(4.6,-3.5) node[right] {$(d')$};
+\draw[constr] (T)--(T2);
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--T--P};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=O--T2--Q};
+\point[above]{T}{T}\point[left]{O}{O}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item $(d)$ est perpendiculaire au rayon $\seg{OT}$ en $T$, donc la distance de $O$ à $(d)$ est $OT=2\U{cm}$. Comme $2<3,5$, $(d)$ coupe $\mathcal{C}_2$ en \rep{deux points}.
+\item La distance de $O$ à $(d')$ est $3,5\U{cm}$ et $3,5>2$ : \rep{aucun point commun} avec $\mathcal{C}_1$.
+\item $3>2$ : \rep{aucun point} avec $\mathcal{C}_1$ ; $3<3,5$ : \rep{deux points} avec $\mathcal{C}_2$.
+\end{questions}
+@exo 3 | Des cercles passant par deux points
+$A$ et $B$ sont deux points tels que $AB=4\U{cm}$, et $I$ est le milieu de $\seg{AB}$.
+\begin{questions}
+\item Où se trouve le centre d'un cercle qui passe par $A$ et $B$ ?
+\item Construis tous les cercles de rayon $3\U{cm}$ qui passent par $A$ et $B$. Combien y en a-t-il ?
+\item Combien y a-t-il de cercles de rayon $2\U{cm}$ passant par $A$ et $B$ ? Et de rayon $1,5\U{cm}$ ?
+\end{questions}
+@sol
+\begin{questions}
+\item Si $O$ est le centre, $OA=OB$ : $O$ est \rep{sur la médiatrice de $\seg{AB}$}.
+\item Le centre est à $3\U{cm}$ de $A$ et sur la médiatrice : l'arc de centre $A$ et de rayon $3\U{cm}$ coupe la médiatrice en deux points $O_1$ et $O_2$. Il y a \rep{deux cercles}.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (A) at (-2,0); \coordinate (B) at (2,0); \coordinate (I) at (0,0);
+\coordinate (O1) at (0,{sqrt(5)}); \coordinate (O2) at (0,{-sqrt(5)});
+\draw[constr,dashed] (0,-5.6)--(0,5.6);
+\draw[trait] (O1) circle (3); \draw[trait,chap] (O2) circle (3);
+\draw[trait] (A)--(B);
+\point[left]{A}{A}\point[right]{B}{B}\point[below right]{I}{I}\point[right]{O1}{O_1}\point[right]{O2}{O_2}
+\end{tikzpicture}
+\end{center}
+\item Rayon $2\U{cm}$ : $OA=OB=2$ et $AB=4=OA+OB$, donc $O$ est sur $\seg{AB}$ : c'est $I$. Il y a \rep{un seul cercle}, de diamètre $\seg{AB}$.\\
+Rayon $1,5\U{cm}$ : on aurait $AB\leq OA+OB=3\U{cm}$, or $AB=4\U{cm}$ : \rep{aucun cercle}.
+\end{questions}

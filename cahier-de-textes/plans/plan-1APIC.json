@@ -1,0 +1,2873 @@
+{
+ "niveau": "1APIC",
+ "chapitres": [
+  {
+   "semestre": 1,
+   "numero": 1,
+   "titre": "Opérations sur les nombres entiers et décimaux",
+   "heures": 10,
+   "domaine": "Activités numériques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 2-15",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Vocabulaire des opérations"
+    },
+    {
+     "type": "vocabulaire",
+     "titre": "Vocabulaire"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Propriétés opératoires"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Addition et multiplication"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Addition et soustraction"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Multiplication et division"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Opération sans parenthèses"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Opérations avec parenthèses"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "La distributivité"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 2,
+   "titre": "Opérations sur les fractions",
+   "heures": 12,
+   "domaine": "Activités numériques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 16-20",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Addition et soustraction de fractions"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Les dénominateurs sont les mêmes"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Les dénominateurs sont différents"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Produit et quotient de fractions"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Produit de deux fractions"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Quotient de deux fractions"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Inverse d'une fraction"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Quotient de deux fractions"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 3,
+   "titre": "Les nombres décimaux relatifs",
+   "heures": 6,
+   "domaine": "Activités numériques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 21-27",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Introduction"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "La droite graduée"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Repérage sur une droite graduée"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "La distance à zéro"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "L'opposé d'un nombre"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Comparaison de deux nombres relatifs"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Comparaison de deux nombres positifs"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Comparaison de deux nombres négatifs"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "c",
+     "titre": "Comparaison de deux nombres de signes différents"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 4,
+   "titre": "Addition et soustraction des nombres relatifs",
+   "heures": 6,
+   "domaine": "Activités numériques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 28-34",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Addition de deux nombres relatifs"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Somme de deux nombres de même signe"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Somme de deux nombres de signe contraires"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Somme de plusieurs nombres relatifs"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Soustraction de deux nombres relatifs"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Soustraction"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Suppression des parenthèses"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Distance entre deux points"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Addition et soustraction de plusieurs nombres relatifs"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Calcul sans parenthèses"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Calcul avec parenthèses"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 5,
+   "titre": "Multiplication et division des nombres relatifs",
+   "heures": 5,
+   "domaine": "Activités numériques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 51-56",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Produit de deux nombres décimaux relatifs"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Produit de deux nombres décimaux relatifs"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Produit de plusieurs nombres relatifs"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Quotient de deux nombres relatifs"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Quotient de deux nombres"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Signe d'un quotient"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Division de deux nombres relatifs"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Valeur approchée d'un quotient"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 6,
+   "titre": "Puissances d'un nombre relatif",
+   "heures": 5,
+   "domaine": "Activités numériques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 57-66",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Puissance d'un nombre relatif"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Signe d'une puissance"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Opérations sur les puissances"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Produit de deux puissances de même base"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Produit de deux puissances de même exposant"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Quotient de deux puissances de même base"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Quotient de deux puissances de même exposant"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Puissance d'une puissance"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Puissance de 10"
+    },
+    {
+     "type": "section",
+     "num": "V",
+     "titre": "La notation (Écriture) scientifique d'un nombre décimal"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 7,
+   "titre": "Notions de géométrie",
+   "heures": 15,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 35-50",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Propriétés directes"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Droite, demi-droite, points alignés et segment"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "La droite"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "La demi-droite"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Les points alignés"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Le segment"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Milieu d'un segment"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Positions de deux droites"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Droites sécantes"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Droites parallèles"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Droites confondues"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Droites perpendiculaires"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Propriétés de parallélisme et perpendicularité"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 8,
+   "titre": "Périmètres et aires",
+   "heures": 4,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 67-71",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Périmètres"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Périmètre d'une figure"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Périmètre de figures usuelles"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Aires"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Aire d'une figure"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Aires de figures usuelles"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 1,
+   "numero": 9,
+   "titre": "Angles d'un triangle et triangles particuliers",
+   "heures": 8,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 72-90",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Angles - Définitions et vocabulaires"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Angles particuliers"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Angle nul"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Angle aigu"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Angle droit"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Angle obtus"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "Angle plat"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "6",
+     "titre": "Angle plein"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "7",
+     "titre": "Angle égaux"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Angles adjacents, complémentaires, supplémentaires et opposés par le sommet"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Angles adjacents"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Angles complémentaires"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Angles supplémentaires"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "Angles opposés par le sommet"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Le triangle"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "La somme des mesures des angles d'un triangle"
+    },
+    {
+     "type": "section",
+     "num": "V",
+     "titre": "Triangles particuliers"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Triangle rectangle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Triangle isocèle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Triangle équilatéral"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "section",
+     "num": "VI",
+     "titre": "Inégalité triangulaire"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 10,
+   "titre": "Droites remarquables dans un triangle",
+   "heures": 7,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 91-101",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Médiatrice d'un segment"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Médiatrices d'un triangle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Hauteurs d'un triangle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Bissectrice d'un angle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "section",
+     "num": "V",
+     "titre": "Bissectrices d'un triangle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 11,
+   "titre": "Calcul littéral : développement et factorisation",
+   "heures": 8,
+   "domaine": "Activités numériques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 111-119",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Expression littérale"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Réduire une expression littérale"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Développement et factorisation"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Développer une expression"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Factoriser une expression"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Identités remarquables"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 12,
+   "titre": "Équations",
+   "heures": 7,
+   "domaine": "Activités numériques",
+   "source": "Manuel de Maths 1re année collège, chapitre 12",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Égalité et équation"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition 1 (égalité)"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition 2 (équation, inconnue)"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "definition",
+     "titre": "Définition 3 (solution d'une équation)"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Résolution d'une équation"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriétés"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Résolution d'un problème"
+    },
+    {
+     "type": "methode",
+     "titre": "Méthode (choix de l'inconnue, mise en équation, résolution, vérification)"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 13,
+   "titre": "Symétrie centrale",
+   "heures": 7,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 120-133",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Le symétrique d'un point"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Le symétrique d'un segment"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Le symétrique d'une droite"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Le symétrique de points alignés"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Le symétrique d'une droite"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Le symétrique d'une demi-droite"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Le symétrique d'un angle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "V",
+     "titre": "Le symétrique d'un cercle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "VI",
+     "titre": "Symétrique d'une figure"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 14,
+   "titre": "Parallélogramme",
+   "heures": 7,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 134-142",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Le parallélogramme"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Propriétés des diagonales"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Propriété directe"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Propriété réciproque"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Propriétés des côtés"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Propriété directe"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Propriété réciproque"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Autre propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "Propriétés des angles"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Propriété directe"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Propriété réciproque"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Propriétés supplémentaires"
+    },
+    {
+     "type": "section",
+     "num": "V",
+     "titre": "La hauteur d'un pg"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 15,
+   "titre": "Quadrilatères particuliers",
+   "heures": 7,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 143-155",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Le rectangle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Propriétés"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Axe de symétrie d'un rectangle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Le losange"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Propriétés"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Axe de symétrie d'un rectangle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Le carré"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Propriétés"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Axe de symétrie d'un rectangle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 16,
+   "titre": "Deux droites parallèles et une sécante",
+   "heures": 7,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 156-167",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Angles formés par deux droites et une sécante"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Angles alternes-internes"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Angles correspondants"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Droites parallèles et angles"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Angles alternes-internes"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Angles correspondants"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Propriétés de parallélisme et de perpendicularité"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 17,
+   "titre": "Le cercle",
+   "heures": 6,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 168-175",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Le cercle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Vocabulaire"
+    },
+    {
+     "type": "vocabulaire",
+     "titre": "Vocabulaire"
+    },
+    {
+     "type": "vocabulaire",
+     "titre": "Vocabulaire"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Le rayon"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "La corde"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "vocabulaire",
+     "titre": "Vocabulaire"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Le diamètre"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "4",
+     "titre": "L'arc"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "vocabulaire",
+     "titre": "Vocabulaire"
+    },
+    {
+     "type": "sous-section",
+     "num": "5",
+     "titre": "L'extérieur du cercle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "6",
+     "titre": "L'intérieur du cercle"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "La tangente à un cercle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "La droite et le cercle"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 18,
+   "titre": "Prisme droit et cylindre",
+   "heures": 8,
+   "domaine": "Géométrie",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 176-190",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Le prisme droit"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Patron"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Prisme droit dont les bases sont des carrés (CUBE)"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Prisme droit dont les bases sont des rectangles (Parallélépipède ou Pavé droit)"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "L'aire latérale et le volume"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "L'aire latérale d'un prisme droit"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Le volume d'un prisme droit"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Cylindre de révolution"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Patron d'un cylindre de révolution"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "L'aire latérale et le volume d'un cylindre"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "L'aire latérale d'un cylindre de révolution"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Le volume d'un cylindre de révolution"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 19,
+   "titre": "Le repère",
+   "heures": 5,
+   "domaine": "Graphiques, statistiques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 191-197",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Droite gradué - Abscisse d'un point"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Repérage sur une droite graduée"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Distance entre deux points"
+    },
+    {
+     "type": "regle",
+     "titre": "Règle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Le repère dans le plan"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Repérage d'un point dans un repère"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 20,
+   "titre": "La proportionnalité",
+   "heures": 6,
+   "domaine": "Graphiques, statistiques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 198-207",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Tableau et coefficient de proportionnalité"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Tableau et coefficient de proportionnalité"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Représentation graphique d'une situation de proportionnalité"
+    },
+    {
+     "type": "propriete",
+     "titre": "Propriété"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "La quatrième proportionnelle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "III",
+     "titre": "Le pourcentage"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "section",
+     "num": "IV",
+     "titre": "L'echelle"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "V",
+     "titre": "Mouvement uniforme"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  },
+  {
+   "semestre": 2,
+   "numero": 21,
+   "titre": "Statistiques",
+   "heures": 6,
+   "domaine": "Graphiques, statistiques",
+   "source": "Cours de mathématiques 1APIC (steinmaths), p. 208-215",
+   "plan": [
+    {
+     "type": "section",
+     "num": "I",
+     "titre": "Vocabulaires de statistique"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Série statistique"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Effectif"
+    },
+    {
+     "type": "sous-section",
+     "num": "3",
+     "titre": "Fréquence"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "section",
+     "num": "II",
+     "titre": "Représentation d'une série statistique"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    },
+    {
+     "type": "sous-section",
+     "num": "1",
+     "titre": "Caractère qualitatif"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Diagramme en barres (Horizontales ou verticales)"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "b",
+     "titre": "Diagramme circulaire"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "remarque",
+     "titre": "Remarque"
+    },
+    {
+     "type": "sous-section",
+     "num": "2",
+     "titre": "Caractère quantitatif"
+    },
+    {
+     "type": "sous-sous-section",
+     "num": "a",
+     "titre": "Diagramme en bâtons"
+    },
+    {
+     "type": "exemple",
+     "titre": "Exemple"
+    },
+    {
+     "type": "application",
+     "titre": "Application"
+    }
+   ]
+  }
+ ]
+}

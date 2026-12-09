@@ -1,0 +1,407 @@
+% Fiche S1, chapitre 5 : Droites parallèles aux côtés d'un triangle (8 h)
+% Vérification des calculs et des figures : verif/f05.py
+\begin{fiche}{1}{5}{Droites parallèles aux côtés d'un triangle}{8}
+
+\cadre{%
+  \item Milieu d'un segment, droites parallèles.
+  \item Parallélogramme (1\textsuperscript{re} année).
+  \item Symétrie centrale.
+  \item Produit en croix (chapitre 1).
+}{%
+  \item Utiliser la droite des milieux (parallélisme, longueur moitié).
+  \item Utiliser la parallèle à un côté menée par le milieu d'un autre côté.
+  \item Utiliser : $(MN)\parallel(BC)\Rightarrow\frac{AM}{AB}=\frac{AN}{AC}=\frac{MN}{BC}$.
+  \item Partager un segment en segments de même longueur.
+}{%
+  \item Démontrer un parallélisme ou un milieu.
+  \item Calculer une longueur avec la droite des milieux.
+  \item Calculer une longueur avec les rapports égaux.
+  \item Partager un segment sans mesurer.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Calculatrice.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques de la 2\textsuperscript{e} année du collège.
+  \item Manuel EspritMATHS 2AC, chapitre 6.
+}
+
+\ouverture{%
+  \rh{I}{Droite des milieux d'un triangle}{2}
+  \rh{II}{Droite passant par le milieu d'un côté, parallèle à un autre}{1,5}
+  \rh{III}{Droite parallèle à un côté : les rapports égaux}{2}
+  \rh{IV}{Partager un segment en segments de même longueur}{1}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Dans un atelier d'Essaouira, Yassine fabrique un escabeau : deux montants $[AB]$ et $[AC]$ de $2\U{m}$ articulés en $A$, pieds $B$ et $C$ écartés de $1{,}6\U{m}$. Une barre $[MN]$ relie les milieux $M$ et $N$ des montants.
+  \begin{enumerate}
+    \item Quelle longueur de barre doit-il couper ? La barre est-elle parallèle au sol ?
+    \item Une marche $[EF]$ parallèle au sol est fixée à $1{,}5\U{m}$ du sommet ($AE=AF=1{,}5\U{m}$). Quelle est sa longueur ?
+    \item Comment partager un montant en trois parties égales, sans calculer $2\div3$ ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire découvrir la droite des milieux (partie I), les rapports égaux (partie III) et le partage d'un segment (partie IV).}
+}
+
+\difficultes{%
+    \item Utiliser la droite des milieux sans vérifier les deux \textbf{milieux} : faire écrire « dans le triangle ..., $M$ est le milieu de ... et $N$ le milieu de ... ».
+    \item Écrire $MN=2\times BC$ au lieu de $MN=\frac12 BC$ : faire comparer les longueurs sur la figure.
+    \item Écrire $\frac{AM}{MB}$ au lieu de $\frac{AM}{AB}$ : colorier le petit triangle $AMN$ et le grand $ABC$, dire « petit sur grand ».
+    \item Croire que deux points pris sur deux côtés donnent toujours une parallèle : contre-exemple dessiné, contrôle à l'équerre.
+}
+
+\begin{deroulement}
+\partie{I}{Droite des milieux d'un triangle (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait dessiner l'escabeau à l'échelle $\frac1{20}$ et mesurer la barre.
+}{%
+  Dessin : $AB=AC=10\U{cm}$, $BC=8\U{cm}$ ($2\U{m}$ et $1{,}6\U{m}$ divisés par $20$) ; $M$, $N$ milieux de $[AB]$, $[AC]$.\\
+  On mesure $MN=4\U{cm}$, soit $4\times20=80\U{cm}=0{,}8\U{m}$ ; à l'équerre, $(MN)$ semble parallèle à $(BC)$.\\
+  Conjecture : $(MN)\parallel(BC)$ et $MN=\frac12 BC$.
+}{%
+  Dessinent à l'échelle, mesurent, formulent une conjecture.
+}{%
+  Quel lien voit-on entre $MN$ et $BC$ ?
+}
+\phase{decouverte}{20}{%
+  Guide la démonstration de la conjecture avec le point $K$, question par question.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 1.} $I$ et $J$ sont les milieux de $[AB]$ et $[AC]$ ; $K$ est le symétrique de $J$ par rapport à $I$.\\
+  1) $[AB]$ et $[KJ]$ ont le même milieu $I$ : $AKBJ$ est un parallélogramme, donc $(KB)\parallel(AC)$ et $KB=AJ=JC$.\\
+  2) $(KB)\parallel(JC)$ et $KB=JC$ : $KBCJ$ est un parallélogramme, donc $(KJ)\parallel(BC)$ et $KJ=BC$.\\
+  3) Donc $(IJ)\parallel(BC)$ et $IJ=\frac12 KJ=\frac12 BC$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \coordinate (A) at (1,3); \coordinate (B) at (0,0); \coordinate (C) at (4,0);
+    \coordinate (I) at (0.5,1.5); \coordinate (J) at (2.5,1.5); \coordinate (K) at (-1.5,1.5);
+    \draw[grisclair,dashed,line width=0.45pt] (K) -- (I) (K) -- (B) (A) -- (K);
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=0.8pt] (I) -- (J);
+    \foreach \p in {(1,3),(0,0),(4,0),(0.5,1.5),(2.5,1.5),(-1.5,1.5)} {\fill \p circle (1.2pt);}
+    \node[above,font=\small] at (A) {$A$}; \node[below,font=\small] at (B) {$B$}; \node[below,font=\small] at (C) {$C$};
+    \node[above left,font=\small,inner sep=1pt] at (I) {$I$}; \node[right,font=\small] at (J) {$J$}; \node[left,font=\small] at (K) {$K$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Justifient chaque étape par une propriété du parallélogramme.
+}{%
+  Quelle propriété permet de dire que $AKBJ$ est un parallélogramme ?
+}
+\phase{institution}{20}{%
+  Énonce les deux propriétés, fait coder la figure et écrire la rédaction type.
+}{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 1 : droite des milieux]{Dans un triangle, la droite qui passe par les milieux de deux côtés est \textbf{parallèle} au troisième côté.}
+  \propriete[Propriété 2 : longueur]{Dans un triangle, la longueur du segment qui joint les milieux de deux côtés est égale à la \textbf{moitié} de la longueur du troisième côté.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{3mm}\centering
+  \begin{tikzpicture}[x=7.4mm,y=7.4mm,line join=round]
+    \coordinate (A) at (1.2,2.8); \coordinate (B) at (0,0); \coordinate (C) at (4.4,0);
+    \coordinate (M) at (0.6,1.4); \coordinate (N) at (2.8,1.4);
+    \draw[line width=0.7pt] (A) -- (M) node[midway,sloped,font=\tiny] {$\vert$} -- (B) node[midway,sloped,font=\tiny] {$\vert$} -- (C) -- (N) node[midway,sloped,font=\tiny] {$\parallel$} -- (A) node[midway,sloped,font=\tiny] {$\parallel$};
+    \draw[orangefonce,line width=0.8pt] (M) -- (N);
+    \fill (M) circle (1.2pt); \fill (N) circle (1.2pt);
+    \node[above,font=\small] at (A) {$A$}; \node[below,font=\small] at (B) {$B$}; \node[below,font=\small] at (C) {$C$};
+    \node[left,font=\small] at (M) {$M$}; \node[right,font=\small] at (N) {$N$};
+  \end{tikzpicture}
+  \end{minipage}
+  \methode[Rédaction]{Dans le triangle $ABC$, $M$ est le milieu de $[AB]$ et $N$ le milieu de $[AC]$, donc $(MN)\parallel(BC)$ et $MN=\dfrac{BC}{2}$.}
+}{%
+  Recopient, codent les milieux, apprennent la rédaction type.
+}{%
+  Dans un triangle, combien y a-t-il de droites des milieux ?
+}
+\phase{application}{25}{%
+  Fait traiter les exercices courts, puis répondre à la question 1 de la situation.
+}{%
+  \consigne{Exercice 1.} $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$. 1) $MN=3{,}2\U{cm}$ : calculer $BC$. 2) $BC=8{,}5\U{cm}$ : calculer $MN$.\\
+  Réponses : 1) $BC=2\times3{,}2=6{,}4\U{cm}$ ; 2) $MN=8{,}5\div2=4{,}25\U{cm}$.\\[1mm]
+  \consigne{Exercice 2.} $EFG$ a pour côtés $EF=6\U{cm}$, $FG=8\U{cm}$, $EG=9\U{cm}$ ; $I$, $J$, $K$ sont les milieux des côtés. Calculer le périmètre de $IJK$.\\
+  Réponse : chaque côté de $IJK$ est la moitié d'un côté de $EFG$ : $3+4+4{,}5=11{,}5\U{cm}$, la moitié de $23\U{cm}$.\\[1mm]
+  \consigne{Retour à la situation (question 1).} Dans le triangle $ABC$, $M$ et $N$ sont les milieux des montants : la barre est parallèle au sol et $MN=1{,}6\div2=0{,}8\U{m}$.
+}{%
+  Écrivent la rédaction type avant chaque calcul.
+}{%
+  Erreur fréquente : $BC=3{,}2\div2$ (sens de la relation).
+}
+\phase{application}{25}{%
+  Propose le problème du quadrilatère, fait chercher par groupes, puis met en commun.
+}{%
+  \consigne{Exercice 3.} $ABCD$ est un quadrilatère, $AC=10\U{cm}$ et $BD=7\U{cm}$ ; $M$, $N$, $P$, $Q$ sont les milieux de $[AB]$, $[BC]$, $[CD]$, $[DA]$. Montrer que $MNPQ$ est un parallélogramme et calculer son périmètre.\\
+  Réponse : dans $ABC$, $(MN)\parallel(AC)$ et $MN=\frac{AC}2=5\U{cm}$ ; dans $ADC$, $(QP)\parallel(AC)$ et $QP=5\U{cm}$. $MNPQ$ a deux côtés opposés parallèles et de même longueur : c'est un parallélogramme. De même $NP=MQ=\frac{BD}2=3{,}5\U{cm}$ ; périmètre : $2\times(5+3{,}5)=17\U{cm}$.
+}{%
+  Cherchent par groupes, choisissent le bon triangle pour chaque côté.
+}{%
+  Dans quel triangle utilise-t-on la droite des milieux pour $[MN]$ ?
+}
+\phase{evaluation}{15}{%
+  Pose deux questions écrites, corrige aussitôt.
+}{%
+  1) $I$ et $J$ sont les milieux de $[AB]$ et $[AC]$, $IJ=3{,}7\U{cm}$ : calculer $BC$.\\
+  2) Vrai ou faux : la droite des milieux est perpendiculaire au troisième côté.\\
+  Réponses : 1) $BC=2\times3{,}7=7{,}4\U{cm}$ ; 2) faux, elle lui est parallèle.
+}{%
+  Répondent sur l'ardoise, justifient par la propriété.
+}{%
+  Relever ceux qui ne citent pas le triangle utilisé.
+}
+
+\partie{II}{Droite passant par le milieu d'un côté, parallèle à un autre (1 h 30 min)}
+\phase{decouverte}{20}{%
+  Fait construire la parallèle à $(BC)$ passant par le milieu de $[AB]$, mesurer, puis démontrer avec le milieu $K$ de $[BC]$.
+}{%
+  \consigne{Activité 2.} $I$ est le milieu de $[AB]$ ; la parallèle à $(BC)$ passant par $I$ coupe $[AC]$ en $J$. On mesure : $AJ=JC$.\\
+  Démonstration : $K$ est le milieu de $[BC]$. Dans $ABC$, $(IK)\parallel(AC)$ et $IK=\frac12 AC$ (droite des milieux). $IJCK$ a ses côtés opposés parallèles : c'est un parallélogramme, donc $JC=IK=\frac12 AC$ : $J$ est le milieu de $[AC]$.
+}{%
+  Construisent, mesurent, suivent la démonstration.
+}{%
+  Pourquoi $IJCK$ est-il un parallélogramme ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété, insiste sur ses deux hypothèses (un milieu, un parallélisme).
+}{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 3]{Dans un triangle, la droite qui passe par le \textbf{milieu} d'un côté et qui est \textbf{parallèle} à un deuxième côté coupe le troisième côté en son milieu.}
+  \exemple{$I$ milieu de $[AB]$ et $(IJ)\parallel(BC)$ avec $J\in[AC]$ : $J$ est le milieu de $[AC]$, puis $IJ=\frac12BC$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{3mm}\centering
+  \begin{tikzpicture}[x=6.8mm,y=6.8mm,line join=round]
+    \coordinate (A) at (1.2,2.8); \coordinate (B) at (0,0); \coordinate (C) at (4.4,0);
+    \coordinate (I) at (0.6,1.4); \coordinate (J) at (2.8,1.4);
+    \draw[line width=0.7pt] (A) -- (I) node[midway,sloped,font=\tiny] {$\vert$} -- (B) node[midway,sloped,font=\tiny] {$\vert$} -- (C) -- cycle;
+    \draw[orangefonce,line width=0.7pt] (-0.3,1.4) -- (4.1,1.4) node[above,font=\small] {$(d)$};
+    \fill (I) circle (1.2pt); \fill (J) circle (1.2pt);
+    \node[above,font=\small] at (A) {$A$}; \node[below,font=\small] at (B) {$B$}; \node[below,font=\small] at (C) {$C$};
+    \node[above left,font=\small,inner sep=1pt] at (I) {$I$}; \node[above right,font=\small,inner sep=1pt] at (J) {$J$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, repèrent les hypothèses sur la figure.
+}{%
+  Que faut-il savoir pour conclure que $J$ est un milieu ?
+}
+\phase{application}{30}{%
+  Fait traiter les deux exercices, insiste sur le choix du triangle.
+}{%
+  \consigne{Exercice 4.} Dans le triangle $ABC$, $AB=6\U{cm}$ et $AC=9\U{cm}$ ; $I$ est le milieu de $[BC]$ et la parallèle à $(AB)$ passant par $I$ coupe $[AC]$ en $J$. Calculer $AJ$ et $IJ$.\\
+  Réponse : $I$ milieu de $[CB]$ et $(IJ)\parallel(AB)$, donc $J$ est le milieu de $[CA]$ : $AJ=9\div2=4{,}5\U{cm}$ ; puis $IJ=\frac{AB}2=3\U{cm}$ (droite des milieux).\\[1mm]
+  \consigne{Exercice 5.} $ABCD$ est un parallélogramme de centre $O$, $AB=7\U{cm}$. La parallèle à $(AB)$ passant par $O$ coupe $[AD]$ en $M$. Montrer que $M$ est le milieu de $[AD]$ et calculer $OM$.\\
+  Réponse : dans le triangle $DAB$, $O$ est le milieu de $[DB]$ et $(OM)\parallel(AB)$, donc $M$ est le milieu de $[DA]$ et $OM=\frac{AB}2=3{,}5\U{cm}$.
+}{%
+  Nomment le triangle, le milieu et le parallélisme avant de conclure.
+}{%
+  Erreur fréquente : conclure sans le parallélisme.
+}
+\phase{evaluation}{15}{%
+  Pose l'exercice flash, corrige au tableau.
+}{%
+  $K$ est le milieu de $[EF]$ ; la parallèle à $(FG)$ passant par $K$ coupe $[EG]$ en $L$ ; $EG=5{,}6\U{cm}$ et $FG=7\U{cm}$. Calculer $EL$ et $KL$.\\
+  Réponses : $L$ est le milieu de $[EG]$ : $EL=2{,}8\U{cm}$ ; $KL=\frac{FG}2=3{,}5\U{cm}$.
+}{%
+  Rédigent sur le cahier de brouillon.
+}{%
+  Relever ceux qui citent la mauvaise propriété.
+}
+\phase{devoir}{10}{%
+  Donne le problème du trapèze à faire à la maison.
+}{%
+  \consigne{Devoir.} $ABCD$ est un trapèze de bases $[AB]$ et $[CD]$, $AB=4\U{cm}$, $CD=10\U{cm}$. $M$ est le milieu de $[AD]$ ; la parallèle à $(CD)$ passant par $M$ coupe $[AC]$ en $I$ et $[BC]$ en $N$. Calculer $MI$, $IN$ et $MN$.\\
+  Réponses : dans $ADC$ : $I$ milieu de $[AC]$, $MI=\frac{CD}2=5\U{cm}$ ; dans $CAB$ : $N$ milieu de $[CB]$, $IN=\frac{AB}2=2\U{cm}$ ; $MN=5+2=7\U{cm}$.
+}{%
+  Notent le devoir, font la figure en classe.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Droite parallèle à un côté : les rapports égaux (2 h)}
+\phase{decouverte}{25}{%
+  Fait construire le triangle, deux parallèles à $(BC)$, mesurer et calculer les rapports.
+}{%
+  \consigne{Activité 3.} $AB=10\U{cm}$, $AC=7{,}5\U{cm}$, $BC=8\U{cm}$. $M\in[AB]$ et la parallèle à $(BC)$ passant par $M$ coupe $[AC]$ en $N$.\\
+  Pour $AM=4\U{cm}$ : on mesure $AN=3\U{cm}$ et $MN=3{,}2\U{cm}$ ; \ $\frac{AM}{AB}=\frac{4}{10}=0{,}4$, \ $\frac{AN}{AC}=\frac{3}{7{,}5}=0{,}4$, \ $\frac{MN}{BC}=\frac{3{,}2}{8}=0{,}4$.\\
+  Pour $AM=6\U{cm}$ : $AN=4{,}5\U{cm}$, $MN=4{,}8\U{cm}$ ; les trois rapports valent $0{,}6$.
+}{%
+  Construisent avec soin, mesurent au millimètre, calculent les rapports.
+}{%
+  Que remarque-t-on sur les trois rapports ?
+}
+\phase{institution}{20}{%
+  Énonce la propriété (admise), fait le lien avec la droite des milieux, donne la méthode de calcul.
+}{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  \propriete[Propriété 4]{$ABC$ est un triangle, $M\in[AB]$ et $N\in[AC]$.\\
+  Si $(MN)\parallel(BC)$, alors : \ $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=6.2mm,y=6.2mm,line join=round]
+    \coordinate (A) at (1,3.5); \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+    \coordinate (M) at (0.4,1.4); \coordinate (N) at (3.4,1.4);
+    \fill[fondsarcelle] (A) -- (M) -- (N) -- cycle;
+    \draw[line width=0.7pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=0.8pt] (M) -- (N);
+    \node[above,font=\small] at (A) {$A$}; \node[below,font=\small] at (B) {$B$}; \node[below,font=\small] at (C) {$C$};
+    \node[left,font=\small] at (M) {$M$}; \node[right,font=\small] at (N) {$N$};
+  \end{tikzpicture}
+  \end{minipage}
+  \remarque{Si $M$ et $N$ sont les milieux, les trois rapports valent $\frac12$ : c'est la droite des milieux. Pour calculer une longueur, on garde deux rapports et on fait le produit en croix : $\frac{AN}{AC}=\frac{AM}{AB}$ donne $AN=\frac{AM\times AC}{AB}$.}
+}{%
+  Recopient, colorient le petit triangle $AMN$, récitent « petit sur grand ».
+}{%
+  Quel rapport choisir pour calculer $MN$ ?
+}
+\phase{application}{30}{%
+  Traite l'exemple au tableau, puis fait chercher l'exercice et la question 2 de la situation.
+}{%
+  \exemple{$AB=12$, $AC=9$, $BC=15$, $AM=4$ et $(MN)\parallel(BC)$ : $\frac{AM}{AB}=\frac4{12}=\frac13$, donc $AN=\frac{9}{3}=3$ et $MN=\frac{15}{3}=5$.}
+  \consigne{Exercice 6.} $(MN)\parallel(BC)$, $M\in[AB]$, $N\in[AC]$ ; $AM=6$, $AN=5$, $AC=7{,}5$ et $MN=4$ (en cm). Calculer $AB$ et $BC$.\\
+  Réponse : $\frac{AM}{AB}=\frac{AN}{AC}=\frac{5}{7{,}5}=\frac23$ ; \ $AB=\frac{6\times7{,}5}{5}=9\U{cm}$ ; \ $BC=\frac{4\times7{,}5}{5}=6\U{cm}$.\\[1mm]
+  \consigne{Retour à la situation (question 2).} $(EF)\parallel(BC)$ : $\frac{EF}{BC}=\frac{AE}{AB}=\frac{1{,}5}{2}$, donc $EF=\frac{1{,}5\times1{,}6}{2}=1{,}2\U{m}$.
+}{%
+  Écrivent les trois rapports, remplacent par les valeurs connues, calculent.
+}{%
+  Erreur fréquente : $\frac{AM}{MB}$ au lieu de $\frac{AM}{AB}$.
+}
+\phase{application}{25}{%
+  Propose l'exercice avec $BM$, puis le problème du palmier mesuré avec un bâton.
+}{%
+  \consigne{Exercice 7.} $(MN)\parallel(BC)$, $AB=10$, $BM=3$, $AC=8$, $BC=6$ (en cm). Calculer $AN$, $NC$ et $MN$.\\
+  Réponse : $AM=10-3=7$ ; $AN=\frac{7\times8}{10}=5{,}6\U{cm}$ ; $NC=8-5{,}6=2{,}4\U{cm}$ ; $MN=\frac{7\times6}{10}=4{,}2\U{cm}$.\\[1mm]
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice 8 (palmier).} À Marrakech, un bâton vertical $[MN]$ de $1{,}5\U{m}$ a une ombre $AM=2\U{m}$ ; au même moment, l'ombre du palmier $[BC]$ mesure $AB=12\U{m}$. Calculer la hauteur du palmier.\\
+  Réponse : $(MN)\parallel(BC)$ (deux verticales) : $\frac{BC}{MN}=\frac{AB}{AM}$, $BC=\frac{1{,}5\times12}{2}=9\U{m}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=2.7mm,y=2.7mm,line join=round]
+    \draw[line width=0.6pt] (-0.5,0) -- (13.2,0);
+    \draw[grisclair,dashed,line width=0.45pt] (0,0) -- (12,9);
+    \draw[orangefonce,line width=1.6pt] (12,0) -- (12,9);
+    \draw[vert,line width=0.8pt] (12,9) -- (10.4,9.7) (12,9) -- (13.5,9.8) (12,9) -- (10.6,8) (12,9) -- (13.3,7.9);
+    \draw[line width=1.2pt] (2,0) -- (2,1.5);
+    \node[below,font=\small] at (0,0) {$A$}; \node[below,font=\small] at (2,0) {$M$}; \node[above left,font=\small,inner sep=1pt] at (2,1.5) {$N$};
+    \node[below,font=\small] at (12,0) {$B$}; \node[above,font=\small,inner sep=1pt] at (12,9.8) {$C$}; \fill (12,9) circle (0.9pt);
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Repèrent le triangle et les parallèles, calculent la quatrième longueur.
+}{%
+  Pourquoi $(MN)$ et $(BC)$ sont-elles parallèles ?
+}
+\phase{evaluation}{20}{%
+  Donne un exercice court et un vrai ou faux, ramasse quelques copies.
+}{%
+  1) $E\in[AB]$, $F\in[AC]$, $(EF)\parallel(BC)$ ; $AE=2$, $AB=5$, $AC=6$, $BC=4{,}5$ (en cm). Calculer $AF$ et $EF$.\\
+  2) Vrai ou faux : si $M\in[AB]$ et $N\in[AC]$, alors $(MN)\parallel(BC)$.\\
+  Réponses : 1) $AF=\frac{2\times6}{5}=2{,}4\U{cm}$, $EF=\frac{2\times4{,}5}{5}=1{,}8\U{cm}$ ; 2) faux : le parallélisme est une hypothèse à vérifier.
+}{%
+  Répondent individuellement, en écrivant les rapports.
+}{%
+  Relever les erreurs de placement des longueurs.
+}
+
+\partie{IV}{Partager un segment en segments de même longueur (1 h)}
+\phase{decouverte}{15}{%
+  Pose la question 3 de la situation : partager $[AB]$ en trois parties égales sans mesurer, puis fait réaliser la construction guidée.
+}{%
+  \consigne{Activité 4.} $2\div3=0{,}666\ldots$ n'est pas décimal : on ne peut pas mesurer exactement un tiers du montant.\\
+  On trace une demi-droite $[Ax)$ ; au compas, on reporte trois fois le même écartement : $AC_1=C_1C_2=C_2C_3$. On trace $(C_3B)$, puis les parallèles à $(C_3B)$ passant par $C_2$ et $C_1$ : elles coupent $[AB]$ en $D_2$ et $D_1$.
+}{%
+  Réalisent la construction à la règle et à l'équerre, mesurent les trois parties.
+}{%
+  Les trois parties de $[AB]$ semblent-elles égales ?
+}
+\phase{institution}{15}{%
+  Écrit la méthode et la justifie avec la propriété 4.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \methode[Partager $[AB]$ en $3$ parties égales]{Sur une demi-droite $[Ax)$, on reporte $3$ segments égaux $AC_1=C_1C_2=C_2C_3$ ; on trace $(C_3B)$ et ses parallèles passant par $C_1$ et $C_2$.\\
+  Justification : dans le triangle $AC_3B$, $(C_1D_1)\parallel(C_3B)$, donc $\frac{AD_1}{AB}=\frac{AC_1}{AC_3}=\frac13$ ; de même $\frac{AD_2}{AB}=\frac23$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{3mm}\centering
+  \begin{tikzpicture}[x=7.6mm,y=7.6mm,line join=round]
+    \draw[line width=0.6pt] (0,0) -- (4.07,2.59) node[above,font=\small] {$x$};
+    \draw[line width=0.8pt] (0,0) -- (4.5,0);
+    \draw[orangefonce,line width=0.7pt] (3.3,2.1) -- (4.5,0);
+    \draw[orangefonce,dashed,line width=0.6pt] (1.1,0.7) -- (1.5,0) (2.2,1.4) -- (3,0);
+    \draw[line width=0.5pt] (0,0) -- (1.1,0.7) node[midway,sloped,font=\tiny] {$\vert$} -- (2.2,1.4) node[midway,sloped,font=\tiny] {$\vert$} -- (3.3,2.1) node[midway,sloped,font=\tiny] {$\vert$};
+    \foreach \p in {(1.1,0.7),(2.2,1.4),(3.3,2.1),(1.5,0),(3,0)} {\fill \p circle (1.2pt);}
+    \node[below,font=\small] at (0,0) {$A$}; \node[below,font=\small] at (4.5,0) {$B$};
+    \node[below,font=\scriptsize] at (1.5,0) {$D_1$}; \node[below,font=\scriptsize] at (3,0) {$D_2$};
+    \node[above left,font=\scriptsize,inner sep=1pt] at (1.1,0.7) {$C_1$}; \node[above left,font=\scriptsize,inner sep=1pt] at (2.2,1.4) {$C_2$}; \node[above left,font=\scriptsize,inner sep=1pt] at (3.3,2.1) {$C_3$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient la méthode, la refont pour $4$ parties.
+}{%
+  Combien de segments reporter pour partager en $5$ ?
+}
+\phase{application}{20}{%
+  Fait faire deux constructions, contrôler par la mesure.
+}{%
+  \consigne{Exercice 9.} Partager $[EF]$, avec $EF=8\U{cm}$, en $5$ parties égales ; vérifier par la mesure.\\
+  Réponse : on reporte $5$ segments égaux sur $[Ex)$ ; chaque partie mesure $8\div5=1{,}6\U{cm}$.\\[1mm]
+  \consigne{Exercice 10.} $AB=9\U{cm}$. Placer, sans calcul, le point $M$ de $[AB]$ tel que $AM=\frac25AB$, puis vérifier par le calcul.\\
+  Réponse : on partage $[AB]$ en $5$ et on prend $2$ parties : $AM=\frac{2\times9}{5}=3{,}6\U{cm}$.
+}{%
+  Construisent, mesurent, comparent avec le calcul.
+}{%
+  Erreur fréquente : tracer des droites non parallèles à $(C_5F)$.
+}
+\phase{evaluation}{10}{%
+  Fait réaliser une construction rapide, contrôle les tracés.
+}{%
+  Partager un segment $[RS]$ de $10\U{cm}$ en $3$ parties égales. Pourquoi la règle graduée ne suffit-elle pas ?\\
+  Réponse : $10\div3=3{,}333\ldots$ n'est pas décimal ; la construction donne trois parties d'environ $3{,}3\U{cm}$.
+}{%
+  Construisent individuellement.
+}{%
+  Relever les parallèles mal tracées.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe le tableau « je sais ... / je conclus ... ».
+}{%
+  Deux milieux $M$ et $N$ dans $ABC$ : $(MN)\parallel(BC)$ et $MN=\frac12 BC$.\\
+  Un milieu et une parallèle : la droite coupe le troisième côté en son milieu.\\
+  $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$ : $\frac{AM}{AB}=\frac{AN}{AC}=\frac{MN}{BC}$.\\
+  Partage d'un segment : report de segments égaux et parallèles.
+}{%
+  Complètent le tableau, donnent un exemple par ligne.
+}{%
+  Questions orales : « $MN=4$, $M$ et $N$ milieux : $BC=$ ... »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$, $BC=9{,}4\U{cm}$. Que dire de $(MN)$ et $(BC)$ ? Calculer $MN$.
+    \item (2 pts) $I$ est le milieu de $[EF]$ ; la parallèle à $(FG)$ passant par $I$ coupe $[EG]$ en $J$ ; $EG=7\U{cm}$, $FG=5\U{cm}$. Calculer $EJ$ et $IJ$.
+    \item (2 pts) $M\in[AB]$, $N\in[AC]$, $(MN)\parallel(BC)$ ; $AM=3$, $AB=7{,}5$, $AC=6$, $BC=5$ (en cm). Calculer $AN$ et $MN$.
+    \item (2 pts) Partager un segment de $11\U{cm}$ en $3$ parties égales et expliquer la construction.
+    \item (2 pts) Un bâton vertical de $1{,}2\U{m}$ a une ombre de $1{,}6\U{m}$ ; au même moment, l'ombre d'une tour mesure $20\U{m}$. Calculer la hauteur de la tour.
+  \end{enumerate}
+  Réponses : 1) parallèles, $MN=4{,}7\U{cm}$ ; 2) $EJ=3{,}5\U{cm}$, $IJ=2{,}5\U{cm}$ ; 3) $AN=\frac{3\times6}{7{,}5}=2{,}4\U{cm}$, $MN=\frac{3\times5}{7{,}5}=2\U{cm}$ ; 4) report de $3$ segments égaux et parallèles ; 5) $\frac{1{,}2\times20}{1{,}6}=15\U{m}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Un triangle a pour côtés $5$, $6$ et $7\U{cm}$. Calculer le périmètre du triangle formé par les milieux de ses côtés. (Réponse : $\frac{5+6+7}{2}=9\U{cm}$.)\\
+  \consigne{Approfondissement.} $ABC$ est rectangle en $A$, $AB=6\U{cm}$, $AC=8\U{cm}$ ; $M$, $N$, $P$ sont les milieux de $[AB]$, $[AC]$, $[BC]$. Montrer que $AMPN$ est un rectangle et calculer son périmètre.\\
+  Réponse : dans $ABC$, $(MP)\parallel(AC)$ et $MP=\frac{AC}2=AN$ ; $AMPN$ a deux côtés opposés parallèles et de même longueur : c'est un parallélogramme, avec un angle droit en $A$ : un rectangle. Périmètre : $2\times(3+4)=14\U{cm}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

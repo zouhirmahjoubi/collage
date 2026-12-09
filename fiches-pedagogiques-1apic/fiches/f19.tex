@@ -1,0 +1,281 @@
+% Fiche S2, chapitre 19 : Le repère (5 h)
+% Vérification des calculs et des figures : verif/f19.py
+\begin{fiche}{2}{19}{Le repère}{5}
+
+\cadre{%
+  \item Nombres décimaux relatifs : lecture, comparaison, opposé.
+  \item Addition, soustraction et division des nombres relatifs.
+  \item Droites perpendiculaires, quadrillage.
+  \item Symétrie axiale et symétrie centrale.
+}{%
+  \item Repérer un point sur une droite graduée par son abscisse.
+  \item Calculer la distance entre deux points d'une droite graduée.
+  \item Repérer un point dans un repère du plan par ses coordonnées.
+  \item Placer un point de coordonnées données.
+}{%
+  \item Connaître le vocabulaire : origine, unité, abscisse, ordonnée, axes, coordonnées.
+  \item Lire et placer des points d'abscisses décimales relatives.
+  \item Utiliser : distance $=$ plus grande abscisse $-$ plus petite abscisse.
+  \item Lire et placer des points de coordonnées relatives ; reconnaître les points des axes.
+}{%
+  \item Tableau quadrillé, craies de couleur.
+  \item Règle graduée, équerre.
+  \item Papier millimétré ou quadrillé.
+  \item Manuel de l'élève, fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cahier de cours du professeur, p.\,191 à 197.
+}
+
+\ouverture{%
+  \rh{I}{Droite graduée : abscisse d'un point et distance}{1,5}
+  \rh{II}{Le repère dans le plan : coordonnées d'un point}{2}
+  \rh{III}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pendant une sortie scolaire à Ifrane, les élèves notent la température : $-4\dg\mathrm{C}$ le matin, $3\dg\mathrm{C}$ à midi.
+  \begin{enumerate}
+    \item Placer les deux températures sur le thermomètre. De combien de degrés la température a-t-elle monté ?
+    \item Sur le plan quadrillé de la ville, l'hôtel est à 3 carreaux à droite et 2 carreaux en haut de la place centrale ; la gare est à 2 carreaux à gauche et 1 carreau en bas. Comment indiquer chaque lieu avec deux nombres ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : repérer un point sur une droite graduée (le thermomètre) et calculer une distance (partie I), puis repérer un point du plan par deux nombres (partie II).}
+}
+
+\difficultes{%
+    \item Inverser abscisse et ordonnée : « on marche d'abord, on monte ensuite » ; l'abscisse s'écrit toujours en premier.
+    \item Compter les traits au lieu des intervalles : partir de $O$ et compter les sauts d'une unité.
+    \item Calculer la distance en soustrayant dans le mauvais ordre : écrire d'abord la plus grande abscisse.
+    \item Placer $(0\,;\,3)$ sur l'axe des abscisses : rappeler qu'une abscisse nulle donne un point de l'axe vertical.
+}
+
+\begin{deroulement}
+\partie{I}{Droite graduée : abscisse d'un point et distance (1 h 30 min)}
+\phase{situation}{10}{%
+  Présente la situation-problème, dessine au tableau un thermomètre couché (droite graduée), recueille les réponses à la question 1.
+}{%
+  Le thermomètre est une droite graduée : $0$ est l'origine, les températures négatives sont d'un côté, les positives de l'autre.\\
+  Réponses proposées pour la montée : $3+4=7$ ou $3-4=-1$. On tranchera dans la phase « distance ».
+}{%
+  Placent $-4$ et $3$ sur le thermomètre, comptent les degrés.
+}{%
+  Combien de degrés de $-4$ à $0$ ? de $0$ à $3$ ?
+}
+\phase{decouverte}{15}{%
+  Fait reproduire une droite graduée (unité : $1\U{cm}$) sur papier millimétré et placer des points à une distance donnée de $O$.
+}{%
+  \consigne{Activité 1.} Placer $D$ sur $[Ox)$ tel que $OD=2{,}3$, puis $E$ sur $[Ox')$ tel que $OE=3{,}4$. Placer un point $M$ de la droite tel que $OM=3{,}4$.\\
+  Constats : $D$ a pour abscisse $2{,}3$ ; $E$ a pour abscisse $-3{,}4$ ; $M$ peut être en $3{,}4$ ou en $-3{,}4$ (deux positions).
+}{%
+  Mesurent depuis $O$, écrivent l'abscisse de chaque point.
+}{%
+  Pourquoi l'abscisse de $E$ est-elle négative ?
+}
+\phase{institution}{15}{%
+  Dicte la définition de la droite graduée et de l'abscisse, avec la figure.
+}{%
+  \definition{Une \textbf{droite graduée} (ou axe) est une droite sur laquelle on a choisi une \textbf{origine} $O$, un \textbf{sens} et une \textbf{unité} de longueur.\\
+  Chaque point de la droite est repéré par un unique nombre relatif : son \textbf{abscisse}. On note $A(-4)$ ou $x_A=-4$.}
+  \begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\raggedright
+  \exemple{$O(0)$, $I(1)$ : $OI$ est l'unité. \ $A(-4)$ ; \ $B(-2{,}5)$ ; \ $C(4)$. Les abscisses sont positives à droite de $O$, négatives à gauche.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=4.3mm,y=4.3mm,font=\scriptsize]
+    \draw[line width=0.6pt,-{Stealth[length=1.6mm]}] (-4.6,0) -- (4.8,0);
+    \foreach \k in {-4,...,4}{\draw (\k,0.15) -- (\k,-0.15);}
+    \foreach \k in {-4,-3,-2,-1,1,2,3,4}{\node[below] at (\k,-0.1) {$\k$};}
+    \node[below] at (0,-0.1) {$0$};
+    \fill[sarcelle] (-4,0) circle (1.6pt) (-2.5,0) circle (1.6pt) (4,0) circle (1.6pt) (0,0) circle (1.2pt) (1,0) circle (1.2pt);
+    \node[above] at (-4,0.1) {$A$}; \node[above] at (-2.5,0.1) {$B$}; \node[above] at (4,0.1) {$C$};
+    \node[above] at (0,0.1) {$O$}; \node[above] at (1,0.1) {$I$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Recopient, lisent les abscisses des points de la figure.
+}{%
+  Quelle est l'abscisse de l'origine ? (0)
+}
+\phase{application}{15}{%
+  Fait lire puis placer des abscisses, avec une unité de deux carreaux.
+}{%
+  \consigne{Exercice d'application.} 1) Sur la figure de la définition, placer $E(-1{,}5)$, $F(2{,}5)$ et $G(-3)$.\\
+  2) Ranger les abscisses de $A$, $B$, $C$, $E$, $F$, $G$ dans l'ordre croissant.\\
+  Réponses : 2) $-4<-3<-2{,}5<-1{,}5<2{,}5<4$, soit $A$, $G$, $B$, $E$, $F$, $C$ (de gauche à droite).
+}{%
+  Placent les points en comptant les demi-unités à partir de $O$.
+}{%
+  Erreur fréquente : placer $-1{,}5$ entre $-1$ et $0$.
+}
+\phase{institution}{15}{%
+  Revient à la question 1, fait compter les unités entre deux points, puis énonce la règle.
+}{%
+  \regle[Distance entre deux points]{Sur une droite graduée, la distance $AB$ est égale à la plus grande abscisse moins la plus petite.\\
+  Si $x_B>x_A$, alors $AB=x_B-x_A$.}
+  \exemple{$A(-2)$ et $B(3)$ : $AB=3-(-2)=3+2=5$.\\
+  Retour à la situation : de $-4\dg\mathrm{C}$ à $3\dg\mathrm{C}$, la température a monté de $3-(-4)=7\dg\mathrm{C}$.}
+  \remarque{L'abscisse du \textbf{milieu} de $\seg{AB}$ est la moitié de la somme des abscisses : $\big((-2)+3\big)\div2=0{,}5$.}
+}{%
+  Recopient, vérifient en comptant les unités sur la figure.
+}{%
+  Une distance peut-elle être négative ?
+}
+\phase{application}{15}{%
+  Fait placer quatre points puis calculer les six distances.
+}{%
+  \consigne{Exercice d'application.} Placer $A(-3)$, $B(2{,}5)$, $C(-0{,}5)$ et $D(5)$. Calculer $AB$, $AC$, $AD$, $BC$, $BD$ et $CD$.\\
+  Réponses : $AB=2{,}5-(-3)=5{,}5$ ; \ $AC=-0{,}5-(-3)=2{,}5$ ; \ $AD=5-(-3)=8$ ; \ $BC=2{,}5-(-0{,}5)=3$ ; \ $BD=5-2{,}5=2{,}5$ ; \ $CD=5-(-0{,}5)=5{,}5$.
+}{%
+  Identifient la plus grande abscisse, calculent, contrôlent sur la figure.
+}{%
+  Erreur fréquente : $AC=-3-(-0{,}5)=-2{,}5$.
+}
+\phase{devoir}{5}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  $E(-6)$ et $F(-1)$ : calculer $EF$ et l'abscisse du milieu $K$ de $\seg{EF}$.\\
+  Réponses : $EF=-1-(-6)=5$ ; \ $x_K=\big((-6)+(-1)\big)\div2=-3{,}5$.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Le repère dans le plan : coordonnées d'un point (2 h)}
+\phase{decouverte}{20}{%
+  Revient à la question 2 : fait tracer deux axes gradués perpendiculaires passant par la place centrale et placer l'hôtel et la gare.
+}{%
+  \consigne{Activité 2.} Origine $O$ : la place centrale ; axe horizontal : vers la droite ; axe vertical : vers le haut ; unité : un carreau.\\
+  Hôtel : 3 vers la droite, 2 vers le haut : $\coord{3}{2}$. \ Gare : 2 vers la gauche, 1 vers le bas : $\coord{-2}{-1}$.\\
+  Il faut deux nombres, et leur ordre compte : $\coord{3}{2}$ et $\coord{2}{3}$ ne sont pas le même lieu.
+}{%
+  Tracent les axes sur papier quadrillé, placent les deux lieux, comparent.
+}{%
+  Le point $\coord{2}{3}$ est-il l'hôtel ?
+}
+\phase{institution}{25}{%
+  Dicte la définition du repère et des coordonnées, montre sur la figure comment lire un point.
+}{%
+  \definition{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  Un \textbf{repère} du plan est formé de deux droites graduées de même origine $O$ : l'\textbf{axe des abscisses} (horizontal) et l'\textbf{axe des ordonnées} (vertical). Axes perpendiculaires et même unité : repère \textbf{orthonormé}.\\
+  Un point $M$ est repéré par ses \textbf{coordonnées} $M\coord{x}{y}$ : l'\textbf{abscisse} $x$ (axe horizontal) s'écrit en premier, puis l'\textbf{ordonnée} $y$ (axe vertical).\\
+  Exemple : $M\coord{3}{2}$ ; l'origine est $O\coord{0}{0}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4mm,y=4mm,font=\scriptsize]
+    \draw[filet,line width=0.3pt,step=1] (-3,-3) grid (4,3);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (-3.3,0) -- (4.4,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,-3.3) -- (0,3.4);
+    \foreach \k in {-3,-2,-1,1,2,3}{\node[below,inner sep=1pt] at (\k,0) {$\k$};}
+    \foreach \k in {-3,-2,-1,1,2}{\node[left,inner sep=1pt] at (0,\k) {$\k$};}
+    \node[below left,inner sep=1pt] at (0,0) {$O$};
+    \draw[sarcelle,dashed,line width=0.5pt] (3,0) -- (3,2) -- (0,2);
+    \fill[sarcelle] (3,2) circle (1.6pt); \node[above right,inner sep=1pt] at (3,2) {$M$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, tracent un repère orthonormé dans leur cahier.
+}{%
+  Dans $M\coord{3}{2}$, quel nombre est l'ordonnée ?
+}
+\phase{application}{25}{%
+  Fait lire les coordonnées des points de la figure, puis placer trois points.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} 1) Lire les coordonnées des points $A$, $B$, $C$, $D$, $E$ et $F$.\\
+  2) Placer $G\coord{-1}{-1{,}5}$, $H\coord{-3}{-2}$ et $K\coord{2}{-3}$.\\[0.5mm]
+  Réponses : $A\coord{3}{0}$ ; $B\coord{0}{2}$ ; $C\coord{2}{1}$ ; $D\coord{-2}{-3}$ ; $E\coord{-3}{1{,}5}$ ; $F\coord{1}{-2}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4.4mm,y=4.4mm,font=\scriptsize]
+    \draw[filet,line width=0.3pt,step=1] (-4,-3) grid (4,3);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (-4.3,0) -- (4.4,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.5mm]}] (0,-3.3) -- (0,3.4);
+    \node[below left,inner sep=1pt] at (0,0) {$O$};
+    \node[below,inner sep=1pt] at (1,0) {$1$}; \node[left,inner sep=1pt] at (0,1) {$1$};
+    \foreach \p/\x/\y/\pos in {A/3/0/above right,B/0/2/above right,C/2/1/above right,D/-2/-3/above left,E/-3/1.5/above,F/1/-2/below right}{%
+      \fill[sarcelle] (\x,\y) circle (1.5pt); \node[\pos,inner sep=1pt] at (\x,\y) {$\p$};}
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Lisent l'abscisse puis l'ordonnée, placent les points en commençant par l'axe horizontal.
+}{%
+  Erreur fréquente : lire $B\coord{2}{0}$ au lieu de $\coord{0}{2}$.
+}
+\phase{institution}{15}{%
+  Fait observer les points des axes et les points symétriques, puis dicte la règle.
+}{%
+  \propriete[Points particuliers]{Un point de l'axe des abscisses a une ordonnée nulle : $\coord{x}{0}$. Un point de l'axe des ordonnées a une abscisse nulle : $\coord{0}{y}$.\\
+  Le symétrique de $M\coord{x}{y}$ par rapport à l'axe des abscisses est $\coord{x}{-y}$, par rapport à l'axe des ordonnées $\coord{-x}{y}$, par rapport à l'origine $\coord{-x}{-y}$.}
+  \exemple{$M\coord{2}{3}$ : symétriques $\coord{2}{-3}$, $\coord{-2}{3}$ et $\coord{-2}{-3}$.}
+}{%
+  Recopient, vérifient chaque symétrique sur le quadrillage.
+}{%
+  Sur quel axe est le point $\coord{0}{-4}$ ?
+}
+\phase{application}{20}{%
+  Fait construire le rectangle dans un repère, puis calculer ses dimensions.
+}{%
+  \consigne{Exercice d'application.} Placer $A\coord{-2}{1}$, $B\coord{3}{1}$ et $C\coord{3}{-2}$. Placer $D$ pour que $ABCD$ soit un rectangle. Calculer $AB$ et $BC$ (en unités).\\
+  Réponses : $D\coord{-2}{-2}$ ; $\seg{AB}$ est horizontal : $AB=3-(-2)=5$ ; $\seg{BC}$ est vertical : $BC=1-(-2)=3$.\\
+  Le symétrique de $A$ par rapport à l'origine est $\coord{2}{-1}$.
+}{%
+  Placent les points, complètent le rectangle à l'équerre, calculent avec les abscisses ou les ordonnées.
+}{%
+  Erreur fréquente : $D\coord{-2}{1}$ (confondu avec $A$) ou $D\coord{-2}{3}$.
+}
+\phase{evaluation}{15}{%
+  Propose un vrai ou faux, corrige aussitôt.
+}{%
+  \consigne{Évaluation formative.} Vrai ou faux ? \ 1) $\coord{0}{-3}$ est sur l'axe des abscisses. \ 2) $\coord{-5}{2}$ et $\coord{2}{-5}$ sont le même point. \ 3) Le symétrique de $\coord{4}{-1}$ par rapport à l'axe des ordonnées est $\coord{-4}{-1}$. \ 4) L'origine a pour coordonnées $\coord{0}{0}$.\\
+  Réponses : 1) faux (axe des ordonnées) ; 2) faux ; 3) vrai ; 4) vrai.
+}{%
+  Répondent sur l'ardoise, justifient.
+}{%
+  Relever les inversions abscisse et ordonnée pour le soutien.
+}
+
+\partie{III}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une fiche-résumé du chapitre.
+}{%
+  Droite graduée : origine, sens, unité ; abscisse d'un point ; $AB=$ plus grande abscisse $-$ plus petite ; milieu : $(x_A+x_B)\div2$.\\
+  Repère orthonormé : axes perpendiculaires, même unité ; $M\coord{x}{y}$, abscisse en premier.\\
+  Axe des abscisses : $\coord{x}{0}$ ; axe des ordonnées : $\coord{0}{y}$ ; symétriques : $\coord{x}{-y}$, $\coord{-x}{y}$, $\coord{-x}{-y}$.
+}{%
+  Complètent la fiche-résumé, donnent un exemple pour chaque ligne.
+}{%
+  Questions orales : « abscisse de $\coord{-1}{6}$ ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Sur une droite graduée, $A(-3{,}5)$ et $B(2)$. Calculer $AB$ et l'abscisse du milieu de $\seg{AB}$.
+    \item (3 pts) Placer $E\coord{2}{-1}$, $F\coord{-3}{0}$, $G\coord{0}{2{,}5}$. Lequel est sur l'axe des abscisses ? sur l'axe des ordonnées ?
+    \item (2 pts) Donner les symétriques de $M\coord{-4}{1}$ par rapport à l'axe des abscisses et par rapport à l'origine.
+    \item (3 pts) $A\coord{-1}{2}$, $B\coord{4}{2}$, $C\coord{4}{-1}$. Trouver $D$ pour que $ABCD$ soit un rectangle, puis calculer $AB$ et $BC$.
+  \end{enumerate}
+  Réponses : 1) $AB=2-(-3{,}5)=5{,}5$ ; milieu : $-0{,}75$. \ 2) $F$ ; $G$. \ 3) $\coord{-4}{-1}$ ; $\coord{4}{-1}$. \ 4) $D\coord{-1}{-1}$ ; $AB=5$ ; $BC=3$.
+}{%
+  Répondent individuellement sur une feuille quadrillée.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} À Midelt, il fait $-6\dg\mathrm{C}$ la nuit et $5\dg\mathrm{C}$ le jour. Quel est l'écart ? Placer sur une droite graduée $P(-6)$, $Q(5)$ et le milieu de $\seg{PQ}$.\\
+  Réponses : $5-(-6)=11\dg\mathrm{C}$ ; milieu : $\big((-6)+5\big)\div2=-0{,}5$.\\
+  \consigne{Approfondissement.} Trouver le point dont l'abscisse est l'opposé de $3$ et dont l'ordonnée est le double de $-1{,}5$. Quel est son symétrique par rapport à l'origine ?\\
+  Réponses : $\coord{-3}{-3}$ ; $\coord{3}{3}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

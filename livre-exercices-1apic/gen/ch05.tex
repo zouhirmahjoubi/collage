@@ -1,0 +1,501 @@
+% Fichier généré par generer.py depuis sources/ch05.tex : ne pas modifier
+\debutchapitre{5}{Multiplication et division des nombres relatifs}{1}{marine}{Activités numériques}
+\begin{objectifs}
+\begin{itemize}
+\item Calculer le produit de deux nombres relatifs avec la règle des signes.
+\item Trouver le signe d'un produit de plusieurs facteurs en comptant les facteurs négatifs.
+\item Calculer le quotient de deux nombres relatifs et connaître son signe.
+\item Donner une valeur approchée d'un quotient par défaut, par excès, et son arrondi.
+\item Calculer une expression avec des nombres relatifs en respectant les priorités.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Produit de deux nombres relatifs}
+On multiplie les distances à zéro, puis on applique la \textbf{règle des signes} : deux nombres de \textbf{même signe} ont un produit \textbf{positif} ; deux nombres de \textbf{signes contraires} ont un produit \textbf{négatif}.\\
+$(-4)\times(-2,5)=10$ \qquad $(-6)\times(+3)=-18$ \qquad $a\times0=0$ \qquad $(-1)\times a=-a$ (l'opposé de $a$).
+\regle{Produit de plusieurs nombres relatifs non nuls}
+Le produit est \textbf{positif} si le nombre de facteurs négatifs est \textbf{pair} ; il est \textbf{négatif} si ce nombre est \textbf{impair}.\\
+$(-2)\times(-1)\times(-5)=-10$ (trois facteurs négatifs) \qquad $(-2)\times(+3)\times(-5)=30$ (deux).
+\regle{Quotient de deux nombres relatifs}
+Pour $b\neq0$, le quotient $\dfrac{a}{b}=a\div b$ est le nombre $q$ tel que $b\times q=a$. On divise les distances à zéro et on applique la même règle des signes que pour le produit :
+\[\frac{-12}{-3}=\frac{12}{3}=4 \qquad\qquad \frac{-12}{3}=\frac{12}{-3}=-\frac{12}{3}=-4.\]
+\regle{Valeur approchée d'un quotient}
+$17\div6=2,8333\dots$, donc $2,83<17\div6<2,84$.\\
+$2,83$ est la valeur approchée \textbf{par défaut} à $0,01$ près et $2,84$ la valeur approchée \textbf{par excès}. L'\textbf{arrondi} au centième est la plus proche des deux : on regarde le chiffre suivant (ici $3$) ; s'il est inférieur à $5$ on garde la valeur par défaut, sinon on prend la valeur par excès. L'arrondi de $17\div6$ au centième est $2,83$.
+\regle{Priorités}
+Les règles de priorité sont les mêmes que pour les nombres décimaux : parenthèses, puis multiplications et divisions, puis additions et soustractions.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{5}{1}{1}{Produits de deux relatifs}
+Donne d'abord le signe du produit, puis calcule-le.
+\begin{center}
+\begin{tabular}{llll}
+$A=(-7)\times(+6)$ & $B=(-8)\times(-5)$ & $C=(+2,5)\times(-4)$ & $D=(-0,3)\times(-0,2)$\\[3pt]
+$E=(-12)\times0$ & $F=(-1)\times(+9,4)$ & $G=(+1,5)\times(+6)$ & $H=(-0,5)\times(-18)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{2}{1}{Table de multiplication}
+Recopie et complète le tableau : chaque case contient le produit du nombre de sa ligne par le nombre de sa colonne.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|C{14mm}|C{14mm}|C{14mm}|C{14mm}|C{14mm}|}
+\hline
+\tabcolor $\times$ & $-4$ & $+6$ & $-10$ & $-0,2$\\ \hline
+\cellcolor{fond}$-3$ & & & & \\ \hline
+\cellcolor{fond}$+2,5$ & & & & \\ \hline
+\cellcolor{fond}$-0,5$ & & & & \\ \hline
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{3}{1}{Produits de plusieurs facteurs}
+Compte les facteurs négatifs pour trouver le signe, puis calcule.
+\begin{center}
+\begin{tabular}{ll}
+$A=(-2)\times(-5)\times(-3)$ & $B=(-1)\times(+4)\times(-2,5)\times(-2)$\\[3pt]
+$C=(-2)\times(-2)\times(-2)\times(-2)$ & $D=(+3)\times(-0,5)\times(-4)\times(+10)$\\[3pt]
+$E=(-6)\times(+7)\times0\times(-9)$ & $F=(-0,1)\times(-10)\times(-7)\times(-1)\times(-2)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{4}{1}{Le signe sans calculer}
+Sans calculer, donne le signe de chaque produit. Justifie.
+\begin{center}
+\begin{tabular}{ll}
+$A=(-1,7)\times(+3,2)\times(-8,6)$ & $B=(-4)\times(-4)\times(-4)\times(+9)\times(+0,5)$\\[3pt]
+$C=(+12)\times(-0,01)\times(+7)\times(+3)$ & $D=(-1)\times(-2)\times(-3)\times(-4)\times(-5)\times(-6)$\\[3pt]
+$E=(-25,3)\times(+48)\times0\times(-7)$ &
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{5}{1}{Quotients de deux relatifs}
+Calcule chaque quotient.
+\begin{center}
+\begin{tabular}{llll}
+$A=(-36)\div(+4)$ & $B=(-45)\div(-9)$ & $C=(+7,2)\div(-0,8)$ & $D=(-1,5)\div(-0,5)$\\[6pt]
+$E=0\div(-7)$ & $F=\dfrac{-56}{8}$ & $G=\dfrac{42}{-6}$ & $H=\dfrac{-4,8}{-1,2}$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{6}{1}{Écritures d'un même quotient}
+\begin{questions}
+\item Parmi les nombres suivants, lesquels sont égaux à $-0,75$ ?
+\[\frac{-3}{4}\qquad \frac{3}{-4}\qquad \frac{-3}{-4}\qquad -\frac{3}{4}\qquad -\frac{-3}{4}\qquad -\frac{3}{-4}\]
+\item Sans les calculer, donne le signe de : $\dfrac{-17,3}{-4}$ ; \quad $\dfrac{8,1}{-0,9}$ ; \quad $-\dfrac{-6}{-11}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{7}{1}{Valeurs approchées d'un quotient}
+\begin{questions}
+\item On donne $41\div7=5,857142\dots$ Recopie et complète le tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{18mm}|C{18mm}|C{18mm}|}
+\hline
+\tabcolor Valeur approchée de $41\div7$ & par défaut & par excès & arrondi\\ \hline
+à l'unité près & & & \\ \hline
+au dixième près ($0,1$) & & & \\ \hline
+au centième près ($0,01$) & & & \\ \hline
+\end{tabular}
+\end{center}
+\item Calcule $29\div8$, puis donne son arrondi au dixième et au centième.
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{8}{1}{Le nombre manquant}
+Trouve le nombre qui remplace le carré.
+\begin{center}
+\begin{tabular}{lll}
+$(-4)\times\square=28$ & $\square\times(-2,5)=-10$ & $(-0,8)\times\square=0,48$\\[3pt]
+$(-63)\div\square=9$ & $\square\div(-6)=-5$ &
+\end{tabular}
+\end{center}
+\aide{si $b\times\square=a$, alors $\square=a\div b$ ; si $\square\div b=q$, alors $\square=q\times b$.}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{5}{9}{2}{Priorités avec des relatifs}
+Calcule en respectant les priorités. Écris les étapes.
+\begin{center}
+\begin{tabular}{ll}
+$A=-3+(-4)\times5$ & $B=(-2)\times(-6)-(-18)\div3$\\[3pt]
+$C=(-20)\div(-4)\times(-3)$ & $D=7-2\times(-3)\times(-1)$\\[3pt]
+$E=-10\div(-2)+(-3)\times(-4)$ & $F=4\times(-2,5)-(-6)\times(-0,5)$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{10}{2}{Parenthèses et crochets}
+Calcule en détaillant.
+\begin{center}
+\begin{tabular}{ll}
+$A=(-5+2)\times(-4+9)$ & $B=[\,-6-(-2)\times5\,]\times(-7)$\\[3pt]
+$C=(-48)\div[\,(-3)\times(-2)-(-2)\,]$ & $D=(1,5-4)\times(-2)+(-0,6)\div0,2$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{11}{2}{Le trait de fraction}
+Calcule.
+\[A=\frac{-12+4}{-2}\qquad\quad B=\frac{(-3)\times(-8)}{-6+2}\qquad\quad C=\frac{2,5\times(-4)}{-5}\]
+\[D=\frac{-7-8}{3\times(-5)}\qquad\quad E=6+\frac{-20}{4-(-1)}\]
+\end{exercice}
+\begin{exercice}{5}{12}{2}{Nuits froides à Ifrane}
+\begin{questions}
+\item Voici les températures relevées à Ifrane à minuit pendant cinq nuits de janvier :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\tabcolor Nuit & lundi & mardi & mercredi & jeudi & vendredi\\ \hline
+Température ($\mathrm{^{\circ}C}$) & $-4$ & $-7$ & $+2$ & $-3$ & $-8$\\ \hline
+\end{tabular}
+\end{center}
+Calcule la somme de ces températures, puis la température moyenne.
+\item Samedi à $20$ h, il fait $3\U{^{\circ}C}$. La température baisse de $1,5\U{^{\circ}C}$ chaque heure jusqu'à $2$ h du matin. Écris une expression avec des nombres relatifs qui donne la température à $2$ h, puis calcule-la.
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{13}{2}{Le quiz de la classe}
+Un quiz comporte $20$ questions. Une bonne réponse rapporte $+5$ points, une mauvaise réponse $-3$ points, une question sans réponse $0$ point.
+\begin{questions}
+\item Imane a $12$ bonnes réponses, $5$ mauvaises et $3$ sans réponse. Écris une expression de son score, puis calcule-le.
+\item Calcule le score de Hamza ($8$ bonnes, $10$ mauvaises, $2$ sans réponse) et celui de Mehdi ($6$ bonnes, $14$ mauvaises).
+\item Aya a répondu faux à $10$ questions et son score est $0$. Combien a-t-elle de bonnes réponses ? Combien de questions sans réponse ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{14}{2}{Arrondis et partage}
+\begin{questions}
+\item On donne $25\div7=3,571428\dots$ Donne l'arrondi de $25\div7$ à l'unité, au dixième et au centième.
+\item En déduire l'arrondi au centième de $\dfrac{-25}{7}$.
+\item Trois frères se partagent $100$ DH à parts égales. Chacun reçoit la valeur approchée au centime de $100\div3$. Faut-il prendre la valeur par défaut ou par excès ? Combien reste-t-il ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{15}{2}{Vrai ou faux sur les signes}
+Dis si chaque phrase est vraie ou fausse. Justifie par une règle ou un contre-exemple.
+\begin{questions}
+\item Le produit de deux nombres négatifs est négatif.
+\item Le produit de sept nombres négatifs est négatif.
+\item Le quotient d'un nombre positif par un nombre négatif est négatif.
+\item Si le produit de quatre nombres non nuls est positif, alors ces quatre nombres sont positifs.
+\item Le produit $a\times a$ d'un nombre relatif $a$ par lui-même n'est jamais négatif.
+\item Multiplier un nombre par $-1$ donne son opposé.
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{16}{2}{Pyramides de produits}
+Dans chaque pyramide, le nombre d'une brique est le produit des nombres des deux briques sur lesquelles elle repose. Recopie et complète.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\foreach \x/\v in {0/-2,1.6/+3,3.2/-1,4.8/-4} {\draw (\x,0) rectangle ++(1.6,0.7); \node at (\x+0.8,0.35) {$\v$};}
+\foreach \x in {0.8,2.4,4.0} {\draw (\x,0.7) rectangle ++(1.6,0.7);}
+\foreach \x in {1.6,3.2} {\draw (\x,1.4) rectangle ++(1.6,0.7);}
+\draw (2.4,2.1) rectangle ++(1.6,0.7);
+\node[font=\sffamily\bfseries] at (3.2,-0.45) {Pyramide 1};
+\begin{scope}[xshift=7.6cm]
+\draw (0,0) rectangle ++(1.6,0.7) (1.6,0) rectangle ++(1.6,0.7) (3.2,0) rectangle ++(1.6,0.7); \node at (2.4,0.35) {$-5$};
+\foreach \x/\v in {0.8/10,2.4/-15} {\draw (\x,0.7) rectangle ++(1.6,0.7); \node at (\x+0.8,1.05) {$\v$};}
+\draw (1.6,1.4) rectangle ++(1.6,0.7);
+\node[font=\sffamily\bfseries] at (2.4,-0.45) {Pyramide 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+\begin{exercice}{5}{17}{2}{Calculer astucieusement}
+Calcule astucieusement en écrivant la méthode.
+\begin{center}
+\begin{tabular}{ll}
+$A=(-25)\times(-7,3)\times(-4)$ & $B=(-8)\times13+(-8)\times(-3)$\\[3pt]
+$C=2,5\times(-17)-2,5\times(-7)$ & $D=(-9)\times99$\\[3pt]
+$E=(-0,5)\times(-37)\times(-20)\times(-1)$ &
+\end{tabular}
+\end{center}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{5}{18}{3}{Raisonner sur les signes}
+$a$, $b$ et $c$ sont trois nombres relatifs non nuls tels que $a<0$, $b>0$ et $c<0$.
+\begin{questions}
+\item Donne le signe de chaque nombre : \quad $a\times b$ ; \quad $a\times c$ ; \quad $a\times b\times c$ ; \quad $a\div b$ ; \quad $(a\times c)\div b$ ; \quad $(-a)\times b$ ; \quad $a\times a\times a$.
+\item On sait que $x\times y\times z<0$, avec $x<0$ et $y<0$. Quel est le signe de $z$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{19}{3}{De très longs produits}
+\begin{questions}
+\item Calcule $P=(-1)\times(-1)\times\dots\times(-1)$ avec $2\,027$ facteurs, puis $Q$, le même produit avec $2\,026$ facteurs.
+\item Donne le signe puis la valeur de $R=(-1)\times(-2)\times(-3)\times\dots\times(-10)$, sachant que $1\times2\times3\times\dots\times10=3\,628\,800$.
+\item Même question pour $S=(-1)\times(+2)\times(-3)\times(+4)\times\dots\times(-9)\times(+10)$.
+\item Que vaut le produit $T$ de tous les nombres entiers relatifs de $-5$ à $+5$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{20}{3}{Valeur approchée d'un quotient négatif}
+On considère le quotient $q=\dfrac{-22}{7}$.
+\begin{questions}
+\item Calcule $22\div7$ avec quatre chiffres après la virgule.
+\item Encadre $q$ entre deux nombres décimaux consécutifs ayant deux chiffres après la virgule.
+\item Donne la valeur approchée de $q$ par défaut à $0,01$ près, sa valeur approchée par excès, puis son arrondi au centième.
+\end{questions}
+\aide{la valeur approchée par défaut est la plus petite des deux bornes de l'encadrement.}
+\end{exercice}
+\begin{exercice}{5}{21}{3}{Je cherche deux nombres}
+Trouve, à chaque fois, deux nombres entiers relatifs qui conviennent. Explique ta recherche.
+\begin{questions}
+\item Leur produit est $-24$ et leur somme est $-2$.
+\item Leur produit est $18$ et leur somme est $-9$.
+\item Le quotient du premier par le second est $-4$ et leur somme est $15$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{22}{3}{Plongée à Agadir}
+Un plongeur part de la surface de l'eau (altitude $0\U{m}$). Il descend de $2,4\U{m}$ chaque minute pendant $7$ minutes. On compte les altitudes sous la surface avec des nombres négatifs.
+\begin{questions}
+\item Quelle est son altitude au bout de $7$ minutes ?
+\item Il remonte ensuite de $1,2\U{m}$ par minute jusqu'à un palier situé à l'altitude $-4,8\U{m}$. Combien de minutes dure cette remontée ?
+\item Écris une seule expression donnant l'altitude du palier à partir des données, et vérifie-la.
+\item Il reste $3$ minutes au palier, puis remonte à la surface en $4$ minutes. Quelle est la durée totale de la plongée ? De combien de mètres remonte-t-il en moyenne chaque minute pendant cette dernière étape ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{5}{23}{3}{Carré magique multiplicatif}
+Dans ce carré magique, le produit des trois nombres de chaque ligne, de chaque colonne et de chaque diagonale est le même. Recopie et complète-le.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+$2$ & $-9$ & $12$\\ \hline
+ & $-6$ & \\ \hline
+ & & \\ \hline
+\end{tabular}
+\end{center}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{5}{1}{1}{Produits de deux relatifs}
+Deux facteurs de même signe donnent un produit positif, deux facteurs de signes contraires un produit négatif.
+\begin{itemize}
+\item $A$ : signes contraires, $7\times6=42$, donc $A=\rep{$-42$}$. \qquad $B$ : même signe, $B=\rep{$40$}$.
+\item $C$ : signes contraires, $2,5\times4=10$, donc $C=\rep{$-10$}$. \qquad $D$ : même signe, $D=\rep{$0,06$}$.
+\item $E=\rep{$0$}$ (un produit dont un facteur est nul est nul). \qquad $F=\rep{$-9,4$}$ (l'opposé de $9,4$).
+\item $G$ : même signe, $G=\rep{$9$}$. \qquad $H$ : même signe, $0,5\times18=9$, donc $H=\rep{$9$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{2}{1}{Table de multiplication}
+On applique la règle des signes dans chaque case.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|C{14mm}|C{14mm}|C{14mm}|C{14mm}|C{14mm}|}
+\hline
+\tabcolor $\times$ & $-4$ & $+6$ & $-10$ & $-0,2$\\ \hline
+\cellcolor{fond}$-3$ & $12$ & $-18$ & $30$ & $0,6$\\ \hline
+\cellcolor{fond}$+2,5$ & $-10$ & $15$ & $-25$ & $-0,5$\\ \hline
+\cellcolor{fond}$-0,5$ & $2$ & $-3$ & $5$ & $0,1$\\ \hline
+\end{tabular}
+\end{center}
+Par exemple $(-0,5)\times(-0,2)=\rep{$0,1$}$ et $(+2,5)\times(-10)=\rep{$-25$}$.
+\end{corrige}
+\begin{corrige}{5}{3}{1}{Produits de plusieurs facteurs}
+\begin{itemize}
+\item $A$ : trois facteurs négatifs (impair), produit négatif ; $2\times5\times3=30$, donc $A=\rep{$-30$}$.
+\item $B$ : trois facteurs négatifs ; $1\times4\times2,5\times2=20$, donc $B=\rep{$-20$}$.
+\item $C$ : quatre facteurs négatifs (pair) ; $2\times2\times2\times2=16$, donc $C=\rep{$16$}$.
+\item $D$ : deux facteurs négatifs ; $3\times0,5\times4\times10=60$, donc $D=\rep{$60$}$.
+\item $E$ : un facteur est nul, donc $E=\rep{$0$}$ (inutile de compter les signes).
+\item $F$ : cinq facteurs négatifs ; $(0,1\times10)\times7\times1\times2=14$, donc $F=\rep{$-14$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{4}{1}{Le signe sans calculer}
+\begin{itemize}
+\item $A$ : deux facteurs négatifs (nombre pair), le produit est \rep{positif}.
+\item $B$ : trois facteurs négatifs (nombre impair), le produit est \rep{négatif}.
+\item $C$ : un seul facteur négatif, le produit est \rep{négatif}.
+\item $D$ : six facteurs négatifs (nombre pair), le produit est \rep{positif}.
+\item $E$ : un facteur est nul, le produit est \rep{nul} ; il n'est ni positif ni négatif.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{5}{1}{Quotients de deux relatifs}
+On divise les distances à zéro, puis on applique la règle des signes.
+\begin{itemize}
+\item $A=\rep{$-9$}$ (signes contraires) \qquad $B=\rep{$5$}$ (même signe) \qquad $C=-(7,2\div0,8)=\rep{$-9$}$
+\item $D=1,5\div0,5=\rep{$3$}$ \qquad $E=\rep{$0$}$ (car $(-7)\times0=0$) \qquad $F=\rep{$-7$}$
+\item $G=\rep{$-7$}$ \qquad $H=4,8\div1,2=\rep{$4$}$ ; vérification : $(-1,2)\times4=-4,8$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{6}{1}{Écritures d'un même quotient}
+\begin{questions}
+\item $\dfrac{-3}{4}=\dfrac{3}{-4}=-\dfrac{3}{4}=-0,75$ : ce sont \rep{$\dfrac{-3}{4}$, $\dfrac{3}{-4}$ et $-\dfrac{3}{4}$}.\\
+En revanche $\dfrac{-3}{-4}=\dfrac{3}{4}=0,75$, $-\dfrac{-3}{4}=-(-0,75)=0,75$ et $-\dfrac{3}{-4}=-(-0,75)=0,75$.
+\item $\dfrac{-17,3}{-4}$ est \rep{positif} (même signe) ; $\dfrac{8,1}{-0,9}$ est \rep{négatif} (signes contraires) ;\\
+$\dfrac{-6}{-11}$ est positif, donc son opposé $-\dfrac{-6}{-11}$ est \rep{négatif}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{7}{1}{Valeurs approchées d'un quotient}
+\begin{questions}
+\item $5<41\div7<6$ ; \quad $5,8<41\div7<5,9$ ; \quad $5,85<41\div7<5,86$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|C{18mm}|C{18mm}|C{18mm}|}
+\hline
+\tabcolor Valeur approchée de $41\div7$ & par défaut & par excès & arrondi\\ \hline
+à l'unité près & $5$ & $6$ & $6$\\ \hline
+au dixième près ($0,1$) & $5,8$ & $5,9$ & $5,9$\\ \hline
+au centième près ($0,01$) & $5,85$ & $5,86$ & $5,86$\\ \hline
+\end{tabular}
+\end{center}
+Pour l'arrondi, on regarde le chiffre suivant : au dixième, le chiffre des centièmes est $5$, d'où \rep{$5,9$} ; au centième, le chiffre des millièmes est $7$, d'où \rep{$5,86$}.
+\item $29\div8=\rep{$3,625$}$ (la division tombe juste). Au dixième, le chiffre suivant est $2$ : l'arrondi est \rep{$3,6$}. Au centième, le chiffre suivant est $5$ : l'arrondi est \rep{$3,63$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{8}{1}{Le nombre manquant}
+\begin{itemize}
+\item $\square=28\div(-4)=\rep{$-7$}$ ; vérification : $(-4)\times(-7)=28$.
+\item $\square=(-10)\div(-2,5)=\rep{$4$}$ ; vérification : $4\times(-2,5)=-10$.
+\item $\square=0,48\div(-0,8)=\rep{$-0,6$}$ ; vérification : $(-0,8)\times(-0,6)=0,48$.
+\item $9\times\square=-63$, donc $\square=(-63)\div9=\rep{$-7$}$ ; vérification : $(-63)\div(-7)=9$.
+\item $\square=(-5)\times(-6)=\rep{$30$}$ ; vérification : $30\div(-6)=-5$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{9}{2}{Priorités avec des relatifs}
+Les multiplications et les divisions d'abord, puis les additions et les soustractions.
+\begin{itemize}
+\item $A=-3+(-20)=\rep{$-23$}$.
+\item $B=12-(-6)=12+6=\rep{$18$}$.
+\item $C=5\times(-3)=\rep{$-15$}$ (de gauche à droite).
+\item $D=7-(-6)\times(-1)=7-6=\rep{$1$}$.
+\item $E=5+12=\rep{$17$}$.
+\item $F=-10-(+3)=\rep{$-13$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{10}{2}{Parenthèses et crochets}
+\begin{itemize}
+\item $A=(-3)\times5=\rep{$-15$}$.
+\item $B=[\,-6-(-10)\,]\times(-7)=[\,-6+10\,]\times(-7)=4\times(-7)=\rep{$-28$}$.
+\item $C=(-48)\div[\,6+2\,]=(-48)\div8=\rep{$-6$}$.
+\item $D=(-2,5)\times(-2)+(-3)=5-3=\rep{$2$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{11}{2}{Le trait de fraction}
+On calcule le numérateur et le dénominateur séparément, puis le quotient.
+\begin{itemize}
+\item $A=\dfrac{-8}{-2}=\rep{$4$}$ \qquad $B=\dfrac{24}{-4}=\rep{$-6$}$ \qquad $C=\dfrac{-10}{-5}=\rep{$2$}$
+\item $D=\dfrac{-15}{-15}=\rep{$1$}$ \qquad $E=6+\dfrac{-20}{5}=6+(-4)=\rep{$2$}$
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{12}{2}{Nuits froides à Ifrane}
+\begin{questions}
+\item Somme : $(-4)+(-7)+(+2)+(-3)+(-8)=(-22)+2=\rep{$-20\U{^{\circ}C}$}$.\\
+Moyenne : $(-20)\div5=\rep{$-4\U{^{\circ}C}$}$.
+\item De $20$ h à $2$ h, il s'écoule $6$ heures. Chaque heure, la température varie de $-1,5\U{^{\circ}C}$.\\
+Température à $2$ h : $3+6\times(-1,5)=3+(-9)=\rep{$-6\U{^{\circ}C}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{13}{2}{Le quiz de la classe}
+\begin{questions}
+\item $12\times(+5)+5\times(-3)+3\times0=60+(-15)+0=\rep{$45$ points}$.
+\item Hamza : $8\times(+5)+10\times(-3)+2\times0=40-30=\rep{$10$ points}$.\\
+Mehdi : $6\times(+5)+14\times(-3)=30-42=\rep{$-12$ points}$ (un score négatif).
+\item Ses mauvaises réponses donnent $10\times(-3)=-30$. Pour un score nul, les bonnes réponses doivent rapporter $30$ points, soit $30\div5=\rep{$6$ bonnes réponses}$.\\
+Questions sans réponse : $20-10-6=\rep{$4$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{14}{2}{Arrondis et partage}
+\begin{questions}
+\item À l'unité, le chiffre des dixièmes est $5$ : l'arrondi est \rep{$4$}. Au dixième, le chiffre des centièmes est $7$ : l'arrondi est \rep{$3,6$}. Au centième, le chiffre des millièmes est $1$ : l'arrondi est \rep{$3,57$}.
+\item $\dfrac{-25}{7}=-3,571428\dots$ : même distance à zéro, signe négatif. L'arrondi au centième est \rep{$-3,57$}.
+\item $100\div3=33,333\dots$, donc $33,33<100\div3<33,34$. Par excès, il faudrait $3\times33,34=100,02$ DH, c'est plus que $100$ DH. On prend donc la valeur \textbf{par défaut} : chacun reçoit \rep{$33,33$ DH}.\\
+Il reste $100-3\times33,33=100-99,99=\rep{$0,01$ DH}$, c'est-à-dire un centime.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{15}{2}{Vrai ou faux sur les signes}
+\begin{questions}
+\item \vf{Faux} : par exemple $(-2)\times(-3)=6$ ; deux nombres de même signe ont un produit positif.
+\item \vf{Vrai} : sept facteurs négatifs, c'est un nombre impair de facteurs négatifs.
+\item \vf{Vrai} : les deux nombres sont de signes contraires.
+\item \vf{Faux} : $(-1)\times(-2)\times3\times4=24$ est positif avec deux facteurs négatifs.
+\item \vf{Vrai} : $a$ et $a$ ont le même signe, donc $a\times a$ est positif (ou nul si $a=0$).
+\item \vf{Vrai} : $(-1)\times a=-a$ ; par exemple $(-1)\times(-4,5)=4,5$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{16}{2}{Pyramides de produits}
+\textbf{Pyramide 1.} Deuxième étage : $(-2)\times(+3)=-6$, \ $(+3)\times(-1)=-3$, \ $(-1)\times(-4)=4$.\\
+Troisième étage : $(-6)\times(-3)=18$ et $(-3)\times4=-12$. Sommet : $18\times(-12)=\rep{$-216$}$.\\
+\textbf{Pyramide 2.} La brique de gauche vérifie $\square\times(-5)=10$, donc $\square=10\div(-5)=\rep{$-2$}$. Celle de droite vérifie $(-5)\times\square=-15$, donc $\square=(-15)\div(-5)=\rep{$3$}$. Sommet : $10\times(-15)=\rep{$-150$}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\foreach \x/\v in {0/-2,1.6/+3,3.2/-1,4.8/-4} {\draw (\x,0) rectangle ++(1.6,0.7); \node at (\x+0.8,0.35) {$\v$};}
+\foreach \x/\v in {0.8/-6,2.4/-3,4.0/4} {\draw[fill=repfond] (\x,0.7) rectangle ++(1.6,0.7); \node at (\x+0.8,1.05) {$\v$};}
+\foreach \x/\v in {1.6/18,3.2/-12} {\draw[fill=repfond] (\x,1.4) rectangle ++(1.6,0.7); \node at (\x+0.8,1.75) {$\v$};}
+\draw[fill=repfond] (2.4,2.1) rectangle ++(1.6,0.7); \node at (3.2,2.45) {$-216$};
+\begin{scope}[xshift=7.6cm]
+\draw[fill=repfond] (0,0) rectangle ++(1.6,0.7); \node at (0.8,0.35) {$-2$};
+\draw (1.6,0) rectangle ++(1.6,0.7); \node at (2.4,0.35) {$-5$};
+\draw[fill=repfond] (3.2,0) rectangle ++(1.6,0.7); \node at (4.0,0.35) {$3$};
+\foreach \x/\v in {0.8/10,2.4/-15} {\draw (\x,0.7) rectangle ++(1.6,0.7); \node at (\x+0.8,1.05) {$\v$};}
+\draw[fill=repfond] (1.6,1.4) rectangle ++(1.6,0.7); \node at (2.4,1.75) {$-150$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{5}{17}{2}{Calculer astucieusement}
+\begin{itemize}
+\item $A=[\,(-25)\times(-4)\,]\times(-7,3)=100\times(-7,3)=\rep{$-730$}$ (regroupement).
+\item $B=(-8)\times[\,13+(-3)\,]=(-8)\times10=\rep{$-80$}$ (factorisation).
+\item $C=2,5\times[\,(-17)-(-7)\,]=2,5\times(-10)=\rep{$-25$}$ (factorisation).
+\item $D=(-9)\times(100-1)=-900-(-9)=-900+9=\rep{$-891$}$ (développement).
+\item $E$ : quatre facteurs négatifs, donc $E$ est positif ; $(0,5\times20)\times37\times1=10\times37$, donc $E=\rep{$370$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{5}{18}{3}{Raisonner sur les signes}
+\begin{questions}
+\item \begin{itemize}
+\item $a\times b$ : signes contraires, \rep{négatif}. \quad $a\times c$ : même signe, \rep{positif}.
+\item $a\times b\times c$ : deux facteurs négatifs ($a$ et $c$), \rep{positif}.
+\item $a\div b$ : signes contraires, \rep{négatif}. \quad $(a\times c)\div b$ : positif divisé par positif, \rep{positif}.
+\item $-a$ est positif car $a$ est négatif, donc $(-a)\times b$ est \rep{positif}.
+\item $a\times a\times a$ : trois facteurs négatifs, \rep{négatif}.
+\end{itemize}
+Contrôle avec $a=-2$, $b=3$, $c=-5$ : $a\times b=-6$, $a\times c=10$, $a\times b\times c=30$, $a\div b<0$, $(a\times c)\div b=10\div3>0$, $(-a)\times b=6$, $a\times a\times a=-8$.
+\item $x\times y$ est positif (deux nombres négatifs). Le produit $(x\times y)\times z$ est négatif, donc $z$ et $x\times y$ sont de signes contraires : $z$ est \rep{négatif}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{19}{3}{De très longs produits}
+\begin{questions}
+\item $2\,027$ est impair : $P$ a un nombre impair de facteurs négatifs, donc $P=\rep{$-1$}$. $2\,026$ est pair, donc $Q=\rep{$1$}$.
+\item $R$ a $10$ facteurs négatifs (nombre pair) : $R$ est positif et $R=\rep{$3\,628\,800$}$.
+\item Les facteurs négatifs de $S$ sont $-1$, $-3$, $-5$, $-7$, $-9$ : il y en a $5$ (impair). Donc $S=\rep{$-3\,628\,800$}$.
+\item Le nombre $0$ est l'un des facteurs, donc $T=\rep{$0$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{20}{3}{Valeur approchée d'un quotient négatif}
+\begin{questions}
+\item $22\div7=\rep{$3,1428$}\dots$ (la suite des chiffres est $3,142857\dots$).
+\item $3,14<22\div7<3,15$. Pour les nombres négatifs, l'ordre est inversé : \rep{$-3,15<q<-3,14$}.
+\item Par défaut (la plus petite borne) : \rep{$-3,15$}. Par excès (la plus grande) : \rep{$-3,14$}.\\
+Arrondi : la distance de $q$ à $-3,14$ est environ $0,0029$, celle à $-3,15$ est environ $0,0071$. L'arrondi au centième est \rep{$-3,14$}.
+\end{questions}
+\remarque{pour un quotient négatif, la valeur par défaut est la plus éloignée de zéro.}
+\end{corrige}
+\begin{corrige}{5}{21}{3}{Je cherche deux nombres}
+\begin{questions}
+\item Le produit est négatif : les deux nombres sont de signes contraires. On essaie les décompositions de $24$ : $1\times24$, $2\times12$, $3\times8$, $4\times6$. La somme $-2$ est obtenue avec \rep{$-6$ et $4$} : $(-6)\times4=-24$ et $-6+4=-2$.
+\item Le produit est positif et la somme négative : les deux nombres sont négatifs. On essaie $(-1;-18)$, $(-2;-9)$, $(-3;-6)$ : la somme $-9$ correspond à \rep{$-3$ et $-6$}.
+\item Le premier nombre est égal à $-4$ fois le second. Leur somme est donc égale à $-3$ fois le second (car $-4+1=-3$). Ainsi $-3$ fois le second vaut $15$ : le second est $15\div(-3)=-5$ et le premier est $(-4)\times(-5)=20$. Les nombres sont \rep{$20$ et $-5$} : $20\div(-5)=-4$ et $20+(-5)=15$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{22}{3}{Plongée à Agadir}
+\begin{questions}
+\item Chaque minute, l'altitude varie de $-2,4\U{m}$ : $7\times(-2,4)=\rep{$-16,8\U{m}$}$.
+\item Il doit remonter de $-4,8-(-16,8)=-4,8+16,8=12\U{m}$, à raison de $1,2\U{m}$ par minute : $12\div1,2=\rep{$10$ minutes}$.
+\item $7\times(-2,4)+10\times(+1,2)=-16,8+12=\rep{$-4,8\U{m}$}$ : c'est bien l'altitude du palier.
+\item Durée totale : $7+10+3+4=\rep{$24$ minutes}$.\\
+Dernière étape : il remonte de $0-(-4,8)=4,8\U{m}$ en $4$ minutes, soit $4,8\div4=\rep{$1,2\U{m}$}$ par minute.
+\end{questions}
+\end{corrige}
+\begin{corrige}{5}{23}{3}{Carré magique multiplicatif}
+La première ligne donne le produit magique : $2\times(-9)\times12=-216$.
+\begin{itemize}
+\item Diagonale $2$, $-6$, ? : $2\times(-6)=-12$, donc la case vaut $(-216)\div(-12)=18$.
+\item Diagonale $12$, $-6$, ? : $12\times(-6)=-72$, donc la case vaut $(-216)\div(-72)=3$.
+\item Première colonne : $2\times3=6$, la case du milieu vaut $(-216)\div6=-36$.
+\item Deuxième colonne : $(-9)\times(-6)=54$, la case du bas vaut $(-216)\div54=-4$.
+\item Deuxième ligne : $(-36)\times(-6)=216$, la case de droite vaut $(-216)\div216=-1$.
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|C{12mm}|C{12mm}|C{12mm}|}
+\hline
+$2$ & $-9$ & $12$\\ \hline
+$-36$ & $-6$ & $-1$\\ \hline
+$3$ & $-4$ & $18$\\ \hline
+\end{tabular}
+\end{center}
+Contrôle : troisième ligne $3\times(-4)\times18=\rep{$-216$}$ et troisième colonne $12\times(-1)\times18=-216$.
+\end{corrige}

@@ -1,0 +1,331 @@
+% Fiche S2, chapitre 16 : Statistiques (5 h)
+% Vérification des calculs, des graphiques et des réponses : verif/f16.py
+\begin{fiche}{2}{16}{Statistiques}{5}
+\newcommand{\tabs}[2]{{\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|#1|}\hline #2\\\hline\end{tabular}}}
+
+\cadre{%
+  \item Statistiques de 1\textsuperscript{re} année : population, caractère, effectif.
+  \item Fractions, pourcentages (chapitre 14).
+  \item Proportionnalité, quatrième proportionnelle.
+  \item Mesure d'un angle au rapporteur.
+}{%
+  \item Connaître population, caractère, effectif, fréquence.
+  \item Calculer effectif cumulé, fréquence cumulée, moyenne arithmétique.
+  \item Regrouper des données en classes.
+  \item Représenter une série : diagramme en bâtons, histogramme, diagramme circulaire.
+}{%
+  \item Dépouiller des données et dresser un tableau d'effectifs.
+  \item Calculer fréquences, effectifs et fréquences cumulés.
+  \item Calculer une moyenne simple, pondérée ou avec des classes.
+  \item Choisir et construire le graphique adapté.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, rapporteur, compas.
+  \item Papier millimétré.
+  \item Calculatrice.
+}{%
+  \item Programme et orientations pédagogiques, cycle collégial.
+  \item Manuel EspritMATHS 2AC, chapitre 16.
+}
+
+\ouverture{%
+  \rh{I}{Effectifs, fréquences et effectifs cumulés}{1,5}
+  \rh{II}{Moyenne arithmétique}{1}
+  \rh{III}{Représentations graphiques}{1}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Le délégué de la classe a demandé aux $40$ élèves : « Combien de frères et sœurs as-tu ? ». Résultats : $4$ élèves n'en ont aucun, $8$ en ont $1$, $12$ en ont $2$, $8$ en ont $3$, $6$ en ont $4$ et $2$ en ont $5$.
+  \begin{enumerate}
+    \item Quel pourcentage des élèves a au plus $2$ frères et sœurs ?
+    \item Combien de frères et sœurs un élève a-t-il en moyenne ?
+    \item Quel graphique choisir pour afficher ces résultats dans le hall du collège ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : organiser des données dans un tableau, puis introduire les effectifs et fréquences cumulés (question 1), la moyenne (question 2) et les graphiques (question 3).}
+}
+
+\difficultes{%
+    \item Confondre valeur et effectif : faire lire chaque colonne par une phrase, par exemple « $12$ élèves ont $2$ frères et sœurs ».
+    \item Diviser par le nombre de valeurs différentes ou oublier les effectifs dans la moyenne : écrire la somme des produits valeur $\times$ effectif, divisée par $N$.
+    \item Cumuler sans ranger les valeurs : ranger dans l'ordre croissant ; le dernier effectif cumulé doit être $N$.
+    \item Prendre l'angle égal au pourcentage : $100\,\%$ correspond à $360\dg$ ; angle $=f\times360\dg$. Histogramme : rectangles accolés.
+}
+
+\begin{deroulement}
+\partie{I}{Effectifs, fréquences et effectifs cumulés (1 h 30 min)}
+\phase{situation}{10}{%
+  Présente la situation-problème, fait ranger les résultats dans un tableau, recueille les idées pour les questions.
+}{%
+  \tabs{c|c|c|c|c|c}{Nombre de frères et sœurs & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline Nombre d'élèves & $4$ & $8$ & $12$ & $8$ & $6$ & $2$}\\[0.6mm]
+  Contrôle : $4+8+12+8+6+2=40$. Les réponses proposées restent au tableau jusqu'aux parties I, II et III.
+}{%
+  Dressent le tableau, vérifient le total, proposent des réponses.
+}{%
+  Combien d'élèves ont exactement $3$ frères et sœurs ?
+}
+\phase{decouverte}{15}{%
+  Dicte la liste brute des réponses d'un groupe, fait dépouiller avec des bâtonnets, puis compléter le tableau.
+}{%
+  \consigne{Activité 1.} Moyen de transport des $20$ élèves d'un groupe (P : à pied, B : bus, V : vélo, C : voiture) :\\
+  P B P V P C B P V B P P B V P C B P V B\\
+  1) Quelle est la population étudiée ? Quel est le caractère ? \ 2) Dresser le tableau des effectifs. \ 3) Quelle part du groupe vient à pied ?\\
+  Réponses : 1) les $20$ élèves du groupe ; le moyen de transport. \ 2) P : $8$, B : $6$, V : $4$, C : $2$ (total $20$). \ 3) $\frac{8}{20}=0{,}4$, soit $40\,\%$.
+}{%
+  Dépouillent la liste par binômes, comparent leurs comptages.
+}{%
+  Le caractère est-il un nombre ici ?
+}
+\phase{institution}{15}{%
+  Dicte le vocabulaire, fait donner un exemple de chaque mot avec les deux enquêtes.
+}{%
+  \definition[Vocabulaire]{La \textbf{population} est l'ensemble étudié ; chacun de ses éléments est un \textbf{individu}. Le \textbf{caractère} est ce que l'on observe : il est \textbf{quantitatif} s'il prend des valeurs numériques (nombre de frères et sœurs, durée), \textbf{qualitatif} sinon (moyen de transport, sport).\\
+  L'\textbf{effectif} d'une valeur est le nombre d'individus qui ont cette valeur ; l'\textbf{effectif total} $N$ est le nombre d'individus de la population.}
+  \definition[Fréquence]{La \textbf{fréquence} d'une valeur d'effectif $n$ est \ $f=\frac{n}{N}$. C'est un nombre compris entre $0$ et $1$ ; la somme des fréquences vaut $1$. En pourcentage : $f\times100$.}
+}{%
+  Recopient, classent les deux caractères (quantitatif, qualitatif).
+}{%
+  La couleur des yeux est-elle un caractère quantitatif ?
+}
+\phase{application}{10}{%
+  Fait calculer les fréquences du tableau de la situation, en écriture décimale et en pourcentage.
+}{%
+  \consigne{Exercice d'application.} Calculer la fréquence de chaque valeur dans l'enquête de la situation.\\
+  Réponses : $\frac{4}{40}=0{,}1$ ; $\frac{8}{40}=0{,}2$ ; $\frac{12}{40}=0{,}3$ ; $0{,}2$ ; $\frac{6}{40}=0{,}15$ ; $\frac{2}{40}=0{,}05$, \ soit $10\,\%$ ; $20\,\%$ ; $30\,\%$ ; $20\,\%$ ; $15\,\%$ ; $5\,\%$ (somme : $100\,\%$).
+}{%
+  Calculent à la calculatrice, contrôlent que la somme vaut $1$.
+}{%
+  Erreur fréquente : $\frac{40}{4}$ au lieu de $\frac{4}{40}$.
+}
+\phase{decouverte}{10}{%
+  Pose la question 1 de la situation : fait compter les élèves qui ont $0$, $1$ ou $2$ frères et sœurs, puis « au plus $3$ ».
+}{%
+  Au plus $2$ : $4+8+12=24$ élèves ; au plus $3$ : $24+8=32$ élèves.\\
+  On ajoute à chaque fois l'effectif suivant : c'est un effectif cumulé.
+}{%
+  Additionnent de proche en proche.
+}{%
+  Combien d'élèves ont au plus $5$ frères et sœurs ? ($40$)
+}
+\phase{institution}{15}{%
+  Dicte les définitions, complète avec la classe les deux lignes cumulées, puis présente le regroupement en classes.
+}{%
+  \definition[Effectifs et fréquences cumulés]{Les valeurs étant rangées dans l'ordre croissant, l'\textbf{effectif cumulé} d'une valeur est la somme de son effectif et des effectifs des valeurs plus petites : c'est le nombre d'individus ayant une valeur inférieure ou égale. La \textbf{fréquence cumulée} est $\frac{\text{effectif cumulé}}{N}$. Le dernier effectif cumulé est $N$ ; la dernière fréquence cumulée est $1$.}
+  \tabs{c|c|c|c|c|c}{Valeur & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline Effectif cumulé & $4$ & $12$ & $24$ & $32$ & $38$ & $40$\\\hline Fréquence cumulée & $0{,}1$ & $0{,}3$ & $0{,}6$ & $0{,}8$ & $0{,}95$ & $1$}\\[0.6mm]
+  Question 1 : $60\,\%$ des élèves ont au plus $2$ frères et sœurs.
+  \remarque{Si un caractère quantitatif prend beaucoup de valeurs, on les regroupe en \textbf{classes} : la classe $10\le t<20$ contient $10$ mais pas $20$ ; son \textbf{amplitude} est $20-10=10$.}
+}{%
+  Recopient, complètent les lignes cumulées, lisent la réponse à la question 1.
+}{%
+  Que signifie l'effectif cumulé $32$ ?
+}
+\phase{application}{15}{%
+  Dicte les $20$ durées de trajet, fait regrouper en classes d'amplitude $10$ puis compléter le tableau.
+}{%
+  \consigne{Exercice d'application.} Durées de trajet (en min) de $20$ élèves :\\
+  $5$, $12$, $18$, $25$, $8$, $14$, $33$, $21$, $16$, $27$, $11$, $38$, $19$, $24$, $9$, $15$, $29$, $13$, $22$, $17$.\\
+  Regrouper en classes $0\le t<10$, $10\le t<20$, $20\le t<30$, $30\le t<40$ ; calculer effectifs, effectifs cumulés et fréquences cumulées. Combien d'élèves mettent moins de $20\U{min}$ ?\\[0.6mm]
+  Réponses : effectifs $3$ ; $9$ ; $6$ ; $2$ ; \ cumulés $3$ ; $12$ ; $18$ ; $20$ ; \ fréquences cumulées $0{,}15$ ; $0{,}6$ ; $0{,}9$ ; $1$. \ Moins de $20\U{min}$ : $12$ élèves, soit $60\,\%$.
+}{%
+  Classent chaque durée en la barrant, comptent, contrôlent le total $20$.
+}{%
+  Dans quelle classe placer la durée $20\U{min}$ ?
+}
+
+\partie{II}{Moyenne arithmétique (1 h)}
+\phase{decouverte}{15}{%
+  Présente les notes de Yassine, puis revient à la question 2 de la situation : fait calculer le nombre total de frères et sœurs.
+}{%
+  \consigne{Activité 2.} 1) Yassine a obtenu $12$ ; $15$ ; $9$ ; $16$ aux quatre devoirs. Quelle note unique, répétée quatre fois, donnerait le même total ?\\
+  $12+15+9+16=52$ \ et \ $52\div4=13$.\\
+  2) Situation : total des frères et sœurs des $40$ élèves :\\
+  $0\times4+1\times8+2\times12+3\times8+4\times6+5\times2=90$, \ puis $90\div40=2{,}25$.
+}{%
+  Calculent, comparent le résultat aux valeurs de la série.
+}{%
+  Pourquoi multiplier $2$ par $12$ ?
+}
+\phase{institution}{15}{%
+  Dicte la définition, écrit la formule pondérée avec la série de la situation, puis le cas des classes.
+}{%
+  \definition[Moyenne arithmétique]{La \textbf{moyenne} d'une série est le quotient de la somme de toutes les valeurs par l'effectif total $N$.\\
+  Si les valeurs $x_1$, $x_2$, \dots, $x_p$ ont pour effectifs $n_1$, $n_2$, \dots, $n_p$ :\\
+  $M=\frac{n_1\times x_1+n_2\times x_2+\dots+n_p\times x_p}{N}$.}
+  \exemple{Situation : $M=\frac{90}{40}=2{,}25$ frères et sœurs par élève.}
+  \remarque{Série regroupée en classes : on remplace chaque classe par son \textbf{centre} ; la moyenne obtenue est une valeur approchée. Trajets : $M\approx\frac{5\times3+15\times9+25\times6+35\times2}{20}=\frac{370}{20}=18{,}5\U{min}$ (moyenne exacte des $20$ durées : $\frac{376}{20}=18{,}8\U{min}$).}
+}{%
+  Recopient, calculent le centre de chaque classe.
+}{%
+  Quel est le centre de la classe $20\le t<30$ ? ($25$)
+}
+\phase{application}{25}{%
+  Donne les trois séries, fait écrire la formule complète avant le calcul.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Températures relevées à Ifrane pendant une semaine de janvier (en $\dg\mathrm{C}$) : $-2$ ; $0$ ; $3$ ; $-1$ ; $4$ ; $5$ ; $5$. Moyenne ?\\
+  2) \tabs{c|c|c|c|c}{Note & $8$ & $10$ & $12$ & $14$ & $16$\\\hline Effectif & $4$ & $5$ & $8$ & $5$ & $3$} \ Moyenne ? Pourcentage de notes au moins égales à $12$ ?\\[0.6mm]
+  3) Tailles de $25$ élèves : $140\le t<150$ : $4$ ; \ $150\le t<160$ : $13$ ; \ $160\le t<170$ : $8$. Moyenne ?\\[0.6mm]
+  Réponses : 1) $\frac{14}{7}=2\dg\mathrm{C}$ ; \ 2) $N=25$, $M=\frac{296}{25}=11{,}84$ ; $\frac{16}{25}=64\,\%$ ; \ 3) $M\approx\frac{145\times4+155\times13+165\times8}{25}=\frac{3\,915}{25}=156{,}6\U{cm}$.
+}{%
+  Calculent par étapes (somme des produits, puis division), contrôlent l'ordre de grandeur.
+}{%
+  La moyenne est-elle toujours comprise entre la plus petite et la plus grande valeur ?
+}
+\phase{devoir}{5}{%
+  Donne le problème à chercher à la maison.
+}{%
+  Karim a obtenu $11$ ; $14$ ; $8$ aux trois premiers devoirs. Quelle note doit-il obtenir au quatrième pour avoir $12$ de moyenne ?\\
+  Réponse : il faut un total de $4\times12=48$ ; \ $48-(11+14+8)=48-33=15$.
+}{%
+  Notent le problème.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Représentations graphiques (1 h)}
+\phase{decouverte}{10}{%
+  Pose la question 3 de la situation, montre trois graphiques de journaux et fait associer chacun à un type de caractère.
+}{%
+  Nombre de frères et sœurs : valeurs isolées $\to$ diagramme en bâtons.\\
+  Durées de trajet regroupées en classes $\to$ histogramme.\\
+  Moyen de transport (qualitatif) : parts d'un tout $\to$ diagramme circulaire.
+}{%
+  Comparent les graphiques, justifient leur choix.
+}{%
+  Peut-on faire un diagramme en bâtons pour le moyen de transport ?
+}
+\phase{institution}{15}{%
+  Construit au tableau les deux diagrammes, en insistant sur le choix des unités et les rectangles accolés.
+}{%
+  \definition[Diagramme en bâtons]{%
+  \begin{minipage}[t]{0.52\linewidth}\vspace{0pt}\raggedright
+  Pour un caractère quantitatif à valeurs isolées : les valeurs sont sur l'axe horizontal ; la hauteur de chaque bâton est proportionnelle à l'effectif (ou à la fréquence).\\
+  Exemple : enquête de la situation.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.6mm,y=1.8mm,font=\scriptsize]
+    \foreach \k in {2,4,...,12}{\draw[filet,line width=0.3pt] (-0.5,\k) -- (5.6,\k);}
+    \draw[line width=0.6pt,-{Stealth[length=1.4mm]}] (-0.5,0) -- (5.9,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.4mm]}] (-0.5,0) -- (-0.5,13.8);
+    \foreach \v/\n in {0/4,1/8,2/12,3/8,4/6,5/2}{\draw[sarcelle,line width=2.2pt] (\v,0) -- (\v,\n); \node[below,inner sep=1pt] at (\v,0) {$\v$};}
+    \foreach \k in {4,8,12}{\node[left,inner sep=1pt] at (-0.5,\k) {$\k$};}
+    \node[anchor=south west,inner sep=1pt] at (-0.4,13.4) {effectif};
+  \end{tikzpicture}
+  \end{minipage}}
+  \definition[Histogramme]{%
+  \begin{minipage}[t]{0.52\linewidth}\vspace{0pt}\raggedright
+  Pour une série regroupée en classes de même amplitude : des rectangles \textbf{accolés} ; la base de chaque rectangle est la classe, sa hauteur est proportionnelle à l'effectif.\\
+  Exemple : durées de trajet (effectifs $3$ ; $9$ ; $6$ ; $2$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=0.85mm,y=2mm,font=\scriptsize]
+    \foreach \k in {2,4,...,8}{\draw[filet,line width=0.3pt] (0,\k) -- (40,\k);}
+    \foreach \a/\n in {0/3,10/9,20/6,30/2}{\filldraw[fill=fondsarcelle,draw=sarcelle,line width=0.6pt] (\a,0) rectangle (\a+10,\n);}
+    \draw[line width=0.6pt,-{Stealth[length=1.4mm]}] (0,0) -- (45,0);
+    \draw[line width=0.6pt,-{Stealth[length=1.4mm]}] (0,0) -- (0,10.6);
+    \foreach \a in {0,10,20,30,40}{\node[below,inner sep=1pt] at (\a,0) {$\a$};}
+    \foreach \k in {3,6,9}{\node[left,inner sep=1pt] at (0,\k) {$\k$};}
+    \node[anchor=south east,inner sep=1pt] at (45,0.3) {min};
+    \node[anchor=south west,inner sep=1pt] at (0.5,10.2) {effectif};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, tracent les deux diagrammes sur papier millimétré.
+}{%
+  Pourquoi les rectangles de l'histogramme sont-ils collés ?
+}
+\phase{institution}{15}{%
+  Fait calculer les angles par proportionnalité, construit le diagramme au rapporteur.
+}{%
+  \definition[Diagramme circulaire]{%
+  \begin{minipage}[t]{0.53\linewidth}\vspace{0pt}\raggedright
+  Le disque représente toute la population ($360\dg$). Chaque valeur est représentée par un secteur dont l'angle est proportionnel à l'effectif :\\
+  angle $=\frac{n}{N}\times360\dg=f\times360\dg$.\\[0.6mm]
+  Transport ($N=20$) :\\
+  P : $\frac{8}{20}\times360\dg=144\dg$ ; \ B : $108\dg$ ;\\
+  V : $72\dg$ ; \ C : $36\dg$ \ (total $360\dg$).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \filldraw[fill=fondsarcelle,draw=encre,line width=0.5pt] (0,0) -- (1.5,0) arc[start angle=0,end angle=144,radius=1.5] -- cycle;
+    \filldraw[fill=fondorange,draw=encre,line width=0.5pt] (0,0) -- (-1.2135,0.8817) arc[start angle=144,end angle=252,radius=1.5] -- cycle;
+    \filldraw[fill=fondprune,draw=encre,line width=0.5pt] (0,0) -- (-0.4635,-1.4266) arc[start angle=252,end angle=324,radius=1.5] -- cycle;
+    \filldraw[fill=fondvert,draw=encre,line width=0.5pt] (0,0) -- (1.2135,-0.8817) arc[start angle=324,end angle=360,radius=1.5] -- cycle;
+    \node at (0.287,0.884) {À pied}; \node at (-0.884,-0.287) {Bus}; \node at (0.287,-0.884) {Vélo};
+    \draw[line width=0.4pt] (1.188,-0.386) -- (1.65,-0.62); \node[anchor=west,inner sep=1pt] at (1.65,-0.62) {Voiture};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Calculent les angles, construisent le diagramme au rapporteur et au compas.
+}{%
+  Quelle fréquence correspond à un angle de $90\dg$ ? ($0{,}25$)
+}
+\phase{application}{15}{%
+  Donne les données, fait calculer les angles puis construire les deux graphiques.
+}{%
+  \consigne{Exercice d'application.} 1) Sport préféré de $30$ élèves : football $15$, basket-ball $6$, athlétisme $5$, handball $4$. Calculer les angles et construire le diagramme circulaire.\\
+  2) Construire le diagramme en bâtons de la série des notes de la partie II (exercice 2).\\[0.6mm]
+  Réponses : 1) $\frac{15}{30}\times360\dg=180\dg$ ; $72\dg$ ; $60\dg$ ; $48\dg$ (total $360\dg$). \ 2) Bâtons en $8$, $10$, $12$, $14$, $16$, de hauteurs $4$, $5$, $8$, $5$, $3$.
+}{%
+  Calculent, construisent au rapporteur, contrôlent le total des angles.
+}{%
+  Erreur fréquente : angle de $15\dg$ pour le football (effectif pris pour l'angle).
+}
+\phase{evaluation}{5}{%
+  Pose les trois questions flash, fait répondre sur l'ardoise.
+}{%
+  \consigne{Évaluation formative.} Vrai ou faux ? \ 1) Dans un histogramme, les rectangles sont séparés. \ 2) Dans un diagramme circulaire, les angles des secteurs ont pour somme $360\dg$. \ 3) Un secteur de $180\dg$ représente la moitié de la population.\\
+  Réponses : 1) faux ; 2) vrai ; 3) vrai.
+}{%
+  Répondent sur l'ardoise, justifient.
+}{%
+  Relever les erreurs pour le soutien.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une fiche-résumé du chapitre, avec l'exemple de la situation.
+}{%
+  Population, individu, caractère (quantitatif ou qualitatif), effectif $n$, effectif total $N$.\\
+  Fréquence : $f=\frac{n}{N}$ ; somme des fréquences : $1$.\\
+  Effectif cumulé : nombre d'individus de valeur inférieure ou égale ; dernier effectif cumulé : $N$.\\
+  Moyenne : $M=\frac{n_1x_1+\dots+n_px_p}{N}$ ; classes : utiliser les centres.\\
+  Graphiques : bâtons (valeurs isolées), histogramme (classes), circulaire (angle $=f\times360\dg$).
+}{%
+  Complètent la fiche-résumé, donnent un exemple pour chaque ligne.
+}{%
+  Questions orales : « fréquence de $5$ sur $20$ ? », « angle pour $25\,\%$ ? »
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 20 points).} Pointures de $25$ élèves :\
+  \tabs{c|c|c|c|c}{Pointure & $36$ & $37$ & $38$ & $39$ & $40$\\\hline Effectif & $3$ & $5$ & $8$ & $6$ & $3$}
+  \begin{enumerate}
+    \item (3 pts) Préciser la population, le caractère et sa nature.
+    \item (5 pts) Calculer les fréquences en pourcentage et les effectifs cumulés.
+    \item (3 pts) Quel pourcentage des élèves a une pointure inférieure ou égale à $38$ ?
+    \item (4 pts) Calculer la pointure moyenne.
+    \item (5 pts) Construire le diagramme en bâtons. Un club de $72$ élèves compte $18$ élèves en théâtre, $24$ en échecs et $30$ en environnement : calculer les angles du diagramme circulaire.
+  \end{enumerate}
+  Réponses : 1) les $25$ élèves ; la pointure ; quantitatif. \ 2) $12\,\%$ ; $20\,\%$ ; $32\,\%$ ; $24\,\%$ ; $12\,\%$ ; cumulés $3$ ; $8$ ; $16$ ; $22$ ; $25$. \ 3) $\frac{16}{25}=64\,\%$. \ 4) $M=\frac{951}{25}=38{,}04$. \ 5) $90\dg$ ; $120\dg$ ; $150\dg$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} Notes de $8$ élèves : $7$ ; $9$ ; $12$ ; $10$ ; $12$ ; $9$ ; $15$ ; $12$. Dresser le tableau des effectifs et des effectifs cumulés, puis calculer la moyenne.\\
+  Réponses : valeurs $7$ ; $9$ ; $10$ ; $12$ ; $15$, effectifs $1$ ; $2$ ; $1$ ; $3$ ; $1$, cumulés $1$ ; $3$ ; $4$ ; $7$ ; $8$ ; \ $M=\frac{86}{8}=10{,}75$.\\
+  \consigne{Approfondissement.} Dans une classe, $24$ élèves ont $11$ de moyenne et les $16$ autres ont $13{,}5$. Quelle est la moyenne de la classe ?\\
+  Réponse : $\frac{24\times11+16\times13{,}5}{40}=\frac{264+216}{40}=12$ (et non $\frac{11+13{,}5}{2}=12{,}25$).
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

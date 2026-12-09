@@ -1,0 +1,7 @@
+% Tirage de test d'une fiche :  pdflatex -jobname=test-f01 "\def\numfiche{01}\input{fiche-test}"
+\documentclass[10pt]{article}
+\input{preambule}
+\providecommand{\numfiche}{01}
+\begin{document}
+\input{fiches/f\numfiche}
+\end{document}

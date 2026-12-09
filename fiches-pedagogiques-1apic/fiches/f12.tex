@@ -1,0 +1,352 @@
+% Fiche S2, chapitre 12 : Équations (7 h)
+% Vérification des calculs : verif/f12.py
+\begin{fiche}{2}{12}{Équations}{7}
+
+\cadre{%
+  \item Opérations sur les nombres relatifs (chapitres 4 et 5).
+  \item Calcul littéral : calculer, réduire, développer (chapitre 11).
+  \item Périmètres (chapitre 8), somme des angles d'un triangle (chapitre 9).
+}{%
+  \item Reconnaître une égalité, une équation et son inconnue.
+  \item Vérifier si un nombre est solution d'une équation.
+  \item Résoudre une équation du premier degré à une inconnue.
+  \item Résoudre un problème par une mise en équation.
+}{%
+  \item Définir égalité, membres, équation, inconnue, solution.
+  \item Tester un nombre en le substituant à l'inconnue.
+  \item Utiliser les propriétés : ajouter, soustraire, multiplier, diviser les deux membres.
+  \item Résoudre $x+a=b$, $x-a=b$, $ax=b$, $\frac xa=b$ et $ax+b=c$.
+  \item Rédiger les quatre étapes de la résolution d'un problème.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Balance à plateaux (réelle ou dessinée).
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année, chapitre 12.
+  \item Cours du professeur, chapitre 12.
+}
+
+\ouverture{%
+  \rh{I}{Égalité et équation}{1,5}
+  \rh{II}{Résoudre $x+a=b$ et $x-a=b$}{1}
+  \rh{III}{Résoudre $ax=b$, $\frac xa=b$ et $ax+b=c$}{1,5}
+  \rh{IV}{Résolution d'un problème}{1,5}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Au souk, un épicier équilibre sa balance : sur le plateau de gauche, il pose 3 sacs de semoule identiques et une masse de $2\U{kg}$ ; sur le plateau de droite, des masses de $14\U{kg}$ en tout.
+  \begin{enumerate}
+    \item Un sac pèse-t-il $5\U{kg}$ ? $4\U{kg}$ ? Justifier par un calcul.
+    \item On note $x$ la masse d'un sac, en kg. Écrire l'égalité traduite par la balance.
+    \item Que peut-on enlever sur les deux plateaux sans déséquilibrer la balance ? En déduire $x$.
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : introduire équation, inconnue et solution (partie I), puis les règles de la balance pour résoudre $3x+2=14$ (parties II et III).}
+}
+
+\difficultes{%
+    \item $x+7=19$ donne $x=19+7$ : penser à la balance, on enlève 7 sur les deux plateaux ; vérifier en remplaçant.
+    \item $-2x=10$ donne $x=10+2$ : $-2x$ veut dire $-2\times x$, on divise par $-2$.
+    \item $\frac x4=3$ donne $x=\frac34$ : $x$ est divisé par 4, on multiplie par 4.
+    \item Problème sans inconnue précisée ni phrase réponse : faire écrire « Soit $x$ \ldots{} » avec l'unité, puis conclure.
+}
+
+\begin{deroulement}
+\partie{I}{Égalité et équation (1 h 30 min)}
+\phase{situation}{15}{%
+  Présente la situation-problème avec une balance dessinée au tableau, fait tester les masses proposées.
+}{%
+  \begin{minipage}[t]{0.5\linewidth}\vspace{0pt}\raggedright
+  Si un sac pèse $5\U{kg}$ : $3\times5+2=17\neq14$.\\
+  Si un sac pèse $4\U{kg}$ : $3\times4+2=14$ : la balance est équilibrée.\\
+  Avec la lettre $x$ : \ $3x+2=14$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=0.9mm,y=0.9mm,font=\scriptsize]
+    \fill[fond] (22,0) -- (28,0) -- (25,11) -- cycle;
+    \draw[line width=0.5pt] (22,0) -- (28,0) -- (25,11) -- cycle;
+    \draw[line width=0.9pt] (0,11) -- (50,11);
+    \foreach \a in {0.5,6,11.5}{\draw[fill=fondorange] (\a,11) rectangle ++(5,6); \node at (\a+2.5,14) {$x$};}
+    \draw[fill=fond] (17,11) rectangle ++(5,4); \node at (19.5,13) {$2$};
+    \draw[fill=fond] (31,11) rectangle ++(16,6); \node at (39,14) {$14\U{kg}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Calculent la masse du plateau de gauche pour chaque essai.
+}{%
+  Un sac de $3\U{kg}$ convient-il ? \ (non : $11\neq14$)
+}
+\phase{institution}{15}{%
+  Dicte les définitions d'une égalité et d'une équation.
+}{%
+  \definition[Égalité]{Une \textbf{égalité} est formée de deux \textbf{membres} séparés par le signe $=$. Elle peut être vraie ($3\times4=12$) ou fausse ($3+4=12$).}
+  \definition[Équation, inconnue]{Une \textbf{équation} est une égalité qui contient une lettre dont on cherche la valeur : cette lettre s'appelle l'\textbf{inconnue}.\\
+  Exemple : $3x+2=14$ est une équation d'inconnue $x$ ; son premier membre est $3x+2$, son second membre est $14$.}
+  \remarque{L'inconnue peut être désignée par une autre lettre : $2y-1=9$ ; \ $t\div3=4$.}
+}{%
+  Recopient, nomment les membres de chaque égalité.
+}{%
+  $5+3=8$ est-elle une équation ? \ (non, pas de lettre)
+}
+\phase{application}{15}{%
+  Distribue l'exercice, fait justifier chaque réponse par un calcul.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Vrai ou faux : \ $3\times7-1=20$ ; \ $2{,}5+4\times2=13$ ; \ $(-3)\times(-4)=-12$ ; \ $15\div(-3)+8=3$.\\
+  2) Lesquelles sont des équations ? Donner l'inconnue : \ $5+3=8$ ; \ $2y-1=9$ ; \ $7\times a=56$ ; \ $12-5=7$ ; \ $t\div3=4$.\\[1mm]
+  Réponses : 1) vrai ; faux ($10{,}5$) ; faux ($12$) ; vrai. \ 2) $2y-1=9$ ($y$) ; $7\times a=56$ ($a$) ; $t\div3=4$ ($t$).
+}{%
+  Calculent chaque membre, puis comparent.
+}{%
+  Erreur fréquente : $2{,}5+4\times2=13$ (priorités oubliées).
+}
+\phase{institution}{15}{%
+  Définit la solution d'une équation et le verbe « résoudre ».
+}{%
+  \definition[Solution]{Un nombre est \textbf{solution} d'une équation si l'égalité est vraie quand on remplace l'inconnue par ce nombre. \textbf{Résoudre} une équation, c'est trouver toutes ses solutions.}
+  \exemple{$4$ est solution de $2x+3=11$ car $2\times4+3=11$ ; \ $5$ n'est pas solution car $2\times5+3=13$ et $13\neq11$.}
+}{%
+  Recopient, testent d'autres nombres.
+}{%
+  $4$ est-il solution de $3x+2=14$ ? \ (oui)
+}
+\phase{application}{20}{%
+  Donne l'exercice, exige le calcul de chaque membre.
+}{%
+  \consigne{Exercice d'application.} Le nombre proposé est-il solution de l'équation ?\\
+  $3$ pour $4x-5=7$ ; \ $-2$ pour $3x+10=4$ ; \ $5$ pour $2x+1=3x-3$ ;\\
+  $1{,}5$ pour $6-2x=3$ ; \ $-4$ pour $\frac x2+7=9$.\\[1mm]
+  Réponses : oui ($7$) ; oui ($4$) ; non ($11\neq12$) ; oui ($3$) ; non ($5\neq9$).
+}{%
+  Remplacent $x$, calculent chaque membre, concluent par une phrase.
+}{%
+  Pour $2x+1=3x-3$ : calculer les deux membres séparément.
+}
+\phase{evaluation}{10}{%
+  Pose une question flash sur l'ardoise.
+}{%
+  Parmi les nombres $2$, $3$ et $4$, lequel est solution de $5x-8=7$ ?\\
+  Réponse : $3$, car $5\times3-8=7$ (pour $2$ : $2$ ; pour $4$ : $12$).
+}{%
+  Testent les trois nombres, écrivent la réponse.
+}{%
+  Relever les élèves qui ne testent qu'un nombre.
+}
+
+\partie{II}{Résoudre $x+a=b$ et $x-a=b$ (1 h)}
+\phase{decouverte}{15}{%
+  Dessine une balance avec un sac et $5\U{kg}$ à gauche, $12\U{kg}$ à droite ; puis pose un problème d'argent.
+}{%
+  $x+5=12$ : on enlève $5\U{kg}$ sur chaque plateau, il reste $x=12-5=7$.\\
+  Aya dépense $3$ DH, il lui reste $8$ DH : $x-3=8$ ; elle avait $x=8+3=11$ DH.
+}{%
+  Manipulent la balance (ou le dessin), écrivent chaque étape.
+}{%
+  Que faire pour résoudre $x+9=20$ ? \ (soustraire 9)
+}
+\phase{institution}{15}{%
+  Énonce la propriété et les deux règles qui en découlent.
+}{%
+  \propriete{On obtient une équation qui a les mêmes solutions si l'on \textbf{ajoute} ou si l'on \textbf{soustrait} un même nombre aux deux membres.}
+  \regle{$x+a=b$ \ donne \ $x=b-a$ \qquad\qquad $x-a=b$ \ donne \ $x=b+a$}
+  \exemple[Exemples]{$x+7=19$ : $x=19-7=12$ ; vérification : $12+7=19$.\\
+  $x-6=-10$ : $x=-10+6=-4$ ; vérification : $-4-6=-10$.}
+}{%
+  Recopient, vérifient chaque solution par substitution.
+}{%
+  Résoudre $x-8=15$. \ ($23$)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait écrire la vérification à chaque fois.
+}{%
+  \consigne{Exercice d'application.} Résoudre et vérifier :\\
+  $x+4{,}5=10$ ; \ $x+9=-3$ ; \ $-6+x=2$ ; \ $x-2{,}7=4{,}3$ ; \ $12=x-9$.\\[1mm]
+  Réponses : $5{,}5$ ; $-12$ ; $8$ ; $7$ ; $21$.
+}{%
+  Résolvent individuellement, puis vérifient avec le voisin.
+}{%
+  Pour $12=x-9$ : on peut écrire $x-9=12$.
+}
+\phase{devoir}{10}{%
+  Donne les exercices à la maison et vérifie que la consigne est comprise.
+}{%
+  Résoudre : \ $x+(-5)=11$ ; \ $x-(-3)=5$ ; \ $x+13=13$.\\
+  Réponses : $16$ ; $2$ ; $0$.
+}{%
+  Notent le travail demandé dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Résoudre $ax=b$, $\frac xa=b$ et $ax+b=c$ (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Revient à la balance de la situation après avoir enlevé $2\U{kg}$ de chaque côté ; pose ensuite une devinette.
+}{%
+  $3x=12$ : trois sacs pèsent $12\U{kg}$, donc un sac pèse $12\div3=4\U{kg}$.\\
+  « Le quart d'un nombre vaut $2{,}5$ » : $\frac x4=2{,}5$, donc $x=2{,}5\times4=10$.
+}{%
+  Partagent en parts égales, puis cherchent l'opération inverse de la division.
+}{%
+  Résoudre $2x=9$. \ ($4{,}5$)
+}
+\phase{institution}{15}{%
+  Énonce la propriété pour la multiplication et la division, puis les deux règles.
+}{%
+  \propriete{On obtient une équation qui a les mêmes solutions si l'on \textbf{multiplie} ou si l'on \textbf{divise} les deux membres par un même nombre \textbf{non nul}.}
+  \regle{$ax=b$ \ donne \ $x=\dfrac ba$ \ (si $a\neq0$) \qquad\qquad $\dfrac xa=b$ \ donne \ $x=b\times a$}
+  \exemple[Exemples]{$5x=35$ : $x=7$ ; \ $4x=-18$ : $x=\frac{-18}{4}=-4{,}5$ ; \ $\frac x3=-5$ : $x=(-5)\times3=-15$.}
+}{%
+  Recopient, vérifient : $4\times(-4{,}5)=-18$.
+}{%
+  Résoudre $\frac x2=8$. \ ($16$)
+}
+\phase{application}{15}{%
+  Donne l'exercice, fait annoncer l'opération à faire avant de calculer.
+}{%
+  \consigne{Exercice d'application.} Résoudre :\\
+  $-3x=27$ ; \ $0{,}5x=6$ ; \ $2{,}5x=10$ ; \ $\frac x4=6$ ; \ $\frac{x}{-2}=7$ ; \ $\frac{x}{10}=2{,}3$.\\[1mm]
+  Réponses : $-9$ ; $12$ ; $4$ ; $24$ ; $-14$ ; $23$.
+}{%
+  Divisent ou multiplient, appliquent la règle des signes.
+}{%
+  Erreur fréquente : $-3x=27$ donne $x=9$.
+}
+\phase{institution}{15}{%
+  Montre la méthode en deux étapes pour $ax+b=c$, puis termine la situation.
+}{%
+  \methode[Résoudre $ax+b=c$]{1) On isole le terme en $x$ : on ajoute ou on soustrait le même nombre aux deux membres.\\
+  2) On divise les deux membres par le nombre qui multiplie $x$. \ 3) On vérifie.}
+  \exemple{$3x-5=13$ ; \ $3x=13+5=18$ ; \ $x=18\div3=6$. \ Vérification : $3\times6-5=13$.}
+  \consigne{Retour à la situation.} $3x+2=14$ ; \ $3x=12$ ; \ $x=4$ : un sac pèse $4\U{kg}$.
+}{%
+  Recopient la méthode, rédigent la résolution de la situation.
+}{%
+  Première étape pour $2x+7=19$ ? \ (soustraire 7)
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait passer des élèves au tableau.
+}{%
+  \consigne{Exercice d'application.} Résoudre et vérifier :\\
+  $2x+7=19$ ; \ $5x-4=21$ ; \ $4x+9=1$ ; \ $-2x+3=11$ ; \ $7-3x=13$.\\
+  Réduire ou développer d'abord : \ $3x+2x=45$ ; \ $2(x+3)=14$.\\[1mm]
+  Réponses : $6$ ; $5$ ; $-2$ ; $-4$ ; $-2$ ; \ $9$ ; $4$.
+}{%
+  Isolent le terme en $x$, divisent, vérifient par substitution.
+}{%
+  Pour $7-3x=13$ : $-3x=6$, donc $x=-2$.
+}
+\phase{evaluation}{10}{%
+  Présente trois résolutions fausses ; les élèves trouvent et corrigent l'erreur.
+}{%
+  Mehdi : $5x-3=22$ ; $5x=22-3=19$. \ Salma : $-2x=10$ ; $x=10+2=12$. \ Hamza : $\frac x4=3$ ; $x=\frac34$.\\
+  Corrections : $5x=25$, $x=5$ ; \ $x=10\div(-2)=-5$ ; \ $x=3\times4=12$.
+}{%
+  Repèrent l'erreur, rédigent la bonne résolution.
+}{%
+  Faire vérifier chaque solution corrigée.
+}
+
+\partie{IV}{Résolution d'un problème (1 h 30 min)}
+\phase{decouverte}{15}{%
+  Pose le problème, laisse chercher, puis organise la rédaction avec la classe.
+}{%
+  Karim achète 3 cahiers identiques et un stylo à $4{,}50$ DH. Il paie $31{,}50$ DH. Prix d'un cahier ?\\
+  Soit $x$ le prix d'un cahier en DH : \ $3x+4{,}50=31{,}50$ ; \ $3x=27$ ; \ $x=9$.\\
+  Vérification : $3\times9+4{,}50=31{,}50$. Un cahier coûte $9$ DH.
+}{%
+  Proposent des essais, puis comparent avec la méthode par équation.
+}{%
+  Que représente $x$ ? Quelle unité ?
+}
+\phase{institution}{15}{%
+  Dicte la méthode en quatre étapes.
+}{%
+  \methode[Résoudre un problème]{1) \textbf{Choisir l'inconnue} : ce que l'on cherche (« Soit $x$ \ldots{} »).\\
+  2) \textbf{Mettre en équation} : traduire l'énoncé par une équation.\\
+  3) \textbf{Résoudre} l'équation.\\
+  4) \textbf{Vérifier} avec les données de l'énoncé, puis \textbf{répondre} par une phrase.}
+}{%
+  Recopient, numérotent les étapes sur l'exemple de Karim.
+}{%
+  Quelle étape a été oubliée si on répond « $x=9$ » ?
+}
+\phase{application}{25}{%
+  Distribue trois problèmes ; chaque groupe en rédige un au tableau.
+}{%
+  \consigne{Exercice d'application.}\\
+  1) Une salle de sport à Fès demande $150$ DH d'inscription, puis $120$ DH par mois. Salma a payé $990$ DH. Combien de mois ?\\
+  2) $ABC$ est isocèle en $A$, $BC=9\U{cm}$ et son périmètre est $31\U{cm}$. Calculer $AB$.\\
+  3) Dans un triangle, les angles mesurent $x$, $2x$ et $x+20\dg$. Calculer chaque angle.\\[1mm]
+  Réponses : 1) $150+120x=990$, $x=7$ mois. \ 2) $2x+9=31$, $AB=AC=11\U{cm}$.\\
+  3) $x+2x+x+20=180$, $4x=160$, $x=40$ : $40\dg$, $80\dg$, $60\dg$.
+}{%
+  Travaillent en groupes, rédigent les quatre étapes.
+}{%
+  Erreur fréquente : oublier que $AC=AB$.
+}
+\phase{evaluation}{20}{%
+  Propose deux problèmes à rédiger seul, puis corrige au tableau.
+}{%
+  1) La somme des âges d'Aya et de sa mère est $50$ ans ; la mère a $26$ ans de plus qu'Aya. Âge de chacune ?\\
+  2) La longueur d'un rectangle dépasse sa largeur de $4\U{cm}$ ; son périmètre est $38\U{cm}$. Dimensions ?\\[1mm]
+  Réponses : 1) $x+(x+26)=50$, $x=12$ : Aya $12$ ans, sa mère $38$ ans.\\
+  2) $2(x+4+x)=38$, $x=7{,}5$ : largeur $7{,}5\U{cm}$, longueur $11{,}5\U{cm}$.
+}{%
+  Rédigent seuls les quatre étapes.
+}{%
+  Contrôler la vérification et la phrase réponse.
+}
+\phase{devoir}{15}{%
+  Donne le problème à la maison, explique les données.
+}{%
+  Mehdi, Aya et Karim ont ensemble $95$ billes. Aya a deux fois plus de billes que Mehdi, Karim a $15$ billes de plus que Mehdi. Combien chacun a-t-il de billes ?\\
+  Réponse : $x+2x+(x+15)=95$, \ $4x=80$, \ $x=20$ : Mehdi $20$, Aya $40$, Karim $35$.
+}{%
+  Notent le travail demandé dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau récapitulatif des règles de résolution.
+}{%
+  Égalité, membres, équation, inconnue, solution ; tester un nombre par substitution.\\
+  $x+a=b$ : $x=b-a$ ; \ $x-a=b$ : $x=b+a$ ; \ $ax=b$ : $x=\frac ba$ ($a\neq0$) ; \ $\frac xa=b$ : $x=b\times a$.\\
+  $ax+b=c$ : isoler $ax$, puis diviser. \ Problème : inconnue, équation, résolution, vérification.
+}{%
+  Complètent le tableau, donnent un exemple pour chaque ligne.
+}{%
+  Questions orales rapides : résoudre $x+4=9$ ; $6x=30$.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) $-3$ est-il solution de $2x+11=5$ ? de $\frac x3-1=0$ ?\par\hfill oui ; non ($-2\neq0$)
+    \item (4 pts) Résoudre : $x+8=3$ ; \ $x-4{,}5=2$ ; \ $6x=-42$ ; \ $\frac x5=1{,}2$.\par\hfill $-5$ ; $6{,}5$ ; $-7$ ; $6$
+    \item (2 pts) Résoudre : $4x-7=13$ ; \ $9-2x=1$. \hfill $5$ ; $4$
+    \item (2 pts) Nour a trois fois plus de timbres que Hamza. Ensemble, ils en ont $64$. Combien chacun en a-t-il ? \hfill $x+3x=64$ : $16$ et $48$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Résoudre avec la balance : $x+12=20$ ; \ $3x=21$ ; \ $2x+1=9$. \ Réponses : $8$ ; $7$ ; $4$.\\
+  \consigne{Approfondissement.} Résoudre $5x+3=2x+18$ en soustrayant d'abord $2x$ aux deux membres.\\
+  Réponse : $3x+3=18$, \ $3x=15$, \ $x=5$ ; vérification : $28=28$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

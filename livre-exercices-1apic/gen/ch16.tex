@@ -1,0 +1,710 @@
+% Fichier généré par generer.py depuis sources/ch16.tex : ne pas modifier
+\debutchapitre{16}{Deux droites parallèles et une sécante}{2}{sarcelle}{Géométrie}
+\begin{objectifs}
+\begin{itemize}
+\item Reconnaître des angles alternes-internes et des angles correspondants sur une figure.
+\item Utiliser l'égalité de ces angles quand deux droites parallèles sont coupées par une sécante.
+\item Démontrer que deux droites sont parallèles à l'aide d'angles égaux.
+\item Calculer des angles avec les angles opposés par le sommet et les angles supplémentaires.
+\item Utiliser les propriétés de parallélisme et de perpendicularité.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\begin{minipage}[c]{0.34\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\coordinate (B) at (0,0); \coordinate (A) at ({2/tan(60)},2);
+\draw[trait] (-1.6,2)--(3.4,2) node[right] {$(d_1)$};
+\draw[trait] (-2.4,0)--(2.6,0) node[right] {$(d_2)$};
+\draw[trait] ({-0.9*cos(60)},{-0.9*sin(60)})--($(A)+({0.9*cos(60)},{0.9*sin(60)})$) node[above] {$(\Delta)$};
+\foreach \n/\b in {1/30,2/120,3/210,4/300} \node[font=\scriptsize] at ($(A)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\foreach \n/\b in {5/30,6/120,7/210,8/300} \node[font=\scriptsize] at ($(B)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\point[above left,xshift=-7pt,yshift=-2pt]{A}{A}\point[below right,xshift=7pt,yshift=2pt]{B}{B}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.63\linewidth}
+\regle{Angles formés par deux droites et une sécante}
+\textbf{Alternes-internes} : entre les deux droites, de part et d'autre de la sécante, de sommets différents (3 et 5 ; 4 et 6).\\
+\textbf{Correspondants} : du même côté de la sécante, placés de la même façon par rapport à chaque droite (1 et 5 ; 2 et 6 ; 3 et 7 ; 4 et 8).
+\end{minipage}
+\regle{Droites parallèles et angles}
+Si deux droites \textbf{parallèles} sont coupées par une sécante, alors les angles alternes-internes sont égaux et les angles correspondants sont égaux.\\
+Réciproquement, si deux droites coupées par une sécante forment deux angles \textbf{alternes-internes égaux} (ou deux angles \textbf{correspondants égaux}), alors ces droites sont parallèles.
+\regle{Rappels}
+Deux angles opposés par le sommet ont la même mesure. Deux angles adjacents dont les côtés non communs forment une droite sont supplémentaires : leur somme vaut $180\dg$.
+\regle{Parallélisme et perpendicularité}
+Si deux droites sont parallèles à une même droite, alors elles sont parallèles.\\
+Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.\\
+Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre.
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{16}{1}{1}{Repérer les angles}
+Les droites $(d_1)$ et $(d_2)$ sont coupées par la sécante $(\Delta)$ en $A$ et en $B$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (A) at ({2.6*cos(62)},{2.6*sin(62)});
+\draw[trait] ($(A)+({-3.4*cos(12)},{-3.4*sin(12)})$)--($(A)+({2.4*cos(12)},{2.4*sin(12)})$) node[right] {$(d_1)$};
+\draw[trait] (-2.6,0)--(3.6,0) node[right] {$(d_2)$};
+\draw[trait] ({-1*cos(62)},{-1*sin(62)})--($(A)+({1*cos(62)},{1*sin(62)})$) node[above] {$(\Delta)$};
+\foreach \n/\b in {1/37,2/127,3/217,4/307} \node[font=\footnotesize] at ($(A)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\foreach \n/\b in {5/31,6/121,7/211,8/301} \node[font=\footnotesize] at ($(B)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\point[above left,xshift=-7pt,yshift=-2pt]{A}{A}\point[below right,xshift=7pt,yshift=2pt]{B}{B}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Cite les deux paires d'angles alternes-internes.
+\item Cite les quatre paires d'angles correspondants.
+\item Mesure au rapporteur les angles 3 et 5. Sont-ils égaux ? Les droites $(d_1)$ et $(d_2)$ sont-elles parallèles ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{2}{1}{Vrai ou faux}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (A) at ({2.2/tan(65)},2.2);
+\coordinate (E) at ($(A)+(-2.4,0)$); \coordinate (F) at ($(A)+(2.2,0)$);
+\coordinate (G) at (-2.4,0); \coordinate (H) at (2.4,0);
+\coordinate (M) at ($(A)+({1*cos(65)},{1*sin(65)})$); \coordinate (N) at ({-1*cos(65)},{-1*sin(65)});
+\draw[trait] ($(E)+(-0.4,0)$)--($(F)+(0.4,0)$) node[right] {$(d_1)$};
+\draw[trait] ($(G)+(-0.4,0)$)--($(H)+(0.4,0)$) node[right] {$(d_2)$};
+\draw[trait] ($(N)+({-0.3*cos(65)},{-0.3*sin(65)})$)--($(M)+({0.3*cos(65)},{0.3*sin(65)})$);
+\point[above]{E}{E}\point[above]{F}{F}\point[below]{G}{G}\point[below]{H}{H}
+\point[above left]{A}{A}\point[below right]{B}{B}\point[left]{M}{M}\point[right]{N}{N}
+\end{tikzpicture}
+\end{center}
+Les droites $(d_1)$ et $(d_2)$ sont coupées par la sécante $\dte{MN}$. Dis si chaque affirmation est vraie ou fausse. Corrige celles qui sont fausses.
+\begin{questions}
+\item $\ang{EAB}$ et $\ang{ABH}$ sont alternes-internes.
+\item $\ang{MAF}$ et $\ang{ABH}$ sont correspondants.
+\item $\ang{FAB}$ et $\ang{ABG}$ sont alternes-internes.
+\item $\ang{EAM}$ et $\ang{GBN}$ sont correspondants.
+\item $\ang{FAB}$ et $\ang{HBN}$ sont correspondants.
+\item $\ang{EAB}$ et $\ang{ABG}$ sont alternes-internes.
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{3}{1}{Angles opposés et supplémentaires}
+\begin{minipage}[c]{0.45\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (O) at (0,0); \coordinate (x) at (2.6,0); \coordinate (x2) at (-2.6,0);
+\coordinate (y) at ({2.2*cos(72)},{2.2*sin(72)}); \coordinate (y2) at ({-2.2*cos(72)},{-2.2*sin(72)});
+\draw[trait] (x2)--(x) (y2)--(y);
+\pic[draw,"$72\dg$",angle radius=7mm,angle eccentricity=1.55] {angle=x--O--y};
+\node[below] at (x) {$x$}; \node[below] at (x2) {$x'$}; \node[right] at (y) {$y$}; \node[left] at (y2) {$y'$};
+\point[below right]{O}{O}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+Les droites $(xx')$ et $(yy')$ se coupent en $O$ et $\ang{xOy}=72\dg$.\par\medskip
+Calcule $\ang{x'Oy'}$, $\ang{yOx'}$ et $\ang{y'Ox}$. Justifie chaque réponse.
+\end{minipage}
+\end{exercice}
+\begin{exercice}{16}{4}{1}{Les huit angles}
+Les droites $(d_1)$ et $(d_2)$ sont parallèles et l'angle 1 mesure $55\dg$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (A) at ({2.2/tan(55)},2.2);
+\draw[trait] (-1.6,2.2)--(4,2.2) node[right] {$(d_1)$};
+\draw[trait] (-2.6,0)--(3,0) node[right] {$(d_2)$};
+\draw[trait] ({-1*cos(55)},{-1*sin(55)})--($(A)+({1*cos(55)},{1*sin(55)})$) node[above] {$(\Delta)$};
+\foreach \n/\b in {1/27.5,2/117.5,3/207.5,4/297.5} \node[font=\footnotesize] at ($(A)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\foreach \n/\b in {5/27.5,6/117.5,7/207.5,8/297.5} \node[font=\footnotesize] at ($(B)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\point[above left,xshift=-7pt,yshift=-2pt]{A}{A}\point[below right,xshift=7pt,yshift=2pt]{B}{B}
+\end{tikzpicture}
+\end{center}
+Donne la mesure des sept autres angles en justifiant chaque réponse.
+\end{exercice}
+\begin{exercice}{16}{5}{1}{Utiliser des droites parallèles}
+Les droites $(EF)$ et $(GH)$ sont parallèles. La sécante $\dte{MN}$ les coupe en $A$ et en $B$, et $\ang{EAM}=110\dg$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (A) at ({2.2/tan(70)},2.2);
+\coordinate (E) at ($(A)+(-2.4,0)$); \coordinate (F) at ($(A)+(2.2,0)$);
+\coordinate (G) at (-2.4,0); \coordinate (H) at (2.4,0);
+\coordinate (M) at ($(A)+({1*cos(70)},{1*sin(70)})$); \coordinate (N) at ({-1*cos(70)},{-1*sin(70)});
+\draw[trait] ($(E)+(-0.4,0)$)--($(F)+(0.4,0)$);
+\draw[trait] ($(G)+(-0.4,0)$)--($(H)+(0.4,0)$);
+\draw[trait] ($(N)+({-0.3*cos(70)},{-0.3*sin(70)})$)--($(M)+({0.3*cos(70)},{0.3*sin(70)})$);
+\pic[draw,"$110\dg$",angle radius=6mm,angle eccentricity=1.7] {angle=M--A--E};
+\point[above]{E}{E}\point[above]{F}{F}\point[below]{G}{G}\point[below]{H}{H}
+\point[above right]{A}{A}\point[below right]{B}{B}\point[right]{M}{M}\point[right]{N}{N}
+\end{tikzpicture}
+\end{center}
+Calcule $\ang{EAB}$, $\ang{ABH}$, $\ang{GBA}$ et $\ang{HBN}$. Justifie.
+\end{exercice}
+\begin{exercice}{16}{6}{1}{Parallèles ou non}
+\begin{minipage}{\linewidth}
+Dans chaque figure, les droites $(d_1)$ et $(d_2)$ sont-elles parallèles ? Justifie.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (B1) at (0,0); \coordinate (A1) at ({2.4*cos(57)},{2.4*sin(57)});
+\coordinate (H1) at ({1.6*cos(10)},{1.6*sin(10)}); \coordinate (F1) at ($(A1)+({1.6*cos(10)},{1.6*sin(10)})$);
+\coordinate (M1) at ($(A1)+({0.9*cos(57)},{0.9*sin(57)})$);
+\draw[trait] ({-2*cos(10)},{-2*sin(10)})--({2.4*cos(10)},{2.4*sin(10)}) node[right] {$(d_2)$};
+\draw[trait] ($(A1)+({-2.4*cos(10)},{-2.4*sin(10)})$)--($(A1)+({2*cos(10)},{2*sin(10)})$) node[right] {$(d_1)$};
+\draw[trait] ({-0.8*cos(57)},{-0.8*sin(57)})--(M1);
+\pic[draw,"$47\dg$",angle radius=6mm,angle eccentricity=1.7] {angle=F1--A1--M1};
+\pic[draw,"$47\dg$",angle radius=6mm,angle eccentricity=1.7] {angle=H1--B1--A1};
+\point[above left]{A1}{A}\point[below right]{B1}{B}
+\node[font=\sffamily\bfseries] at (-1.6,2.6) {a)};
+\begin{scope}[xshift=7cm]
+\coordinate (B2) at (0,0); \coordinate (A2) at ({2.4*cos(60)},{2.4*sin(60)});
+\coordinate (H2) at (1.6,0); \coordinate (E2) at ($(A2)+({-1.6*cos(8)},{-1.6*sin(8)})$);
+\draw[trait] (-2,0)--(2.4,0) node[right] {$(d_2)$};
+\draw[trait] ($(A2)+({-2.4*cos(8)},{-2.4*sin(8)})$)--($(A2)+({2*cos(8)},{2*sin(8)})$) node[right] {$(d_1)$};
+\draw[trait] ({-0.8*cos(60)},{-0.8*sin(60)})--($(A2)+({0.9*cos(60)},{0.9*sin(60)})$);
+\pic[draw,"$52\dg$",angle radius=6mm,angle eccentricity=1.7] {angle=E2--A2--B2};
+\pic[draw,"$60\dg$",angle radius=6mm,angle eccentricity=1.7] {angle=H2--B2--A2};
+\point[above left]{A2}{A}\point[below right]{B2}{B}
+\node[font=\sffamily\bfseries] at (-1.6,2.6) {b)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{16}{7}{1}{Parallélisme et perpendicularité}
+Recopie et complète chaque phrase, puis fais une figure à main levée pour l'illustrer.
+\begin{questions}
+\item Si $(d_1)\parallel(\Delta)$ et $(d_2)\parallel(\Delta)$, alors \dots
+\item Si $(d_1)\perp(\Delta)$ et $(d_2)\perp(\Delta)$, alors \dots
+\item Si $(d_1)\parallel(d_2)$ et $(\Delta)\perp(d_1)$, alors \dots
+\item Si deux droites coupées par une sécante forment deux angles correspondants égaux, alors \dots
+\item Si deux droites parallèles sont coupées par une sécante, alors les angles alternes-internes \dots
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{8}{1}{Construire une parallèle au rapporteur}
+\begin{questions}
+\item Trace une droite $(d)$ et place un point $B$ sur $(d)$. Trace la droite $(\Delta)$ passant par $B$ qui fait un angle de $55\dg$ avec $(d)$. Place $A$ sur $(\Delta)$ tel que $AB=3\U{cm}$.
+\item Au rapporteur, construis la droite $(d')$ passant par $A$ telle que les angles correspondants en $A$ et en $B$ mesurent $55\dg$.
+\item Que peux-tu dire des droites $(d)$ et $(d')$ ? Justifie.
+\end{questions}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{16}{9}{2}{Un triangle entre deux parallèles}
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.62]
+\coordinate (A) at (0,3); \coordinate (B) at ({-3/tan(48)},0); \coordinate (C) at ({3/tan(64)},0);
+\coordinate (E) at (-3.6,3); \coordinate (F) at (3.2,3);
+\draw[trait] (-4.2,3)--(3.8,3) node[right] {$(d_1)$};
+\draw[trait] (-4.2,0)--(3.8,0) node[right] {$(d_2)$};
+\draw[trait] (A)--(B)--(C)--cycle;
+\pic[draw,"$48\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=E--A--B};
+\pic[draw,"$64\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=C--A--F};
+\point[above]{A}{A}\point[below]{B}{B}\point[below]{C}{C}\point[above]{E}{E}\point[above]{F}{F}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+Les droites $(d_1)$ et $(d_2)$ sont parallèles. $A$ est sur $(d_1)$, $B$ et $C$ sont sur $(d_2)$, $E$ et $F$ sont sur $(d_1)$ de part et d'autre de $A$.\par\smallskip
+\begin{questions}
+\item Calcule $\ang{ABC}$ et $\ang{ACB}$. Justifie.
+\item Calcule $\ang{BAC}$ de deux façons différentes.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{16}{10}{2}{Parallèles ou pas}
+La figure est à main levée. Les droites $(EF)$ et $(GH)$ sont coupées par la sécante $\dte{MN}$ en $A$ et en $B$. Dans chaque cas, dis si $(EF)$ et $(GH)$ sont parallèles. Justifie.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (B) at (0,0); \coordinate (A) at ({2.2/tan(65)},2.2);
+\coordinate (E) at ($(A)+({-2.4*cos(3)},{-2.4*sin(3)})$); \coordinate (F) at ($(A)+({2.2*cos(3)},{2.2*sin(3)})$);
+\coordinate (G) at (-2.4,0); \coordinate (H) at (2.4,0);
+\coordinate (M) at ($(A)+({1*cos(65)},{1*sin(65)})$); \coordinate (N) at ({-1*cos(65)},{-1*sin(65)});
+\draw[trait] ($(E)+({-0.4*cos(3)},{-0.4*sin(3)})$)--($(F)+({0.4*cos(3)},{0.4*sin(3)})$);
+\draw[trait] ($(G)+(-0.4,0)$)--($(H)+(0.4,0)$);
+\draw[trait] ($(N)+({-0.3*cos(65)},{-0.3*sin(65)})$)--($(M)+({0.3*cos(65)},{0.3*sin(65)})$);
+\point[above]{E}{E}\point[above]{F}{F}\point[below]{G}{G}\point[below]{H}{H}
+\point[above left]{A}{A}\point[below right]{B}{B}\point[left]{M}{M}\point[right]{N}{N}
+\end{tikzpicture}
+\end{center}
+\begin{souspoints}
+\item $\ang{EAB}=74\dg$ et $\ang{ABH}=74\dg$.
+\item $\ang{MAF}=105\dg$ et $\ang{ABH}=105\dg$.
+\item $\ang{FAB}=107\dg$ et $\ang{ABH}=73\dg$.
+\item $\ang{EAB}=81\dg$ et $\ang{ABH}=79\dg$.
+\item $\ang{FAB}=98\dg$ et $\ang{ABH}=98\dg$.
+\end{souspoints}
+\end{exercice}
+\begin{exercice}{16}{11}{2}{Les angles d'un trapèze}
+$ABCD$ est un trapèze de bases $\seg{AB}$ et $\seg{DC}$ : $\dte{AB}\parallel\dte{DC}$. On donne $\ang{DAB}=70\dg$ et $\ang{ABC}=115\dg$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0);
+\coordinate (D) at ({3*cos(70)},{3*sin(70)}); \coordinate (C) at ({6+3*sin(70)/tan(65)},{3*sin(70)});
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\pic[draw,"$70\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=B--A--D};
+\pic[draw,"$115\dg$",angle radius=6mm,angle eccentricity=1.8] {angle=C--B--A};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Prolonge $\seg{DC}$ au-delà de $D$ par un point $E$. Calcule $\ang{ADE}$, puis $\ang{ADC}$.
+\item Prolonge $\seg{DC}$ au-delà de $C$ par un point $F$. Calcule $\ang{BCF}$, puis $\ang{BCD}$.
+\item Vérifie que la somme des angles du trapèze vaut $360\dg$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{12}{2}{Les angles d'un parallélogramme}
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (D) at ({3*cos(58)},{3*sin(58)});
+\coordinate (C) at ($(B)+(D)$); \coordinate (E) at (6.8,0);
+\draw[constr] (B)--(E);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\pic[draw,"$58\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=B--A--D};
+\point[below left]{A}{A}\point[below]{B}{B}\point[above right]{C}{C}\point[above left]{D}{D}\point[below]{E}{E}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+$ABCD$ est un parallélogramme tel que $\ang{DAB}=58\dg$. On prolonge $\seg{AB}$ au-delà de $B$ par un point $E$.\par\smallskip
+\begin{questions}
+\item Calcule $\ang{CBE}$, puis $\ang{ABC}$.
+\item Calcule $\ang{BCD}$, puis $\ang{CDA}$.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{16}{13}{2}{Une chaîne de droites}
+Les droites $(d_1)$ et $(d_2)$ sont parallèles, la droite $(\Delta)$ est perpendiculaire à $(d_1)$ et la droite $(d_3)$ est parallèle à $(\Delta)$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (P) at (0,2); \coordinate (Q) at (1,2); \coordinate (R) at (0,2.8);
+\draw[trait] (-1,2)--(5,2) node[right] {$(d_1)$};
+\draw[trait] (-1,0)--(5,0) node[right] {$(d_2)$};
+\draw[trait] (0,-0.8)--(0,2.9) node[above] {$(\Delta)$};
+\draw[trait] (3,-0.8)--(3,2.9) node[above] {$(d_3)$};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=Q--P--R};
+\end{tikzpicture}
+\end{center}
+Démontre que $(\Delta)\perp(d_2)$, puis que $(d_3)\perp(d_1)$ et $(d_3)\perp(d_2)$. Cite chaque propriété utilisée.
+\end{exercice}
+\begin{exercice}{16}{14}{2}{Les rails du tramway}
+À Rabat, une route rectiligne $(\Delta)$ traverse les deux rails parallèles $(r_1)$ et $(r_2)$ du tramway en $A$ et $D$. Une autre route $(\Delta')$, parallèle à $(\Delta)$, les traverse en $B$ et $C$. On mesure $\ang{ADC}=38\dg$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (D) at (0,0); \coordinate (A) at ({1.6/tan(38)},1.6); \coordinate (C) at (3.5,0); \coordinate (B) at ({3.5+1.6/tan(38)},1.6);
+\draw[trait] (-1.2,1.6)--(7.2,1.6) node[right] {$(r_1)$};
+\draw[trait] (-1.2,0)--(7.2,0) node[right] {$(r_2)$};
+\draw[trait] ({-0.9*cos(38)},{-0.9*sin(38)})--($(A)+({0.9*cos(38)},{0.9*sin(38)})$) node[above] {$(\Delta)$};
+\draw[trait] ($(C)+({-0.9*cos(38)},{-0.9*sin(38)})$)--($(B)+({0.9*cos(38)},{0.9*sin(38)})$) node[above] {$(\Delta')$};
+\pic[draw,"$38\dg$",angle radius=8mm,angle eccentricity=1.45] {angle=C--D--A};
+\point[above left]{A}{A}\point[above left]{B}{B}\point[below right]{C}{C}\point[below right]{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Quelle est la nature du quadrilatère $ABCD$ ? Justifie.
+\item Calcule $\ang{DAB}$, puis $\ang{BCD}$ et $\ang{ABC}$. Justifie chaque réponse.
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{15}{2}{Un angle double de l'autre}
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (A) at ({2.2/tan(60)},2.2);
+\draw[trait] (-1.6,2.2)--(4,2.2) node[right] {$(d_1)$};
+\draw[trait] (-2.6,0)--(3,0) node[right] {$(d_2)$};
+\draw[trait] ({-1*cos(60)},{-1*sin(60)})--($(A)+({1*cos(60)},{1*sin(60)})$) node[above] {$(\Delta)$};
+\foreach \n/\b in {1/30,2/120,3/210,4/300} \node[font=\footnotesize] at ($(A)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\foreach \n/\b in {5/30,6/120,7/210,8/300} \node[font=\footnotesize] at ($(B)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\point[above left,xshift=-7pt,yshift=-2pt]{A}{A}\point[below right,xshift=7pt,yshift=2pt]{B}{B}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+Les droites $(d_1)$ et $(d_2)$ sont parallèles. L'angle 2 mesure le double de l'angle 1.\par\smallskip
+\begin{questions}
+\item Que vaut la somme de l'angle 1 et de l'angle 2 ? Déduis-en la mesure de chacun.
+\item Donne la mesure des angles 3 à 8.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{16}{16}{2}{Chercher l'erreur}
+Les angles sont numérotés comme dans l'exercice 4, mais cette fois on ne sait pas si $(d_1)$ et $(d_2)$ sont parallèles. Karim mesure les angles 2 et 8 : ils mesurent tous les deux $125\dg$. Il écrit : \og Les angles 2 et 8 sont correspondants et égaux, donc $(d_1)\parallel(d_2)$. \fg{}
+\begin{questions}
+\item Les angles 2 et 8 sont-ils correspondants ? Explique.
+\item Rédige un raisonnement correct pour conclure.
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{17}{2}{Construire un triangle et une parallèle}
+\begin{questions}
+\item Construis un triangle $ABC$ tel que $BC=6\U{cm}$, $\ang{ABC}=40\dg$ et $\ang{ACB}=75\dg$.
+\item Au rapporteur, construis la parallèle $(d)$ à $\dte{BC}$ passant par $A$. Place sur $(d)$ un point $P$ du côté de $B$ et un point $Q$ du côté de $C$.
+\item Calcule $\ang{PAB}$, $\ang{QAC}$ et $\ang{BAC}$.
+\end{questions}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{16}{18}{3}{La somme des angles d'un triangle}
+$ABC$ est un triangle quelconque. On trace la parallèle $(d)$ à $\dte{BC}$ passant par $A$ ; on place sur $(d)$ un point $P$ du côté de $B$ et un point $Q$ du côté de $C$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (B) at (0,0); \coordinate (C) at (5,0); \coordinate (A) at (1.8,2.6);
+\coordinate (P) at ($(A)+(-2.2,0)$); \coordinate (Q) at ($(A)+(2.4,0)$);
+\draw[trait] ($(P)+(-0.4,0)$)--($(Q)+(0.4,0)$) node[right] {$(d)$};
+\draw[trait] (A)--(B)--(C)--cycle;
+\point[below left]{B}{B}\point[below right]{C}{C}\point[above]{A}{A}\point[above]{P}{P}\point[above]{Q}{Q}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Démontre que $\ang{PAB}=\ang{ABC}$ et que $\ang{QAC}=\ang{ACB}$.
+\item Déduis-en que $\ang{ABC}+\ang{BAC}+\ang{ACB}=180\dg$.
+\item Application : si $\ang{ABC}=55\dg$ et $\ang{ACB}=65\dg$, calcule $\ang{PAB}$, $\ang{QAC}$ et $\ang{BAC}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{19}{3}{L'angle en zigzag}
+Les droites $(d_1)$ et $(d_2)$ sont parallèles. $A$ et $E$ sont sur $(d_1)$, $B$ et $F$ sont sur $(d_2)$, et le point $M$ est entre les deux droites.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (A) at (0,3); \coordinate (E) at (4,3); \coordinate (F) at (4,0);
+\coordinate (M) at (2.5,{3-2.5*tan(40)}); \coordinate (B) at ({2.5-(3-2.5*tan(40))/tan(35)},0);
+\draw[trait] (-1,3)--(4.8,3) node[right] {$(d_1)$};
+\draw[trait] (-1,0)--(4.8,0) node[right] {$(d_2)$};
+\draw[trait] (A)--(M)--(B);
+\pic[draw,"$40\dg$",angle radius=8mm,angle eccentricity=1.4] {angle=M--A--E};
+\pic[draw,"$35\dg$",angle radius=8mm,angle eccentricity=1.4] {angle=F--B--M};
+\pic[draw,"?",angle radius=5mm,angle eccentricity=1.6] {angle=A--M--B};
+\point[above]{A}{A}\point[above]{E}{E}\point[below]{B}{B}\point[below]{F}{F}\point[right]{M}{M}
+\end{tikzpicture}
+\end{center}
+Calcule $\ang{AMB}$.
+\aide{trace la parallèle à $(d_1)$ passant par $M$.}
+\end{exercice}
+\begin{exercice}{16}{20}{3}{Prouver un parallélisme dans un triangle}
+\begin{minipage}[c]{0.45\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.72]
+\coordinate (B) at (0,0); \coordinate (C) at (6,0);
+\coordinate (A) at ({6*sin(70)/sin(46)*cos(64)},{6*sin(70)/sin(46)*sin(64)});
+\coordinate (D) at ($0.55*(A)$); \coordinate (E) at ($0.55*(A)+(2.7,0)$);
+\draw[trait] (A)--(B)--(C)--cycle; \draw[trait] (D)--(E);
+\pic[draw,"$46\dg$",angle radius=5mm,angle eccentricity=1.6] {angle=B--A--C};
+\pic[draw,"$64\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=C--B--A};
+\pic[draw,"$70\dg$",angle radius=4mm,angle eccentricity=1.9] {angle=A--E--D};
+\point[above]{A}{A}\point[below left]{B}{B}\point[below right]{C}{C}\point[left]{D}{D}\point[right]{E}{E}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+Dans le triangle $ABC$, $\ang{BAC}=46\dg$ et $\ang{ABC}=64\dg$. $D$ est un point de $\seg{AB}$ et $E$ un point de $\seg{AC}$ tels que $\ang{AED}=70\dg$.\par\smallskip
+\begin{questions}
+\item Calcule $\ang{ACB}$.
+\item Démontre que $\dte{DE}\parallel\dte{BC}$.
+\item Déduis-en $\ang{ADE}$.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{16}{21}{3}{Bissectrice et triangle isocèle}
+Les droites $(d_1)$ et $(d_2)$ sont parallèles. $A$ est sur $(d_1)$, $B$ et $H$ sont sur $(d_2)$, et $\ang{ABH}=64\dg$. La bissectrice $\ddte{Bz}$ de l'angle $\ang{ABH}$ coupe $(d_1)$ en $C$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (H) at (5,0);
+\coordinate (A) at ({2.5/tan(64)},2.5); \coordinate (C) at ({2.5/tan(32)},2.5);
+\coordinate (z) at ({5.6*cos(32)},{5.6*sin(32)});
+\draw[trait] (-1,2.5)--(5.8,2.5) node[right] {$(d_1)$};
+\draw[trait] (-1,0)--(5.8,0) node[right] {$(d_2)$};
+\draw[trait] ({-0.6*cos(64)},{-0.6*sin(64)})--($(A)+({0.7*cos(64)},{0.7*sin(64)})$);
+\draw[trait] (B)--(z) node[right] {$z$};
+\pic[draw,angle radius=12mm] {angle=H--B--A};
+\node at ({2.05*cos(12)},{2.05*sin(12)}) {$64\dg$};
+\point[above left]{A}{A}\point[below]{B}{B}\point[below]{H}{H}\point[above left]{C}{C}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule $\ang{CBH}$ et $\ang{ABC}$.
+\item Calcule $\ang{ACB}$. Justifie.
+\item Quelle est la nature du triangle $ABC$ ? Si $AB=2,8\U{cm}$, que vaut $AC$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{22}{3}{Des droites presque parallèles}
+Les droites $(d_1)$ et $(d_2)$ sont coupées par une sécante en $A$ et en $B$. Elles se coupent en un point $I$, loin à gauche. On a $\ang{IAB}=50\dg$ et $\ang{ABH}=62\dg$, où $H$ est un point de $(d_2)$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.5]
+\coordinate (B) at (0,0); \coordinate (H) at (2.6,0);
+\coordinate (A) at ({2.5*cos(62)},{2.5*sin(62)});
+\coordinate (I) at ({2.5*cos(62)-2.5*sin(62)/tan(12)},0);
+\draw[trait] ($(I)+(-0.6,0)$)--(3.6,0) node[right] {$(d_2)$};
+\draw[trait] ($(I)+({-0.6*cos(12)},{-0.6*sin(12)})$)--($(A)+({2.4*cos(12)},{2.4*sin(12)})$) node[right] {$(d_1)$};
+\draw[trait] ({-0.8*cos(62)},{-0.8*sin(62)})--($(A)+({0.9*cos(62)},{0.9*sin(62)})$);
+\pic[draw,"$50\dg$",angle radius=8mm,angle eccentricity=1.5] {angle=I--A--B};
+\pic[draw,"$62\dg$",angle radius=8mm,angle eccentricity=1.5] {angle=H--B--A};
+\point[above left]{A}{A}\point[below right]{B}{B}\point[below]{H}{H}\point[below]{I}{I}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Pourquoi les droites $(d_1)$ et $(d_2)$ ne sont-elles pas parallèles ?
+\item Calcule $\ang{ABI}$, puis $\ang{AIB}$.
+\item Que deviendrait $\ang{AIB}$ si $\ang{IAB}$ mesurait $61\dg$ ? Et $62\dg$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{16}{23}{3}{Trouver la valeur qui rend parallèle}
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (A) at ({2.2/tan(60)},2.2);
+\draw[trait] (-1.6,2.2)--(4,2.2) node[right] {$(d_1)$};
+\draw[trait] (-2.6,0)--(3,0) node[right] {$(d_2)$};
+\draw[trait] ({-1*cos(60)},{-1*sin(60)})--($(A)+({1*cos(60)},{1*sin(60)})$) node[above] {$(\Delta)$};
+\foreach \n/\b in {1/30,2/120,3/210,4/300} \node[font=\footnotesize] at ($(A)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\foreach \n/\b in {5/30,6/120,7/210,8/300} \node[font=\footnotesize] at ($(B)+({0.7*cos(\b)},{0.7*sin(\b)})$) {\n};
+\point[above left,xshift=-7pt,yshift=-2pt]{A}{A}\point[below right,xshift=7pt,yshift=2pt]{B}{B}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+La figure est à main levée. Les angles 3 et 5 mesurent $(2x+16)\dg$ et $(3x-9)\dg$.\par\smallskip
+\begin{questions}
+\item Quelle est la position des angles 3 et 5 ?
+\item Trouve $x$ pour que $(d_1)$ et $(d_2)$ soient parallèles.
+\item Pour cette valeur de $x$, donne la mesure des huit angles.
+\end{questions}
+\end{minipage}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{16}{1}{1}{Repérer les angles}
+\begin{questions}
+\item Les angles alternes-internes sont entre $(d_1)$ et $(d_2)$, de part et d'autre de $(\Delta)$ : \rep{3 et 5} ; \rep{4 et 6}.
+\item Les angles correspondants sont du même côté de $(\Delta)$ et placés de la même façon : \rep{1 et 5} ; \rep{2 et 6} ; \rep{3 et 7} ; \rep{4 et 8}.
+\item On mesure environ \rep{$50\dg$} pour l'angle 3 et \rep{$62\dg$} pour l'angle 5 : ils ne sont pas égaux. Si les droites étaient parallèles, ces angles alternes-internes seraient égaux ; donc $(d_1)$ et $(d_2)$ \rep{ne sont pas parallèles}.
+\end{questions}
+\remarque{deux angles alternes-internes existent toujours, même si les droites ne sont pas parallèles ; ils ne sont égaux que si les droites sont parallèles.}
+\end{corrige}
+\begin{corrige}{16}{2}{1}{Vrai ou faux}
+\begin{questions}
+\item \vf{Vrai} : les deux angles sont entre les droites, de part et d'autre de la sécante.
+\item \vf{Vrai} : les deux sont au-dessus de leur droite, à droite de la sécante.
+\item \vf{Vrai} : entre les droites, $\ang{FAB}$ à droite de la sécante et $\ang{ABG}$ à gauche.
+\item \vf{Faux} : $\ang{EAM}$ est au-dessus de $(d_1)$ et $\ang{GBN}$ au-dessous de $(d_2)$. Le correspondant de $\ang{EAM}$ est \rep{$\ang{GBA}$}.
+\item \vf{Vrai} : les deux sont au-dessous de leur droite, à droite de la sécante.
+\item \vf{Faux} : ces deux angles sont du même côté de la sécante. L'alterne-interne de $\ang{EAB}$ est \rep{$\ang{ABH}$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{3}{1}{Angles opposés et supplémentaires}
+\begin{itemize}
+\item $\ang{x'Oy'}$ et $\ang{xOy}$ sont opposés par le sommet, donc $\ang{x'Oy'}=\rep{$72\dg$}$.
+\item $x$, $O$, $x'$ sont alignés, donc $\ang{xOy}+\ang{yOx'}=180\dg$ : $\ang{yOx'}=180\dg-72\dg=\rep{$108\dg$}$.
+\item $\ang{y'Ox}$ est opposé par le sommet à $\ang{yOx'}$, donc $\ang{y'Ox}=\rep{$108\dg$}$.
+\end{itemize}
+\remarque{les quatre angles font le tour du point $O$ : $72\dg+108\dg+72\dg+108\dg=360\dg$.}
+\end{corrige}
+\begin{corrige}{16}{4}{1}{Les huit angles}
+\begin{itemize}
+\item Angle 3 : opposé par le sommet à l'angle 1, donc \rep{$55\dg$}.
+\item Angle 2 : supplémentaire de l'angle 1, donc $180\dg-55\dg=\rep{$125\dg$}$ ; angle 4 : opposé par le sommet à l'angle 2, donc \rep{$125\dg$}.
+\item Les droites sont parallèles, donc les angles correspondants sont égaux : angle 5 $=$ angle 1 $=\rep{$55\dg$}$, angle 6 $=$ angle 2 $=\rep{$125\dg$}$, angle 7 $=$ angle 3 $=\rep{$55\dg$}$, angle 8 $=$ angle 4 $=\rep{$125\dg$}$.
+\end{itemize}
+\remarque{on vérifie avec les angles alternes-internes : angle 3 $=$ angle 5 $=55\dg$ et angle 4 $=$ angle 6 $=125\dg$.}
+\end{corrige}
+\begin{corrige}{16}{5}{1}{Utiliser des droites parallèles}
+\begin{itemize}
+\item $M$, $A$, $B$ sont alignés : $\ang{EAB}=180\dg-110\dg=\rep{$70\dg$}$.
+\item $\ang{ABH}$ et $\ang{EAB}$ sont alternes-internes et $(EF)\parallel(GH)$, donc $\ang{ABH}=\rep{$70\dg$}$.
+\item $\ang{GBA}$ et $\ang{EAM}$ sont correspondants et les droites sont parallèles, donc $\ang{GBA}=\rep{$110\dg$}$.
+\item $\ang{HBN}$ et $\ang{GBA}$ sont opposés par le sommet, donc $\ang{HBN}=\rep{$110\dg$}$.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{16}{6}{1}{Parallèles ou non}
+\begin{souspoints}
+\item Les deux angles de $47\dg$ sont du même côté de la sécante et placés de la même façon : ils sont correspondants. Ils sont égaux, donc $(d_1)$ et $(d_2)$ sont \rep{parallèles}.
+\item Les angles de $52\dg$ et de $60\dg$ sont alternes-internes. Si les droites étaient parallèles, ils seraient égaux ; or $52\dg\neq60\dg$, donc $(d_1)$ et $(d_2)$ \rep{ne sont pas parallèles}.
+\end{souspoints}
+\end{corrige}
+\begin{corrige}{16}{7}{1}{Parallélisme et perpendicularité}
+\begin{questions}
+\item \rep{$(d_1)\parallel(d_2)$} : deux droites parallèles à une même droite sont parallèles.
+\item \rep{$(d_1)\parallel(d_2)$} : deux droites perpendiculaires à une même droite sont parallèles.
+\item \rep{$(\Delta)\perp(d_2)$} : une droite perpendiculaire à l'une de deux parallèles est perpendiculaire à l'autre.
+\item ces deux droites \rep{sont parallèles}.
+\item \rep{sont égaux}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\draw[trait] (0,0)--(3.6,0) node[right] {$(d_2)$} (0,1)--(3.6,1) node[right] {$(d_1)$} (0,2)--(3.6,2) node[right] {$(\Delta)$};
+\node[font=\sffamily\bfseries] at (-0.5,2.4) {1.};
+\begin{scope}[xshift=6.2cm]
+\coordinate (P) at (1,0); \coordinate (Q) at (2.6,0); \coordinate (R) at (1,1.8); \coordinate (S) at (2.6,1.8);
+\coordinate (T) at (0,0); \coordinate (U) at (0,1.8);
+\draw[trait] (1,-0.5)--(1,2.4) node[above] {$(d_1)$} (2.6,-0.5)--(2.6,2.4) node[above] {$(d_2)$};
+\draw[trait] (-0.3,0)--(3.6,0) node[right] {$(\Delta)$};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=Q--P--R};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=P--Q--S};
+\node[font=\sffamily\bfseries] at (-0.5,2.4) {2.};
+\end{scope}
+\begin{scope}[xshift=12.2cm]
+\coordinate (P) at (1.2,0); \coordinate (Q) at (2.6,0); \coordinate (R) at (1.2,1.4); \coordinate (S) at (2.6,1.4);
+\draw[trait] (-0.3,0)--(3.4,0) node[right] {$(d_2)$} (-0.3,1.4)--(3.4,1.4) node[right] {$(d_1)$};
+\draw[trait] (1.2,-0.5)--(1.2,2.2) node[above] {$(\Delta)$};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=S--R--P};
+\pic[draw,angle radius=2.2mm,line width=0.5pt]{right angle=Q--P--R};
+\node[font=\sffamily\bfseries] at (-0.5,2.4) {3.};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{16}{8}{1}{Construire une parallèle au rapporteur}
+\begin{questions}
+\item et 2. Figure terminée : en $A$, on place le centre du rapporteur et on reporte l'angle de $55\dg$ du même côté de $(\Delta)$ et dans la même position qu'en $B$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0); \coordinate (A) at ({3*cos(55)},{3*sin(55)});
+\coordinate (H) at (1.6,0); \coordinate (F) at ($(A)+(1.6,0)$); \coordinate (M) at ($(A)+({0.9*cos(55)},{0.9*sin(55)})$);
+\draw[trait] (-1.8,0)--(4.2,0) node[right] {$(d)$};
+\draw[trait,chap] ($(A)+(-3.2,0)$)--($(A)+(2.6,0)$) node[right] {$(d')$};
+\draw[trait] ({-0.8*cos(55)},{-0.8*sin(55)})--(M) node[above] {$(\Delta)$};
+\pic[draw,"$55\dg$",angle radius=6mm,angle eccentricity=1.7] {angle=H--B--A};
+\pic[draw,"$55\dg$",angle radius=6mm,angle eccentricity=1.7] {angle=F--A--M};
+\point[above left]{A}{A}\point[below right]{B}{B}
+\end{tikzpicture}
+\end{center}
+\setcounter{questionsi}{2}
+\item Les droites $(d)$ et $(d')$ forment avec la sécante $(\Delta)$ deux angles correspondants égaux ($55\dg$), donc \rep{$(d')\parallel(d)$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{9}{2}{Un triangle entre deux parallèles}
+\begin{questions}
+\item Avec la sécante $\dte{AB}$, les angles $\ang{EAB}$ et $\ang{ABC}$ sont alternes-internes ; comme $(d_1)\parallel(d_2)$, $\ang{ABC}=\rep{$48\dg$}$.\\
+Avec la sécante $\dte{AC}$, $\ang{FAC}$ et $\ang{ACB}$ sont alternes-internes, donc $\ang{ACB}=\rep{$64\dg$}$.
+\item Dans le triangle $ABC$ : $\ang{BAC}=180\dg-(48\dg+64\dg)=\rep{$68\dg$}$.\\
+Les points $E$, $A$, $F$ sont alignés : $\ang{EAB}+\ang{BAC}+\ang{CAF}=180\dg$, donc $\ang{BAC}=180\dg-48\dg-64\dg=68\dg$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{10}{2}{Parallèles ou pas}
+\begin{souspoints}
+\item $\ang{EAB}$ et $\ang{ABH}$ sont alternes-internes et égaux : \rep{parallèles}.
+\item $\ang{MAF}$ et $\ang{ABH}$ sont correspondants et égaux : \rep{parallèles}.
+\item $E$, $A$, $F$ sont alignés : $\ang{EAB}=180\dg-107\dg=73\dg$. Les angles alternes-internes $\ang{EAB}$ et $\ang{ABH}$ sont égaux : \rep{parallèles}.
+\item Les angles alternes-internes $\ang{EAB}$ et $\ang{ABH}$ ne sont pas égaux ($81\dg\neq79\dg$) : \rep{non parallèles}.
+\item $\ang{EAB}=180\dg-98\dg=82\dg$ et $\ang{ABH}=98\dg$ : les angles alternes-internes ne sont pas égaux, donc les droites \rep{ne sont pas parallèles}. Attention : $\ang{FAB}$ et $\ang{ABH}$ ne sont ni alternes-internes ni correspondants.
+\end{souspoints}
+\end{corrige}
+\begin{corrige}{16}{11}{2}{Les angles d'un trapèze}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.7]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0);
+\coordinate (D) at ({3*cos(70)},{3*sin(70)}); \coordinate (C) at ({6+3*sin(70)/tan(65)},{3*sin(70)});
+\coordinate (E) at ($(D)+(-1.6,0)$); \coordinate (F) at ($(C)+(1.6,0)$);
+\draw[constr] (E)--(D) (C)--(F);
+\draw[trait] (A)--(B)--(C)--(D)--cycle;
+\pic[draw,"$70\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=B--A--D};
+\pic[draw,"$70\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=E--D--A};
+\pic[draw,"$115\dg$",angle radius=6mm,angle eccentricity=1.8] {angle=C--B--A};
+\pic[draw,"$115\dg$",angle radius=6mm,angle eccentricity=1.8] {angle=B--C--F};
+\point[below left]{A}{A}\point[below right]{B}{B}\point[above]{C}{C}\point[above]{D}{D}\point[above]{E}{E}\point[above]{F}{F}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item La sécante $\dte{AD}$ coupe les parallèles $\dte{AB}$ et $\dte{EC}$ ; $\ang{ADE}$ et $\ang{DAB}$ sont alternes-internes, donc $\ang{ADE}=\rep{$70\dg$}$. $E$, $D$, $C$ sont alignés : $\ang{ADC}=180\dg-70\dg=\rep{$110\dg$}$.
+\item Avec la sécante $\dte{BC}$, $\ang{BCF}$ et $\ang{ABC}$ sont alternes-internes, donc $\ang{BCF}=\rep{$115\dg$}$ et $\ang{BCD}=180\dg-115\dg=\rep{$65\dg$}$.
+\item $70\dg+115\dg+65\dg+110\dg=\rep{$360\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{12}{2}{Les angles d'un parallélogramme}
+\begin{questions}
+\item $\dte{AD}\parallel\dte{BC}$ (côtés opposés d'un parallélogramme) et la sécante $\dte{AE}$ les coupe : $\ang{CBE}$ et $\ang{DAB}$ sont correspondants, donc $\ang{CBE}=\rep{$58\dg$}$. $A$, $B$, $E$ sont alignés : $\ang{ABC}=180\dg-58\dg=\rep{$122\dg$}$.
+\item $\dte{DC}\parallel\dte{AB}$ et la sécante $\dte{BC}$ les coupe : $\ang{BCD}$ et $\ang{CBE}$ sont alternes-internes, donc $\ang{BCD}=\rep{$58\dg$}$. Enfin $\ang{CDA}=360\dg-(58\dg+122\dg+58\dg)=\rep{$122\dg$}$.
+\end{questions}
+\remarque{on retrouve que les angles opposés d'un parallélogramme ont la même mesure.}
+\end{corrige}
+\begin{corrige}{16}{13}{2}{Une chaîne de droites}
+\begin{itemize}
+\item $(d_1)\parallel(d_2)$ et $(\Delta)\perp(d_1)$. Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre : \rep{$(\Delta)\perp(d_2)$}.
+\item $(\Delta)\parallel(d_3)$ et $(d_1)\perp(\Delta)$. Avec la même propriété : \rep{$(d_1)\perp(d_3)$}.
+\item $(d_1)\parallel(d_2)$ et $(d_3)\perp(d_1)$, donc \rep{$(d_3)\perp(d_2)$}.
+\end{itemize}
+\end{corrige}
+\begin{corrige}{16}{14}{2}{Les rails du tramway}
+\begin{questions}
+\item $\dte{AB}\parallel\dte{DC}$ (les rails) et $\dte{AD}\parallel\dte{BC}$ (les routes) : ses côtés opposés sont parallèles, $ABCD$ est un \rep{parallélogramme}.
+\item On place $K$ sur $(r_1)$ à gauche de $A$, et $L$ sur $(r_2)$ à droite de $C$.\\
+Sécante $(\Delta)$ et rails parallèles : $\ang{KAD}$ et $\ang{ADC}$ sont alternes-internes, donc $\ang{KAD}=38\dg$ ; $K$, $A$, $B$ sont alignés, donc $\ang{DAB}=180\dg-38\dg=\rep{$142\dg$}$.\\
+Sécante $(r_1)$ et routes parallèles : $\ang{ABC}$ et $\ang{KAD}$ sont correspondants, donc $\ang{ABC}=\rep{$38\dg$}$.\\
+Sécante $(r_2)$ et routes parallèles : $\ang{BCL}$ et $\ang{ADC}$ sont correspondants, donc $\ang{BCL}=38\dg$ ; $D$, $C$, $L$ sont alignés, donc $\ang{BCD}=180\dg-38\dg=\rep{$142\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{15}{2}{Un angle double de l'autre}
+\begin{questions}
+\item Les angles 1 et 2 sont supplémentaires (leurs côtés non communs forment la droite $(d_1)$) : leur somme vaut $180\dg$. Si l'angle 1 mesure $x$, l'angle 2 mesure $2x$ et $x+2x=180$, soit $3x=180$ et $x=60$.\\
+Angle 1 $=\rep{$60\dg$}$ et angle 2 $=\rep{$120\dg$}$.
+\item Angles opposés par le sommet : angle 3 $=60\dg$ et angle 4 $=120\dg$.\\
+Angles correspondants (droites parallèles) : angle 5 $=60\dg$, angle 6 $=120\dg$, angle 7 $=60\dg$, angle 8 $=120\dg$.\\
+Les angles 1, 3, 5, 7 mesurent \rep{$60\dg$} ; les angles 2, 4, 6, 8 mesurent \rep{$120\dg$}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{16}{2}{Chercher l'erreur}
+\begin{questions}
+\item \vf{Non} : l'angle 2 est au-dessus de $(d_1)$, à gauche de la sécante ; l'angle 8 est au-dessous de $(d_2)$, à droite de la sécante. Ils ne sont ni correspondants ni alternes-internes : l'erreur est dans le nom des angles.
+\item Les angles 6 et 8 sont opposés par le sommet, donc l'angle 6 mesure aussi $125\dg$. Les angles 2 et 6 sont correspondants et égaux ($125\dg$), donc \rep{$(d_1)\parallel(d_2)$}. La conclusion de Karim est juste, mais sa justification est fausse.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{17}{2}{Construire un triangle et une parallèle}
+\begin{questions}
+\item et 2. On trace $\seg{BC}$, puis au rapporteur les demi-droites qui font $40\dg$ en $B$ et $75\dg$ en $C$ : elles se coupent en $A$. En $A$, on reporte un angle de $40\dg$ avec $\dte{AB}$ en position alterne-interne : on obtient $(d)$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.6]
+\coordinate (B) at (0,0); \coordinate (C) at (6,0);
+\coordinate (A) at ({6*sin(75)/sin(65)*cos(40)},{6*sin(75)/sin(65)*sin(40)});
+\coordinate (P) at ($(A)+(-3.2,0)$); \coordinate (Q) at ($(A)+(2.6,0)$);
+\draw[trait,chap] ($(P)+(-0.4,0)$)--($(Q)+(0.4,0)$) node[right] {$(d)$};
+\draw[trait] (A)--(B)--(C)--cycle;
+\pic[draw,"$40\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=C--B--A};
+\pic[draw,"$75\dg$",angle radius=6mm,angle eccentricity=1.75] {angle=A--C--B};
+\pic[draw,"$40\dg$",angle radius=7mm,angle eccentricity=1.6] {angle=P--A--B};
+\pic[draw,"$75\dg$",angle radius=6mm,angle eccentricity=1.75] {angle=C--A--Q};
+\point[below left]{B}{B}\point[below right]{C}{C}\point[above]{A}{A}\point[above]{P}{P}\point[above]{Q}{Q}
+\end{tikzpicture}
+\end{center}
+\setcounter{questionsi}{2}
+\item $(d)\parallel\dte{BC}$. Avec la sécante $\dte{AB}$, $\ang{PAB}$ et $\ang{ABC}$ sont alternes-internes : $\ang{PAB}=\rep{$40\dg$}$. Avec la sécante $\dte{AC}$ : $\ang{QAC}=\ang{ACB}=\rep{$75\dg$}$.\\
+$P$, $A$, $Q$ sont alignés : $\ang{BAC}=180\dg-40\dg-75\dg=\rep{$65\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{18}{3}{La somme des angles d'un triangle}
+\begin{questions}
+\item $(d)\parallel\dte{BC}$. La sécante $\dte{AB}$ forme les angles alternes-internes $\ang{PAB}$ et $\ang{ABC}$, donc $\ang{PAB}=\ang{ABC}$. De même, avec la sécante $\dte{AC}$, $\ang{QAC}=\ang{ACB}$.
+\item $P$, $A$, $Q$ sont alignés, donc $\ang{PAB}+\ang{BAC}+\ang{QAC}=180\dg$. En remplaçant : \rep{$\ang{ABC}+\ang{BAC}+\ang{ACB}=180\dg$}. La somme des angles d'un triangle vaut toujours $180\dg$.
+\item $\ang{PAB}=\rep{$55\dg$}$, $\ang{QAC}=\rep{$65\dg$}$ et $\ang{BAC}=180\dg-55\dg-65\dg=\rep{$60\dg$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{19}{3}{L'angle en zigzag}
+On trace la droite passant par $M$ et parallèle à $(d_1)$ ; on place sur elle un point $P$, à gauche de $M$. Elle est aussi parallèle à $(d_2)$ (deux droites parallèles à une même droite sont parallèles).
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (A) at (0,3); \coordinate (E) at (4,3); \coordinate (F) at (4,0);
+\coordinate (M) at (2.5,{3-2.5*tan(40)}); \coordinate (B) at ({2.5-(3-2.5*tan(40))/tan(35)},0);
+\coordinate (P) at ($(M)+(-2.6,0)$);
+\draw[trait] (-1,3)--(4.8,3) node[right] {$(d_1)$};
+\draw[trait] (-1,0)--(4.8,0) node[right] {$(d_2)$};
+\draw[trait,chap] ($(P)+(-0.4,0)$)--($(M)+(1.6,0)$);
+\draw[trait] (A)--(M)--(B);
+\pic[draw,"$40\dg$",angle radius=8mm,angle eccentricity=1.4] {angle=M--A--E};
+\pic[draw,"$35\dg$",angle radius=8mm,angle eccentricity=1.4] {angle=F--B--M};
+\pic[draw,"$40\dg$",angle radius=8mm,angle eccentricity=1.4] {angle=A--M--P};
+\pic[draw,"$35\dg$",angle radius=8mm,angle eccentricity=1.4] {angle=P--M--B};
+\point[above]{A}{A}\point[above]{E}{E}\point[below]{B}{B}\point[below]{F}{F}\point[above right]{M}{M}\point[above]{P}{P}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+\begin{itemize}
+\item Sécante $\dte{AM}$ : $\ang{AMP}$ et $\ang{MAE}$ sont alternes-internes, donc $\ang{AMP}=40\dg$.
+\item Sécante $\dte{BM}$ : $\ang{PMB}$ et $\ang{MBF}$ sont alternes-internes, donc $\ang{PMB}=35\dg$.
+\item $\ang{AMB}=\ang{AMP}+\ang{PMB}=40\dg+35\dg=\rep{$75\dg$}$.
+\end{itemize}
+\end{minipage}
+\end{corrige}
+\begin{corrige}{16}{20}{3}{Prouver un parallélisme dans un triangle}
+\begin{questions}
+\item Dans le triangle $ABC$ : $\ang{ACB}=180\dg-(46\dg+64\dg)=\rep{$70\dg$}$.
+\item Les droites $\dte{DE}$ et $\dte{BC}$ sont coupées par la sécante $\dte{AC}$. Les angles $\ang{AED}$ et $\ang{ACB}$ sont correspondants (du même côté de $\dte{AC}$, au-dessus de chaque droite) et égaux ($70\dg$), donc \rep{$\dte{DE}\parallel\dte{BC}$}.
+\item Avec la sécante $\dte{AB}$, $\ang{ADE}$ et $\ang{ABC}$ sont correspondants et les droites sont parallèles, donc $\ang{ADE}=\rep{$64\dg$}$.\\
+Vérification dans le triangle $ADE$ : $46\dg+64\dg+70\dg=180\dg$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{21}{3}{Bissectrice et triangle isocèle}
+\begin{questions}
+\item La bissectrice partage l'angle en deux angles égaux : $\ang{CBH}=\ang{ABC}=64\dg\div2=\rep{$32\dg$}$.
+\item Les droites $(d_1)$ et $(d_2)$ sont parallèles et coupées par la sécante $\dte{BC}$ : $\ang{ACB}$ et $\ang{CBH}$ sont alternes-internes, donc $\ang{ACB}=\rep{$32\dg$}$.
+\item $\ang{ABC}=\ang{ACB}=32\dg$ : le triangle $ABC$ a deux angles égaux, il est \rep{isocèle en $A$}. Donc $AC=AB=\rep{$2,8\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{22}{3}{Des droites presque parallèles}
+\begin{questions}
+\item $\ang{IAB}$ et $\ang{ABH}$ sont alternes-internes. S'ils étaient parallèles, ces angles seraient égaux ; or $50\dg\neq62\dg$, donc les droites \rep{ne sont pas parallèles}.
+\item $I$, $B$, $H$ sont alignés : $\ang{ABI}=180\dg-62\dg=\rep{$118\dg$}$.\\
+Dans le triangle $AIB$ : $\ang{AIB}=180\dg-(50\dg+118\dg)=\rep{$12\dg$}$. C'est l'écart $62\dg-50\dg$.
+\item Avec $61\dg$ : $\ang{AIB}=180\dg-(61\dg+118\dg)=\rep{$1\dg$}$, le point $I$ est très loin. Avec $62\dg$, les angles alternes-internes sont égaux : les droites sont parallèles et \rep{le point $I$ n'existe pas}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{16}{23}{3}{Trouver la valeur qui rend parallèle}
+\begin{questions}
+\item Les angles 3 et 5 sont \rep{alternes-internes}.
+\item Les droites sont parallèles si et seulement si ces angles sont égaux : $2x+16=3x-9$, donc $16+9=3x-2x$ et \rep{$x=25$}. Vérification : $2\times25+16=66$ et $3\times25-9=66$.
+\item Les angles 3 et 5 mesurent $66\dg$. Avec les angles opposés par le sommet et les angles correspondants : les angles 1, 3, 5, 7 mesurent \rep{$66\dg$} ; les angles 2, 4, 6, 8 mesurent $180\dg-66\dg=\rep{$114\dg$}$.
+\end{questions}
+\end{corrige}

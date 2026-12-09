@@ -1,0 +1,631 @@
+% Fichier généré par generer.py depuis sources/ch09.tex : ne pas modifier
+\debutchapitre{9}{Angles d'un triangle et triangles particuliers}{1}{sarcelle}{Géométrie}
+\begin{objectifs}
+\begin{itemize}
+\item Nommer un angle, reconnaître sa nature, le mesurer et le tracer avec un rapporteur.
+\item Reconnaître des angles adjacents, complémentaires, supplémentaires, opposés par le sommet.
+\item Utiliser la somme des angles d'un triangle pour calculer une mesure d'angle.
+\item Connaître les propriétés du triangle rectangle, du triangle isocèle et du triangle équilatéral.
+\item Construire un triangle et savoir, avec l'inégalité triangulaire, s'il est constructible.
+\end{itemize}
+\end{objectifs}
+\begin{essentiel}
+\regle{Angles}
+Un angle est formé de deux demi-droites de même origine : l'origine est le \textbf{sommet}, les demi-droites sont les \textbf{côtés}. On note $\ang{xOy}$ ou $\ang{AOB}$ (le sommet au milieu). Il se mesure en degrés avec un rapporteur.
+\begin{center}
+\begin{tabular}{@{}llllll@{}}
+\textbf{nul} & \textbf{aigu} & \textbf{droit} & \textbf{obtus} & \textbf{plat} & \textbf{plein}\\
+$0\dg$ & entre $0\dg$ et $90\dg$ & $90\dg$ & entre $90\dg$ et $180\dg$ & $180\dg$ & $360\dg$
+\end{tabular}
+\end{center}
+Deux angles sont \textbf{adjacents} s'ils ont le même sommet, un côté commun et s'ils sont de part et d'autre de ce côté commun. Deux angles sont \textbf{complémentaires} si leur somme est $90\dg$, \textbf{supplémentaires} si leur somme est $180\dg$. Deux angles \textbf{opposés par le sommet} (côtés dans le prolongement l'un de l'autre) ont la même mesure.
+\regle{Angles d'un triangle}
+Dans un triangle $ABC$ : $\ang{A}+\ang{B}+\ang{C}=180\dg$.\\
+\textbf{Rectangle} en $A$ : $\ang{A}=90\dg$ et ses deux angles aigus sont complémentaires.\\
+\textbf{Isocèle} en $A$ ($AB=AC$) : les angles à la base sont égaux, $\ang{B}=\ang{C}$. Inversement, un triangle qui a deux angles égaux est isocèle.\\
+\textbf{Équilatéral} (trois côtés égaux) : ses trois angles mesurent $60\dg$. Inversement, un triangle qui a trois angles de $60\dg$ est équilatéral.
+\regle{Inégalité triangulaire et construction}
+Pour trois points $A$, $B$, $C$ : $AB\leqslant AC+CB$, avec égalité seulement si $C\in\seg{AB}$.\\
+Un triangle est \textbf{constructible} si la plus grande longueur est strictement inférieure à la somme des deux autres. On le construit avec trois longueurs (règle et compas), deux longueurs et l'angle compris entre elles, ou une longueur et ses deux angles adjacents (règle et rapporteur).
+\end{essentiel}
+\clearpage
+\partieniveau{1}
+\begin{exercice}{9}{1}{1}{Le vocabulaire des angles}
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (O) at (0,0);
+\coordinate (A) at ({4*cos(5)},{4*sin(5)});
+\coordinate (B) at ({2.2*cos(60)},{2.2*sin(60)});
+\coordinate (C) at ({3.6*cos(60)},{3.6*sin(60)});
+\coordinate (M) at ({2.4*cos(30)},{2.4*sin(30)});
+\coordinate (N) at ({2*cos(110)},{2*sin(110)});
+\draw[trait] (O) -- ($(A)!-6mm!(O)$);
+\draw[trait] (O) -- ($(C)!-6mm!(O)$);
+\pic[draw,angle radius=7mm] {angle=A--O--B};
+\point[below left]{O}{O} \point[below]{A}{A} \point[left]{B}{B} \point[left]{C}{C}
+\point[right]{M}{M} \point[left]{N}{N}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Quel est le sommet de l'angle $\ang{AOB}$ ? Quels sont ses côtés ?
+\item Donne trois autres noms de cet angle.
+\item Le point $M$ est-il à l'intérieur de l'angle $\ang{AOB}$ ? et le point $N$ ?
+\item Mesure l'angle $\ang{AOB}$ avec ton rapporteur. Quelle est sa nature ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{2}{1}{La nature d'un angle}
+Donne la nature (nul, aigu, droit, obtus, plat ou plein) de chaque angle.
+\begin{center}
+\begin{tabular}{llll}
+$\ang{A}=35\dg$ & $\ang{B}=90\dg$ & $\ang{C}=147\dg$ & $\ang{D}=0\dg$\\[3pt]
+$\ang{E}=180\dg$ & $\ang{F}=89\dg$ & $\ang{G}=360\dg$ & $\ang{H}=91\dg$
+\end{tabular}
+\end{center}
+\end{exercice}
+\begin{exercice}{9}{3}{1}{Mesurer des angles}
+Mesure chaque angle avec ton rapporteur et donne sa nature.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.9]
+\coordinate (O) at (0,0);
+\coordinate (X) at ({2.6*cos(10)},{2.6*sin(10)});
+\coordinate (Y) at ({2.6*cos(50)},{2.6*sin(50)});
+\draw[trait] (X) -- (O) -- (Y);
+\pic[draw,angle radius=6mm] {angle=X--O--Y};
+\point[below]{O}{O} \node[right] at (X) {$x$}; \node[above] at (Y) {$y$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.9]
+\coordinate (B) at (0,0);
+\coordinate (A) at ({2.4*cos(160)},{2.4*sin(160)});
+\coordinate (C) at ({2.4*cos(35)},{2.4*sin(35)});
+\draw[trait] (A) -- (B) -- (C);
+\pic[draw,angle radius=5mm] {angle=C--B--A};
+\point[below]{B}{B} \point[below]{A}{A} \point[below]{C}{C}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.9]
+\coordinate (E) at (0,0);
+\coordinate (D) at ({2.4*cos(-20)},{2.4*sin(-20)});
+\coordinate (F) at ({2.4*cos(55)},{2.4*sin(55)});
+\draw[trait] (D) -- (E) -- (F);
+\pic[draw,angle radius=6mm] {angle=D--E--F};
+\point[left]{E}{E} \point[below]{D}{D} \point[right]{F}{F}
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+\begin{exercice}{9}{4}{1}{Tracer des angles}
+Trace avec ton rapporteur : un angle $\ang{xOy}$ de $65\dg$, un angle $\ang{ABC}$ de $130\dg$ et un angle $\ang{EFG}$ de $25\dg$. Donne la nature de chacun.
+\end{exercice}
+\begin{exercice}{9}{5}{1}{Complémentaire ou supplémentaire}
+\begin{questions}
+\item Calcule la mesure de l'angle complémentaire d'un angle de $35\dg$, puis d'un angle de $72\dg$.
+\item Calcule la mesure de l'angle supplémentaire d'un angle de $35\dg$, de $110\dg$, puis de $90\dg$.
+\item Des angles de $48\dg$ et $42\dg$ sont-ils complémentaires ? Des angles de $125\dg$ et $65\dg$ sont-ils supplémentaires ?
+\item Un angle obtus peut-il avoir un angle complémentaire ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{6}{1}{Le troisième angle}
+Dans chaque cas, calcule la mesure du troisième angle du triangle $ABC$.
+\begin{questions}
+\item $\ang{A}=50\dg$ et $\ang{B}=60\dg$.
+\item $\ang{A}=35\dg$ et $\ang{B}=105\dg$.
+\item $\ang{A}=90\dg$ et $\ang{B}=27\dg$.
+\item $\ang{A}=\ang{B}=45\dg$.
+\item Peut-on avoir un triangle avec $\ang{A}=120\dg$ et $\ang{B}=75\dg$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{7}{1}{Angles opposés par le sommet}
+Les droites $\dte{AA'}$ et $\dte{BB'}$ se coupent en $O$, et $\ang{AOB}=38\dg$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (O) at (0,0);
+\coordinate (A) at ({2.6*cos(10)},{2.6*sin(10)});
+\coordinate (B) at ({2.6*cos(48)},{2.6*sin(48)});
+\coordinate (Ap) at ({2.6*cos(190)},{2.6*sin(190)});
+\coordinate (Bp) at ({2.6*cos(228)},{2.6*sin(228)});
+\draw[trait] (Ap) -- (A);
+\draw[trait] (Bp) -- (B);
+\pic[draw,angle radius=8mm,pic text={$38\dg$},angle eccentricity=1.5] {angle=A--O--B};
+\point[below right]{O}{O} \point[below]{A}{A} \point[right]{B}{B} \point[above]{Ap}{A'} \point[left]{Bp}{B'}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Cite deux angles opposés par le sommet, puis deux angles adjacents supplémentaires.
+\item Calcule $\ang{BOA'}$, $\ang{A'OB'}$ et $\ang{B'OA}$. Justifie chaque réponse.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{8}{1}{Reconnaître un triangle particulier}
+Donne la nature de chaque triangle. Justifie.
+\begin{questions}
+\item Ses angles mesurent $60\dg$, $60\dg$ et $60\dg$.
+\item Ses côtés mesurent $5\U{cm}$, $5\U{cm}$ et $7\U{cm}$.
+\item Ses angles mesurent $90\dg$, $30\dg$ et $60\dg$.
+\item Deux de ses angles mesurent $40\dg$ et $70\dg$.
+\item Deux de ses angles mesurent $45\dg$ et $90\dg$.
+\item Ses côtés mesurent $6\U{cm}$, $6\U{cm}$ et $6\U{cm}$.
+\end{questions}
+\end{exercice}
+\partieniveau{2}
+\begin{exercice}{9}{9}{2}{Angles adjacents}
+Sur la figure, $\ang{xOy}=30\dg$, $\ang{yOz}=50\dg$ et $\ang{zOt}=60\dg$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (O) at (0,0);
+\coordinate (X) at (3.2,0);
+\coordinate (Y) at ({3.2*cos(30)},{3.2*sin(30)});
+\coordinate (Z) at ({3.2*cos(80)},{3.2*sin(80)});
+\coordinate (T) at ({3.2*cos(140)},{3.2*sin(140)});
+\draw[trait] (O) -- (X) (O) -- (Y) (O) -- (Z) (O) -- (T);
+\pic[draw,angle radius=12mm,pic text={$30\dg$},angle eccentricity=1.3] {angle=X--O--Y};
+\pic[draw,angle radius=9mm,pic text={$50\dg$},angle eccentricity=1.45] {angle=Y--O--Z};
+\pic[draw,angle radius=7mm,pic text={$60\dg$},angle eccentricity=1.6] {angle=Z--O--T};
+\point[below]{O}{O}
+\node[right] at (X) {$x$}; \node[above right] at (Y) {$y$}; \node[above] at (Z) {$z$}; \node[above left] at (T) {$t$};
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Les angles $\ang{xOy}$ et $\ang{yOz}$ sont-ils adjacents ? Et les angles $\ang{xOy}$ et $\ang{xOz}$ ? Justifie.
+\item Cite une autre paire d'angles adjacents.
+\item Calcule $\ang{xOz}$, $\ang{yOt}$ et $\ang{xOt}$.
+\item Parmi ces angles, lesquels sont aigus ? obtus ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{10}{2}{Calculer des angles autour d'un point}
+Les points $A$, $O$ et $B$ sont alignés, $\ang{AOC}=125\dg$ et $\ang{COD}=90\dg$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-3,0);
+\coordinate (B) at (3,0);
+\coordinate (C) at ({3*cos(55)},{3*sin(55)});
+\coordinate (D) at ({3*cos(-35)},{3*sin(-35)});
+\draw[trait] (A) -- (B);
+\draw[trait] (O) -- (C) (O) -- (D);
+\pic[draw,angle radius=7mm,pic text={$125\dg$},angle eccentricity=1.7] {angle=C--O--A};
+\draw[line width=0.5pt] ($(O)!2.2mm!(D)$) -- ($(O)!2.2mm!(D)+(O)!2.2mm!(C)-(O)$) -- ($(O)!2.2mm!(C)$);
+\point[below left]{O}{O} \point[below]{A}{A} \point[above]{B}{B} \point[right]{C}{C} \point[right]{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule $\ang{COB}$.
+\item Calcule $\ang{BOD}$, puis $\ang{AOD}$.
+\item Cite deux angles complémentaires et deux paires d'angles supplémentaires de la figure.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{11}{2}{Angles d'un triangle isocèle}
+\begin{minipage}[c]{0.62\linewidth}
+\begin{questions}
+\item $ABC$ est un triangle isocèle en $A$ tel que $\ang{BAC}=40\dg$ (figure ci-contre). Calcule $\ang{ABC}$ et $\ang{ACB}$.
+\item $EFG$ est un triangle isocèle en $E$ tel que $\ang{EFG}=52\dg$. Calcule $\ang{EGF}$ et $\ang{FEG}$.
+\item $RST$ est un triangle isocèle en $R$ tel que $\ang{SRT}=90\dg$. Calcule ses deux autres angles.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[fig,scale=0.55]
+\coordinate (B) at (0,0);
+\coordinate (C) at (4,0);
+\coordinate (A) at (2,{2*tan(70)});
+\draw[trait] (A) -- (B) -- (C) -- cycle;
+\draw[code1] (A) -- (B); \draw[code1] (A) -- (C);
+\pic[draw,angle radius=9mm,pic text={\footnotesize$40\dg$},angle eccentricity=1.4] {angle=B--A--C};
+\point[left]{B}{B} \point[right]{C}{C} \point[above]{A}{A}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+\begin{exercice}{9}{12}{2}{Angles d'un triangle rectangle}
+\begin{questions}
+\item $ABC$ est un triangle rectangle en $A$ tel que $\ang{ABC}=34\dg$. Calcule $\ang{ACB}$.
+\item $KLM$ est un triangle rectangle en $K$ et $\ang{KLM}=\ang{KML}$. Calcule ces deux angles.
+\item Un triangle peut-il avoir deux angles droits ? un angle droit et un angle obtus ? Explique.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{13}{2}{Construire un triangle avec trois longueurs}
+\begin{questions}
+\item Vérifie qu'on peut construire un triangle $ABC$ tel que $AB=6\U{cm}$, $AC=4\U{cm}$ et $BC=5\U{cm}$.
+\item Construis-le avec la règle et le compas, en écrivant les étapes.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{14}{2}{Deux côtés et un angle}
+\begin{questions}
+\item Construis un triangle $IJK$ tel que $IJ=IK=4,5\U{cm}$ et $\ang{JIK}=40\dg$. Écris les étapes.
+\item Quelle est la nature du triangle $IJK$ ? Calcule $\ang{IJK}$ et $\ang{IKJ}$, puis vérifie avec ton rapporteur.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{15}{2}{Un côté et deux angles}
+\begin{questions}
+\item Construis un triangle $EFG$ tel que $EF=6\U{cm}$, $\ang{FEG}=50\dg$ et $\ang{EFG}=60\dg$. Écris les étapes.
+\item Calcule $\ang{EGF}$, puis vérifie avec ton rapporteur.
+\item Est-il possible de construire un triangle $RST$ avec $RS=6\U{cm}$, $\ang{SRT}=100\dg$ et $\ang{RST}=85\dg$ ? Explique.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{16}{2}{Constructible ou pas}
+Dans chaque cas, dis si l'on peut construire un triangle avec ces trois longueurs. Justifie.
+\begin{questions}
+\item $3\U{cm}$, $4\U{cm}$ et $8\U{cm}$.
+\item $5\U{cm}$, $6\U{cm}$ et $10\U{cm}$.
+\item $4\U{cm}$, $7\U{cm}$ et $11\U{cm}$.
+\item $6\U{cm}$, $6\U{cm}$ et $6\U{cm}$.
+\item $2,5\U{cm}$, $5\U{cm}$ et $3,5\U{cm}$.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{17}{2}{Trois droites concourantes}
+Les droites $\dte{AA'}$, $\dte{BB'}$ et $\dte{CC'}$ se coupent en $O$. On sait que $\ang{AOB}=40\dg$ et $\ang{BOC}=75\dg$.
+\begin{center}
+\begin{tikzpicture}[fig]
+\coordinate (O) at (0,0);
+\coordinate (A) at (2.6,0);
+\coordinate (B) at ({2.6*cos(40)},{2.6*sin(40)});
+\coordinate (C) at ({2.6*cos(115)},{2.6*sin(115)});
+\coordinate (Ap) at (-2.6,0);
+\coordinate (Bp) at ({2.6*cos(220)},{2.6*sin(220)});
+\coordinate (Cp) at ({2.6*cos(295)},{2.6*sin(295)});
+\draw[trait] (Ap) -- (A) (Bp) -- (B) (Cp) -- (C);
+\pic[draw,angle radius=9mm,pic text={$40\dg$},angle eccentricity=1.4] {angle=A--O--B};
+\pic[draw,angle radius=7mm,pic text={$75\dg$},angle eccentricity=1.6] {angle=B--O--C};
+\point[below right]{O}{O} \point[below]{A}{A} \point[right]{B}{B} \point[left]{C}{C}
+\point[below]{Ap}{A'} \point[left]{Bp}{B'} \point[right]{Cp}{C'}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule $\ang{COA'}$.
+\item Déduis-en, sans rapporteur, $\ang{A'OB'}$, $\ang{B'OC'}$ et $\ang{C'OA}$. Justifie.
+\item Vérifie que la somme des six angles autour de $O$ vaut $360\dg$.
+\end{questions}
+\end{exercice}
+\partieniveau{3}
+\begin{exercice}{9}{18}{3}{Équilatéral et isocèle}
+$ABC$ est un triangle équilatéral. On place le point $D$ sur la demi-droite $\ddte{BC}$, au-delà de $C$, tel que $CD=CA$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (B) at (0,0);
+\coordinate (C) at (4,0);
+\coordinate (A) at (2,{2*sqrt(3)});
+\coordinate (D) at (8,0);
+\draw[trait] (A) -- (B) -- (D) -- cycle;
+\draw[trait] (A) -- (C);
+\draw[code1] (A) -- (B); \draw[code1] (B) -- (C); \draw[code1] (C) -- (A); \draw[code1] (C) -- (D);
+\point[above]{A}{A} \point[below left]{B}{B} \point[below]{C}{C} \point[below right]{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Quelle est la nature du triangle $ACD$ ? Justifie.
+\item Donne la mesure de $\ang{ACB}$, puis calcule $\ang{ACD}$.
+\item Calcule $\ang{CAD}$ et $\ang{CDA}$.
+\item Calcule $\ang{BAD}$. Quelle est la nature du triangle $ABD$ ?
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{19}{3}{Des angles liés entre eux}
+\begin{questions}
+\item Dans un triangle isocèle, l'angle principal (au sommet) mesure le double de chaque angle à la base. Calcule les trois angles.
+\item Dans un autre triangle isocèle, l'angle principal mesure $30\dg$ de plus que chaque angle à la base. Calcule les trois angles.
+\item Un angle à la base d'un triangle isocèle peut-il mesurer $95\dg$ ? Explique.
+\end{questions}
+\aide{représente un angle à la base par une part, et compte les parts.}
+\end{exercice}
+\begin{exercice}{9}{20}{3}{Le troisième côté}
+Un triangle a deux côtés de $4\U{cm}$ et $9\U{cm}$.
+\begin{questions}
+\item Le troisième côté peut-il mesurer $5\U{cm}$ ? $13\U{cm}$ ? $10\U{cm}$ ?
+\item Le troisième côté mesure un nombre entier de centimètres. Trouve toutes les valeurs possibles.
+\item Le triangle est isocèle. Quelle est la longueur du troisième côté ? Calcule le périmètre.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{21}{3}{L'angle extérieur}
+Dans le triangle $ABC$, $\ang{ABC}=48\dg$ et $\ang{BAC}=67\dg$. Le point $D$ est sur la droite $\dte{BC}$, au-delà de $C$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0);
+\coordinate (C) at (5,0);
+\coordinate (A) at ({5*sin(65)/sin(67)*cos(48)},{5*sin(65)/sin(67)*sin(48)});
+\coordinate (D) at (7.5,0);
+\draw[trait] (A) -- (B) -- (D);
+\draw[trait] (A) -- (C);
+\pic[draw,angle radius=8mm,pic text={$48\dg$},angle eccentricity=1.45] {angle=C--B--A};
+\pic[draw,angle radius=6mm,pic text={$67\dg$},angle eccentricity=1.65] {angle=B--A--C};
+\pic[draw,angle radius=5mm] {angle=D--C--A};
+\point[above]{A}{A} \point[below left]{B}{B} \point[below]{C}{C} \point[below]{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Calcule $\ang{ACB}$.
+\item Calcule $\ang{ACD}$.
+\item Compare $\ang{ACD}$ avec $\ang{ABC}+\ang{BAC}$. Montre que ce résultat est vrai pour tout triangle.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{22}{3}{Le toit d'une maison à Ifrane}
+La façade d'une maison à Ifrane se termine par un toit en forme de triangle $PQR$ : la base $\seg{PQ}$ mesure $8\U{m}$ et les angles $\ang{RPQ}$ et $\ang{RQP}$ mesurent chacun $35\dg$.
+\begin{questions}
+\item Quelle est la nature du triangle $PQR$ ? Justifie.
+\item Calcule l'angle $\ang{PRQ}$ au sommet du toit.
+\item Construis ce triangle à l'échelle $1/100$ (on représente $1\U{m}$ par $1\U{cm}$).
+\item Mesure $PR$ sur ton dessin et déduis-en la longueur réelle d'un pan du toit.
+\end{questions}
+\end{exercice}
+\begin{exercice}{9}{23}{3}{Les angles d'un quadrilatère}
+Le quadrilatère $ABCD$ est partagé en deux triangles par la diagonale $\seg{AC}$.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.75]
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at ({5+3*cos(70)},{3*sin(70)});
+\coordinate (D) at ({5.18038*cos(75)},{5.18038*sin(75)});
+\draw[trait] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[trait,dashed] (A) -- (C);
+\point[below left]{A}{A} \point[below right]{B}{B} \point[right]{C}{C} \point[above left]{D}{D}
+\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item En utilisant les deux triangles $ABC$ et $ACD$, montre que la somme des quatre angles d'un quadrilatère est $360\dg$.
+\item Dans ce quadrilatère, $\ang{DAB}=75\dg$, $\ang{ABC}=110\dg$ et $\ang{BCD}=95\dg$. Calcule $\ang{CDA}$.
+\item Un quadrilatère peut-il avoir quatre angles obtus ? Explique.
+\end{questions}
+\end{exercice}
+\debutcorriges
+\begin{corrige}{9}{1}{1}{Le vocabulaire des angles}
+\begin{questions}
+\item Le sommet est \rep{le point $O$} ; les côtés sont \rep{les demi-droites $\ddte{OA}$ et $\ddte{OB}$}.
+\item Le sommet s'écrit toujours au milieu : \rep{$\ang{BOA}$, $\ang{AOC}$, $\ang{COA}$} (car $C\in\ddte{OB}$), ou encore $\ang{O}$ quand il n'y a pas d'ambiguïté.
+\item \rep{$M$ est à l'intérieur} de l'angle, \rep{$N$ est à l'extérieur}.
+\item $\ang{AOB}=\rep{$55\dg$}$ : c'est un \rep{angle aigu} (entre $0\dg$ et $90\dg$).
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{2}{1}{La nature d'un angle}
+\begin{center}
+\begin{tabular}{llll}
+$\ang{A}$ : \rep{aigu} & $\ang{B}$ : \rep{droit} & $\ang{C}$ : \rep{obtus} & $\ang{D}$ : \rep{nul}\\[4pt]
+$\ang{E}$ : \rep{plat} & $\ang{F}$ : \rep{aigu} & $\ang{G}$ : \rep{plein} & $\ang{H}$ : \rep{obtus}
+\end{tabular}
+\end{center}
+\remarque{$89\dg$ est inférieur à $90\dg$, donc aigu ; $91\dg$ est supérieur à $90\dg$, donc obtus. Il faut le rapporteur pour les distinguer d'un angle droit.}
+\end{corrige}
+\begin{corrige}{9}{3}{1}{Mesurer des angles}
+On place le centre du rapporteur sur le sommet et le zéro sur un côté, puis on lit la graduation sur l'autre côté.
+\begin{itemize}
+\item $\ang{xOy}=\rep{$40\dg$}$ : angle aigu.
+\item $\ang{ABC}=\rep{$125\dg$}$ : angle obtus.
+\item $\ang{DEF}=\rep{$75\dg$}$ : angle aigu.
+\end{itemize}
+\remarque{une erreur fréquente est de lire la mauvaise graduation : un angle visiblement aigu ne peut pas mesurer $140\dg$.}
+\end{corrige}
+\begin{corrige}{9}{4}{1}{Tracer des angles}
+On trace un côté, on place le centre du rapporteur sur le sommet et le zéro sur ce côté, on marque la graduation voulue, puis on trace le second côté.
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (O) at (0,0);
+\coordinate (X) at (3,0);
+\coordinate (Y) at ({3*cos(65)},{3*sin(65)});
+\draw[trait] (X) -- (O) -- (Y);
+\pic[draw,angle radius=6mm,pic text={$65\dg$},angle eccentricity=1.8] {angle=X--O--Y};
+\point[below]{O}{O} \node[right] at (X) {$x$}; \node[above] at (Y) {$y$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (B) at (0,0);
+\coordinate (C) at (3,0);
+\coordinate (A) at ({3*cos(130)},{3*sin(130)});
+\draw[trait] (C) -- (B) -- (A);
+\pic[draw,angle radius=6mm,pic text={$130\dg$},angle eccentricity=2] {angle=C--B--A};
+\point[below]{B}{B} \point[below]{C}{C} \point[left]{A}{A}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (F) at (0,0);
+\coordinate (G) at (3,0);
+\coordinate (E) at ({3*cos(25)},{3*sin(25)});
+\draw[trait] (G) -- (F) -- (E);
+\pic[draw,angle radius=9mm,pic text={$25\dg$},angle eccentricity=1.5] {angle=G--F--E};
+\point[below]{F}{F} \point[below]{G}{G} \point[above]{E}{E}
+\end{tikzpicture}
+\end{center}
+$\ang{xOy}$ et $\ang{EFG}$ sont \rep{aigus} ; $\ang{ABC}$ est \rep{obtus}.
+\end{corrige}
+\begin{corrige}{9}{5}{1}{Complémentaire ou supplémentaire}
+\begin{questions}
+\item $90-35=\rep{$55\dg$}$ \quad et \quad $90-72=\rep{$18\dg$}$.
+\item $180-35=\rep{$145\dg$}$ ; \quad $180-110=\rep{$70\dg$}$ ; \quad $180-90=\rep{$90\dg$}$.
+\item $48+42=90$ : \rep{oui, ils sont complémentaires}. $125+65=190\neq180$ : \rep{non, ils ne sont pas supplémentaires}.
+\item \rep{Non} : un angle obtus mesure déjà plus de $90\dg$, on ne peut rien lui ajouter pour obtenir $90\dg$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{6}{1}{Le troisième angle}
+La somme des angles d'un triangle est $180\dg$, donc $\ang{C}=180\dg-(\ang{A}+\ang{B})$.
+\begin{questions}
+\item $\ang{C}=180-(50+60)=180-110=\rep{$70\dg$}$.
+\item $\ang{C}=180-(35+105)=180-140=\rep{$40\dg$}$.
+\item $\ang{C}=180-(90+27)=180-117=\rep{$63\dg$}$.
+\item $\ang{C}=180-(45+45)=\rep{$90\dg$}$ : le triangle est rectangle en $C$.
+\item $120+75=195$, plus que $180$ : \rep{c'est impossible}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{7}{1}{Angles opposés par le sommet}
+\begin{questions}
+\item Par exemple \rep{$\ang{AOB}$ et $\ang{A'OB'}$} sont opposés par le sommet ; \rep{$\ang{AOB}$ et $\ang{BOA'}$} sont adjacents et supplémentaires.
+\item \begin{itemize}
+\item $A$, $O$, $A'$ sont alignés, donc $\ang{AOB}+\ang{BOA'}=180\dg$ et $\ang{BOA'}=180-38=\rep{$142\dg$}$.
+\item $\ang{A'OB'}$ et $\ang{AOB}$ sont opposés par le sommet, donc $\ang{A'OB'}=\rep{$38\dg$}$.
+\item $\ang{B'OA}$ et $\ang{BOA'}$ sont opposés par le sommet, donc $\ang{B'OA}=\rep{$142\dg$}$.
+\end{itemize}
+Vérification : $38+142+38+142=360$, un tour complet.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{8}{1}{Reconnaître un triangle particulier}
+\begin{questions}
+\item Trois angles de $60\dg$ : \rep{triangle équilatéral}.
+\item Deux côtés égaux : \rep{triangle isocèle}.
+\item Un angle droit : \rep{triangle rectangle}.
+\item Le troisième angle mesure $180-(40+70)=70\dg$. Deux angles égaux ($70\dg$) : \rep{triangle isocèle}.
+\item Le troisième angle mesure $180-(45+90)=45\dg$. Un angle droit et deux angles égaux : \rep{triangle rectangle et isocèle}.
+\item Trois côtés égaux : \rep{triangle équilatéral}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{9}{2}{Angles adjacents}
+\begin{questions}
+\item $\ang{xOy}$ et $\ang{yOz}$ ont le même sommet $O$, le côté commun $\ddte{Oy}$, et sont de part et d'autre de ce côté : \rep{ils sont adjacents}.\\
+$\ang{xOy}$ et $\ang{xOz}$ ont le même sommet et le côté commun $\ddte{Ox}$, mais $\ang{xOy}$ est à l'intérieur de $\ang{xOz}$ : \rep{ils ne sont pas adjacents}.
+\item Par exemple \rep{$\ang{yOz}$ et $\ang{zOt}$} (côté commun $\ddte{Oz}$), ou $\ang{xOz}$ et $\ang{zOt}$.
+\item $\ang{xOz}=30+50=\rep{$80\dg$}$ ; \quad $\ang{yOt}=50+60=\rep{$110\dg$}$ ; \quad $\ang{xOt}=30+50+60=\rep{$140\dg$}$.
+\item Aigus : $\ang{xOy}$, $\ang{yOz}$, $\ang{zOt}$ et $\ang{xOz}$ ; obtus : $\ang{yOt}$ et $\ang{xOt}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{10}{2}{Calculer des angles autour d'un point}
+\begin{questions}
+\item $A$, $O$, $B$ sont alignés, donc $\ang{AOB}$ est un angle plat : $\ang{AOC}+\ang{COB}=180\dg$ et $\ang{COB}=180-125=\rep{$55\dg$}$.
+\item $\ang{COB}+\ang{BOD}=\ang{COD}=90\dg$, donc $\ang{BOD}=90-55=\rep{$35\dg$}$.\\
+Puis $\ang{AOD}+\ang{DOB}=180\dg$, donc $\ang{AOD}=180-35=\rep{$145\dg$}$.
+\item \rep{$\ang{COB}$ et $\ang{BOD}$} sont complémentaires ($55+35=90$).\\
+\rep{$\ang{AOC}$ et $\ang{COB}$} sont supplémentaires ($125+55=180$), ainsi que \rep{$\ang{AOD}$ et $\ang{DOB}$} ($145+35=180$).
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{11}{2}{Angles d'un triangle isocèle}
+Dans un triangle isocèle, les deux angles à la base sont égaux.
+\begin{questions}
+\item $\ang{ABC}+\ang{ACB}=180-40=140\dg$ et ces deux angles sont égaux : $\ang{ABC}=\ang{ACB}=140\div2=\rep{$70\dg$}$.
+\item La base est $\seg{FG}$, donc $\ang{EGF}=\ang{EFG}=\rep{$52\dg$}$, puis $\ang{FEG}=180-(52+52)=180-104=\rep{$76\dg$}$.
+\item $\ang{RST}=\ang{RTS}=(180-90)\div2=\rep{$45\dg$}$ : $RST$ est rectangle et isocèle en $R$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{12}{2}{Angles d'un triangle rectangle}
+\begin{questions}
+\item Dans un triangle rectangle, les deux angles aigus sont complémentaires : $\ang{ACB}=90-34=\rep{$56\dg$}$.
+\item $\ang{KLM}+\ang{KML}=90\dg$ et ils sont égaux : $\ang{KLM}=\ang{KML}=90\div2=\rep{$45\dg$}$.
+\item Deux angles droits font déjà $90+90=180\dg$ : le troisième angle mesurerait $0\dg$, \rep{c'est impossible}. Un angle droit et un angle obtus font plus de $180\dg$ : \rep{impossible aussi}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{13}{2}{Construire un triangle avec trois longueurs}
+\begin{questions}
+\item La plus grande longueur est $AB=6\U{cm}$ et $AC+BC=4+5=9\U{cm}$. Comme $6<9$, \rep{le triangle est constructible}.
+\item On trace $\seg{AB}$ de $6\U{cm}$. On trace un arc de cercle de centre $A$ et de rayon $4\U{cm}$, puis un arc de centre $B$ et de rayon $5\U{cm}$. Ces arcs se coupent en $C$. On trace $\seg{AC}$ et $\seg{BC}$.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (6,0);
+\coordinate (C) at ({27/12},{sqrt(16-(27/12)^2)});
+\draw[constr] (A) ++(46:4) arc[start angle=46,end angle=66,radius=4];
+\draw[constr] (B) ++(128:5) arc[start angle=128,end angle=148,radius=5];
+\draw[trait] (A) -- (B) -- (C) -- cycle;
+\node[below] at ($(A)!0.5!(B)$) {$6\U{cm}$};
+\node[above left] at ($(A)!0.5!(C)$) {$4\U{cm}$};
+\node[above right] at ($(B)!0.5!(C)$) {$5\U{cm}$};
+\point[below left]{A}{A} \point[below right]{B}{B} \point[above=2pt]{C}{C}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{9}{14}{2}{Deux côtés et un angle}
+\begin{questions}
+\item On trace $\seg{IJ}$ de $4,5\U{cm}$. Avec le rapporteur, on trace la demi-droite d'origine $I$ qui fait un angle de $40\dg$ avec $\ddte{IJ}$. On place $K$ sur cette demi-droite à $4,5\U{cm}$ de $I$, puis on trace $\seg{JK}$.
+\item $IJ=IK$ : le triangle est \rep{isocèle en $I$}. Ses angles à la base sont égaux : $\ang{IJK}=\ang{IKJ}=(180-40)\div2=140\div2=\rep{$70\dg$}$.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (I) at (0,0);
+\coordinate (J) at (4.5,0);
+\coordinate (K) at ({4.5*cos(40)},{4.5*sin(40)});
+\draw[trait] (I) -- (J) -- (K) -- cycle;
+\draw[code1] (I) -- (J); \draw[code1] (I) -- (K);
+\pic[draw,angle radius=9mm,pic text={$40\dg$},angle eccentricity=1.4] {angle=J--I--K};
+\pic[draw,angle radius=6mm,pic text={$70\dg$},angle eccentricity=1.7] {angle=K--J--I};
+\pic[draw,angle radius=6mm,pic text={$70\dg$},angle eccentricity=1.7] {angle=I--K--J};
+\point[below left]{I}{I} \point[below right]{J}{J} \point[above]{K}{K}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{9}{15}{2}{Un côté et deux angles}
+\begin{questions}
+\item On trace $\seg{EF}$ de $6\U{cm}$. En $E$, on trace avec le rapporteur une demi-droite qui fait $50\dg$ avec $\ddte{EF}$ ; en $F$, une demi-droite qui fait $60\dg$ avec $\ddte{FE}$, du même côté. Elles se coupent en $G$.
+\item $\ang{EGF}=180-(50+60)=180-110=\rep{$70\dg$}$.
+\item $100+85=185$, plus que $180$ : les deux demi-droites ne se coupent pas. \rep{Le triangle n'est pas constructible}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (E) at (0,0);
+\coordinate (F) at (6,0);
+\coordinate (G) at ({6*sin(60)/sin(70)*cos(50)},{6*sin(60)/sin(70)*sin(50)});
+\draw[trait] (E) -- (F) -- (G) -- cycle;
+\pic[draw,angle radius=8mm,pic text={$50\dg$},angle eccentricity=1.45] {angle=F--E--G};
+\pic[draw,angle radius=7mm,pic text={$60\dg$},angle eccentricity=1.5] {angle=G--F--E};
+\pic[draw,angle radius=6mm,pic text={$70\dg$},angle eccentricity=1.7] {angle=E--G--F};
+\node[below] at ($(E)!0.5!(F)$) {$6\U{cm}$};
+\point[below left]{E}{E} \point[below right]{F}{F} \point[above]{G}{G}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{9}{16}{2}{Constructible ou pas}
+On compare la plus grande longueur à la somme des deux autres.
+\begin{questions}
+\item $8>3+4=7$ : \rep{non constructible} (les arcs de cercle ne se coupent pas).
+\item $10<5+6=11$ : \rep{constructible}.
+\item $11=4+7$ : \rep{non constructible}. Les trois points seraient alignés : le troisième sommet serait sur le segment de $11\U{cm}$.
+\item $6<6+6=12$ : \rep{constructible} (c'est un triangle équilatéral).
+\item $5<2,5+3,5=6$ : \rep{constructible}.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{17}{2}{Trois droites concourantes}
+\begin{questions}
+\item $A$, $O$, $A'$ sont alignés, donc $\ang{AOB}+\ang{BOC}+\ang{COA'}=180\dg$ et $\ang{COA'}=180-(40+75)=\rep{$65\dg$}$.
+\item Les angles opposés par le sommet ont la même mesure :\\
+$\ang{A'OB'}=\ang{AOB}=\rep{$40\dg$}$ ; \quad $\ang{B'OC'}=\ang{BOC}=\rep{$75\dg$}$ ; \quad $\ang{C'OA}=\ang{COA'}=\rep{$65\dg$}$.
+\item $40+75+65+40+75+65=\rep{$360\dg$}$ : c'est bien un tour complet.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{18}{3}{Équilatéral et isocèle}
+\begin{questions}
+\item $CA=CD$ : le triangle $ACD$ est \rep{isocèle en $C$}.
+\item $ABC$ est équilatéral, donc $\ang{ACB}=\rep{$60\dg$}$. Les points $B$, $C$, $D$ sont alignés, donc $\ang{ACB}$ et $\ang{ACD}$ sont supplémentaires : $\ang{ACD}=180-60=\rep{$120\dg$}$.
+\item Dans le triangle isocèle $ACD$, les angles à la base sont égaux : $\ang{CAD}=\ang{CDA}=(180-120)\div2=\rep{$30\dg$}$.
+\item $\ang{BAD}=\ang{BAC}+\ang{CAD}=60+30=\rep{$90\dg$}$ : le triangle $ABD$ est \rep{rectangle en $A$}.\\
+Vérification : $\ang{ABD}+\ang{BDA}+\ang{BAD}=60+30+90=180\dg$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{19}{3}{Des angles liés entre eux}
+\begin{questions}
+\item Un angle à la base vaut une part, l'angle principal deux parts : en tout $1+1+2=4$ parts pour $180\dg$. Une part vaut $180\div4=45\dg$.\\
+Les angles mesurent \rep{$45\dg$, $45\dg$ et $90\dg$} : le triangle est rectangle et isocèle.
+\item Si on enlève les $30\dg$ de plus, il reste trois angles égaux : $180-30=150$ et $150\div3=50$.\\
+Les angles mesurent \rep{$50\dg$, $50\dg$ et $80\dg$}. Vérification : $50+50+80=180$.
+\item \rep{Non} : les deux angles à la base sont égaux, ils feraient $95+95=190\dg$, plus que $180\dg$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{20}{3}{Le troisième côté}
+\begin{questions}
+\item $5$ : $9=4+5$, les points seraient alignés, \rep{non}. $13$ : $13=4+9$, \rep{non}. $10$ : $10<4+9=13$, \rep{oui}.
+\item Si le troisième côté $c$ n'est pas le plus grand, il faut $9<4+c$, donc $c>5$ : $c=6$, $7$, $8$ ou $9$.\\
+Si $c$ est le plus grand, il faut $c<4+9=13$ : $c=10$, $11$ ou $12$.\\
+Il y a \rep{$7$ valeurs possibles : de $6\U{cm}$ à $12\U{cm}$}.
+\item Le troisième côté vaut $4$ ou $9$. Avec $4$ : $9>4+4=8$, impossible. Donc il mesure \rep{$9\U{cm}$}, et le périmètre vaut $4+9+9=\rep{$22\U{cm}$}$.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{21}{3}{L'angle extérieur}
+\begin{questions}
+\item $\ang{ACB}=180-(48+67)=180-115=\rep{$65\dg$}$.
+\item $B$, $C$, $D$ sont alignés : $\ang{ACD}=180-\ang{ACB}=180-65=\rep{$115\dg$}$.
+\item $\ang{ABC}+\ang{BAC}=48+67=115\dg$ : \rep{$\ang{ACD}=\ang{ABC}+\ang{BAC}$}.\\
+Dans tout triangle, $\ang{ACD}=180\dg-\ang{ACB}$ et $\ang{ABC}+\ang{BAC}=180\dg-\ang{ACB}$ (somme des angles du triangle). Les deux angles valent donc toujours la même chose.
+\end{questions}
+\end{corrige}
+\begin{corrige}{9}{22}{3}{Le toit d'une maison à Ifrane}
+\begin{questions}
+\item Le triangle a deux angles égaux : il est \rep{isocèle en $R$} ($RP=RQ$).
+\item $\ang{PRQ}=180-(35+35)=180-70=\rep{$110\dg$}$ : c'est un angle obtus.
+\item On trace $\seg{PQ}$ de $8\U{cm}$, puis en $P$ et en $Q$ deux demi-droites qui font $35\dg$ avec la base, du même côté. Elles se coupent en $R$.
+\item On mesure $PR\approx4,9\U{cm}$ sur le dessin, donc un pan du toit mesure \rep{environ $4,9\U{m}$}.
+\end{questions}
+\begin{center}
+\begin{tikzpicture}[fig,scale=0.8]
+\coordinate (P) at (0,0);
+\coordinate (Q) at (8,0);
+\coordinate (R) at (4,{4*tan(35)});
+\draw[trait] (P) -- (Q) -- (R) -- cycle;
+\draw[code1] (P) -- (R); \draw[code1] (Q) -- (R);
+\pic[draw,angle radius=9mm,pic text={$35\dg$},angle eccentricity=1.4] {angle=Q--P--R};
+\pic[draw,angle radius=9mm,pic text={$35\dg$},angle eccentricity=1.4] {angle=R--Q--P};
+\pic[draw,angle radius=5mm,pic text={$110\dg$},angle eccentricity=2] {angle=P--R--Q};
+\node[below] at ($(P)!0.5!(Q)$) {$8\U{cm}$};
+\point[below left]{P}{P} \point[below right]{Q}{Q} \point[above]{R}{R}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+\begin{corrige}{9}{23}{3}{Les angles d'un quadrilatère}
+\begin{questions}
+\item La somme des angles de $ABC$ vaut $180\dg$, celle de $ACD$ aussi. Les angles des deux triangles forment exactement les quatre angles du quadrilatère (en $A$ et en $C$, la diagonale partage l'angle en deux angles adjacents). La somme vaut donc $180+180=\rep{$360\dg$}$.
+\item $\ang{CDA}=360-(75+110+95)=360-280=\rep{$80\dg$}$.
+\item \rep{Non} : quatre angles de plus de $90\dg$ feraient plus de $4\times90=360\dg$.
+\end{questions}
+\end{corrige}

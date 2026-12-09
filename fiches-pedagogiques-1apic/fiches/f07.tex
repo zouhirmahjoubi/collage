@@ -1,0 +1,669 @@
+% Fiche S1, chapitre 7 : Notions de géométrie (15 h)
+% Vérification des calculs et des figures : verif/f07.py
+\begin{fiche}{1}{7}{Notions de géométrie}{15}
+\newcommand{\ddte}[1]{[#1)}
+\newcommand{\croix}[1]{\draw[line width=0.5pt] (#1) +(-0.8mm,-0.8mm) -- +(0.8mm,0.8mm) (#1) +(-0.8mm,0.8mm) -- +(0.8mm,-0.8mm);}
+\tikzset{code1/.style={postaction={decorate,decoration={markings,mark=at position 0.5 with {\draw[line width=0.5pt] (0,-1.1mm) -- (0,1.1mm);}}}},
+         code2/.style={postaction={decorate,decoration={markings,mark=at position 0.5 with {\draw[line width=0.5pt] (-0.5mm,-1.1mm) -- (-0.5mm,1.1mm) (0.5mm,-1.1mm) -- (0.5mm,1.1mm);}}}}}
+
+\cadre{%
+  \item Tracer et mesurer à la règle ($\mathrm{cm}$, $\mathrm{mm}$).
+  \item Angle droit à l'équerre.
+  \item Rectangle, carré (primaire).
+  \item Calculs sur les décimaux.
+}{%
+  \item Noter droite, demi-droite, segment ; utiliser $\in$ et $\notin$.
+  \item Reconnaître des points alignés, placer un milieu.
+  \item Reconnaître et tracer des droites parallèles ou perpendiculaires.
+  \item Justifier avec P1, P2, P3.
+}{%
+  \item Distinguer $\dte{AB}$, $\ddte{AB}$ et $\seg{AB}$.
+  \item Une seule droite par deux points ; milieu : $I\in\seg{AB}$ et $IA=IB$.
+  \item Positions de deux droites ; projeté orthogonal, distance.
+  \item Énoncer et utiliser P1, P2, P3.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Papier blanc et quadrillé.
+  \item Manuel de l'élève.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 1\textsuperscript{re} année.
+  \item Cours du professeur, p.\,35 à 50.
+}
+
+\ouverture{%
+  \rh{I}{Propriétés directes : le point et la droite}{1}
+  \rh{II}{Droite, demi-droite et points alignés}{2,5}
+  \rh{III}{Segment et milieu d'un segment}{2}
+  \rh{IV}{Droites sécantes, parallèles, confondues}{2}
+  \rh{V}{Droites perpendiculaires, projeté orthogonal}{2,5}
+  \rh{VI}{Propriétés de parallélisme et de perpendicularité}{3,5}
+  \rh{VII}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Youssef dessine le plan de son quartier à Essaouira.
+  \begin{enumerate}
+    \item La mosquée $M$, la pharmacie $P$ et la boulangerie $L$ sont sur la même avenue droite ; le café $C$ non. Comment le dire en mathématiques ?
+    \item Sa maison $H$ est au milieu du chemin droit qui va de l'école $E$ au stade $S$, et $HE=800\U{m}$. Que vaut $ES$ ?
+    \item Les rues $(R_1)$ et $(R_2)$ sont perpendiculaires au boulevard $(B)$. Youssef dit qu'elles ne se croiseront jamais. A-t-il raison ?
+  \end{enumerate}
+  \vspace{0.5mm}\textit{But : points alignés (II), milieu (III), propriétés de parallélisme et de perpendicularité (VI).}
+}
+
+\difficultes{%
+    \item Confondre $\dte{AB}$, $\ddte{AB}$ et $\seg{AB}$ : repasser en couleur la partie tracée ; crochet quand « ça s'arrête ».
+    \item Écrire $\ddte{BA}$ pour la demi-droite d'origine $A$ : l'origine s'écrit en premier, du côté du crochet.
+    \item Croire que $IA=IB$ suffit pour le milieu : montrer un point $J$ hors du segment avec $JA=JB$.
+    \item Conclure « à l'œil » : contrôler à l'équerre, puis justifier par une propriété (on sait que, or, donc).
+}
+
+\begin{deroulement}
+\partie{I}{Propriétés directes : le point et la droite (1 h)}
+\phase{situation}{10}{%
+  Présente la situation-problème, laisse les élèves répondre à la question 1 avec leurs mots, les note au tableau.
+}{%
+  Réponses spontanées : « sur la même ligne », « en face ». Pour répondre avec précision, il faut le vocabulaire de la géométrie (droite, points alignés, milieu, parallèles, perpendiculaires) : c'est l'objet du chapitre.
+}{%
+  Lisent la situation, proposent des réponses, comparent leurs mots.
+}{%
+  Comment être sûr que trois lieux sont sur une même ligne droite ?
+}
+\phase{decouverte}{40}{%
+  Activité 1 : fait placer des points sur une feuille blanche, tracer des droites passant par un point, par deux points, puis par trois points.\\
+  Activité 2 : fait tracer $\dte{AB}$, placer $C$ sur cette droite et $P$ hors d'elle, tracer $\seg{BC}$ et la demi-droite d'origine $P$ passant par $A$ ; introduit les notations.
+}{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  Un point se représente par une croix et se nomme par une lettre majuscule. Deux points au même endroit sont \textbf{confondus} ; sinon ils sont \textbf{distincts}.\\
+  Par $E$ : autant de droites qu'on veut. Par $A$ et $B$ distincts : une seule droite. Par $A$, $B$, $G$ : pas toujours possible.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=0.75mm,y=0.75mm,line join=round]
+    \draw[line width=0.6pt,sarcelle] (-3,3.1) -- (24,11.2);
+    \draw[line width=0.5pt] (27,6) -- (41,6); \draw[line width=0.5pt] ({34-7*cos(55)},{6-7*sin(55)}) -- ({34+7*cos(55)},{6+7*sin(55)}); \draw[line width=0.5pt] ({34-7*cos(120)},{6-7*sin(120)}) -- ({34+7*cos(120)},{6+7*sin(120)});
+    \croix{0,4} \croix{20,10} \croix{16,0} \croix{34,6}
+    \node[below,font=\scriptsize] at (0,3) {$A$}; \node[above,font=\scriptsize] at (20,11) {$B$};
+    \node[right,font=\scriptsize] at (17,0) {$G$}; \node[below right,font=\scriptsize,inner sep=1pt] at (35,5) {$E$};
+  \end{tikzpicture}
+  \end{minipage}
+  \regle[Notations]{%
+  $\dte{AB}$ : la droite qui passe par $A$ et $B$. \quad $\seg{BC}$ : le segment d'extrémités $B$ et $C$.\\
+  $\ddte{PA}$ : la demi-droite d'origine $P$ qui passe par $A$.\\
+  $C\in\dte{AB}$ : « $C$ appartient à $\dte{AB}$ » ; \ $P\notin\dte{AB}$ : « $P$ n'appartient pas à $\dte{AB}$ ».\\
+  \textbf{Conclusion :} on note avec un \textbf{crochet} quand « ça s'arrête » et avec une \textbf{parenthèse} quand « ça ne s'arrête pas ».}
+}{%
+  Placent les points, tracent, comptent les droites possibles ; écrivent les notations sous la dictée puis seuls.
+}{%
+  Combien de droites passent par deux points distincts ? Pourquoi écrit-on $\ddte{PA}$ ?
+}
+\phase{evaluation}{10}{%
+  Pose une question flash, fait écrire sur l'ardoise.
+}{%
+  Écrire avec les symboles : la droite passant par $M$ et $N$ ; le segment d'extrémités $R$ et $S$ ; la demi-droite d'origine $N$ passant par $M$ ; « $T$ n'appartient pas à la droite passant par $M$ et $N$ ».\\
+  Réponses : $\dte{MN}$ ; \ $\seg{RS}$ ; \ $\ddte{NM}$ ; \ $T\notin\dte{MN}$.
+}{%
+  Écrivent sur l'ardoise, lèvent ensemble.
+}{%
+  Erreur fréquente : $\ddte{MN}$ au lieu de $\ddte{NM}$.
+}
+
+\partie{II}{Droite, demi-droite et points alignés (2 h 30 min)}
+\phase{institution}{25}{%
+  Dicte la définition de la droite, la notation et la propriété ; fait tracer plusieurs droites par un même point.
+}{%
+  \definition[La droite]{%
+  \begin{minipage}[t]{0.68\linewidth}\vspace{0pt}\raggedright
+  Une \textbf{droite} est une ligne droite illimitée des deux côtés, formée de points alignés ; on la représente par un trait droit et on la note $\dte{D}$, $\dte{\Delta}$, ...\\
+  Ci-contre : $A\in\dte{\Delta}$ et $B\notin\dte{\Delta}$.\\
+  \textbf{Propriété :} par deux points distincts $A$ et $B$ passe une seule droite, notée $\dte{AB}$ ou $\dte{BA}$. Par un seul point passe une infinité de droites.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.3\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.6pt] (0,0) -- (20,5);
+    \croix{8,2} \croix{14,9}
+    \node[above left,font=\scriptsize,inner sep=1pt] at (8,2.5) {$A$}; \node[right,font=\scriptsize] at (14.5,9) {$B$};
+    \node[right,font=\scriptsize] at (20,5) {$(\Delta)$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, tracent, complètent avec $\in$ ou $\notin$.
+}{%
+  Combien de noms a la droite qui passe par $E$, $F$, $G$ alignés ?
+}
+\phase{application}{20}{%
+  Distribue la figure, fait compléter puis corriger au tableau.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} 1) Compléter avec $\in$ ou $\notin$ : $A\ldots\dte{d}$ ; $D\ldots\dte{d}$ ; $C\ldots\dte{d}$ ; $F\ldots\dte{d}$ ; $E\ldots\dte{d}$.\\
+  2) Donner trois autres noms de la droite $\dte{d}$.\\[1mm]
+  Réponses : 1) $A\in\dte{d}$ ; $D\notin\dte{d}$ ; $C\in\dte{d}$ ; $F\notin\dte{d}$ ; $E\in\dte{d}$. \ 2) Deux points parmi $A$, $B$, $C$, $E$ suffisent : $\dte{AB}$, $\dte{AC}$, $\dte{BE}$, ...
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=4.5mm,y=4.5mm,line join=round]
+    \draw[line width=0.6pt] (-0.6,-0.15) -- (6.2,1.55);
+    \croix{0,0} \croix{1.6,0.4} \croix{3.6,0.9} \croix{5.6,1.4} \croix{2,2} \croix{4.4,-0.4}
+    \node[below right,font=\scriptsize,inner sep=1pt] at (0,0) {$A$}; \node[below right,font=\scriptsize,inner sep=1pt] at (1.6,0.4) {$B$};
+    \node[below right,font=\scriptsize,inner sep=1pt] at (3.6,0.9) {$C$}; \node[below right,font=\scriptsize,inner sep=1pt] at (5.6,1.4) {$E$};
+    \node[above,font=\scriptsize] at (2,2.1) {$D$}; \node[below,font=\scriptsize] at (4.4,-0.5) {$F$};
+    \node[above,font=\scriptsize] at (6.2,1.6) {$(d)$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Observent la figure, complètent, comparent avec le voisin.
+}{%
+  Erreur fréquente : $\dte{d}$ n'a qu'un nom.
+}
+\phase{institution}{25}{%
+  Dicte les définitions de la demi-droite et des points alignés, fait repasser en couleur la demi-droite.
+}{%
+  \definition[La demi-droite]{%
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  Une \textbf{demi-droite} est une partie de droite limitée d'un seul côté par un point, appelé \textbf{origine}.\\
+  Ci-contre : la demi-droite d'origine $A$ qui passe par $B$ se note $\ddte{AB}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.4pt,filet] (-2,0) -- (20,0);
+    \draw[line width=1.3pt,sarcelle] (0,0) -- (20,0);
+    \croix{0,0} \croix{11,0}
+    \node[below,font=\scriptsize] at (0,-0.8) {$A$}; \node[below,font=\scriptsize] at (11,-0.8) {$B$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \definition[Points alignés]{Des points (au moins trois) sont \textbf{alignés} s'ils appartiennent à une même droite. Exemple : sur la figure de l'exercice précédent, $A$, $B$, $C$, $E$ sont alignés ; $A$, $D$, $C$ ne le sont pas, car $D\notin\dte{AC}$.}
+}{%
+  Recopient, repassent la demi-droite en couleur, citent des points alignés.
+}{%
+  $\ddte{AB}$ et $\ddte{BA}$ sont-elles la même demi-droite ?
+}
+\phase{application}{50}{%
+  Fait dire si des points du quadrillage sont alignés en comptant les carreaux, puis vérifier à la règle ; fait la question 1 de la situation ; fait compter les droites passant par deux points parmi $3$, $4$, $5$ points.
+}{%
+  \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice 1.} Les points sont-ils alignés ? 1) $A$, $B$, $C$ ; \ 2) $D$, $E$, $F$ ; \ 3) $A$, $E$, $G$ ; \ 4) $B$, $E$, $D$.\\[1mm]
+  Réponses : 1) de $A$ à $B$ : $2$ carreaux à droite, $1$ en haut ; de $B$ à $C$ : $4$ et $2$, deux fois le même déplacement : alignés. \ 2) $2$ à droite, $1$ en bas, deux fois : alignés. \ 3) $3$ et $3$, puis $2$ et $1$ : non alignés. \ 4) non alignés.\\
+  Retour à la situation (question 1) : $M$, $P$ et $L$ sont \textbf{alignés} ; $C\notin\dte{MP}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=3.8mm,y=3.8mm,line join=round]
+    \draw[filet,line width=0.3pt] (0,0) grid[step=1] (7,4);
+    \croix{0,0} \croix{2,1} \croix{6,3} \croix{1,4} \croix{3,3} \croix{5,2} \croix{5,4}
+    \node[below right,font=\scriptsize,inner sep=1pt] at (0,0) {$A$}; \node[below right,font=\scriptsize,inner sep=1pt] at (2,1) {$B$};
+    \node[below right,font=\scriptsize,inner sep=1pt] at (6,3) {$C$}; \node[above,font=\scriptsize,inner sep=1pt] at (1,4.2) {$D$};
+    \node[above,font=\scriptsize,inner sep=1pt] at (3,3.2) {$E$}; \node[below right,font=\scriptsize,inner sep=1pt] at (5,2) {$F$};
+    \node[above,font=\scriptsize,inner sep=1pt] at (5,4.2) {$G$};
+  \end{tikzpicture}
+  \end{minipage}\\[1mm]
+  \consigne{Exercice 2.} Des points sont placés, trois jamais alignés. Combien de droites passent par deux de ces points, avec $3$ points ? $4$ points ? $5$ points (sans tracer) ?\\
+  Réponses : $3$ ; $6$ ; chacun des $5$ points est relié aux $4$ autres : $5\times4=20$ tracés, chaque droite comptée deux fois, donc $20\div2=10$ droites.
+}{%
+  Comptent les carreaux, vérifient à la règle ; tracent et comptent les droites.
+}{%
+  Erreur fréquente : juger « à l'œil » sans compter ni vérifier. Pourquoi divise-t-on par $2$ ?
+}
+\phase{evaluation}{15}{%
+  Projette la figure, fait compléter sur l'ardoise.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Compléter avec $\in$ ou $\notin$ : $E\ldots\ddte{BD}$ ; $A\ldots\ddte{BD}$ ; $A\ldots\ddte{CA}$ ; $D\ldots\ddte{CB}$ ; $B\ldots\dte{DE}$ ; $B\ldots\ddte{DE}$.\\
+  Réponses : $\in$ ; $\notin$ ; $\in$ ; $\notin$ ; $\in$ ; $\notin$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=4.5mm,y=4.5mm,line join=round]
+    \draw[line width=0.6pt] (-0.6,0) -- (7.1,0);
+    \croix{0,0} \croix{1.5,0} \croix{3,0} \croix{4.5,0} \croix{6.5,0}
+    \node[below,font=\scriptsize] at (0,-0.2) {$A$}; \node[below,font=\scriptsize] at (1.5,-0.2) {$B$}; \node[below,font=\scriptsize] at (3,-0.2) {$C$}; \node[below,font=\scriptsize] at (4.5,-0.2) {$D$}; \node[below,font=\scriptsize] at (6.5,-0.2) {$E$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Répondent sur l'ardoise, justifient en partant de l'origine.
+}{%
+  Relever les erreurs sur l'origine pour le soutien.
+}
+\phase{devoir}{15}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Vrai ou faux ? 1) $\dte{AB}$ et $\dte{BA}$ sont la même droite. 2) $\ddte{AB}$ et $\ddte{BA}$ sont la même demi-droite. 3) $\seg{AB}$ et $\seg{BA}$ sont le même segment. 4) « $AB=5\U{cm}$ » veut dire que la droite $\dte{AB}$ mesure $5\U{cm}$. 5) Si $M\in\seg{AB}$, alors $M\in\dte{AB}$. 6) Si $M\in\dte{AB}$, alors $M\in\seg{AB}$.\\
+  Réponses : vrai ; faux (origines différentes) ; vrai ; faux (une droite n'a pas de longueur) ; vrai ; faux.
+}{%
+  Notent l'exercice dans le cahier de textes.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Segment et milieu d'un segment (2 h)}
+\phase{decouverte}{15}{%
+  Fait tracer $\seg{AB}$ de $6\U{cm}$, placer $C$ et $I$ sur $\seg{AB}$ avec $AC=2\U{cm}$ et $AI=3\U{cm}$, puis au compas un point $J$ hors de $\seg{AB}$ avec $JA=JB=4\U{cm}$.
+}{%
+  $AC+CB=2+4=6=AB$.\\
+  $IA=3\U{cm}$ et $IB=6-3=3\U{cm}$ : $I$ partage $\seg{AB}$ en deux segments de même longueur.\\
+  $JA=JB=4\U{cm}$, mais $J\notin\seg{AB}$ : $J$ n'est pas le milieu de $\seg{AB}$.
+}{%
+  Tracent, mesurent, comparent les points $I$ et $J$.
+}{%
+  Le point $J$ est-il « au milieu » de $A$ et $B$ ?
+}
+\phase{institution}{25}{%
+  Dicte les définitions, insiste sur les deux conditions du milieu, présente le codage.
+}{%
+  \definition[Le segment]{Un \textbf{segment} est une partie de droite limitée des deux côtés par deux points, ses \textbf{extrémités}. Le segment d'extrémités $A$ et $B$ se note $\seg{AB}$ ou $\seg{BA}$ ; sa \textbf{longueur} se note $AB$. Si $C\in\seg{AB}$, alors $AC+CB=AB$.}
+  \definition[Milieu d'un segment]{%
+  \begin{minipage}[t]{0.68\linewidth}\vspace{0pt}\raggedright
+  Le \textbf{milieu} d'un segment est le point qui appartient à ce segment et le partage en deux segments de même longueur :\\
+  $I$ milieu de $\seg{AB}$ signifie $I\in\seg{AB}$ et $IA=IB$. Alors $IA=IB=AB\div2$.\\
+  \textbf{Remarque :} deux segments sont \textbf{égaux} s'ils ont la même longueur ; on les code avec le même signe.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.3\linewidth}\vspace{2mm}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.6pt,code1] (0,0) -- (12,0); \draw[line width=0.6pt,code1] (12,0) -- (24,0);
+    \croix{0,0} \croix{12,0} \croix{24,0}
+    \node[below,font=\scriptsize] at (0,-0.8) {$A$}; \node[below,font=\scriptsize] at (12,-0.8) {$I$}; \node[below,font=\scriptsize] at (24,-0.8) {$B$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, codent la figure, citent les deux conditions.
+}{%
+  $I\in\seg{AB}$ et $IA=2\U{cm}$, $IB=3\U{cm}$ : $I$ est-il le milieu ?
+}
+\phase{application}{25}{%
+  Fait réaliser l'application du cours, fait coder la figure et écrire les égalités.
+}{%
+  \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}\raggedright
+  \consigne{Application du cours.} 1) Tracer $\seg{AE}$ de $4\U{cm}$, placer son milieu $G$. 2) Placer $P$ tel que $A$ soit le milieu de $\seg{PG}$, puis $S$ tel que $G$ soit le milieu de $\seg{SP}$. 3) Citer les segments de même longueur.\\[1mm]
+  Réponses : $AG=GE=2\U{cm}$ ; $PA=AG=2\U{cm}$, donc $PG=4\U{cm}$ ; $GS=GP=4\U{cm}$.\\
+  $PA=AG=GE=ES=2\U{cm}$ ; \ $PG=AE=GS=4\U{cm}$ ; \ $PE=AS=6\U{cm}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}\vspace{3mm}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.4pt,filet] (-2,0) -- (30,0);
+    \draw[line width=0.6pt,code1] (0,0) -- (7,0); \draw[line width=0.6pt,code1] (7,0) -- (14,0); \draw[line width=0.6pt,code1] (14,0) -- (21,0); \draw[line width=0.6pt,code1] (21,0) -- (28,0);
+    \croix{0,0} \croix{7,0} \croix{14,0} \croix{21,0} \croix{28,0}
+    \node[below,font=\scriptsize] at (0,-0.8) {$P$}; \node[below,font=\scriptsize] at (7,-0.8) {$A$}; \node[below,font=\scriptsize] at (14,-0.8) {$G$}; \node[below,font=\scriptsize] at (21,-0.8) {$E$}; \node[below,font=\scriptsize] at (28,-0.8) {$S$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent à la règle, codent, écrivent les égalités.
+}{%
+  Erreur fréquente : placer $P$ entre $A$ et $G$.
+}
+\phase{application}{25}{%
+  Fait calculer des longueurs ; exige la justification (« $I$ est le milieu de ..., donc ... »).
+}{%
+  \consigne{Exercice d'application.} 1) $I$ est le milieu de $\seg{AB}$ et $AB=9{,}4\U{cm}$ : calculer $AI$. \ 2) $M$ est le milieu de $\seg{EF}$ et $ME=3{,}8\U{cm}$ : calculer $EF$. \ 3) $K\in\seg{RS}$, $RK=2{,}6\U{cm}$ et $RS=5{,}2\U{cm}$ : $K$ est-il le milieu de $\seg{RS}$ ? \ 4) $A$, $B$, $C$ sont alignés dans cet ordre, $AB=4{,}5\U{cm}$ et $BC=2{,}7\U{cm}$ : calculer $AC$. \ 5) $F\in\seg{EG}$, $EG=10{,}4\U{cm}$, $EF=6{,}8\U{cm}$ : calculer $FG$.\\[1mm]
+  Réponses : 1) $9{,}4\div2=4{,}7\U{cm}$ ; \ 2) $2\times3{,}8=7{,}6\U{cm}$ ; \ 3) $KS=5{,}2-2{,}6=2{,}6\U{cm}=RK$ et $K\in\seg{RS}$ : oui ; \ 4) $4{,}5+2{,}7=7{,}2\U{cm}$ ; \ 5) $10{,}4-6{,}8=3{,}6\U{cm}$.\\
+  Retour à la situation (question 2) : $H$ est le milieu de $\seg{ES}$, donc $ES=2\times800=1\,600\U{m}$.
+}{%
+  Calculent, rédigent la justification.
+}{%
+  Erreur fréquente : $AI=9{,}4\times2$.
+}
+\phase{evaluation}{15}{%
+  Pose trois questions flash, corrige aussitôt.
+}{%
+  1) $I$ est le milieu de $\seg{MN}$ et $MN=7{,}4\U{cm}$ : $IM$ ? \ 2) $P\in\seg{RS}$, $RP=2{,}5\U{cm}$ et $PS=3{,}1\U{cm}$ : $RS$ ? \ 3) $QP=QT=3\U{cm}$, mais $P$, $Q$, $T$ ne sont pas alignés : $Q$ est-il le milieu de $\seg{PT}$ ?\\
+  Réponses : $3{,}7\U{cm}$ ; \ $5{,}6\U{cm}$ ; \ non, car $Q\notin\seg{PT}$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les élèves qui oublient la condition $I\in\seg{AB}$.
+}
+\phase{devoir}{15}{%
+  Donne le problème à faire à la maison.
+}{%
+  Sur une route rectiligne, les villages $A$, $B$, $C$, $D$ sont dans cet ordre : $AD=42\U{km}$, $AB=9\U{km}$, $CD=15\U{km}$. Le puits $P$ est le milieu de $\seg{BC}$ et l'école $S$ le milieu de $\seg{AD}$. Calculer $BC$, $AP$, $AS$ puis $PS$.\\
+  Réponses : $BC=42-9-15=18\U{km}$ ; \ $AP=9+18\div2=18\U{km}$ ; \ $AS=42\div2=21\U{km}$ ; \ $PS=21-18=3\U{km}$.
+}{%
+  Font un schéma, notent le problème.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{IV}{Droites sécantes, parallèles, confondues (2 h)}
+\phase{decouverte}{20}{%
+  Fait observer trois droites formant un triangle, le rectangle $ABCD$, puis une droite $\dte{\Delta}$ et un point $M$ (activité du cours).
+}{%
+  1) $\dte{d_1}$ et $\dte{d_2}$ se coupent en $A$, $\dte{d_2}$ et $\dte{d_3}$ en $B$, $\dte{d_3}$ et $\dte{d_1}$ en $C$ : chaque fois un seul point commun.\\
+  2) Dans le rectangle $ABCD$, $\dte{AB}$ et $\dte{DC}$ ne se coupent pas, même prolongées ; de même $\dte{AD}$ et $\dte{BC}$.\\
+  3) Par $M$, on ne trouve qu'une seule droite qui ne coupe pas $\dte{\Delta}$.
+}{%
+  Prolongent les droites, cherchent les points communs.
+}{%
+  Deux droites peuvent-elles avoir exactement deux points communs ?
+}
+\phase{institution}{45}{%
+  Dicte les définitions et la propriété, fait tracer des parallèles sur papier quadrillé ; fait placer trois points alignés $A$, $B$, $C$ et tracer $\dte{AB}$ puis $\dte{BC}$ en deux couleurs.
+}{%
+  \definition[Positions de deux droites]{%
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  Deux droites sont \textbf{sécantes} si elles se coupent en un seul point, appelé \textbf{point d'intersection} (figure 1 : $\dte{D_1}$ et $\dte{D_2}$ sont sécantes en $A$).\\
+  Deux droites sont \textbf{parallèles} si elles ne sont pas sécantes, c'est-à-dire si elles n'ont aucun point commun. On note $\dte{D}\parallel\dte{\Delta}$ (figure 2).\\
+  Deux droites sont \textbf{confondues} si elles ont au moins deux points communs : si $A$, $B$, $C$ appartiennent à $\dte{d}$, alors $\dte{AB}$ et $\dte{BC}$ sont confondues. Deux droites confondues sont aussi parallèles.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.6pt] (0,0) -- (16,8); \draw[line width=0.6pt] (0,8) -- (16,0);
+    \node[left,font=\scriptsize] at (7,4) {$A$};
+    \node[right,font=\scriptsize] at (16,8) {$(D_1)$}; \node[right,font=\scriptsize] at (16,0) {$(D_2)$};
+    \node[font=\scriptsize] at (8,-3) {figure 1};
+  \end{tikzpicture}\\[1mm]
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.6pt] (0,0) -- (16,4); \draw[line width=0.6pt] (0,6) -- (16,10);
+    \node[right,font=\scriptsize] at (16,4) {$(D)$}; \node[right,font=\scriptsize] at (16,10) {$(\Delta)$};
+    \node[font=\scriptsize] at (8,-3) {figure 2};
+  \end{tikzpicture}
+  \end{minipage}}
+  \propriete[Propriété]{Par un point qui n'appartient pas à une droite, il passe une seule droite parallèle à cette droite.}
+}{%
+  Recopient, tracent sur quadrillage, nomment le point d'intersection ; constatent que le tracé de $\dte{BC}$ recouvre $\dte{AB}$.
+}{%
+  Combien de parallèles à $\dte{D}$ passent par un point $M\notin\dte{D}$ ? $\dte{AB}$ et $\dte{AC}$ sont-elles sécantes en $A$ ?
+}
+\phase{application}{30}{%
+  Distribue la figure sur quadrillage, fait donner la position des droites puis tracer une parallèle en suivant les carreaux.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice d'application.} 1) Donner la position de $\dte{d_1}$ et $\dte{d_2}$ ; de $\dte{d_1}$ et $\dte{d_4}$ ; de $\dte{d_2}$ et $\dte{d_4}$. \ 2) Tracer la parallèle à $\dte{d_1}$ passant par $K$. \ 3) $A$, $B$, $C$ sont alignés : position de $\dte{AB}$ et $\dte{AC}$ ?\\[1mm]
+  Réponses : 1) $\dte{d_1}\parallel\dte{d_2}$ (même direction : $2$ carreaux à droite, $1$ en haut) ; sécantes ; sécantes. \ 2) À partir de $K$ : $2$ carreaux à droite, $1$ en haut. \ 3) confondues.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=3.2mm,y=3.2mm,line join=round]
+    \draw[filet,line width=0.3pt] (0,0) grid[step=1] (8,5);
+    \draw[line width=0.6pt] (0,0) -- (8,4); \draw[line width=0.6pt] (0,2) -- (6,5);
+    \draw[line width=0.6pt] (5,5) -- (7.5,0); \draw[line width=0.6pt] (0,5) -- (8,1);
+    \croix{2,0} \node[below,font=\scriptsize,inner sep=1pt] at (2,-0.2) {$K$};
+    \node[right,font=\scriptsize,inner sep=1pt] at (8,4) {$(d_1)$}; \node[above,font=\scriptsize,inner sep=1pt] at (6,5) {$(d_2)$};
+    \node[below,font=\scriptsize,inner sep=1pt] at (7.5,-0.1) {$(d_3)$}; \node[right,font=\scriptsize,inner sep=1pt] at (8,1) {$(d_4)$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Comptent les carreaux, tracent, comparent les directions.
+}{%
+  Erreur fréquente : dire « parallèles » pour deux droites qui se coupent hors du cadre.
+}
+\phase{evaluation}{10}{%
+  Pose un vrai ou faux sur l'ardoise.
+}{%
+  1) Deux droites qui n'ont aucun point commun sont parallèles. \ 2) Deux droites sécantes ont deux points communs. \ 3) Par un point $M\notin\dte{D}$ passent deux parallèles à $\dte{D}$.\\
+  Réponses : vrai ; faux (un seul) ; faux (une seule).
+}{%
+  Lèvent l'ardoise, justifient.
+}{%
+  Faire corriger la phrase fausse.
+}
+\phase{devoir}{15}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  Sur papier quadrillé, tracer une droite $\dte{D}$ et un point $M\notin\dte{D}$, puis la parallèle $\dte{\Delta}$ à $\dte{D}$ passant par $M$. Placer $A$ et $B$ sur $\dte{D}$, $C$ sur $\dte{\Delta}$. Position de $\dte{AC}$ et $\dte{\Delta}$ ? de $\dte{AB}$ et $\dte{D}$ ?\\
+  Réponses : sécantes en $C$ ; confondues.
+}{%
+  Notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{V}{Droites perpendiculaires, projeté orthogonal, distance (2 h 30 min)}
+\phase{decouverte}{15}{%
+  Fait plier deux fois une feuille pour obtenir un angle droit, puis contrôler à l'équerre les angles d'un rectangle.
+}{%
+  Les deux plis se coupent en formant quatre angles droits.\\
+  Dans le rectangle $ABCD$, $\dte{AB}$ et $\dte{AD}$ se coupent en formant un angle droit.
+}{%
+  Plient, superposent l'équerre, comparent.
+}{%
+  Deux droites sécantes forment-elles toujours un angle droit ?
+}
+\phase{institution}{45}{%
+  Dicte la définition, la notation et la propriété, fait coder l'angle droit ; montre les deux tracés à l'équerre au tableau et les fait refaire sur le cahier.
+}{%
+  \definition[Droites perpendiculaires]{%
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  Deux droites \textbf{perpendiculaires} sont deux droites sécantes qui se coupent en formant un angle droit. On note $\dte{D}\perp\dte{\Delta}$.\\
+  \textbf{Propriété :} par un point qui n'appartient pas à une droite, il passe une seule droite perpendiculaire à cette droite.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (A) at (7,0); \coordinate (R) at (17,0); \coordinate (T) at (7,10);
+    \draw[line width=0.6pt] (0,0) -- (R); \draw[line width=0.6pt] (7,-4) -- (T);
+    \angledroit{R}{A}{T}
+    \node[below left,font=\scriptsize,inner sep=1pt] at (A) {$A$};
+    \node[right,font=\scriptsize] at (R) {$(D)$}; \node[right,font=\scriptsize] at (T) {$(\Delta)$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \methode[Tracer à la règle et à l'équerre]{%
+  \textbf{Perpendiculaire} à $\dte{d}$ passant par $M$ : on place un côté de l'angle droit de l'équerre le long de $\dte{d}$, on fait glisser l'équerre jusqu'à ce que l'autre côté passe par $M$, puis on trace.\\
+  \textbf{Parallèle} à $\dte{d}$ passant par $M$ : on place un côté de l'angle droit le long de $\dte{d}$ et une règle contre l'autre côté ; on fait glisser l'équerre le long de la règle jusqu'à $M$, puis on trace.}
+}{%
+  Recopient, codent l'angle droit, écrivent avec $\perp$ ; tracent sur le cahier, vérifient entre voisins.
+}{%
+  Erreur fréquente : faire glisser l'équerre sans la garder contre la règle.
+}
+\phase{institution}{20}{%
+  Fait tracer la perpendiculaire à $\dte{D}$ passant par $M$, nommer $H$ et mesurer $MH$ ; introduit le vocabulaire.
+}{%
+  \definition[Projeté orthogonal, distance]{%
+  \begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\raggedright
+  La droite $\dte{\Delta}$ passe par $M$ et est perpendiculaire à $\dte{D}$ en $H$. Le point $H$ est le \textbf{projeté orthogonal} de $M$ sur $\dte{D}$ ; la longueur $MH$ est la \textbf{distance du point $M$ à la droite $\dte{D}$}. Ci-contre : $MH=1{,}4\U{cm}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (H) at (13,0); \coordinate (M) at (13,14); \coordinate (R) at (19,0);
+    \draw[line width=0.6pt] (0,0) -- (R); \draw[line width=0.4pt] (13,-3) -- (13,17);
+    \draw[line width=1.3pt,sarcelle] (H) -- (M);
+    \angledroit{R}{H}{M}
+    \croix{13,14}
+    \node[left,font=\scriptsize] at (12.2,14) {$M$}; \node[below left,font=\scriptsize,inner sep=1pt] at (H) {$H$};
+    \node[right,font=\scriptsize] at (R) {$(D)$}; \node[right,font=\scriptsize] at (13,17) {$(\Delta)$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Tracent, mesurent $MH$, recopient.
+}{%
+  Le projeté orthogonal de $M$ est-il le point de $\dte{D}$ le plus proche de $M$ ?
+}
+\phase{application}{30}{%
+  Fait réaliser l'application du cours, puis reprendre la figure quadrillée de la partie IV avec l'équerre.
+}{%
+  \consigne{Exercice 1.} a) Placer un point $E$ hors d'une droite $\dte{\Delta}$. Construire la droite $\dte{d}$ passant par $E$ et perpendiculaire à $\dte{\Delta}$, puis la droite $\dte{d'}$ passant par $E$ et parallèle à $\dte{\Delta}$. \ b) Figure quadrillée de la partie IV : position de $\dte{d_1}$ et $\dte{d_3}$ ; de $\dte{d_2}$ et $\dte{d_3}$ ; de $\dte{d_3}$ et $\dte{d_4}$ ? Vérifier à l'équerre, écrire avec $\perp$ ou $\parallel$.\\
+  Réponses : b) $\dte{d_1}\perp\dte{d_3}$ ; \ $\dte{d_2}\perp\dte{d_3}$ ; \ $\dte{d_3}$ et $\dte{d_4}$ sont sécantes, sans angle droit (pas de symbole).
+}{%
+  Construisent à l'équerre, contrôlent, écrivent avec les symboles.
+}{%
+  Erreur fréquente : écrire $\perp$ pour deux droites simplement sécantes.
+}
+\phase{application}{25}{%
+  Fait réaliser l'exercice, fait nommer le projeté orthogonal et mesurer la distance.
+}{%
+  \consigne{Exercice 2.} Tracer une droite $\dte{d}$, un point $A$ à $3\U{cm}$ de $\dte{d}$ et un point $B$ de l'autre côté. 1) Tracer $\dte{\Delta}$ passant par $A$ et perpendiculaire à $\dte{d}$ ; elle coupe $\dte{d}$ en $H$. 2) Tracer $\dte{d'}$ passant par $B$ et parallèle à $\dte{d}$. 3) Que représente $H$ pour $A$ ? Combien mesure $AH$ ? 4) Combien de droites passant par $A$ sont perpendiculaires à $\dte{d}$ ?\\
+  Réponses : 3) $H$ est le projeté orthogonal de $A$ sur $\dte{d}$ ; $AH=3\U{cm}$, distance de $A$ à $\dte{d}$. 4) Une seule. $\dte{\Delta}$ et $\dte{d'}$ semblent perpendiculaires : on le justifiera (partie VI).
+}{%
+  Tracent, mesurent, rédigent.
+}{%
+  Erreur fréquente : mesurer $A$ à un point quelconque de $\dte{d}$.
+}
+\phase{evaluation}{15}{%
+  Pose trois questions flash.
+}{%
+  1) Écrire avec un symbole : « $\dte{EF}$ et $\dte{GH}$ n'ont aucun point commun ». \ 2) Écrire : « $\dte{AB}$ et $\dte{CD}$ se coupent en formant un angle droit ». \ 3) $H$ est le projeté orthogonal de $M$ sur $\dte{D}$ et $MH=2{,}5\U{cm}$ : distance de $M$ à $\dte{D}$ ?\\
+  Réponses : $\dte{EF}\parallel\dte{GH}$ ; \ $\dte{AB}\perp\dte{CD}$ ; \ $2{,}5\U{cm}$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les confusions $\parallel$ / $\perp$.
+}
+
+\partie{VI}{Propriétés de parallélisme et de perpendicularité (3 h 30 min)}
+\phase{decouverte}{35}{%
+  Distribue les figures des trois parties de l'activité du cours, fait tracer à l'équerre, compléter les phrases, puis contrôler.
+}{%
+  Partie I : $\dte{D_1}$ et $\dte{D_2}$ sont perpendiculaires à $\dte{D}$ ; elles semblent parallèles.\\
+  Partie II : $\dte{D_1}$ et $\dte{D_2}$ sont parallèles à $\dte{D}$ ; elles semblent parallèles.\\
+  Partie III : $\dte{D_1}\parallel\dte{D_2}$ et $\dte{D_3}\perp\dte{D_1}$ ; $\dte{D_3}$ semble perpendiculaire à $\dte{D_2}$.\\
+  Chaque constatation se vérifie sur deux exemples : on l'admet comme propriété.
+}{%
+  Tracent en couleur, complètent, comparent leurs constats.
+}{%
+  Peut-on toujours vérifier à l'équerre sur un plan de ville ?
+}
+\phase{institution}{35}{%
+  Énonce les trois propriétés avec leur figure, montre la rédaction d'une justification.
+}{%
+  \regle[Propriétés de parallélisme et de perpendicularité]{%
+  \begin{tabular}{@{}p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}@{}}
+  \textbf{P1.} Si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles. &
+  \textbf{P2.} Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles. &
+  \textbf{P3.} Si deux droites sont parallèles, alors toute droite perpendiculaire à l'une est perpendiculaire à l'autre.\\[1mm]
+  On a $\dte{D_1}\parallel\dte{D}$ et $\dte{D_2}\parallel\dte{D}$, alors $\dte{D_1}\parallel\dte{D_2}$. &
+  On a $\dte{D_1}\perp\dte{D}$ et $\dte{D_2}\perp\dte{D}$, alors $\dte{D_1}\parallel\dte{D_2}$. &
+  On a $\dte{D_1}\parallel\dte{D_2}$ et $\dte{\Delta}\perp\dte{D_1}$, alors $\dte{\Delta}\perp\dte{D_2}$.\\[1mm]
+  \centering\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \draw[line width=0.6pt] (0,0) -- (18,3); \draw[line width=0.6pt] (0,6) -- (18,9); \draw[line width=0.6pt] (0,12) -- (18,15);
+    \node[right,font=\scriptsize] at (18,3) {$(D)$}; \node[right,font=\scriptsize] at (18,9) {$(D_1)$}; \node[right,font=\scriptsize] at (18,15) {$(D_2)$};
+  \end{tikzpicture} &
+  \centering\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (O1) at (5,0); \coordinate (O2) at (14,0); \coordinate (R) at (20,0); \coordinate (T1) at (5,13); \coordinate (T2) at (14,13);
+    \draw[line width=0.6pt] (0,0) -- (R); \draw[line width=0.6pt] (5,-3) -- (T1); \draw[line width=0.6pt] (14,-3) -- (T2);
+    \angledroit{R}{O1}{T1} \angledroit{R}{O2}{T2}
+    \node[right,font=\scriptsize] at (R) {$(D)$}; \node[above,font=\scriptsize,inner sep=1pt] at (T1) {$(D_1)$}; \node[above,font=\scriptsize,inner sep=1pt] at (T2) {$(D_2)$};
+  \end{tikzpicture} &
+  \centering\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+    \coordinate (O1) at (8,0); \coordinate (O2) at (8,9); \coordinate (R1) at (20,0); \coordinate (R2) at (20,9); \coordinate (T) at (8,14);
+    \draw[line width=0.6pt] (0,0) -- (R1); \draw[line width=0.6pt] (0,9) -- (R2); \draw[line width=0.6pt] (8,-3) -- (T);
+    \angledroit{R1}{O1}{T}
+    \begin{scope}[sarcelle]\angledroit{R2}{O2}{T}\end{scope}
+    \node[right,font=\scriptsize] at (R1) {$(D_1)$}; \node[right,font=\scriptsize] at (R2) {$(D_2)$}; \node[above,font=\scriptsize,inner sep=1pt] at (T) {$(\Delta)$};
+  \end{tikzpicture}
+  \end{tabular}}
+  \methode[Rédiger une justification]{On sait que ... (les données). Or, d'après la propriété ..., ... Donc ... (la conclusion).}
+}{%
+  Recopient les propriétés et les figures, codent les angles droits.
+}{%
+  Quelle propriété utiliser si l'on connaît deux angles droits sur la même droite ?
+}
+\phase{application}{30}{%
+  Fait réaliser l'application du cours, exige la rédaction en trois temps.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \consigne{Application du cours.} $ABC$ est un triangle rectangle en $A$ tel que $AB=3\U{cm}$ et $AC=4\U{cm}$. 1) Construire la droite $\dte{D}$ perpendiculaire à $\dte{AC}$ au point $C$. 2) Que peut-on dire des droites $\dte{D}$ et $\dte{AB}$ ? Justifier.\\[1mm]
+  Réponse : on sait que $\dte{D}\perp\dte{AC}$ et $\dte{AB}\perp\dte{AC}$ ($ABC$ est rectangle en $A$). Or, d'après P2, deux droites perpendiculaires à une même droite sont parallèles. Donc $\dte{D}\parallel\dte{AB}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (0,3); \coordinate (C) at (4,0); \coordinate (T) at (4,3.6);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle; \draw[line width=0.6pt,sarcelle] (4,-0.6) -- (T);
+    \angledroit{B}{A}{C} \angledroit{A}{C}{T}
+    \node[below left,font=\scriptsize,inner sep=1pt] at (A) {$A$}; \node[left,font=\scriptsize] at (B) {$B$}; \node[below right,font=\scriptsize,inner sep=1pt] at (C) {$C$};
+    \node[below,font=\scriptsize] at (2,0) {$4\U{cm}$}; \node[left,font=\scriptsize] at (0,1.5) {$3\U{cm}$};
+    \node[right,font=\scriptsize] at (T) {$(D)$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent, repèrent les données, rédigent.
+}{%
+  Erreur fréquente : citer P1 au lieu de P2.
+}
+\phase{application}{30}{%
+  Fait faire une figure à main levée, puis justifier chaque réponse par une propriété.
+}{%
+  \consigne{Le plan d'un quartier de Fès.} Les rues $(R_1)$ et $(R_2)$ sont parallèles, le boulevard $(B)$ est perpendiculaire à $(R_1)$ et l'avenue $(V)$ est perpendiculaire à $(B)$. Quelle est la position : 1) de $(B)$ et $(R_2)$ ? \ 2) de $(V)$ et $(R_1)$ ? \ 3) de $(V)$ et $(R_2)$ ?\\
+  Réponses : 1) $(R_1)\parallel(R_2)$ et $(B)\perp(R_1)$ ; d'après P3, $(B)\perp(R_2)$. \ 2) $(V)\perp(B)$ et $(R_1)\perp(B)$ ; d'après P2, $(V)\parallel(R_1)$. \ 3) $(V)\parallel(R_1)$ et $(R_2)\parallel(R_1)$ ; d'après P1, $(V)\parallel(R_2)$.
+}{%
+  Font la figure à main levée, codent, rédigent.
+}{%
+  Faire repérer les données utilisées à chaque question.
+}
+\phase{application}{15}{%
+  Fait répondre à la question 3 de la situation, puis justifier le constat de la partie V.
+}{%
+  Retour à la situation (question 3) : $(R_1)\perp(B)$ et $(R_2)\perp(B)$ ; d'après P2, $(R_1)\parallel(R_2)$ : Youssef a raison, sans équerre.\\
+  Exercice 2 de la partie V : $\dte{d'}\parallel\dte{d}$ et $\dte{\Delta}\perp\dte{d}$ ; d'après P3, $\dte{\Delta}\perp\dte{d'}$.
+}{%
+  Rédigent les deux justifications.
+}{%
+  Faire nommer la propriété utilisée.
+}
+\phase{application}{30}{%
+  Fait démontrer pas à pas, chaque étape s'appuyant sur la précédente.
+}{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  \consigne{Exercice.} Le quadrilatère $ABCD$ a trois angles droits, en $A$, en $B$ et en $C$. 1) Montrer que $\dte{AD}\parallel\dte{BC}$. \ 2) Montrer que $\dte{AB}\parallel\dte{DC}$. \ 3) Montrer que l'angle en $D$ est droit.\\[1mm]
+  Réponses : 1) $\dte{AD}\perp\dte{AB}$ et $\dte{BC}\perp\dte{AB}$ ; d'après P2, $\dte{AD}\parallel\dte{BC}$. \ 2) $\dte{AB}\perp\dte{BC}$ et $\dte{DC}\perp\dte{BC}$ ; d'après P2, $\dte{AB}\parallel\dte{DC}$. \ 3) $\dte{AD}\parallel\dte{BC}$ et $\dte{DC}\perp\dte{BC}$ ; d'après P3, $\dte{DC}\perp\dte{AD}$ : l'angle en $D$ est droit.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{1mm}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at ({5*cos(20)},{5*sin(20)});
+    \coordinate (D) at ({-2.8*sin(20)},{2.8*cos(20)}); \coordinate (C) at ({5*cos(20)-2.8*sin(20)},{5*sin(20)+2.8*cos(20)});
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \angledroit{D}{A}{B} \angledroit{A}{B}{C} \angledroit{B}{C}{D}
+    \node[below left,font=\scriptsize,inner sep=1pt] at (A) {$A$}; \node[below right,font=\scriptsize,inner sep=1pt] at (B) {$B$};
+    \node[above right,font=\scriptsize,inner sep=1pt] at (C) {$C$}; \node[above left,font=\scriptsize,inner sep=1pt] at (D) {$D$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Codent les angles droits sur la figure, rédigent les trois étapes.
+}{%
+  Erreur fréquente : affirmer l'angle droit en $D$ « parce qu'il en a l'air ».
+}
+\phase{evaluation}{20}{%
+  Donne deux questions écrites courtes, corrige aussitôt.
+}{%
+  1) $\dte{L}\parallel\dte{K}$ et $\dte{M}\perp\dte{L}$ : position de $\dte{M}$ et $\dte{K}$ ? \ 2) $\dte{E}\perp\dte{F}$ et $\dte{G}\perp\dte{F}$ : position de $\dte{E}$ et $\dte{G}$ ? Justifier.\\
+  Réponses : 1) d'après P3, $\dte{M}\perp\dte{K}$. \ 2) d'après P2, $\dte{E}\parallel\dte{G}$.
+}{%
+  Rédigent sur une demi-feuille.
+}{%
+  Relever les rédactions incomplètes pour le soutien.
+}
+\phase{devoir}{15}{%
+  Donne l'exercice à faire à la maison.
+}{%
+  On sait que $\dte{d_1}\perp\dte{d_2}$, $\dte{d_3}\perp\dte{d_2}$, $\dte{d_4}\parallel\dte{d_3}$ et $\dte{d_5}\perp\dte{d_4}$. Position de : 1) $\dte{d_1}$ et $\dte{d_3}$ ; 2) $\dte{d_1}$ et $\dte{d_4}$ ; 3) $\dte{d_5}$ et $\dte{d_1}$ ; 4) $\dte{d_5}$ et $\dte{d_2}$ ? Justifier.\\
+  Réponses : 1) P2 : $\dte{d_1}\parallel\dte{d_3}$ ; 2) P1 : $\dte{d_1}\parallel\dte{d_4}$ ; 3) P3 : $\dte{d_5}\perp\dte{d_1}$ ; 4) P2 : $\dte{d_5}\parallel\dte{d_2}$.
+}{%
+  Font une figure à main levée, notent l'exercice.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{VII}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une carte mentale du chapitre.
+}{%
+  Notations : $\dte{AB}$ droite, $\ddte{AB}$ demi-droite, $\seg{AB}$ segment, $AB$ longueur ; $\in$, $\notin$.\\
+  Une seule droite par deux points distincts ; points alignés ; milieu : $I\in\seg{AB}$ et $IA=IB$.\\
+  Deux droites : sécantes (un point commun), parallèles $\parallel$ (aucun point commun ou confondues), perpendiculaires $\perp$ (angle droit) ; une seule parallèle et une seule perpendiculaire par un point.\\
+  Projeté orthogonal, distance d'un point à une droite ; propriétés P1, P2, P3.
+}{%
+  Complètent la carte, donnent un exemple pour chaque branche.
+}{%
+  Questions orales rapides sur chaque notion.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (2 pts) Écrire avec les symboles : la droite passant par $E$ et $F$ ; la demi-droite d'origine $F$ passant par $E$ ; le segment d'extrémités $E$ et $F$ ; « $M$ appartient à la droite passant par $E$ et $F$ ».
+    \item (2 pts) $I$ est le milieu de $\seg{AB}$ et $AB=8{,}6\U{cm}$ : calculer $AI$. $M$ est le milieu de $\seg{EF}$ et $ME=2{,}7\U{cm}$ : calculer $EF$.
+    \item (2 pts) $A$, $B$, $C$ sont alignés dans cet ordre, $AB=3{,}5\U{cm}$ et $AC=9\U{cm}$ : calculer $BC$.
+    \item (2 pts) $\dte{d_1}\parallel\dte{d_2}$ et $\dte{d_3}\perp\dte{d_1}$ : position de $\dte{d_3}$ et $\dte{d_2}$ ? Justifier.
+    \item (2 pts) $\dte{L}\perp\dte{D}$ et $\dte{K}\perp\dte{D}$ : position de $\dte{L}$ et $\dte{K}$ ? Justifier.
+  \end{enumerate}
+  Réponses : 1) $\dte{EF}$ ; $\ddte{FE}$ ; $\seg{EF}$ ; $M\in\dte{EF}$. \ 2) $4{,}3\U{cm}$ ; $5{,}4\U{cm}$. \ 3) $9-3{,}5=5{,}5\U{cm}$. \ 4) P3 : $\dte{d_3}\perp\dte{d_2}$. \ 5) P2 : $\dte{L}\parallel\dte{K}$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent un problème d'approfondissement.
+}{%
+  \consigne{Soutien.} $A$, $B$, $C$ sont alignés dans cet ordre, $AB=5\U{cm}$ et $BC=3\U{cm}$. $I$ est le milieu de $\seg{AC}$. Calculer $AC$, $AI$, puis $IB$. \ (Réponses : $8\U{cm}$ ; $4\U{cm}$ ; $5-4=1\U{cm}$.)\\
+  \consigne{Approfondissement.} $A$, $B$, $C$ sont alignés, $AB=8\U{cm}$ et $BC=6\U{cm}$ ; $M$ est le milieu de $\seg{AB}$ et $N$ celui de $\seg{BC}$. Calculer $MN$ (deux cas de figure).\\
+  Réponse : si $B$ est entre $A$ et $C$, $MN=4+3=7\U{cm}$ ; si $C$ est entre $A$ et $B$, $MN=4-3=1\U{cm}$.
+}{%
+  Travaillent en petits groupes, font une figure pour chaque cas.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+\end{fiche}

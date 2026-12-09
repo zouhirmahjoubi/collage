@@ -1,0 +1,278 @@
+% Fiche S2, chapitre 11 : Cosinus d'un angle aigu (4 h)
+% Vérification des calculs et des figures : verif/f11.py
+\begin{fiche}{2}{11}{Cosinus d'un angle aigu}{4}
+
+\cadre{%
+  \item Triangle rectangle, hypoténuse (chapitres 9 et 10).
+  \item Théorème de Pythagore, racine carrée (chapitre 10).
+  \item Mesure d'un angle au rapporteur ; somme des angles d'un triangle.
+  \item Quotient, valeur arrondie.
+}{%
+  \item Connaître le cosinus d'un angle aigu d'un triangle rectangle (côté adjacent sur hypoténuse).
+  \item Utiliser le cosinus pour calculer une longueur, avec la calculatrice.
+  \item Utiliser le cosinus pour calculer un angle, avec la calculatrice.
+  \item Savoir que $0<\cos\alpha<1$ pour un angle aigu.
+}{%
+  \item Repérer, pour un angle aigu, le côté adjacent et l'hypoténuse.
+  \item Écrire le cosinus d'un angle aigu sous forme de quotient.
+  \item Calculer le côté adjacent ou l'hypoténuse connaissant un angle.
+  \item Calculer un angle connaissant deux côtés.
+  \item Utiliser la calculatrice en mode degré, arrondir.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, rapporteur.
+  \item Calculatrice scientifique.
+  \item Manuel de l'élève.
+}{%
+  \item Programme et orientations pédagogiques, 2\textsuperscript{e} année du collège.
+  \item Manuel EspritMATHS 2AC, chapitre 11.
+}
+
+\ouverture{%
+  \rh{I}{Cosinus d'un angle aigu}{1}
+  \rh{II}{Calculer une longueur}{1}
+  \rh{III}{Calculer un angle}{0,5}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour nettoyer les vitres de la salle d'informatique, l'agent du collège pose une échelle de $6\U{m}$ contre le mur. Règle de sécurité : l'échelle doit faire avec le sol un angle d'environ $75\dg$ (moins, elle glisse ; plus, elle bascule).
+  \begin{enumerate}
+    \item Faire un dessin à l'échelle $\frac{1}{100}$. À quelle distance du mur faut-il poser le pied de l'échelle ?
+    \item Quel triangle rectangle voit-on ? Quelle est son hypoténuse ?
+    \item L'agent pose le pied à $2\U{m}$ du mur. L'angle avec le sol respecte-t-il la règle ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : relier un angle d'un triangle rectangle au quotient «~côté adjacent sur hypoténuse~» (partie I), puis l'utiliser pour calculer une longueur (question 1, partie II) et un angle (question 3, partie III).}
+}
+
+\difficultes{%
+    \item Confondre côté adjacent et côté opposé : colorier l'hypoténuse, puis le côté de l'angle droit qui «~touche~» l'angle étudié.
+    \item Écrire le quotient à l'envers ($\frac{BC}{AB}$) : rappeler que le cosinus est inférieur à $1$, donc l'hypoténuse est au dénominateur.
+    \item Calculatrice en radians ou en grades : vérifier que $\cos60\dg$ donne $0{,}5$ avant chaque calcul.
+    \item Résoudre mal $\cos\ang B=\frac{AB}{BC}$ quand l'inconnue est au dénominateur : faire un produit en croix ($BC\times\cos\ang B=AB$).
+}
+
+\begin{deroulement}
+\partie{I}{Cosinus d'un angle aigu (1 h)}
+\phase{situation}{10}{%
+  Présente la situation-problème, fait faire le dessin à l'échelle de la question 1 avec le rapporteur.
+}{%
+  \begin{minipage}[t]{0.76\linewidth}\vspace{0pt}\raggedright
+  Dessin : échelle de $6\U{cm}$ faisant un angle de $75\dg$ avec le sol. On mesure environ $1{,}5\U{cm}$ à $1{,}6\U{cm}$ entre le pied et le mur : le pied doit être à environ $1{,}5\U{m}$ du mur.\\
+  Le mur, le sol et l'échelle forment un triangle rectangle au pied du mur ; l'échelle en est l'hypoténuse.\\
+  Question : existe-t-il un calcul qui relie l'angle de $75\dg$ aux longueurs ?
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.22\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5mm,y=5mm,line join=round]
+    \fill[fond] (-0.5,-0.35) rectangle (2.4,0); \fill[fond] (-0.5,0) rectangle (0,6.1);
+    \draw[line width=0.5pt] (-0.5,0) -- (2.4,0) (0,0) -- (0,6.1);
+    \coordinate (O) at (0,0); \coordinate (P) at (1.553,0); \coordinate (H) at (0,5.796);
+    \draw[sarcelle,line width=1.2pt] (P) -- (H);
+    \angledroit{P}{O}{H}
+    \pic[draw,angle radius=2.8mm]{angle=H--P--O};
+    \node[font=\scriptsize,inner sep=0pt] at (0.82,0.78) {$75\dg$};
+    \node[right,font=\scriptsize] at (0.85,3.2) {$6\U{m}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Dessinent à l'échelle, mesurent, nomment le triangle rectangle et son hypoténuse.
+}{%
+  Quel côté du triangle «~touche~» l'angle de $75\dg$, en dehors de l'échelle ?
+}
+\phase{decouverte}{20}{%
+  Fait construire la figure de l'activité 1, mesurer les longueurs et calculer les quotients ; recueille les résultats des groupes.
+}{%
+  \begin{minipage}[t]{0.72\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 1.} Tracer un angle $\ang{xAy}$ de $60\dg$. Sur $[Ax)$, placer $M$ tel que $AM=2\U{cm}$ ; la perpendiculaire à $[Ax)$ en $M$ coupe $[Ay)$ en $N$. Recommencer avec $AM=3\U{cm}$, puis $4\U{cm}$.\\[1mm]
+  {\centering\renewcommand{\arraystretch}{1.15}%
+  \begin{tabular}{|l|c|c|c|}
+  \hline
+  $AM$ & $2\U{cm}$ & $3\U{cm}$ & $4\U{cm}$\\\hline
+  $AN$ (mesurée) & $4\U{cm}$ & $6\U{cm}$ & $8\U{cm}$\\\hline
+  $\frac{AM}{AN}$ & $0{,}5$ & $0{,}5$ & $0{,}5$\\\hline
+  \end{tabular}\par}\vspace{1mm}
+  Constat : dans les triangles $AMN$, rectangles en $M$, le quotient $\frac{AM}{AN}$ ne dépend pas de la taille du triangle, seulement de l'angle de $60\dg$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.26\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (M) at (1.5,0); \coordinate (N) at (1.5,2.598);
+    \coordinate (M2) at (2.5,0); \coordinate (N2) at (2.5,4.33);
+    \draw[line width=0.6pt] (A) -- (3.3,0) node[right,font=\scriptsize] {$x$};
+    \draw[line width=0.6pt] (A) -- (2.8,4.85) node[right,font=\scriptsize] {$y$};
+    \draw[sarcelle,line width=0.6pt] (M) -- (N) (M2) -- (N2);
+    \angledroit{A}{M}{N} \angledroit{A}{M2}{N2}
+    \pic[draw,angle radius=2mm]{angle=M--A--N};
+    \node[below left,font=\scriptsize] at (A) {$A$}; \node[below,font=\scriptsize] at (M2) {$M$};
+    \node[left,font=\scriptsize] at (N2) {$N$}; \node[font=\scriptsize,inner sep=0pt] at (0.68,0.22) {$60\dg$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Construisent au rapporteur et à l'équerre, mesurent, calculent les quotients.
+}{%
+  Que devient le quotient si l'on agrandit le triangle ?
+}
+\phase{institution}{12}{%
+  Définit le cosinus, fait colorier l'hypoténuse et le côté adjacent sur la figure.
+}{%
+  \definition[Cosinus d'un angle aigu]{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  Dans un triangle rectangle, le \textbf{cosinus} d'un angle aigu est le quotient de la longueur du côté adjacent à cet angle par la longueur de l'hypoténuse.\\[1mm]
+  $ABC$ rectangle en $A$ : \ $\cos\ang{ABC}=\frac{AB}{BC}$ \ et \ $\cos\ang{ACB}=\frac{AC}{BC}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=6.5mm,y=6.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (0,3);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=1.3pt] (B) -- (C); \draw[sarcelle,line width=1.3pt] (A) -- (B);
+    \angledroit{B}{A}{C}
+    \pic[draw,angle radius=3mm]{angle=C--B--A};
+    \node[below left,font=\small] at (A) {$A$}; \node[below right,font=\small] at (B) {$B$}; \node[above,font=\small] at (C) {$C$};
+    \node[below,font=\scriptsize,text=sarcelle] at (2,0) {côté adjacent à $\ang B$};
+    \node[above right,font=\scriptsize,text=orangefonce,inner sep=1pt] at (2,1.5) {hypoténuse};
+    \node[left,font=\scriptsize,rotate=90,anchor=south] at (0,1.5) {côté opposé};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, colorient l'hypoténuse et le côté adjacent, nomment le côté opposé.
+}{%
+  Écrire $\cos\ang{ACB}$ dans le triangle de la figure.
+}
+\phase{institution}{8}{%
+  Explique l'encadrement du cosinus et le réglage de la calculatrice.
+}{%
+  \propriete[Propriété]{L'hypoténuse est le plus long côté, donc pour tout angle aigu $\alpha$ : \ $0<\cos\alpha<1$. Le cosinus n'a pas d'unité ; il ne dépend que de la mesure de l'angle.}
+  \remarque{Calculatrice réglée en degrés (D ou DEG à l'écran) : $\cos60\dg=0{,}5$ ; \ $\cos45\dg\approx0{,}707$.}
+}{%
+  Recopient, règlent la calculatrice, vérifient $\cos60\dg$.
+}{%
+  Pourquoi un cosinus ne peut-il pas dépasser $1$ ?
+}
+\phase{application}{10}{%
+  Fait traiter l'exercice, puis compare les valeurs données par la calculatrice.
+}{%
+  \consigne{Exercice.} 1) $EFG$ est rectangle en $E$, $EF=6\U{cm}$, $EG=8\U{cm}$ et $FG=10\U{cm}$. Calculer $\cos\ang{EFG}$ et $\cos\ang{EGF}$.\\
+  2) Donner $\cos30\dg$ et $\cos72\dg$ arrondis au millième. Que remarque-t-on ?\\[1mm]
+  Réponses : 1) $\cos\ang{EFG}=\frac{6}{10}=0{,}6$ ; \ $\cos\ang{EGF}=\frac{8}{10}=0{,}8$. \ 2) $\cos30\dg\approx0{,}866$ ; $\cos72\dg\approx0{,}309$ : plus l'angle est grand, plus son cosinus est petit.
+}{%
+  Repèrent hypoténuse et côté adjacent pour chaque angle, calculent.
+}{%
+  Erreur fréquente : $\cos\ang{EFG}=\frac{8}{10}$ (côté opposé).
+}
+
+\partie{II}{Calculer une longueur (1 h)}
+\phase{decouverte}{10}{%
+  Revient à la question 1 de la situation : fait écrire le cosinus de l'angle de $75\dg$, puis calculer la distance.
+}{%
+  \consigne{Retour à la situation.} $O$ pied du mur, $P$ pied de l'échelle, $H$ haut de l'échelle : $OPH$ est rectangle en $O$.\\
+  $\cos\ang{OPH}=\frac{OP}{PH}$, donc $\cos75\dg=\frac{OP}{6}$ et $OP=6\times\cos75\dg\approx1{,}55\U{m}$.\\
+  Le calcul confirme la mesure faite sur le dessin.
+}{%
+  Écrivent l'égalité, calculent à la calculatrice, comparent avec le dessin.
+}{%
+  Pourquoi $OP$ est-il plus petit que $6$ ?
+}
+\phase{institution}{15}{%
+  Présente la méthode et les deux cas, selon la place de la longueur cherchée dans le quotient.
+}{%
+  \methode[Calculer une longueur avec le cosinus]{$ABC$ est rectangle en $A$ et l'on connaît l'angle $\ang B$ : \ $\cos\ang B=\frac{AB}{BC}$.\\
+  On cherche le côté adjacent : \ $AB=BC\times\cos\ang B$.\\
+  On cherche l'hypoténuse : \ $BC\times\cos\ang B=AB$ (produit en croix), donc $BC=\frac{AB}{\cos\ang B}$.}
+  \exemple[Exemples]{1) $BC=8\U{cm}$ et $\ang B=35\dg$ : $AB=8\times\cos35\dg\approx6{,}55\U{cm}$.\\
+  2) $AB=5\U{cm}$ et $\ang B=50\dg$ : $BC=\frac{5}{\cos50\dg}\approx7{,}78\U{cm}$.}
+  \remarque{On écrit d'abord le cosinus avec les noms des points, puis on remplace par les valeurs ; on arrondit seulement à la fin.}
+}{%
+  Recopient, refont les deux exemples à la calculatrice.
+}{%
+  Dans l'exemple 2, pourquoi divise-t-on par $\cos50\dg$ ?
+}
+\phase{application}{25}{%
+  Fait traiter les trois exercices, impose un schéma codé ; corrige au tableau.
+}{%
+  \consigne{Exercice 1.} Un enfant tient le fil tendu d'un cerf-volant ; le fil mesure $30\U{m}$ et fait un angle de $50\dg$ avec le sol. À quelle distance de l'enfant se trouve le point du sol situé juste sous le cerf-volant (au dixième) ?\\
+  \consigne{Exercice 2.} $RST$ est rectangle en $R$, $RS=7\U{cm}$ et $\ang{RST}=28\dg$. Calculer $ST$ (au centième).\\
+  \consigne{Exercice 3.} $KLM$ est rectangle en $K$, $LM=12\U{cm}$ et $\ang{KLM}=60\dg$. Calculer $KL$ sans calculatrice.\\[1mm]
+  Réponses : 1) $d=30\times\cos50\dg\approx19{,}3\U{m}$. \ 2) $\cos28\dg=\frac{7}{ST}$, $ST=\frac{7}{\cos28\dg}\approx7{,}93\U{cm}$. \ 3) $KL=12\times\cos60\dg=12\times0{,}5=6\U{cm}$.
+}{%
+  Font le schéma, repèrent hypoténuse et côté adjacent, choisissent multiplication ou division.
+}{%
+  Erreur fréquente : $ST=7\times\cos28\dg$ (l'inconnue est l'hypoténuse).
+}
+\phase{devoir}{10}{%
+  Donne l'exercice de la rampe, fait faire le schéma en classe.
+}{%
+  \consigne{Exercice.} Une rampe d'accès pour fauteuil roulant fait un angle de $6\dg$ avec le sol ; elle couvre $5\U{m}$ au sol. Calculer la longueur de la rampe (au centième).\\
+  Réponse : $\cos6\dg=\frac{5}{L}$, donc $L=\frac{5}{\cos6\dg}\approx5{,}03\U{m}$.
+}{%
+  Notent l'exercice, dessinent le schéma codé.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{III}{Calculer un angle (30 min)}
+\phase{institution}{15}{%
+  Montre la touche $\cos^{-1}$ de la calculatrice, puis traite la question 3 de la situation.
+}{%
+  \methode[Calculer un angle avec le cosinus]{On calcule le cosinus de l'angle (quotient de deux longueurs), puis on utilise les touches {\sans SHIFT} (ou {\sans 2nde}) puis {\sans cos}, notées $\cos^{-1}$.}
+  \exemple{$\cos\ang B=0{,}6$ \ donne \ $\ang B\approx53{,}1\dg$ (au dixième de degré).}
+  \consigne{Retour à la situation.} Pied à $2\U{m}$ : $\cos\alpha=\frac{2}{6}=\frac13$, donc $\alpha\approx70{,}5\dg$. L'angle est inférieur à $75\dg$ : l'échelle risque de glisser, il faut rapprocher le pied du mur (vers $1{,}55\U{m}$).
+}{%
+  Recopient, vérifient l'exemple, refont le calcul de la situation.
+}{%
+  Le cosinus d'un angle peut-il être égal à $1{,}2$ ?
+}
+\phase{application}{15}{%
+  Fait traiter les deux exercices, puis fait contrôler l'exercice 2 avec la somme des angles.
+}{%
+  \consigne{Exercice 1.} Un toboggan mesure $3{,}2\U{m}$ ; il couvre $2{,}4\U{m}$ au sol. Quel angle fait-il avec le sol (au dixième de degré) ?\\
+  \consigne{Exercice 2.} $ABC$ est rectangle en $A$, $AB=4{,}5\U{cm}$ et $BC=7{,}5\U{cm}$. Calculer $\ang B$, puis $\ang C$.\\[1mm]
+  Réponses : 1) $\cos\alpha=\frac{2{,}4}{3{,}2}=0{,}75$, $\alpha\approx41{,}4\dg$. \ 2) $\cos\ang B=\frac{4{,}5}{7{,}5}=0{,}6$, $\ang B\approx53{,}1\dg$ ; \ $\ang C\approx90\dg-53{,}1\dg=36{,}9\dg$.
+}{%
+  Calculent le quotient, puis l'angle ; contrôlent par la somme des angles.
+}{%
+  Erreur fréquente : taper $\cos(0{,}75)$ au lieu de $\cos^{-1}(0{,}75)$.
+}
+
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe la fiche-mémoire du chapitre.
+}{%
+  $ABC$ rectangle en $A$ : $\cos\ang B=\dfrac{\text{côté adjacent}}{\text{hypoténuse}}=\dfrac{AB}{BC}$, et $0<\cos\ang B<1$.\\
+  Côté adjacent : $AB=BC\times\cos\ang B$. \ Hypoténuse : $BC=\frac{AB}{\cos\ang B}$.\\
+  Angle : calculer $\frac{AB}{BC}$, puis touche $\cos^{-1}$.\\
+  Toujours : calculatrice en degrés, arrondi à la fin.
+}{%
+  Complètent la fiche-mémoire, citent un exemple pour chaque ligne.
+}{%
+  Questions orales : «~dans $EFG$ rectangle en $F$, $\cos\ang E=\ ?$~»
+}
+\phase{sommative}{30}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) $ABC$ est rectangle en $A$, $AB=12\U{cm}$, $BC=15\U{cm}$. Calculer $\cos\ang B$, puis $AC$ et $\cos\ang C$.
+    \item (3 pts) $DEF$ est rectangle en $D$, $EF=9\U{cm}$, $\ang E=40\dg$. Calculer $DE$ au centième.
+    \item (2 pts) $KLM$ est rectangle en $K$, $KL=4\U{cm}$, $\ang L=65\dg$. Calculer $LM$ au centième.
+    \item (2 pts) $RST$ est rectangle en $S$, $RS=3\U{cm}$, $RT=7\U{cm}$. Calculer $\ang R$ au dixième.
+  \end{enumerate}
+  Réponses : 1) $\cos\ang B=\frac{12}{15}=0{,}8$ ; $AC^2=225-144=81$, $AC=9\U{cm}$ ; $\cos\ang C=\frac{9}{15}=0{,}6$. \ 2) $DE=9\times\cos40\dg\approx6{,}89\U{cm}$. \ 3) $LM=\frac{4}{\cos65\dg}\approx9{,}46\U{cm}$. \ 4) $\cos\ang R=\frac37$, $\ang R\approx64{,}6\dg$.
+}{%
+  Répondent individuellement, avec la calculatrice.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{40}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent l'approfondissement.
+}{%
+  \consigne{Soutien.} 1) $ABC$ est rectangle en $A$, $BC=10\U{cm}$ et $\cos\ang B=0{,}5$ : calculer $AB$ ; donner $\ang B$. \ 2) Vrai ou faux : «~il existe un angle aigu de cosinus $1{,}2$~».\\
+  Réponses : 1) $AB=10\times0{,}5=5\U{cm}$ ; $\ang B=60\dg$. \ 2) Faux : $0<\cos\alpha<1$.\\[1mm]
+  \consigne{Approfondissement.} 1) Un triangle rectangle isocèle a deux côtés de $1\U{cm}$ : calculer son hypoténuse, puis $\cos45\dg$. \ 2) A-t-on $\cos60\dg=2\times\cos30\dg$ ?\\
+  Réponses : 1) $\sqrt2\U{cm}$ ; $\cos45\dg=\frac{1}{\sqrt2}\approx0{,}707$. \ 2) Non : $0{,}5$ et $2\times0{,}866\approx1{,}73$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

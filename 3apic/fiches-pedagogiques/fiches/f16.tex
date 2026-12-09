@@ -1,0 +1,336 @@
+% Fiche S2, chapitre 7 : Statistiques (6 h)
+% Vérification des calculs : verif/f16.py
+\begin{fiche}{2}{7}{Statistiques}{6}
+
+\cadre{%
+  \item Vocabulaire statistique de 1\textsuperscript{re} et 2\textsuperscript{e} année.
+  \item Pourcentages, fractions, écriture décimale.
+  \item Lecture et construction de tableaux et de diagrammes.
+  \item Ranger des nombres dans l'ordre croissant.
+}{%
+  \item Reconnaître la population, le caractère et sa nature.
+  \item Dresser le tableau des effectifs, des effectifs cumulés, des fréquences et des fréquences cumulées.
+  \item Représenter une série par un diagramme en bâtons ou un histogramme.
+  \item Calculer et interpréter le mode, la moyenne, la médiane et l'étendue.
+}{%
+  \item Organiser des données brutes dans un tableau.
+  \item Calculer effectifs cumulés et fréquences cumulées.
+  \item Calculer une moyenne pondérée (centres des classes pour une série en classes).
+  \item Déterminer la médiane d'une série d'effectif pair ou impair.
+  \item Comparer deux séries avec l'étendue.
+}{%
+  \item Tableau, craies de couleur.
+  \item Manuel de l'élève.
+  \item Calculatrice.
+  \item Papier millimétré.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,70 à 75.
+}
+
+\ouverture{%
+  \rh{I}{Rappel : vocabulaire statistique}{1}
+  \rh{II}{Effectifs, fréquences et effectifs cumulés}{1}
+  \rh{III}{Les paramètres de position}{2}
+  \rh{IV}{La dispersion}{0,5}
+  \rh{V}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  On a demandé aux 25 élèves de la 3APIC1 combien de livres ils ont lus pendant les vacances. Réponses :\\
+  2, 1, 3, 0, 2, 4, 2, 1, 5, 2, 3, 0, 1, 2, 4, 3, 2, 1, 0, 2, 5, 3, 2, 4, 1.
+  \begin{enumerate}
+    \item Organiser ces réponses dans un tableau. Quel est le nombre de livres le plus fréquent ?
+    \item Combien d'élèves ont lu au plus 2 livres ? Quel pourcentage de la classe cela représente-t-il ?
+    \item Combien de livres un élève a-t-il lus en moyenne ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : réviser le tableau des effectifs, introduire les effectifs cumulés (partie II), puis le mode et la moyenne (partie III).}
+}
+
+\difficultes{%
+    \item Confondre valeur du caractère et effectif : écrire les valeurs sur la 1\textsuperscript{re} ligne du tableau et les effectifs sur la 2\textsuperscript{e}.
+    \item Calculer la moyenne sans pondérer, $\frac{0+1+2+3+4+5}{6}$ : rappeler que chaque valeur compte autant de fois que son effectif.
+    \item Chercher la médiane sans ranger la série : faire ranger d'abord, puis utiliser les effectifs cumulés.
+    \item Série en classes : oublier les centres des classes dans la moyenne. Faire ajouter une ligne « centre » au tableau.
+}
+
+\begin{deroulement}
+\partie{I}{Rappel : vocabulaire statistique (1 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait dépouiller la liste par binômes (bâtonnets).
+}{%
+  \begin{tabular}{|l|c|c|c|c|c|c|c|}\hline
+  Nombre de livres & 0 & 1 & 2 & 3 & 4 & 5 & Total\\\hline
+  Effectif & 3 & 5 & 8 & 4 & 3 & 2 & 25\\\hline
+  \end{tabular}\\[0.8mm]
+  Le nombre le plus fréquent est 2 (8 élèves). Au plus 2 livres : $3+5+8=16$ élèves, soit $\frac{16}{25}=64\,\%$.
+}{%
+  Dépouillent la liste, contrôlent que le total vaut 25.
+}{%
+  Combien d'élèves ont lu au moins 4 livres ?
+}
+\phase{institution}{25}{%
+  Fait rappeler le vocabulaire à partir de l'enquête, le complète et l'écrit au tableau.
+}{%
+  \definition[Vocabulaire statistique]{\textbf{Population} : ensemble étudié (les 25 élèves) ; chaque élément est un \textbf{individu}.\\
+  \textbf{Caractère} : ce que l'on étudie ; il est \textbf{quantitatif} (nombre de livres, taille) ou \textbf{qualitatif} (couleur, sport préféré). Un caractère quantitatif est \textbf{discret} (valeurs isolées) ou \textbf{continu} (valeurs regroupées en classes).\\
+  \textbf{Effectif} d'une valeur : nombre d'individus qui ont cette valeur ; l'\textbf{effectif total} $N$ est leur somme.\\
+  \textbf{Fréquence} d'une valeur : $f=\dfrac{\text{effectif}}{N}$ (écriture décimale ou pourcentage).}
+  \remarque[Remarques importantes]{la somme des effectifs est $N$ ; la somme des fréquences est $1$ (ou $100\,\%$).}
+}{%
+  Recopient, donnent un exemple pour chaque mot.
+}{%
+  Le nombre de livres est-il un caractère discret ou continu ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, fait corriger oralement puis au tableau.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Donner la nature du caractère : taille des élèves ; couleur préférée ; nombre de frères et sœurs.
+    \item Calculer les fréquences de la situation (en $\%$).
+  \end{enumerate}
+  Réponses : 1) quantitatif continu ; qualitatif ; quantitatif discret.\\
+  2) $12\,\%$ ; $20\,\%$ ; $32\,\%$ ; $16\,\%$ ; $12\,\%$ ; $8\,\%$ (total $100\,\%$).
+}{%
+  Classent les caractères, calculent $\frac{3}{25}=0{,}12$ à la calculatrice.
+}{%
+  Contrôler que la somme des fréquences vaut $100\,\%$.
+}
+
+\partie{II}{Effectifs, fréquences et effectifs cumulés (1 h)}
+\phase{decouverte}{10}{%
+  Reprend la question « au plus 2 livres » et fait additionner les effectifs de gauche à droite.
+}{%
+  Au plus 0 livre : 3 ; au plus 1 : $3+5=8$ ; au plus 2 : $8+8=16$ ; au plus 3 : $20$ ; au plus 4 : $23$ ; au plus 5 : $25$.
+}{%
+  Calculent les sommes successives.
+}{%
+  Pourquoi la dernière somme vaut-elle 25 ?
+}
+\phase{institution}{20}{%
+  Définit l'effectif cumulé et la fréquence cumulée, complète le tableau et le diagramme en bâtons (application 1).
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}
+  \definition{L'\textbf{effectif cumulé} d'une valeur est la somme des effectifs des valeurs inférieures ou égales à elle. La \textbf{fréquence cumulée} est $\frac{\text{effectif cumulé}}{N}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.6mm,y=2.8mm]
+    \foreach \k in {2,4,6,8} {\draw[filet!80,line width=0.15pt] (-0.5,\k) -- (5.5,\k); \node[font=\tiny,left,inner sep=1pt] at (-0.5,\k) {$\k$};}
+    \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (-0.5,0) -- (6,0);
+    \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (-0.5,0) -- (-0.5,9.3) node[font=\tiny,right,inner sep=1pt] {effectif};
+    \foreach \v/\n in {0/3,1/5,2/8,3/4,4/3,5/2} {\draw[marine,line width=2.2pt] (\v,0) -- (\v,\n); \node[font=\tiny,below,inner sep=1pt] at (\v,0) {$\v$};}
+  \end{tikzpicture}
+  \end{minipage}\\[0.6mm]
+  \consigne{Application 1.}\\[0.4mm]
+  {\small\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+  Valeur & 0 & 1 & 2 & 3 & 4 & 5\\\hline
+  Effectif & 3 & 5 & 8 & 4 & 3 & 2\\\hline
+  Effectif cumulé & 3 & 8 & 16 & 20 & 23 & 25\\\hline
+  Fréquence ($\%$) & 12 & 20 & 32 & 16 & 12 & 8\\\hline
+  Fréq. cumulée ($\%$) & 12 & 32 & 64 & 80 & 92 & 100\\\hline
+  \end{tabular}}
+}{%
+  Complètent le tableau, tracent le diagramme en bâtons.
+}{%
+  Pourcentage des élèves qui ont lu au plus 3 livres ?
+}
+\phase{application}{15}{%
+  Donne l'application 2, fait travailler en binômes.
+}{%
+  \consigne{Application 2.} Notes sur 10 de 20 élèves : 4 (2 élèves), 5 (3), 6 (5), 7 (6), 8 (4). Dresser le tableau complet.\\
+  Réponses : effectifs cumulés $2$ ; $5$ ; $10$ ; $16$ ; $20$. \ Fréquences : $10\,\%$ ; $15\,\%$ ; $25\,\%$ ; $30\,\%$ ; $20\,\%$. \ Fréquences cumulées : $10\,\%$ ; $25\,\%$ ; $50\,\%$ ; $80\,\%$ ; $100\,\%$.
+}{%
+  Complètent le tableau, contrôlent les totaux.
+}{%
+  Erreur fréquente : cumuler les fréquences dans le mauvais sens.
+}
+\phase{institution}{15}{%
+  Présente une série en classes (application 3) et son histogramme.
+}{%
+  \consigne{Application 3.} Tailles (en cm) de 40 élèves :\\[0.4mm]
+  {\footnotesize\setlength{\tabcolsep}{1.1mm}\begin{tabular}{|l|c|c|c|c|c|}\hline
+  Classe & $[150;155[$ & $[155;160[$ & $[160;165[$ & $[165;170[$ & $[170;175[$\\\hline
+  Effectif & 6 & 10 & 14 & 7 & 3\\\hline
+  Effectif cumulé & 6 & 16 & 30 & 37 & 40\\\hline
+  Fréquence ($\%$) & 15 & 25 & 35 & 17,5 & 7,5\\\hline
+  \end{tabular}}\\[0.6mm]
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+  Le caractère est continu : les valeurs sont regroupées en classes de même amplitude ($5\U{cm}$).\\
+  Dans un \textbf{histogramme}, chaque classe est représentée par un rectangle de hauteur proportionnelle à son effectif.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=1.2mm,y=1.8mm]
+    \foreach \k in {5,10,15} {\draw[filet!80,line width=0.15pt] (0,\k) -- (26,\k); \node[font=\tiny,left,inner sep=1pt] at (0,\k) {$\k$};}
+    \foreach \a/\n in {0/6,5/10,10/14,15/7,20/3} {\draw[marine,fill=fond,line width=0.5pt] (\a,0) rectangle (\a+5,\n);}
+    \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (0,0) -- (28,0);
+    \draw[-{Stealth[length=1.3mm]},line width=0.45pt] (0,0) -- (0,16.5);
+    \foreach \a/\t in {0/150,10/160,20/170} {\node[font=\tiny,below,inner sep=1pt] at (\a,0) {$\t$};}
+    \node[font=\tiny,below left,inner sep=1pt] at (28,-1.6) {cm};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Complètent le tableau, construisent l'histogramme sur papier millimétré.
+}{%
+  Combien d'élèves mesurent moins de $160\U{cm}$ ? (16)
+}
+
+\partie{III}{Les paramètres de position (2 h)}
+\phase{decouverte}{15}{%
+  Pose trois questions sur la série des livres : valeur la plus fréquente, nombre moyen de livres, valeur « du milieu ».
+}{%
+  Valeur la plus fréquente : 2. \ Total des livres : $0\times3+1\times5+2\times8+3\times4+4\times3+5\times2=55$, \ $55\div25=2{,}2$ livres par élève.\\
+  Série rangée de 25 valeurs : la 13\textsuperscript{e} vaut 2 (12 valeurs avant, 12 après).
+}{%
+  Calculent le nombre total de livres, rangent la série.
+}{%
+  Pourquoi ne pas diviser 55 par 6 ?
+}
+\phase{institution}{15}{%
+  Définit le mode et la classe modale, traite les exemples.
+}{%
+  \definition[Le mode]{Le \textbf{mode} d'une série est la valeur qui a le plus grand effectif. Pour une série en classes, on parle de \textbf{classe modale}.}
+  \exemple[Exemples]{Livres : mode 2. \ Notes (application 2) : mode 7. \ Tailles (application 3) : classe modale $[160;165[$.}
+  \remarque{une série peut avoir plusieurs modes.}
+}{%
+  Lisent le mode dans chaque tableau.
+}{%
+  Mode de la série 3, 5, 5, 7, 7, 9 ?
+}
+\phase{institution}{25}{%
+  Définit la moyenne arithmétique, montre le calcul avec les centres des classes et la règle avec les fréquences.
+}{%
+  \definition[La moyenne arithmétique]{Pour une série de valeurs $x_1$, \ldots, $x_p$ d'effectifs $n_1$, \ldots, $n_p$ et d'effectif total $N$ :\quad $\overline{x}=\dfrac{n_1x_1+n_2x_2+\cdots+n_px_p}{N}$.\\
+  Pour une série en classes, on remplace chaque classe par son centre.}
+  \exemple[Exemples]{Livres : $\overline{x}=\frac{55}{25}=2{,}2$. \ Tailles, centres $152{,}5$ ; $157{,}5$ ; $162{,}5$ ; $167{,}5$ ; $172{,}5$ : \ $\overline{x}=\frac{6455}{40}=161{,}375\U{cm}$.}
+  \regle{$\overline{x}=f_1x_1+f_2x_2+\cdots+f_px_p$ (fréquences en écriture décimale).\\
+  Notes : $0{,}1\times4+0{,}15\times5+0{,}25\times6+0{,}3\times7+0{,}2\times8=6{,}35$.}
+}{%
+  Recopient, calculent les produits dans une ligne ajoutée au tableau.
+}{%
+  Centre de la classe $[155;160[$ ?
+}
+\phase{application}{20}{%
+  Distribue l'exercice, laisse utiliser la calculatrice.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Moyenne des notes 12, 15, 9, 14, 10.
+    \item Moyenne des notes de l'application 2 avec les effectifs.
+  \end{enumerate}
+  Réponses : 1) $\frac{60}{5}=12$. \ 2) $\frac{8+15+30+42+32}{20}=\frac{127}{20}=6{,}35$.
+}{%
+  Calculent avec les effectifs, puis comparent avec la règle des fréquences.
+}{%
+  Erreur fréquente : diviser par le nombre de valeurs (5) au lieu de $N=20$.
+}
+\phase{institution}{10}{%
+  Définit la médiane, traite un cas impair et un cas pair.
+}{%
+  \definition[La médiane]{La \textbf{médiane} $M$ d'une série rangée dans l'ordre croissant est la valeur qui la partage en deux parties de même effectif.}
+  \exemple[Exemples]{3, 5, 8, 9, 12 ($N=5$) : $M=8$. \ 4, 7, 10, 11, 13, 15 ($N=6$) : $M=\frac{10+11}{2}=10{,}5$.}
+}{%
+  Rangent, repèrent la valeur du milieu.
+}{%
+  Médiane de 2, 9, 4, 7, 5 ?
+}
+\phase{institution}{15}{%
+  Donne la définition par les rangs et la lecture avec les effectifs cumulés.
+}{%
+  \definition[Autre définition : médiane]{Si $N$ est impair, $M$ est la valeur de rang $\frac{N+1}{2}$ ; si $N$ est pair, $M$ est la moyenne des valeurs de rangs $\frac N2$ et $\frac N2+1$. On repère ces rangs avec les effectifs cumulés.}
+  \exemple{Livres, $N=25$ : rang 13 ; effectifs cumulés 8 puis 16, donc $M=2$.\\
+  Notes, $N=20$ : rangs 10 et 11 ; la 10\textsuperscript{e} vaut 6, la 11\textsuperscript{e} vaut 7 : $M=6{,}5$.}
+}{%
+  Comptent les rangs, lisent les effectifs cumulés.
+}{%
+  Rang de la médiane pour $N=31$ ? (16)
+}
+\phase{application}{20}{%
+  Propose l'exercice puis une question de synthèse sur les trois paramètres.
+}{%
+  \consigne{Exercice d'application.}
+  \begin{enumerate}
+    \item Médiane de 12, 7, 15, 9, 10, 14, 8.
+    \item Pour les livres, comparer mode, moyenne et médiane.
+  \end{enumerate}
+  Réponses : 1) série rangée 7, 8, 9, 10, 12, 14, 15 : $M=10$. \ 2) mode 2, moyenne 2,2, médiane 2 : valeurs proches.
+}{%
+  Rangent la série, comptent 3 valeurs de chaque côté.
+}{%
+  Erreur fréquente : prendre la 4\textsuperscript{e} valeur sans ranger (9).
+}
+
+\partie{IV}{La dispersion (30 min)}
+\phase{decouverte}{10}{%
+  Présente deux groupes de même moyenne et fait comparer la répartition des notes.
+}{%
+  Groupe A : 9, 10, 10, 11. \ Groupe B : 4, 8, 12, 16. \ Les deux moyennes valent 10.\\
+  Les notes de B sont beaucoup plus dispersées : $16-4=12$ contre $11-9=2$.
+}{%
+  Calculent les moyennes, comparent les écarts.
+}{%
+  Quel groupe est le plus homogène ?
+}
+\phase{institution}{10}{%
+  Définit l'étendue, l'applique aux séries du chapitre.
+}{%
+  \definition{L'\textbf{étendue} d'une série est la différence entre sa plus grande et sa plus petite valeur. Plus elle est grande, plus la série est dispersée.}
+  \exemple{Livres : $5-0=5$. \ Notes : $8-4=4$. \ Tailles : $175-150=25\U{cm}$.}
+}{%
+  Recopient, calculent les étendues.
+}{%
+  Étendue de 3, 8, 6, 12 ?
+}
+\phase{application}{10}{%
+  Question rapide de réinvestissement.
+}{%
+  Températures (en \textdegree C) relevées pendant une semaine à Essaouira : 18, 21, 19, 23, 20, 22, 17. Calculer la moyenne, la médiane et l'étendue.\\
+  Réponses : $\frac{140}{7}=20$ ; $M=20$ ; étendue $23-17=6$.
+}{%
+  Calculent les trois paramètres.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{V}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une fiche-méthode des paramètres.
+}{%
+  Effectif cumulé et fréquence ($\frac{n}{N}$) ; \ mode : plus grand effectif ; \ moyenne : $\frac{n_1x_1+\cdots+n_px_p}{N}$ (centres pour les classes) ; \ médiane : série rangée, rang $\frac{N+1}{2}$ ou moyenne des rangs $\frac N2$ et $\frac N2+1$ ; \ étendue : plus grande moins plus petite valeur.
+}{%
+  Complètent la fiche-méthode dans leur cahier.
+}{%
+  Questions orales rapides sur chaque paramètre.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).} Buts marqués par l'équipe du collège en 20 matchs : 0 but (4 matchs), 1 (6), 2 (5), 3 (3), 4 (2).
+  \begin{enumerate}
+    \item (1 pt) Nature du caractère. \hfill quantitatif discret
+    \item (3 pts) Effectifs cumulés et fréquences. \hfill $4$, $10$, $15$, $18$, $20$ ; $20\,\%$, $30\,\%$, $25\,\%$, $15\,\%$, $10\,\%$
+    \item (1 pt) Mode. \hfill $1$
+    \item (2 pts) Moyenne. \hfill $\frac{33}{20}=1{,}65$
+    \item (2 pts) Médiane. \hfill $\frac{1+2}{2}=1{,}5$
+    \item (1 pt) Étendue. \hfill $4$
+  \end{enumerate}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées et propose des exercices ciblés ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Série 5, 8, 8, 10, 14 : mode 8, moyenne 9, médiane 8, étendue 9.\\
+  \consigne{Approfondissement.} La moyenne de 4 notes est 12. Quelle 5\textsuperscript{e} note donne une moyenne de 13 ? ($5\times13-4\times12=17$)
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

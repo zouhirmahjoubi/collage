@@ -1,0 +1,541 @@
+% Fiche S1, chapitre 4 : Théorème de Thalès (12 h)
+% Vérification des calculs et des figures : verif/f04.py
+% Figures TikZ : coordonnées calculées (voir verif/f04.py) ; pas de « ! » ni de « : » dans le code TikZ
+% (caractères actifs de babel french dans les arguments de \phase).
+\begin{fiche}{1}{4}{Théorème de Thalès}{12}
+
+\cadre{%
+  \item Proportionnalité, produit en croix, quatrième proportionnelle.
+  \item Droite des milieux dans un triangle (2\textsuperscript{e} année).
+  \item Parallélogramme : côtés opposés de même longueur.
+  \item Points alignés, ordre des points sur une droite.
+  \item Tracé de parallèles à la règle et à l'équerre.
+}{%
+  \item Reconnaître une configuration de Thalès (triangle, papillon).
+  \item Utiliser le théorème de Thalès pour calculer des longueurs.
+  \item Utiliser la réciproque pour démontrer que deux droites sont parallèles.
+  \item Démontrer que deux droites ne sont pas parallèles.
+  \item Construire un point qui partage un segment dans un rapport donné.
+}{%
+  \item Énoncer le théorème de Thalès pour des parallèles coupant deux droites.
+  \item Écrire l'égalité des trois rapports dans le triangle (propriété 1).
+  \item Rédiger un calcul de longueur avec le produit en croix.
+  \item Énoncer la réciproque (propriété 2) en contrôlant l'ordre des points.
+  \item Utiliser la contraposée pour prouver un non-parallélisme.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, compas.
+  \item Papier ligné et quadrillé.
+  \item Calculatrice.
+  \item Manuel, fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,12 à 14.
+}
+
+\ouverture{%
+  \rh{I}{Le théorème de Thalès (parallèles et sécantes)}{2}
+  \rh{II}{Application au triangle : propriété 1}{2}
+  \rh{III}{Calcul de longueurs, partage d'un segment}{2,5}
+  \rh{IV}{La réciproque du théorème de Thalès}{2}
+  \rh{V}{Démontrer un parallélisme, configuration papillon}{2}
+  \rh{VI}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour mesurer la hauteur du mât du drapeau du collège, Salma ($1{,}6\U{m}$) se place de façon que l'extrémité de son ombre coïncide avec celle de l'ombre du mât. Son ombre mesure $2\U{m}$ et l'ombre du mât $9\U{m}$.
+  \begin{enumerate}
+    \item Faire un schéma (Salma et le mât sont verticaux, les rayons du soleil sont parallèles).
+    \item Quelles droites de la figure sont parallèles ? Pourquoi ?
+    \item Calculer la hauteur du mât.
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : faire apparaître deux triangles « emboîtés » à côtés parallèles et le besoin d'une propriété qui relie leurs longueurs (parties I à III).}
+}
+
+\difficultes{%
+    \item Rapports dans le désordre ($\frac{AM}{AB}=\frac{AC}{AN}$) : colorier le petit triangle et le grand, écrire « petit sur grand ».
+    \item Écrire $\frac{AM}{MB}$ au lieu de $\frac{AM}{AB}$ : toujours partir du sommet commun $A$.
+    \item Utiliser la réciproque sans vérifier l'ordre des points : faire dessiner le contre-exemple.
+    \item Papillon : mal associer les sommets ; nommer les triangles $OAB$ et $ODC$ et repérer les côtés parallèles.
+}
+
+\begin{deroulement}
+\partie{I}{Le théorème de Thalès : parallèles et sécantes (2 h)}
+\phase{situation}{15}{%
+  Présente la situation-problème, fait faire le schéma et repérer les droites parallèles.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  $S$ : extrémité des ombres ; $E$, $M$ : pieds de Salma et du mât ; $P$, $H$ : sommets.\\
+  $(EP)\parallel(MH)$ car les deux sont verticales ; $S$, $E$, $M$ alignés et $S$, $P$, $H$ alignés.\\
+  On connaît $SE=2$, $SM=9$, $EP=1{,}6$ ; on cherche $MH$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.4mm,y=3.4mm,line join=round]
+    \coordinate (S) at (0,0); \coordinate (E) at (2,0); \coordinate (M) at (9,0);
+    \coordinate (P) at (2,1.6); \coordinate (H) at (9,7.2);
+    \draw[line width=0.5pt] (-0.5,0) -- (10,0);
+    \draw[orangefonce,line width=0.5pt] (S) -- (H);
+    \draw[sarcelle,line width=1.3pt] (E) -- (P); \draw[line width=1.3pt] (M) -- (H);
+    \angledroit{S}{E}{P} \angledroit{S}{M}{H}
+    \node[below,font=\small] at (S) {$S$}; \node[below,font=\small] at (E) {$E$}; \node[below,font=\small] at (M) {$M$};
+    \node[above left,font=\small,inner sep=1pt] at (P) {$P$}; \node[right,font=\small] at (H) {$H$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Dessinent le schéma, nomment les points, justifient le parallélisme.
+}{%
+  Pourquoi $(EP)$ et $(MH)$ sont-elles parallèles ?
+}
+\phase{decouverte}{30}{%
+  Distribue du papier ligné (lignes parallèles équidistantes), fait tracer deux sécantes et mesurer.
+}{%
+  \consigne{Activité 1.} Trois lignes parallèles $(d_1)$, $(d_2)$, $(d_3)$ coupent une droite $(\Delta)$ en $A$, $B$, $C$ et une droite $(\Delta')$ en $A'$, $B'$, $C'$. On mesure :
+  $AB=3$, $BC=4{,}5$, $AC=7{,}5$ \ et \ $A'B'=4$, $B'C'=6$, $A'C'=10$ (en cm).\\
+  $\frac{AB}{A'B'}=\frac{3}{4}=0{,}75$ ; \ $\frac{BC}{B'C'}=\frac{4{,}5}{6}=0{,}75$ ; \ $\frac{AC}{A'C'}=\frac{7{,}5}{10}=0{,}75$.\\
+  Les longueurs sur $(\Delta')$ sont proportionnelles aux longueurs sur $(\Delta)$.
+}{%
+  Tracent, mesurent, calculent les rapports ; chaque groupe compare avec d'autres sécantes.
+}{%
+  Le rapport change-t-il si on trace une autre droite $(\Delta')$ ?
+}
+\phase{institution}{30}{%
+  Énonce le théorème de Thalès sur la figure de l'activité, puis traite l'exemple.
+}{%
+  \propriete[Théorème de Thalès]{%
+  \begin{minipage}[t]{0.5\linewidth}\vspace{0pt}\raggedright
+  $(\Delta)$ et $(\Delta')$ sont deux droites. Si des droites parallèles $(d_1)$, $(d_2)$, $(d_3)$ coupent $(\Delta)$ en $A$, $B$, $C$ et $(\Delta')$ en $A'$, $B'$, $C'$, alors :\\[0.5mm]
+  $\dfrac{AB}{A'B'}=\dfrac{BC}{B'C'}=\dfrac{AC}{A'C'}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.8mm,y=2.8mm,line join=round]
+    \foreach \y/\n in {0/1,2.4/2,6/3} {\draw[line width=0.5pt] (-0.8,\y) -- (12,\y); \node[left,font=\tiny] at (-0.8,\y) {$(d_\n)$};}
+    \draw[sarcelle,line width=0.7pt] (-0.45,-0.6) -- (4.95,6.6); \draw[orangefonce,line width=0.7pt] (2.2,-0.6) -- (11.8,6.6);
+    \foreach \p/\x/\y in {A/0/0,B/1.8/2.4,C/4.5/6} {\fill (\x,\y) circle (0.9pt); \node[right,font=\scriptsize,inner sep=1.5pt,yshift=-1.6mm] at (\x,\y) {$\p$};}
+    \foreach \p/\x/\y in {A'/3/0,B'/6.2/2.4,C'/11/6} {\fill (\x,\y) circle (0.9pt); \node[right,font=\scriptsize,inner sep=1.5pt,yshift=-1.6mm] at (\x,\y) {$\p$};}
+    \node[above,font=\tiny,text=sarcelle] at (4.95,6.6) {$(\Delta)$}; \node[above,font=\tiny,text=orangefonce] at (11.8,6.6) {$(\Delta')$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \exemple{Avec $(d_1)\parallel(d_2)\parallel(d_3)$ : $AB=2$, $BC=3$, $A'B'=2{,}4$. \ $\frac{AB}{A'B'}=\frac{BC}{B'C'}$, donc $B'C'=\frac{3\times2{,}4}{2}=3{,}6$.}
+}{%
+  Recopient le théorème, vérifient les rapports sur leur propre figure.
+}{%
+  Écrire l'égalité des rapports pour une autre figure donnée.
+}
+\phase{application}{30}{%
+  Donne l'exercice, fait écrire l'égalité des rapports avant tout calcul.
+}{%
+  \consigne{Exercice d'application.} Trois droites parallèles coupent $(\Delta)$ en $A$, $B$, $C$ et $(\Delta')$ en $A'$, $B'$, $C'$ ($B$ entre $A$ et $C$). $AB=4$, $BC=6$ et $A'C'=12{,}5$. Calculer $A'B'$ et $B'C'$.\\[1mm]
+  Réponses : $AC=10$ ; \ $\frac{AB}{A'B'}=\frac{AC}{A'C'}$, donc $A'B'=\frac{4\times12{,}5}{10}=5$ ; \ $B'C'=12{,}5-5=7{,}5$.
+}{%
+  Rédigent la solution, contrôlent avec $\frac{BC}{B'C'}=\frac{6}{7{,}5}=0{,}8$.
+}{%
+  Erreur fréquente : utiliser $BC$ au lieu de $AC$ dans le rapport.
+}
+\phase{evaluation}{15}{%
+  Pose une question flash et la corrige aussitôt.
+}{%
+  Trois parallèles coupent deux droites : $AB=5$, $AC=8$, $A'B'=7{,}5$. Calculer $A'C'$.\\
+  Réponse : $A'C'=\frac{8\times7{,}5}{5}=12$.
+}{%
+  Répondent sur l'ardoise.
+}{%
+  Relever les erreurs de produit en croix.
+}
+\pagebreak
+\partie{II}{Application au triangle : propriété 1 (2 h)}
+\phase{decouverte}{20}{%
+  Guide la démonstration de la propriété du triangle à partir du théorème, en traçant deux parallèles auxiliaires.
+}{%
+  $ABC$ est un triangle, $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$.\\
+  1) La parallèle à $(BC)$ passant par $A$, $(MN)$ et $(BC)$ coupent $(AB)$ et $(AC)$ : $\frac{AM}{AN}=\frac{AB}{AC}$, soit $\frac{AM}{AB}=\frac{AN}{AC}$.\\
+  2) La parallèle à $(AB)$ passant par $N$ coupe $[BC]$ en $K$ ; $BMNK$ est un parallélogramme, donc $MN=BK$. Avec les parallèles à $(AB)$ : $\frac{BK}{BC}=\frac{AN}{AC}$, donc $\frac{MN}{BC}=\frac{AN}{AC}$.
+}{%
+  Construisent la figure, justifient chaque étape avec le théorème.
+}{%
+  Pourquoi $MN=BK$ ?
+}
+\phase{institution}{25}{%
+  Énonce la propriété 1, fait colorier le petit triangle $AMN$ et le grand triangle $ABC$.
+}{%
+  \propriete[Propriété 1 : théorème de Thalès dans le triangle]{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  $ABC$ est un triangle, $M$ est un point de $(AB)$ et $N$ un point de $(AC)$.\\
+  Si $(MN)\parallel(BC)$, alors : \quad $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4.6mm,y=4.6mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (6,0); \coordinate (A) at (1,4.899);
+    \coordinate (M) at (0.4,1.96); \coordinate (N) at (4,1.96);
+    \fill[fond] (A) -- (M) -- (N) -- cycle;
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[orangefonce,line width=0.9pt] (M) -- (N); \draw[orangefonce,line width=0.9pt] (B) -- (C);
+    \node[above,font=\small] at (A) {$A$}; \node[below left,font=\small,inner sep=1pt] at (B) {$B$};
+    \node[below right,font=\small,inner sep=1pt] at (C) {$C$}; \node[left,font=\small] at (M) {$M$}; \node[right,font=\small] at (N) {$N$};
+  \end{tikzpicture}
+  \end{minipage}}
+  \remarque{Les numérateurs sont les côtés du triangle $AMN$, les dénominateurs les côtés correspondants du triangle $ABC$ ; les deux triangles ont des côtés proportionnels.}
+}{%
+  Recopient, colorient, écrivent les rapports dans le bon ordre.
+}{%
+  Écrire les rapports pour $E\in(RS)$, $F\in(RT)$, $(EF)\parallel(ST)$.
+}
+\phase{institution}{20}{%
+  Présente les trois configurations possibles de la propriété 1 avec les figures.
+}{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  \remarque[Remarques]{La propriété 1 est vraie dans trois configurations :
+  \begin{itemize}
+    \item $M\in[AB]$ et $N\in[AC]$ (figure de la propriété) ;
+    \item $B\in[AM]$ et $C\in[AN]$ (agrandissement) ;
+    \item $A\in[MB]$ et $A\in[NC]$ (configuration papillon).
+  \end{itemize}
+  Dans les trois cas : $\frac{AM}{AB}=\frac{AN}{AC}=\frac{MN}{BC}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.2mm,y=5.2mm,line join=round]
+    \coordinate (A) at (1,3); \coordinate (B) at (0.4,1.8); \coordinate (C) at (2,1.8);
+    \coordinate (M) at (-0.5,0); \coordinate (N) at (3.5,0);
+    \draw[line width=0.5pt] (A) -- (M) -- (N) -- cycle; \draw[orangefonce,line width=0.8pt] (B) -- (C);
+    \draw[orangefonce,line width=0.8pt] (M) -- (N);
+    \node[above,font=\scriptsize] at (A) {$A$}; \node[left,font=\scriptsize] at (B) {$B$}; \node[right,font=\scriptsize] at (C) {$C$};
+    \node[below,font=\scriptsize] at (M) {$M$}; \node[below,font=\scriptsize] at (N) {$N$};
+    \begin{scope}[xshift=24mm,yshift=2mm]
+      \coordinate (A) at (1,1.5); \coordinate (B) at (0.2,0); \coordinate (C) at (2.4,0);
+      \coordinate (M) at (1.48,2.4); \coordinate (N) at (0.16,2.4);
+      \draw[line width=0.5pt] (B) -- (M) (C) -- (N); \draw[orangefonce,line width=0.8pt] (B) -- (C); \draw[orangefonce,line width=0.8pt] (M) -- (N);
+      \node[left,font=\scriptsize] at (A) {$A$}; \node[below,font=\scriptsize] at (B) {$B$}; \node[below,font=\scriptsize] at (C) {$C$};
+      \node[above,font=\scriptsize] at (M) {$M$}; \node[above,font=\scriptsize] at (N) {$N$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Reconnaissent chaque configuration, repèrent le sommet commun $A$.
+}{%
+  Sur une figure donnée, entourer le sommet commun et les côtés parallèles.
+}
+\phase{application}{15}{%
+  Traite l'exemple au tableau avec la figure de la propriété 1.
+}{%
+  \exemple{$M\in[AB]$, $N\in[AC]$, $(MN)\parallel(BC)$, $AM=3$, $AB=5$, $AC=7$, $BC=6$ (figure de la propriété 1).\\
+  $\frac{AM}{AB}=\frac{AN}{AC}=\frac{MN}{BC}$, soit $\frac35=\frac{AN}{7}=\frac{MN}{6}$ : \ $AN=\frac{3\times7}{5}=4{,}2$ \ et \ $MN=\frac{3\times6}{5}=3{,}6$.}
+}{%
+  Écrivent les trois rapports, remplacent, calculent.
+}{%
+  Pourquoi écrit-on $\frac{AN}{7}$ et non $\frac{7}{AN}$ ?
+}
+\phase{application}{20}{%
+  Donne l'exercice de la configuration papillon, fait nommer les deux triangles.
+}{%
+  \consigne{Exercice d'application.} Les droites $(AD)$ et $(BC)$ se coupent en $O$, $O$ est entre $A$ et $D$ et entre $B$ et $C$, $(AB)\parallel(CD)$ ; $OA=2$, $OD=5$, $OB=2{,}4$, $AB=3$. Calculer $OC$ et $CD$.\\
+  Réponses : $\frac{OA}{OD}=\frac{OB}{OC}=\frac{AB}{DC}$ ; \ $OC=\frac{2{,}4\times5}{2}=6$ ; \ $CD=\frac{3\times5}{2}=7{,}5$.
+}{%
+  Écrivent l'égalité des trois rapports, remplacent, calculent par produit en croix.
+}{%
+  Erreur fréquente (papillon) : $\frac{OA}{OC}$ au lieu de $\frac{OA}{OD}$.
+}
+\phase{devoir}{20}{%
+  Donne le travail à la maison, explique la consigne, commence la figure avec la classe.
+}{%
+  $ABC$ est un triangle, $M\in[AB]$, $N\in[AC]$, $(MN)\parallel(BC)$ ; $AB=8$, $AM=6$, $AN=4{,}5$, $BC=10$. Calculer $AC$ et $MN$.\\
+  Réponses : $\frac{6}{8}=\frac{4{,}5}{AC}=\frac{MN}{10}$ ; \ $AC=6$ ; \ $MN=7{,}5$.
+}{%
+  Notent le travail, tracent la figure.
+}{%
+  Correction au début de la partie III.
+}
+
+\partie{III}{Calcul de longueurs et partage d'un segment (2 h 30 min)}
+\phase{rappel}{15}{%
+  Corrige le devoir, rappelle le produit en croix pour calculer une quatrième proportionnelle.
+}{%
+  Si $\frac ab=\frac cd$ (avec $b\neq0$, $d\neq0$), alors $a\times d=b\times c$.\\
+  Devoir : $\frac{6}{8}=\frac{4{,}5}{AC}$, donc $AC=\frac{8\times4{,}5}{6}=6$ ; \ $MN=\frac{6\times10}{8}=7{,}5$.
+}{%
+  Corrigent leur devoir, expliquent le produit en croix.
+}{%
+  Calculer $x$ : $\frac{x}{12}=\frac{3}{4}$ ($x=9$).
+}
+\phase{institution}{25}{%
+  Présente la méthode de rédaction, l'applique à la configuration « agrandissement ».
+}{%
+  \methode[Rédiger un calcul avec le théorème de Thalès]{\begin{enumerate}
+    \item Citer les données : points alignés et droites parallèles.
+    \item Écrire : « d'après le théorème de Thalès » et l'égalité des trois rapports.
+    \item Remplacer par les longueurs connues, garder les deux rapports utiles.
+    \item Calculer par produit en croix, donner l'unité.
+  \end{enumerate}}
+  \exemple{$B\in[AM]$, $C\in[AN]$, $(BC)\parallel(MN)$, $AB=4$, $AC=5$, $BC=6$, $AM=6$.\\
+  $\frac{AB}{AM}=\frac{AC}{AN}=\frac{BC}{MN}$, soit $\frac46=\frac{5}{AN}=\frac{6}{MN}$ : \ $AN=7{,}5$ \ et \ $MN=9$.}
+}{%
+  Recopient la méthode, la suivent pour rédiger l'exemple.
+}{%
+  Quelles sont les données à citer avant d'écrire les rapports ?
+}
+\phase{application}{30}{%
+  Fait résoudre la situation-problème, puis un exercice où il faut d'abord calculer une longueur.
+}{%
+  \consigne{Retour à la situation.} $E\in[SM]$, $P\in[SH]$, $(EP)\parallel(MH)$ : \ $\frac{SE}{SM}=\frac{EP}{MH}$, soit $\frac29=\frac{1{,}6}{MH}$, \ donc $MH=\frac{9\times1{,}6}{2}=7{,}2\U{m}$.\\
+  \consigne{Exercice.} $M\in[AB]$, $N\in[AC]$, $(MN)\parallel(BC)$, $AM=2$, $MB=3$, $AN=2{,}4$. Calculer $AC$, puis $NC$.\\
+  Réponses : $AB=5$ ; \ $\frac25=\frac{2{,}4}{AC}$, \ $AC=6$ ; \ $NC=3{,}6$.
+}{%
+  Rédigent avec la méthode, calculent d'abord $AB=AM+MB$.
+}{%
+  Erreur fréquente : $\frac{AM}{MB}=\frac{AN}{AC}$.
+}
+\phase{institution}{20}{%
+  Montre la construction d'un point qui partage un segment dans un rapport donné et la justifie.
+}{%
+  \methode[Placer $M$ sur $[AB]$ tel que $AM=\frac35AB$]{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  Tracer une demi-droite $[Ax)$ ; y reporter 5 longueurs égales : $A_1$, ..., $A_5$. Tracer $(A_5B)$, puis la parallèle à $(A_5B)$ passant par $A_3$ : elle coupe $[AB]$ en $M$.\\
+  D'après Thalès : $\frac{AM}{AB}=\frac{AA_3}{AA_5}=\frac35$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=6mm,y=6mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (A3) at (2.4,1.8); \coordinate (A5) at (4,3); \coordinate (M) at (3,0);
+    \draw[line width=0.6pt] (A) -- (B); \draw[line width=0.5pt] (A) -- (4.8,3.6);
+    \foreach \k in {1,...,5} {\draw (0.8*\k,0.6*\k) ++(0.09,-0.12) -- ++(-0.18,0.24);}
+    \draw[sarcelle,line width=0.7pt] (A5) -- (B); \draw[orangefonce,line width=0.7pt] (A3) -- (M);
+    \node[below,font=\scriptsize] at (A) {$A$}; \node[below,font=\scriptsize] at (B) {$B$}; \node[below,font=\scriptsize] at (M) {$M$};
+    \node[above left,font=\scriptsize,inner sep=1pt] at (A3) {$A_3$}; \node[above left,font=\scriptsize,inner sep=1pt] at (A5) {$A_5$};
+    \node[right,font=\scriptsize] at (4.8,3.6) {$x$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Construisent à la règle et à l'équerre, vérifient en mesurant.
+}{%
+  Comment placer $M$ tel que $AM=\frac27AB$ ?
+}
+\phase{application}{30}{%
+  Fait construire deux partages, puis fait justifier un calcul.
+}{%
+  \consigne{Exercice.} 1) $AB=7\U{cm}$ : construire $M\in[AB]$ tel que $AM=\frac23AB$. Calculer $AM$.\\
+  2) Partager un segment $[EF]$ en trois segments de même longueur.\\
+  Réponses : 1) 3 graduations, parallèle par la 2\textsuperscript{e} ; $AM=\frac{14}{3}\U{cm}\approx4{,}67\U{cm}$ (la construction est exacte, la mesure non). \ 2) Parallèles par $A_1$ et $A_2$.
+}{%
+  Construisent, comparent la construction à la mesure à la règle.
+}{%
+  Pourquoi la construction est-elle plus précise que la mesure ?
+}
+\phase{evaluation}{30}{%
+  Donne un test écrit court, le corrige aussitôt.
+}{%
+  $ABC$ est un triangle, $AB=5$, $AC=7$, $BC=8$.\\
+  1) $M\in[AB]$, $N\in[AC]$, $(MN)\parallel(BC)$, $AM=2$ : calculer $AN$ et $MN$.\\
+  2) $E\in(AB)$, $F\in(AC)$ avec $A\in[EB]$, $A\in[FC]$, $(EF)\parallel(BC)$ et $AE=3$ : calculer $AF$ et $EF$.\\
+  Réponses : 1) $AN=2{,}8$ ; $MN=3{,}2$. \ 2) $AF=4{,}2$ ; $EF=4{,}8$.
+}{%
+  Répondent seuls, puis s'autocorrigent.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+
+\partie{IV}{La réciproque du théorème de Thalès (2 h)}
+\phase{decouverte}{20}{%
+  Fait placer des points dont les rapports sont égaux, puis fait tester le parallélisme ; montre un contre-exemple.
+}{%
+  \consigne{Activité 2.} $ABC$ : $AB=6$, $AC=9$ ; $M\in[AB]$, $AM=2$ ; $N\in[AC]$, $AN=3$.\\
+  $\frac{AM}{AB}=\frac26=\frac13$ et $\frac{AN}{AC}=\frac39=\frac13$ : avec l'équerre et la règle, $(MN)\parallel(BC)$.\\
+  Contre-exemple : $N'$ sur $(AC)$, de l'autre côté de $A$, avec $AN'=3$ : $\frac{AN'}{AC}=\frac13$ mais $(MN')$ n'est pas parallèle à $(BC)$.
+}{%
+  Construisent, contrôlent le parallélisme, découvrent le rôle de l'ordre des points.
+}{%
+  Qu'est-ce qui change entre $N$ et $N'$ ?
+}
+\phase{institution}{10}{%
+  Énonce la réciproque du théorème pour des droites coupant deux sécantes.
+}{%
+  \propriete[Théorème de Thalès réciproque]{$A$, $B$, $C$ sont des points de $(\Delta)$ et $A'$, $B'$, $C'$ des points de $(\Delta')$, \textbf{dans le même ordre}. Si $(AA')\parallel(BB')$ et $\frac{AB}{AC}=\frac{A'B'}{A'C'}$, alors $(CC')\parallel(AA')$.}
+}{%
+  Recopient, repèrent l'hypothèse et la conclusion.
+}{%
+  Quelle est la conclusion de ce théorème ?
+}
+\phase{institution}{20}{%
+  Applique la réciproque au triangle : énonce la propriété 2.
+}{%
+  \propriete[Propriété 2 : réciproque dans le triangle]{%
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}\raggedright
+  $ABC$ est un triangle, $M\in(AB)$ et $N\in(AC)$.\\
+  Si $\dfrac{AM}{AB}=\dfrac{AN}{AC}$ et si les points $A$, $M$, $B$ et $A$, $N$, $C$ sont dans le même ordre, alors $(MN)\parallel(BC)$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=4.2mm,y=4.2mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (6,0); \coordinate (A) at (1,4.899);
+    \coordinate (M) at (0.4,1.96); \coordinate (N) at (4,1.96);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle; \draw[sarcelle,line width=0.9pt] (M) -- (N);
+    \node[above,font=\small] at (A) {$A$}; \node[below left,font=\small,inner sep=1pt] at (B) {$B$};
+    \node[below right,font=\small,inner sep=1pt] at (C) {$C$}; \node[left,font=\small] at (M) {$M$}; \node[right,font=\small] at (N) {$N$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Recopient, comparent hypothèse et conclusion avec la propriété 1.
+}{%
+  Que faut-il vérifier en plus de l'égalité des rapports ?
+}
+\phase{application}{25}{%
+  Traite le premier exemple au tableau avec une rédaction complète.
+}{%
+  \exemple{$ABC$ : $AB=5$, $AC=6$ ; $M\in[AB]$, $AM=2$ ; $N\in[AC]$, $AN=2{,}4$.\\
+  $\frac{AM}{AB}=\frac25=0{,}4$ et $\frac{AN}{AC}=\frac{2{,}4}{6}=0{,}4$, donc $\frac{AM}{AB}=\frac{AN}{AC}$.\\
+  De plus $A$, $M$, $B$ et $A$, $N$, $C$ sont dans le même ordre. D'après la réciproque du théorème de Thalès, $(MN)\parallel(BC)$.}
+}{%
+  Calculent chaque rapport séparément, rédigent la conclusion.
+}{%
+  Erreur fréquente : conclure sans parler de l'ordre des points.
+}
+\phase{institution}{15}{%
+  Donne les remarques et le second exemple : comment prouver que deux droites ne sont pas parallèles.
+}{%
+  \remarque[Remarques]{\begin{itemize}
+    \item Sans la condition sur l'ordre des points, la conclusion peut être fausse (contre-exemple de l'activité 2).
+    \item Si $\frac{AM}{AB}\neq\frac{AN}{AC}$, alors $(MN)$ et $(BC)$ ne sont pas parallèles (sinon, d'après la propriété 1, les rapports seraient égaux).
+  \end{itemize}}
+  \exemple{$AM=3$, $AB=7$, $AN=4$, $AC=9$ : \ $\frac37=\frac{27}{63}$ et $\frac49=\frac{28}{63}$, donc $\frac{AM}{AB}\neq\frac{AN}{AC}$ : $(MN)$ et $(BC)$ ne sont pas parallèles.}
+}{%
+  Recopient, comparent les fractions en les réduisant au même dénominateur.
+}{%
+  Pourquoi éviter les valeurs arrondies pour comparer ?
+}
+\phase{application}{15}{%
+  Fait traiter deux cas, l'un parallèle, l'autre non.
+}{%
+  \consigne{Exercice.} $EFG$ est un triangle, $R\in[EF]$, $S\in[EG]$. Les droites $(RS)$ et $(FG)$ sont-elles parallèles ?\\
+  1) $ER=2{,}1$, $EF=3$, $ES=2{,}8$, $EG=4$. \quad 2) $ER=2$, $EF=5$, $ES=3$, $EG=7$.\\
+  Réponses : 1) $0{,}7=0{,}7$ et même ordre : oui. \ 2) $\frac25=\frac{14}{35}\neq\frac{15}{35}=\frac37$ : non.
+}{%
+  Calculent les rapports, concluent avec la bonne propriété.
+}{%
+  Quelle propriété utilise-t-on dans le cas 2 ?
+}
+\phase{devoir}{15}{%
+  Donne le travail à la maison.
+}{%
+  $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans cet ordre, $AM=4$, $MB=2$, $AN=5$, $NC=2{,}5$. Montrer que $(MN)\parallel(BC)$.\\
+  Réponse : $\frac{AM}{AB}=\frac46=\frac23$ et $\frac{AN}{AC}=\frac{5}{7{,}5}=\frac23$, même ordre, donc $(MN)\parallel(BC)$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction au début de la partie V.
+}
+
+\partie{V}{Démontrer un parallélisme, configuration papillon (2 h)}
+\phase{rappel}{10}{%
+  Corrige le devoir en insistant sur le calcul de $AB=AM+MB$ et $AC=AN+NC$.
+}{%
+  $AB=4+2=6$, $AC=5+2{,}5=7{,}5$ ; \ $\frac46=\frac{5}{7{,}5}=\frac23$ ; même ordre, donc $(MN)\parallel(BC)$.
+}{%
+  Corrigent, refont la rédaction complète.
+}{%
+  Erreur fréquente : $\frac{AM}{MB}$ comparé à $\frac{AN}{AC}$.
+}
+\phase{decouverte}{20}{%
+  Propose la réciproque dans la configuration papillon.
+}{%
+  \consigne{Activité 3.} $A$, $O$, $D$ sont alignés, $B$, $O$, $C$ sont alignés, $O$ est entre $A$ et $D$ et entre $B$ et $C$ ; $OA=3$, $OD=4{,}5$, $OB=2$, $OC=3$.\\
+  $\frac{OA}{OD}=\frac{3}{4{,}5}=\frac23$ et $\frac{OB}{OC}=\frac23$ : la construction montre $(AB)\parallel(CD)$.
+}{%
+  Construisent la figure, constatent le parallélisme.
+}{%
+  Quels sont les deux triangles de la figure ?
+}
+\phase{institution}{15}{%
+  Énonce la réciproque pour la configuration papillon, avec la condition sur l'ordre.
+}{%
+  \propriete[Réciproque, configuration papillon]{Si $A$, $O$, $D$ et $B$, $O$, $C$ sont alignés dans le même ordre ($O$ entre $A$ et $D$ et entre $B$ et $C$) et si $\frac{OA}{OD}=\frac{OB}{OC}$, alors $(AB)\parallel(CD)$.}
+  \remarque{C'est la propriété 2 avec le sommet commun $O$ : les points $M$ et $N$ sont de l'autre côté du sommet.}
+}{%
+  Recopient, comparent avec la propriété 2.
+}{%
+  Dans quel ordre sont $A$, $O$, $D$ ?
+}
+\phase{application}{35}{%
+  Donne un problème qui enchaîne réciproque et théorème direct ; fait passer plusieurs élèves au tableau.
+}{%
+  \consigne{Problème.} $ABC$ est un triangle, $AB=6$, $AC=8$, $BC=10$. $M\in[AB]$, $AM=4{,}5$ ; $N\in[AC]$, $AN=6$.\\
+  1) Montrer que $(MN)\parallel(BC)$. \ 2) Calculer $MN$.\\
+  3) $E\in(AB)$ et $F\in(AC)$ avec $A$ entre $E$ et $B$, $A$ entre $F$ et $C$, $AE=3$, $AF=4$. Montrer que $(EF)\parallel(BC)$, puis calculer $EF$.\\[1mm]
+  Réponses : 1) $\frac{4{,}5}{6}=0{,}75=\frac68$, même ordre. \ 2) $MN=0{,}75\times10=7{,}5$. \ 3) $\frac36=\frac48=0{,}5$, même ordre (papillon) : $(EF)\parallel(BC)$ ; $EF=0{,}5\times10=5$.
+}{%
+  Distinguent la question qui demande la réciproque de celle qui demande le théorème direct.
+}{%
+  Erreur fréquente : utiliser la réciproque pour calculer $MN$.
+}
+\phase{evaluation}{25}{%
+  Donne un test court, le corrige collectivement.
+}{%
+  $ABC$ : $AB=10$, $AC=8$, $BC=12$ ; $M\in[AB]$, $AM=2{,}5$ ; $N\in[AC]$, $AN=2$.\\
+  1) $(MN)$ et $(BC)$ sont-elles parallèles ? \ 2) Calculer $MN$.\\
+  Réponses : 1) $\frac{2{,}5}{10}=\frac28=0{,}25$, même ordre : oui. \ 2) $MN=0{,}25\times12=3$.
+}{%
+  Répondent seuls sur une feuille.
+}{%
+  Relever les élèves qui oublient la condition d'ordre.
+}
+\phase{devoir}{15}{%
+  Donne un exercice de révision et annonce l'évaluation de fin de chapitre.
+}{%
+  Les droites $(AD)$ et $(BC)$ se coupent en $O$ ; $O$ est entre $A$ et $D$ et entre $B$ et $C$ ; $OA=4$, $OD=6$, $OB=3$, $OC=4{,}5$, $AB=5$.\\
+  Montrer que $(AB)\parallel(CD)$, puis calculer $CD$. \quad Réponses : $\frac46=\frac{3}{4{,}5}=\frac23$ ; $CD=7{,}5$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction au début de la partie VI.
+}
+
+\partie{VI}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe un tableau « je veux ... / j'utilise ... ».
+}{%
+  Calculer une longueur, avec des droites parallèles : théorème de Thalès (propriété 1), trois configurations.\\
+  Montrer que deux droites sont parallèles : réciproque (propriété 2), rapports égaux \textbf{et} même ordre.\\
+  Montrer qu'elles ne sont pas parallèles : rapports différents.\\
+  Partager un segment : demi-droite graduée et parallèles.
+}{%
+  Complètent le tableau, citent un exemple pour chaque ligne.
+}{%
+  Questions orales rapides sur chaque ligne.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\raggedright
+  \consigne{Évaluation (sur 10 points).} $ABC$ est un triangle, $AB=8$, $AC=6$, $BC=10$ ; $M\in[AB]$, $AM=2$ ; $N\in[AC]$, $AN=1{,}5$.
+  \begin{enumerate}
+    \item (2 pts) Montrer que $(MN)\parallel(BC)$.
+    \item (2 pts) Calculer $MN$.
+    \item (3 pts) $E\in(AB)$, $A$ entre $E$ et $B$, $AE=4$. La parallèle à $(BC)$ passant par $E$ coupe $(AC)$ en $F$. Calculer $AF$ et $EF$.
+    \item (3 pts) $K\in[AB]$, $AK=5$ ; $L\in[AC]$, $AL=4$. $(KL)$ et $(BC)$ sont-elles parallèles ?
+  \end{enumerate}
+  Réponses : 1) $\frac28=\frac{1{,}5}{6}=0{,}25$, même ordre. 2) $MN=2{,}5$. 3) $AF=3$, $EF=5$. 4) $\frac58\neq\frac46$ : non.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.1mm,y=3.1mm,line join=round]
+    \coordinate (B) at (0,0); \coordinate (C) at (10,0); \coordinate (A) at (6.4,4.8);
+    \coordinate (M) at (4.8,3.6); \coordinate (N) at (7.3,3.6); \coordinate (E) at (9.6,7.2); \coordinate (F) at (4.6,7.2);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle; \draw[line width=0.5pt] (A) -- (E) (A) -- (F);
+    \draw[sarcelle,line width=0.8pt] (M) -- (N); \draw[orangefonce,line width=0.8pt] (E) -- (F);
+    \node[right,font=\small] at (A) {$A$}; \node[below,font=\small] at (B) {$B$}; \node[below,font=\small] at (C) {$C$};
+    \node[above left,font=\small,inner sep=1pt] at (M) {$M$}; \node[right,font=\small] at (N) {$N$};
+    \node[above,font=\small] at (E) {$E$}; \node[above,font=\small] at (F) {$F$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} Sur trois figures (triangle, agrandissement, papillon), colorier le petit et le grand triangle et écrire les trois rapports égaux.\\
+  \consigne{Approfondissement.} $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$. Avec la réciproque puis la propriété 1, retrouver que $(MN)\parallel(BC)$ et $MN=\frac12BC$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

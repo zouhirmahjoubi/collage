@@ -1,0 +1,384 @@
+% Fiche S1, chapitre 7 : Calcul trigonométrique (5 h)
+% Vérification des calculs et des figures : verif/f07.py
+% Figures TikZ : pas de « ! » ni de « : » dans les coordonnées (caractères actifs de babel french
+% dans les arguments de \phase).
+\begin{fiche}{1}{7}{Calcul trigonométrique}{5}
+
+\cadre{%
+  \item Triangle rectangle, hypoténuse, somme des angles d'un triangle.
+  \item Théorème de Pythagore (chapitre 5).
+  \item Théorème de Thalès : rapports égaux (chapitre 4).
+  \item Racines carrées, dénominateur rationnel (chapitre 1).
+  \item Proportionnalité, arrondi d'un décimal.
+}{%
+  \item Reconnaître le côté adjacent, le côté opposé à un angle aigu et l'hypoténuse.
+  \item Calculer le cosinus, le sinus et la tangente d'un angle aigu dans un triangle rectangle.
+  \item Utiliser la calculatrice pour obtenir une valeur approchée d'un rapport ou d'un angle.
+  \item Utiliser les relations trigonométriques pour calculer des longueurs, des angles et des rapports.
+}{%
+  \item Définir $\cos\alpha$, $\sin\alpha$, $\tan\alpha$ pour un angle aigu $\alpha$.
+  \item Connaître $0<\cos\alpha<1$ et $0<\sin\alpha<1$.
+  \item Utiliser $\cos^2\alpha+\sin^2\alpha=1$ et $\tan\alpha=\frac{\sin\alpha}{\cos\alpha}$.
+  \item Utiliser les rapports de deux angles complémentaires.
+  \item Connaître les rapports de $30\dg$, $45\dg$ et $60\dg$.
+}{%
+  \item Tableau, craies de couleur.
+  \item Règle, équerre, rapporteur.
+  \item Calculatrice scientifique (mode degré).
+  \item Manuel de l'élève.
+  \item Fiche d'exercices.
+}{%
+  \item Programme et orientations pédagogiques des mathématiques, cycle secondaire collégial.
+  \item Manuel scolaire de 3\textsuperscript{e} année.
+  \item Cahier de cours du professeur, p.\,23 à 26.
+}
+
+\ouverture{%
+  \rh{I}{Les rapports trigonométriques d'un angle aigu}{1,5}
+  \rh{II}{Relations entre cosinus, sinus et tangente}{1}
+  \rh{III}{Angles complémentaires et angles particuliers}{1}
+  \rh{IV}{Synthèse, évaluation, soutien}{1,5}
+}{%
+  Pour connaître la hauteur du grand arbre de la cour, un élève se place à $12\U{m}$ du pied de l'arbre. Avec un rapporteur, il voit le sommet de l'arbre sous un angle de $35\dg$ par rapport au sol (on néglige la taille de l'élève).
+  \begin{enumerate}
+    \item Peut-on calculer la hauteur avec le théorème de Pythagore ? Pourquoi ?
+    \item Faire un dessin à l'échelle 1/200 et mesurer la hauteur de l'arbre.
+    \item Comment calculer cette hauteur sans dessin ?
+  \end{enumerate}
+  \vspace{0.8mm}\textit{But : montrer qu'un angle et une longueur suffisent dans un triangle rectangle, grâce à un rapport qui ne dépend que de l'angle : la tangente (partie I).}
+}
+
+\difficultes{%
+    \item Confondre côté adjacent et côté opposé : pour chaque angle, colorier les deux côtés avant d'écrire le rapport.
+    \item Calculatrice réglée en radians ou en grades : faire vérifier que $\cos60\dg$ affiche $0{,}5$.
+    \item Écrire un cosinus ou un sinus supérieur à 1 : rappeler que l'hypoténuse est le plus grand côté.
+    \item Appliquer les rapports dans un triangle non rectangle : exiger d'abord la justification de l'angle droit.
+}
+
+\begin{deroulement}
+\partie{I}{Les rapports trigonométriques d'un angle aigu (1 h 30 min)}
+\phase{situation}{10}{%
+  Présente la situation-problème, fait constater qu'on ne connaît qu'une longueur, puis fait faire le dessin à l'échelle.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  Le triangle $OPT$ est rectangle en $P$ (l'arbre est vertical) : $OP=12\U{m}$ et $\ang{TOP}=35\dg$.\\
+  Pythagore demande deux côtés : impossible ici.\\
+  Dessin à l'échelle 1/200 : $OP=6\U{cm}$, on mesure $PT\approx4{,}2\U{cm}$, soit environ $8{,}4\U{m}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=2.4mm,y=2.4mm,line join=round]
+    \coordinate (O) at (0,0); \coordinate (P) at (12,0); \coordinate (T) at (12,8.4);
+    \draw[line width=0.6pt] (O) -- (P) -- (T) -- cycle;
+    \draw[vert,line width=1.4pt] (P) -- (T);
+    \angledroit{O}{P}{T}
+    \pic[draw,angle radius=4mm,"$35\dg$",angle eccentricity=1.9,font=\scriptsize]{angle=P--O--T};
+    \node[left,font=\small] at (O) {$O$}; \node[right,font=\small] at (P) {$P$}; \node[right,font=\small] at (T) {$T$};
+    \node[below,font=\scriptsize] at (6,0) {$12\U{m}$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Expliquent pourquoi Pythagore ne suffit pas, dessinent à l'échelle et mesurent.
+}{%
+  La mesure sur le dessin donne-t-elle une valeur exacte ?
+}
+\phase{decouverte}{15}{%
+  Fait calculer les mêmes rapports dans deux triangles rectangles qui ont le même angle aigu $\alpha$.
+}{%
+  \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
+  \consigne{Activité 1.} $AB=4$, $BC=3$, $AC=5$ ; \ $AB'=8$, $B'C'=6$, $AC'=10$.\\
+  $\frac{AB}{AC}=\frac{AB'}{AC'}=0{,}8$ ; \ $\frac{BC}{AC}=\frac{B'C'}{AC'}=0{,}6$ ; \ $\frac{BC}{AB}=\frac{B'C'}{AB'}=0{,}75$.\\
+  $(BC)\parallel(B'C')$ : d'après Thalès, ces rapports ne dépendent que de l'angle $\alpha$, pas du triangle.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=3.5mm,y=3.5mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,3);
+    \coordinate (B1) at (8,0); \coordinate (C1) at (8,6);
+    \draw[line width=0.6pt] (A) -- (B1) -- (C1) -- cycle;
+    \draw[line width=0.6pt] (B) -- (C);
+    \angledroit{A}{B}{C} \angledroit{A}{B1}{C1}
+    \pic[draw,angle radius=4mm,"$\alpha$",angle eccentricity=1.5,font=\scriptsize]{angle=B--A--C};
+    \node[left,font=\small] at (A) {$A$}; \node[below,font=\small] at (B) {$B$}; \node[above left,font=\small] at (C) {$C$};
+    \node[below,font=\small] at (B1) {$B'$}; \node[right,font=\small] at (C1) {$C'$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Calculent les rapports en binômes, comparent les résultats des deux triangles.
+}{%
+  Ces rapports changent-ils si on agrandit le triangle ?
+}
+\phase{institution}{10}{%
+  Présente le vocabulaire sur une figure, fait colorier les côtés pour l'angle $\ang{B}$ puis pour $\ang{C}$.
+}{%
+  \definition[Vocabulaire]{%
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\raggedright
+  $ABC$ est un triangle rectangle en $A$.
+  \begin{itemize}
+    \item $[BC]$ est l'hypoténuse.
+    \item $[AB]$ est le côté adjacent à $\ang{B}$.
+    \item $[AC]$ est le côté opposé à $\ang{B}$.
+  \end{itemize}
+  \textbf{Remarque :} l'hypoténuse est la même pour les deux angles aigus ; le côté opposé à $\ang{B}$ est le côté adjacent à $\ang{C}$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=5.2mm,y=5.2mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (4.5,0); \coordinate (C) at (0,3);
+    \draw[line width=0.6pt] (A) -- (B) -- (C) -- cycle;
+    \draw[sarcelle,line width=1.4pt] (A) -- (B);
+    \draw[orangefonce,line width=1.4pt] (A) -- (C);
+    \angledroit{B}{A}{C}
+    \pic[draw,angle radius=4mm]{angle=C--B--A};
+    \node[left,font=\small] at (A) {$A$}; \node[right,font=\small] at (B) {$B$}; \node[left,font=\small] at (C) {$C$};
+    \path (C) -- (B) node[midway,sloped,above,font=\scriptsize,inner sep=1pt] {hypoténuse};
+    \node[below,font=\scriptsize,text=sarcelle] at (2.25,0) {adjacent à $\ang{B}$};
+    \path (A) -- (C) node[midway,sloped,above,font=\scriptsize,text=orangefonce,inner sep=1pt] {opposé à $\ang{B}$};
+  \end{tikzpicture}
+  \end{minipage}}
+}{%
+  Colorient les côtés, nomment le côté adjacent et le côté opposé de chaque angle aigu.
+}{%
+  Pour l'angle $\ang{C}$ : quel est le côté opposé ?
+}
+\phase{institution}{15}{%
+  Dicte la définition des trois rapports, puis traite l'exemple au tableau.
+}{%
+  \definition{Soit $ABC$ un triangle rectangle en $A$. Pour l'angle aigu $\ang{B}$ :\\[0.5mm]
+  $\cos\ang{B}=\dfrac{\text{côté adjacent}}{\text{hypoténuse}}=\dfrac{AB}{BC}$ \quad
+  $\sin\ang{B}=\dfrac{\text{côté opposé}}{\text{hypoténuse}}=\dfrac{AC}{BC}$ \quad
+  $\tan\ang{B}=\dfrac{\text{côté opposé}}{\text{côté adjacent}}=\dfrac{AC}{AB}$}
+  \exemple{$EFG$ est rectangle en $E$, $EF=5$, $EG=12$, $FG=13$.\\
+  $\cos\ang{F}=\frac{5}{13}$, $\sin\ang{F}=\frac{12}{13}$, $\tan\ang{F}=\frac{12}{5}$ ; \quad $\cos\ang{G}=\frac{12}{13}$, $\sin\ang{G}=\frac{5}{13}$, $\tan\ang{G}=\frac{5}{12}$.}
+}{%
+  Recopient la définition, écrivent les rapports de $\ang{F}$ puis de $\ang{G}$.
+}{%
+  Écrire $\tan\ang{C}$ dans le triangle $ABC$ rectangle en $A$.
+}
+\phase{application}{15}{%
+  Donne l'exercice, fait d'abord calculer le troisième côté avec Pythagore.
+}{%
+  \consigne{Exercice d'application.} $ABC$ est rectangle en $A$, $AB=6\U{cm}$ et $BC=10\U{cm}$.\\
+  1) Calculer $AC$. \ 2) Calculer $\cos\ang{B}$, $\sin\ang{B}$, $\tan\ang{B}$. \ 3) Calculer $\cos\ang{C}$, $\sin\ang{C}$, $\tan\ang{C}$.\\[1mm]
+  Réponses : 1) $AC^2=100-36=64$, $AC=8\U{cm}$. \ 2) $0{,}6$ ; $0{,}8$ ; $\frac43$. \ 3) $0{,}8$ ; $0{,}6$ ; $\frac34$.
+}{%
+  Calculent individuellement, comparent avec le voisin, corrigent au tableau.
+}{%
+  Erreur fréquente : $\cos\ang{B}=\frac{AC}{BC}$ (côté opposé pris pour le côté adjacent).
+}
+\phase{institution}{10}{%
+  Montre l'emploi de la calculatrice : mode degré, touches $\cos$, $\sin$, $\tan$ et touches inverses.
+}{%
+  \methode[L'emploi de la calculatrice]{Régler la calculatrice en mode degré (D ou DEG).\\
+  Rapport d'un angle : $\cos40\dg\approx0{,}766$ ; \ $\sin25\dg\approx0{,}423$ ; \ $\tan70\dg\approx2{,}747$.\\
+  Angle connaissant un rapport (touche « shift » puis $\cos$, $\sin$ ou $\tan$) : $\cos\alpha=0{,}6$ donne $\alpha\approx53{,}1\dg$ ; $\tan\alpha=0{,}75$ donne $\alpha\approx36{,}9\dg$.}
+}{%
+  Règlent leur calculatrice, reproduisent les exemples, arrondissent au millième.
+}{%
+  Contrôle : $\cos60\dg$ doit afficher $0{,}5$.
+}
+\phase{application}{10}{%
+  Revient à la situation-problème, puis fait calculer deux longueurs avec un angle donné.
+}{%
+  \consigne{Retour à la situation.} $\tan\ang{TOP}=\frac{PT}{OP}$, donc $PT=12\times\tan35\dg\approx8{,}40\U{m}$.\\
+  \consigne{Exercice.} $ABC$ est rectangle en $A$, $\ang{B}=40\dg$, $BC=8\U{cm}$. Calculer $AB$ et $AC$ (au centième).\\
+  Réponses : $AB=8\cos40\dg\approx6{,}13\U{cm}$ ; \ $AC=8\sin40\dg\approx5{,}14\U{cm}$.
+}{%
+  Choisissent le rapport qui contient la longueur connue et la longueur cherchée.
+}{%
+  Quel rapport utiliser si l'on connaît l'hypoténuse et l'on cherche le côté opposé ?
+}
+\phase{devoir}{5}{%
+  Donne le travail à la maison et explique la consigne.
+}{%
+  $MNP$ est rectangle en $M$, $MN=5$, $\ang{N}=28\dg$. Calculer $MP$ au dixième ; puis la mesure de $\ang{P}$.\\
+  Réponses : $MP=5\tan28\dg\approx2{,}7$ ; \ $\ang{P}=90\dg-28\dg=62\dg$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction au début de la séance suivante.
+}
+
+\partie{II}{Relations entre cosinus, sinus et tangente (1 h)}
+\phase{decouverte}{10}{%
+  Reprend le triangle de l'exercice ($AB=6$, $AC=8$, $BC=10$) et fait calculer deux expressions.
+}{%
+  $\cos^2\ang{B}+\sin^2\ang{B}=0{,}6^2+0{,}8^2=0{,}36+0{,}64=1$.\\
+  $\dfrac{\sin\ang{B}}{\cos\ang{B}}=\dfrac{0{,}8}{0{,}6}=\dfrac43=\tan\ang{B}$.
+}{%
+  Calculent, puis refont le calcul avec le triangle $EFG$ ($5$, $12$, $13$) : même constat.
+}{%
+  Est-ce un hasard ? Essayer avec un autre triangle rectangle.
+}
+\phase{institution}{15}{%
+  Énonce les deux propriétés et les démontre avec le théorème de Pythagore.
+}{%
+  \propriete[Propriété 1]{Pour tout angle aigu $\alpha$ : \quad $\cos^2\alpha+\sin^2\alpha=1$.\\
+  Preuve : $\cos^2\ang{B}+\sin^2\ang{B}=\frac{AB^2+AC^2}{BC^2}=\frac{BC^2}{BC^2}=1$ (Pythagore).}
+  \remarque[Remarques]{$\cos^2\alpha$ signifie $(\cos\alpha)^2$. \ Pour tout angle aigu $\alpha$ : $0<\cos\alpha<1$ et $0<\sin\alpha<1$.}
+  \propriete[Propriété 2]{Pour tout angle aigu $\alpha$ : \quad $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$. \qquad Preuve : $\dfrac{\sin\ang{B}}{\cos\ang{B}}=\dfrac{AC}{BC}\times\dfrac{BC}{AB}=\dfrac{AC}{AB}$.}
+  \remarque{$\tan\alpha>0$, mais $\tan\alpha$ peut être supérieur à 1 (exemple : $\tan70\dg\approx2{,}747$).}
+}{%
+  Recopient, refont la preuve en remplaçant les rapports par des quotients de longueurs.
+}{%
+  Peut-on avoir $\cos\alpha=1{,}2$ ? Justifier.
+}
+\phase{application}{15}{%
+  Traite l'exemple, puis donne l'exercice d'application.
+}{%
+  \exemple{$\alpha$ est aigu et $\cos\alpha=0{,}8$ : \ $\sin^2\alpha=1-0{,}64=0{,}36$, donc $\sin\alpha=0{,}6$ (car $\sin\alpha>0$) et $\tan\alpha=\frac{0{,}6}{0{,}8}=0{,}75$.}
+  \consigne{Exercice d'application.} $\alpha$ est un angle aigu.\\
+  1) $\sin\alpha=\frac{\sqrt5}{3}$ : calculer $\cos\alpha$ et $\tan\alpha$. \quad 2) $\cos\alpha=\frac13$ : calculer $\sin\alpha$ et $\tan\alpha$.\\[1mm]
+  Réponses : 1) $\cos^2\alpha=1-\frac59=\frac49$, $\cos\alpha=\frac23$, $\tan\alpha=\frac{\sqrt5}{2}$. \ 2) $\sin\alpha=\frac{2\sqrt2}{3}$, $\tan\alpha=2\sqrt2$.
+}{%
+  Appliquent la propriété 1, gardent la valeur positive, simplifient.
+}{%
+  Erreur fréquente : $\sin\alpha=1-\cos\alpha$ (oubli des carrés).
+}
+\phase{application}{10}{%
+  Fait simplifier des expressions trigonométriques avec les propriétés 1 et 2.
+}{%
+  \consigne{Simplifier} ($x$ aigu) : \ $A=(\cos x+\sin x)^2+(\cos x-\sin x)^2$ ; \ $B=\cos x\times\tan x$.\\
+  Réponses : $A=2(\cos^2x+\sin^2x)=2$ ; \ $B=\cos x\times\frac{\sin x}{\cos x}=\sin x$.
+}{%
+  Développent avec les identités remarquables, utilisent les propriétés.
+}{%
+  Penser à $\cos^2x+\sin^2x=1$ après le développement.
+}
+\phase{evaluation}{10}{%
+  Pose deux questions flash, corrige aussitôt.
+}{%
+  1) $\sin\alpha=0{,}28$ : calculer $\cos\alpha$. \quad 2) Simplifier $C=1-\sin^2x$.\\
+  Réponses : 1) $\cos^2\alpha=1-0{,}0784=0{,}9216$, $\cos\alpha=0{,}96$. \quad 2) $C=\cos^2x$.
+}{%
+  Répondent sur l'ardoise ou le cahier de brouillon.
+}{%
+  Relever les erreurs pour la séance de soutien.
+}
+\pagebreak
+\partie{III}{Angles complémentaires et angles particuliers (1 h)}
+\phase{decouverte}{10}{%
+  Dans le triangle $ABC$ rectangle en $A$, fait comparer $\cos\ang{B}$ et $\sin\ang{C}$, puis $\tan\ang{B}$ et $\tan\ang{C}$.
+}{%
+  $\ang{B}+\ang{C}=90\dg$ ; \ $\cos\ang{B}=\frac{AB}{BC}=\sin\ang{C}$ ; \ $\sin\ang{B}=\frac{AC}{BC}=\cos\ang{C}$ ; \ $\tan\ang{B}\times\tan\ang{C}=\frac{AC}{AB}\times\frac{AB}{AC}=1$.
+}{%
+  Écrivent les rapports des deux angles, comparent.
+}{%
+  Pourquoi $\ang{B}+\ang{C}=90\dg$ ?
+}
+\phase{institution}{15}{%
+  Énonce la propriété 3 et donne des exemples avec la calculatrice pour contrôle.
+}{%
+  \propriete[Propriété 3]{Si $\alpha$ et $\beta$ sont deux angles complémentaires ($\alpha+\beta=90\dg$), alors :\\
+  $\cos\alpha=\sin\beta$ \quad ; \quad $\sin\alpha=\cos\beta$ \quad ; \quad $\tan\alpha\times\tan\beta=1$ \ \big(soit $\tan\beta=\frac{1}{\tan\alpha}$\big).}
+  \exemple[Exemples]{$\sin50\dg=\cos40\dg$ ; \ $\cos20\dg=\sin70\dg$ ; \ $\tan25\dg\times\tan65\dg=1$ ; \ $\cos^2 20\dg+\cos^2 70\dg=\cos^2 20\dg+\sin^2 20\dg=1$.}
+}{%
+  Recopient, vérifient deux exemples à la calculatrice.
+}{%
+  Compléter : $\sin 35\dg=\cos\dots$
+}
+\phase{application}{10}{%
+  Donne l'exercice d'application, fait chercher les paires d'angles complémentaires.
+}{%
+  \consigne{Exercice d'application.} Calculer sans calculatrice :\\
+  $A=\sin35\dg-\cos55\dg+\tan25\dg\times\tan65\dg$ ; \quad $B=\sin^2 15\dg+\sin^2 75\dg$.\\
+  Réponses : $A=0+1=1$ ; \ $B=\sin^2 15\dg+\cos^2 15\dg=1$.
+}{%
+  Repèrent les angles complémentaires, appliquent la propriété 3 puis la propriété 1.
+}{%
+  Erreur fréquente : chercher des valeurs approchées au lieu des valeurs exactes.
+}
+\phase{institution}{10}{%
+  Établit les valeurs exactes à l'aide d'un demi-carré et d'un demi-triangle équilatéral.
+}{%
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}\raggedright
+  {\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{1.6mm}%
+  \begin{tabular}{|c|c|c|c|}\hline
+  $\alpha$ & $30\dg$ & $45\dg$ & $60\dg$\\\hline
+  $\cos\alpha$ & $\frac{\sqrt3}{2}$ & $\frac{\sqrt2}{2}$ & $\frac12$\\\hline
+  $\sin\alpha$ & $\frac12$ & $\frac{\sqrt2}{2}$ & $\frac{\sqrt3}{2}$\\\hline
+  $\tan\alpha$ & $\frac{\sqrt3}{3}$ & $1$ & $\sqrt3$\\\hline
+  \end{tabular}}\\[1mm]
+  Carré de côté 1 : diagonale $\sqrt2$. Triangle équilatéral de côté 2 : hauteur $\sqrt3$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+  \begin{tikzpicture}[x=11mm,y=11mm,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (1,1); \coordinate (D) at (0,1);
+    \draw[line width=0.5pt] (A) -- (B) -- (C) -- (D) -- cycle; \draw[sarcelle,line width=0.9pt] (A) -- (C);
+    \pic[draw,angle radius=2.6mm]{angle=B--A--C};
+    \node[font=\tiny] at (0.42,0.13) {$45\dg$}; \node[below,font=\scriptsize] at (0.5,0) {$1$};
+    \node[above left,font=\scriptsize,inner sep=0.5pt] at (0.5,0.5) {$\sqrt2$};
+    \coordinate (E) at (1.4,0); \coordinate (F) at (3.4,0); \coordinate (G) at (2.4,1.732); \coordinate (K) at (2.4,0);
+    \draw[line width=0.5pt] (E) -- (F) -- (G) -- cycle; \draw[sarcelle,line width=0.9pt] (G) -- (K);
+    \angledroit{F}{K}{G}
+    \pic[draw,angle radius=2.6mm]{angle=K--E--G}; \pic[draw,angle radius=2.6mm]{angle=E--G--K};
+    \node[font=\tiny] at (1.78,0.16) {$60\dg$}; \node[font=\tiny] at (2.27,1.15) {$30\dg$};
+    \node[below,font=\scriptsize] at (1.9,0) {$1$}; \node[left,font=\scriptsize] at (1.9,0.87) {$2$};
+    \node[right,font=\scriptsize] at (2.4,0.6) {$\sqrt3$};
+  \end{tikzpicture}
+  \end{minipage}
+}{%
+  Calculent la diagonale et la hauteur avec Pythagore, retrouvent les valeurs du tableau.
+}{%
+  Retrouver $\cos30\dg$ dans le demi-triangle équilatéral.
+}
+\phase{application}{10}{%
+  Fait calculer des expressions et une longueur avec les valeurs exactes.
+}{%
+  \exemple{$A=\cos60\dg+\sin30\dg=1$ ; \ $B=\cos^2 45\dg+\tan45\dg=\frac32$ ; \ $C=2\sin60\dg\times\cos60\dg=\frac{\sqrt3}{2}$.}
+  \consigne{Exercice.} $ABC$ est rectangle en $A$, $\ang{B}=30\dg$ et $BC=8\U{cm}$. Calculer les valeurs exactes de $AC$ et $AB$.\\
+  Réponses : $AC=8\sin30\dg=4\U{cm}$ ; \ $AB=8\cos30\dg=4\sqrt3\U{cm}$.
+}{%
+  Remplacent par les valeurs exactes, simplifient.
+}{%
+  Contrôle : $AB^2+AC^2=48+16=64=BC^2$.
+}
+\phase{devoir}{5}{%
+  Donne le travail à la maison et annonce l'évaluation de fin de chapitre.
+}{%
+  Calculer $D=\tan30\dg\times\tan60\dg$ et $E=\sin^2 30\dg+\cos^2 60\dg$. \quad Réponses : $D=1$ ; \ $E=\frac12$.
+}{%
+  Notent le travail demandé.
+}{%
+  Correction en début de séance.
+}
+\pagebreak
+\partie{IV}{Synthèse, évaluation et soutien (1 h 30 min)}
+\phase{synthese}{20}{%
+  Construit avec la classe une fiche-résumé du chapitre (figure, définitions, propriétés, tableau).
+}{%
+  Triangle rectangle : $\cos=\frac{\text{adj.}}{\text{hyp.}}$, $\sin=\frac{\text{opp.}}{\text{hyp.}}$, $\tan=\frac{\text{opp.}}{\text{adj.}}$ ; \ $\cos^2\alpha+\sin^2\alpha=1$ ; \ $\tan\alpha=\frac{\sin\alpha}{\cos\alpha}$ ;\\
+  $\alpha+\beta=90\dg$ : $\cos\alpha=\sin\beta$, $\tan\alpha\times\tan\beta=1$ ; \ valeurs de $30\dg$, $45\dg$, $60\dg$.
+}{%
+  Complètent la fiche-résumé dans leur cahier.
+}{%
+  Questions orales rapides sur chaque formule.
+}
+\phase{sommative}{45}{%
+  Distribue l'évaluation de fin de chapitre, surveille, ramasse les copies.
+}{%
+  \consigne{Évaluation (sur 10 points).}
+  \begin{enumerate}
+    \item (3 pts) $ABC$ est rectangle en $A$, $AB=5$, $AC=12$. Calculer $BC$, puis $\cos\ang{B}$, $\sin\ang{B}$ et $\tan\ang{B}$.
+    \item (2 pts) $\alpha$ est un angle aigu tel que $\sin\alpha=0{,}6$. Calculer $\cos\alpha$ et $\tan\alpha$.
+    \item (2 pts) Calculer $A=\sin20\dg-\cos70\dg+\tan35\dg\times\tan55\dg$.
+    \item (3 pts) $EFG$ est rectangle en $E$, $\ang{F}=60\dg$ et $FG=10$. Calculer $EF$ et $EG$ (valeurs exactes).
+  \end{enumerate}
+  Réponses : 1) $BC=13$ ; $\frac{5}{13}$ ; $\frac{12}{13}$ ; $\frac{12}{5}$. \ 2) $\cos\alpha=0{,}8$ ; $\tan\alpha=0{,}75$. \ 3) $A=1$. \ 4) $EF=5$ ; $EG=5\sqrt3$.
+}{%
+  Répondent individuellement sur une feuille.
+}{%
+  Correction collective à la séance suivante, analyse des erreurs.
+}
+\phase{soutien}{25}{%
+  Regroupe les élèves selon les erreurs relevées ; les élèves avancés traitent un exercice d'approfondissement.
+}{%
+  \consigne{Soutien.} $RST$ est rectangle en $R$, $RS=3$, $RT=4$ : nommer le côté adjacent et le côté opposé à $\ang{S}$, puis calculer $\cos\ang{S}$ ($=0{,}6$) et $\tan\ang{S}$ ($=\frac43$).\\
+  \consigne{Approfondissement.} Montrer que pour tout angle aigu $x$ : $1+\tan^2x=\dfrac{1}{\cos^2x}$.
+}{%
+  Travaillent en petits groupes, expliquent leur démarche.
+}{%
+  Observation directe, nouvelle question d'entraînement.
+}
+\end{deroulement}
+
+\bilan
+
+\end{fiche}

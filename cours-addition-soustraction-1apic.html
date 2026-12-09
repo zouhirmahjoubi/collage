@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cours : les nombres relatifs, addition et soustraction, 1 APIC</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Gochi+Hand&family=Nunito:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="serie.css">
+<link rel="stylesheet" href="cours.css">
+</head>
+<body class="cours">
+
+<!-- Pictogrammes -->
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="10.4" cy="10.4" r="6.4" fill="var(--paper)"/>
+        <path d="M15.3 15.3l5.2 5.2" fill="none" stroke-width="2.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--pencil)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M7 4h10l4.6 5.6L12 20.6 2.4 9.6z" fill="var(--lilac)"/>
+        <path d="M2.4 9.6h19.2M9.3 9.6L12 20.6l2.7-11M7 4l2.3 5.6M17 4l-2.3 5.6" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="8" r="4.6" fill="var(--sky)"/>
+        <path d="M11.3 11.3l8.6 8.6M15.8 15.8l2.5-2.5M18.6 18.6l1.9-1.9" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8a6.6 6.6 0 0 0-3.9 11.9c.7.6 1 1.2 1 2.1h5.8c0-.9.3-1.5 1-2.1A6.6 6.6 0 0 0 12 2.8z" fill="var(--pencil)"/>
+        <path d="M9.7 19.4h4.6M10.7 21.6h2.6" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M4 20l1.3-4.7L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.7 18.7z" fill="var(--pencil)"/>
+        <path d="M4 20l4.7-1.3-3.4-3.4z" fill="var(--wood)"/>
+        <path d="M14.5 6.1l3.4 3.4" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.6">
+        <circle cx="12" cy="12" r="9.2" fill="var(--paper)"/>
+        <circle cx="12" cy="12" r="5.4" fill="var(--sky)"/>
+        <circle cx="12" cy="12" r="1.6" fill="var(--ink)"/>
+      </g>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.2" fill="var(--mint)"/>
+        <path d="M7.6 12.5l3 3 5.8-6.5" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.6l9.4 16.4H2.6z" fill="var(--pencil)"/>
+        <path d="M12 9.8v4.8M12 17.3h.01" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <g stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.8" fill="var(--pencil)"/>
+        <path d="M12 2.4v2.6M12 19v2.6M2.4 12H5M19 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M5.2 18.8L7 17M17 7l1.8-1.8" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M19.6 14.4A8.4 8.4 0 0 1 9.6 4.4a8.4 8.4 0 1 0 10 10z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.4" fill="var(--paper)" stroke="var(--sky-d)" stroke-width="1.6"/>
+      <path d="M12 6.6v10.8M6.6 12h10.8" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.4" fill="var(--paper)" stroke="var(--sky-d)" stroke-width="1.6"/>
+      <path d="M6.6 12h10.8" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 6 10">
+      <path d="M3 0v6" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <path d="M3 10L.5 5.4h5z" fill="var(--ink)"/>
+    </symbol>
+    <symbol id="i-right" viewBox="0 0 10 6">
+      <path d="M0 3h6" fill="none" stroke="var(--ink)" stroke-width="1"/>
+      <path d="M10 3L5.4.5v5z" fill="var(--ink)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== Page 1 ===================== -->
+<main class="sheet">
+
+  <header>
+    <div class="band key">
+      <div class="school">
+        <strong>Lycée Collégial Ibno Sina</strong>
+        <span>Année scolaire : 2026/2027</span>
+        <span>Niveau : 1 APIC</span>
+        <span>Prof : Zouhir Mahjoubi</span>
+      </div>
+
+      <div class="title">
+        <svg class="mascot" viewBox="0 0 52 100" aria-hidden="true">
+          <g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+            <path d="M12 16a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v8H12z" fill="var(--eraser)"/>
+            <rect x="12" y="24" width="28" height="7" fill="var(--paper)"/>
+            <rect x="12" y="31" width="28" height="42" fill="var(--pencil)"/>
+            <path d="M12 73h28L26 96z" fill="var(--wood)"/>
+            <path d="M21.6 88.8h8.8L26 96z" fill="var(--ink)"/>
+          </g>
+          <circle cx="20" cy="46" r="2.4" fill="var(--ink)"/>
+          <circle cx="32" cy="46" r="2.4" fill="var(--ink)"/>
+          <path d="M22.5 51.5q3.5 4 7 0" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="16.5" cy="52" rx="2.6" ry="1.7" fill="var(--blush)"/>
+          <ellipse cx="35.5" cy="52" rx="2.6" ry="1.7" fill="var(--blush)"/>
+        </svg>
+        <h1>Cours</h1>
+        <p class="chips"><span class="chip">Mathématiques</span><span class="chip">Semestre 01</span></p>
+      </div>
+    </div>
+    <svg class="scallop" viewBox="0 0 192 4" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="sc" width="8" height="4" patternUnits="userSpaceOnUse"><circle cx="4" cy="0" r="4" fill="var(--sky)"/></pattern></defs>
+      <rect width="192" height="4" fill="url(#sc)"/>
+    </svg>
+    <p class="topic">Les nombres relatifs<span>&nbsp;: addition et soustraction</span></p>
+  </header>
+
+  <div class="stack">
+
+    <h2 class="sec"><span class="rn">I</span>Addition de deux nombres relatifs<svg class="deco" aria-hidden="true"><use href="#i-plus"/></svg></h2>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 1</h2><span class="tag">Gains et pertes</span></div>
+      <div class="split even">
+        <div class="side spread">
+          <p>Pendant ses vacances, Ayman joue chaque jour à deux jeux&nbsp;: le jeu&nbsp;1 et le jeu&nbsp;2. Le tableau ci-contre présente ses gains et ses pertes pendant 5&nbsp;jours.</p>
+          <p class="q gap-m"><span class="n">1</span><span class="t">Quel type de nombre relatif peut exprimer un gain&nbsp;?</span></p>
+          <p class="q gap-s"><span class="n">2</span><span class="t">Quel type de nombre relatif peut exprimer une perte&nbsp;?</span></p>
+          <div class="q gap-s">
+            <span class="n">3</span>
+            <ol class="abc t">
+              <li>Combien Ayman a-t-il gagné d’argent le premier jour&nbsp;?</li>
+              <li>Combien a-t-il perdu d’argent le deuxième jour&nbsp;?</li>
+              <li>A-t-il gagné ou perdu de l’argent le troisième jour&nbsp;? Combien&nbsp;?</li>
+              <li>A-t-il gagné ou perdu de l’argent le quatrième jour&nbsp;? Combien&nbsp;?</li>
+              <li>A-t-il gagné ou perdu de l’argent le cinquième jour&nbsp;? Combien&nbsp;?</li>
+            </ol>
+          </div>
+        </div>
+        <div class="fix a1">
+          <div class="tw"><table class="tbl jeux">
+            <colgroup><col style="width:21mm"><col><col></colgroup>
+            <tr><th></th><th class="ch">Jeu 1</th><th class="ch">Jeu 2</th></tr>
+            <tr><th>1<sup>er</sup> jour</th><td><span class="gain">Gain</span>75 DH</td><td><span class="gain">Gain</span>15 DH</td></tr>
+            <tr><th>2<sup>e</sup> jour</th><td><span class="loss">Perte</span>30 DH</td><td><span class="loss">Perte</span>35 DH</td></tr>
+            <tr><th>3<sup>e</sup> jour</th><td><span class="gain">Gain</span>17 DH</td><td><span class="loss">Perte</span>17 DH</td></tr>
+            <tr><th>4<sup>e</sup> jour</th><td><span class="loss">Perte</span>100 DH</td><td><span class="gain">Gain</span>115 DH</td></tr>
+            <tr><th>5<sup>e</sup> jour</th><td><span class="gain">Gain</span>10 DH</td><td><span class="loss">Perte</span>90 DH</td></tr>
+          </table></div>
+          <div>
+          <p class="q"><span class="n">4</span><span class="t">Compléter le tableau bilan suivant&nbsp;:</span></p>
+          <div class="tw"><table class="tbl">
+            <colgroup><col style="width:21mm"><col><col style="width:16mm"></colgroup>
+            <tr><th></th><th class="ch">Expression mathématique</th><th class="ch">Total</th></tr>
+            <tr><th>1<sup>er</sup> jour</th><td>(<i class="bl s"></i>) + (<i class="bl s"></i>)</td><td></td></tr>
+            <tr><th>2<sup>e</sup> jour</th><td>(<i class="bl s"></i>) + (<i class="bl s"></i>)</td><td></td></tr>
+            <tr><th>3<sup>e</sup> jour</th><td>(<i class="bl s"></i>) + (<i class="bl s"></i>)</td><td></td></tr>
+            <tr><th>4<sup>e</sup> jour</th><td>(<i class="bl s"></i>) + (<i class="bl s"></i>)</td><td></td></tr>
+            <tr><th>5<sup>e</sup> jour</th><td>(<i class="bl s"></i>) + (<i class="bl s"></i>)</td><td></td></tr>
+          </table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 2</h2><span class="tag">Dans l’escalier</span></div>
+      <div class="walks">
+        <div class="q">
+          <span class="n">1</span>
+          <div class="t">
+            <p>Othmane monte 4&nbsp;marches, puis descend 2&nbsp;marches&nbsp;: cela revient à monter 2&nbsp;marches.</p>
+            <div class="scene">
+              <svg class="stairs" data-levels="5" data-path="0,4,2" data-w="4.5" data-h="2.85" role="img" aria-label="Escalier : Othmane monte 4 marches, puis descend 2 marches"></svg>
+              <p class="says">Il écrit&nbsp;:<br><span class="res">(+4) + (−2) = (+2)</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="q">
+          <span class="n">2</span>
+          <div class="t">
+            <p>Othmane descend 3&nbsp;marches, puis descend encore 4&nbsp;marches&nbsp;: c’est comme s’il descendait 7&nbsp;marches.</p>
+            <div class="scene">
+              <svg class="stairs" data-levels="8" data-path="7,4,0" data-w="4.5" data-h="2.85" role="img" aria-label="Escalier : Othmane descend 3 marches, puis descend 4 marches"></svg>
+              <p class="says">On traduit par&nbsp;:<br><span class="res">(−3) + (−4) = (−7)</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="q gap-m"><span class="n">3</span><span class="t">Remplacer les deux déplacements d’Othmane par un seul déplacement, puis compléter les égalités.</span></p>
+      <div class="tw"><table class="tbl">
+        <colgroup><col style="width:84mm"><col><col style="width:44mm"></colgroup>
+        <tr><th class="ch">Les deux déplacements</th><th class="ch">Un seul déplacement</th><th class="ch">L’égalité</th></tr>
+        <tr><td class="lft">Il monte de 8 marches, puis descend de 4.</td><td></td><td class="eqr">8 + (−4) = <i class="bl s"></i></td></tr>
+        <tr><td class="lft">Il monte de 5 marches, puis monte de 2.</td><td></td><td class="eqr">5 + 2 = <i class="bl s"></i></td></tr>
+        <tr><td class="lft">Il descend de 7 marches, puis descend de 3.</td><td></td><td class="eqr">(−7) + (−3) = <i class="bl s"></i></td></tr>
+        <tr><td class="lft">Il descend de 4 marches, puis monte de 4.</td><td></td><td class="eqr">(−4) + 4 = <i class="bl s"></i></td></tr>
+        <tr><td class="lft">Il descend de 6 marches, puis monte de 1.</td><td></td><td class="eqr">(−6) + 1 = <i class="bl s"></i></td></tr>
+      </table></div>
+    </section>
+
+  </div>
+
+  <footer class="foot"><span></span><span></span><span class="pg">1 / 6</span></footer>
+</main>
+
+<!-- ===================== Page 2 ===================== -->
+<main class="sheet">
+
+  <div class="stack">
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 3</h2><span class="tag">La règle de calcul</span></div>
+      <p>Compléter la règle de calcul suivante&nbsp;:</p>
+      <div class="chart">
+        <p class="ask">Les deux nombres relatifs sont-ils de même signe&nbsp;?</p>
+        <div class="branch yes">
+          <span class="ans">OUI</span>
+          <svg class="dn" aria-hidden="true"><use href="#i-down"/></svg>
+          <p class="node two"><span>On garde le <i class="bl"></i> des deux nombres.</span></p>
+          <svg class="dn" aria-hidden="true"><use href="#i-down"/></svg>
+          <p class="node"><span>On <i class="bl"></i> leurs distances à zéro.</span></p>
+        </div>
+        <div class="branch no">
+          <span class="ans">NON</span>
+          <svg class="dn" aria-hidden="true"><use href="#i-down"/></svg>
+          <p class="node two"><span>On prend le signe du nombre<br><i class="bl ww"></i></span></p>
+          <svg class="dn" aria-hidden="true"><use href="#i-down"/></svg>
+          <p class="node"><span>On <i class="bl"></i> leurs distances à zéro.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="sub"><span class="n">1</span>Somme de deux nombres de même signe</h3>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <p>Pour additionner deux nombres relatifs de <mark>même signe</mark>&nbsp;:</p>
+      <ol class="do">
+        <li>on <mark>garde le signe</mark> commun&nbsp;;</li>
+        <li>on <mark>additionne</mark> leurs distances à zéro.</li>
+      </ol>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>(+7,5) + (+1,8) = (+9,3)</li>
+        <li>(−4,5) + (−2,3) = (−6,8)</li>
+        <li>1,7 + 0,3 = 2</li>
+        <li>(−2) + (−3) = −5</li>
+      </ul>
+      <div class="demo">
+        <div class="how">
+          <p class="big">(<b class="sg">−</b><b class="dz">5</b>) + (<b class="sg">−</b><b class="dz">8</b>) = <b class="sg">−</b><b class="dz">13</b></p>
+          <p class="why"><b class="sg">−</b><span>On garde le signe commun.</span></p>
+          <p class="why"><b class="dz">13</b><span>On additionne les distances à zéro&nbsp;: 5 + 8.</span></p>
+        </div>
+        <svg class="nl" data-from="-14" data-to="1" data-unit="4.6" data-labels="-13,-5,0" data-jumps="0:-5:−5,-5:-13:−8" data-mark="-13" role="img" aria-label="Sur la droite graduée : on part de 0, on recule de 5, puis de 8, et on arrive à −13"></svg>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="n">2</span>Somme de deux nombres de signes contraires</h3>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <p>Pour additionner deux nombres relatifs de <mark>signes contraires</mark>&nbsp;:</p>
+      <ol class="do">
+        <li>on <mark>prend le signe</mark> du nombre le plus loin de zéro (celui qui a la plus grande distance à zéro)&nbsp;;</li>
+        <li>on <mark>soustrait</mark> leurs distances à zéro (la plus grande moins la plus petite).</li>
+      </ol>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>(+2,1) + (−8) = (−5,9)</li>
+        <li>(−1,5) + (+6,8) = (+5,3)</li>
+        <li>5,7 + (−9) = −3,3</li>
+        <li>(−9) + (+12) = +3</li>
+      </ul>
+      <div class="demo">
+        <div class="how">
+          <p class="big">(<b class="sg">−</b><b class="dz">7</b>) + (<b class="sg off">+</b><b class="dz">3</b>) = <b class="sg">−</b><b class="dz">4</b></p>
+          <p class="why"><b class="sg">−</b><span>On prend le signe de −7, le plus loin de zéro.</span></p>
+          <p class="why"><b class="dz">4</b><span>On soustrait les distances à zéro&nbsp;: 7 − 3.</span></p>
+        </div>
+        <svg class="nl" data-from="-8" data-to="3" data-unit="6.2" data-labels="-7,-4,0" data-jumps="0:-7:−7,-7:-4:+3" data-mark="-4" role="img" aria-label="Sur la droite graduée : on part de 0, on recule de 7, puis on avance de 3, et on arrive à −4"></svg>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Les nombres relatifs&nbsp;: addition et soustraction</span><span></span><span class="pg">2 / 6</span></footer>
+</main>
+
+<!-- ===================== Page 3 ===================== -->
+<main class="sheet">
+
+  <div class="stack">
+
+    <div class="box rem">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>Remarques</p>
+      <div class="split mid">
+        <ul class="dot side">
+          <li>La somme de deux nombres relatifs <mark>opposés</mark> est égale à <mark>zéro</mark>&nbsp;: <b class="m">(−3) + (+3) = 0</b>.</li>
+          <li>Pour tout nombre décimal relatif <var>a</var>, on a&nbsp;: <b class="m"><var>a</var> + 0 = 0 + <var>a</var> = <var>a</var></b>.</li>
+        </ul>
+        <svg class="nl fix" data-from="-4" data-to="2" data-unit="8" data-labels="-3,0" data-jumps="0:-3:−3,-3:0:+3" data-mark="0" role="img" aria-label="Sur la droite graduée : on part de 0, on recule de 3, puis on avance de 3, et on revient à 0"></svg>
+      </div>
+      <p class="cap gap-s">Exemples&nbsp;:</p>
+      <ul class="eqs four">
+        <li>(−3) + (+3) = 0</li>
+        <li>(+1,5) + (−1,5) = 0</li>
+        <li>5,7 + (−5,7) = 0</li>
+        <li>(−9) + (+9) = 0</li>
+      </ul>
+    </div>
+
+    <section class="ex sky">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Application</h2><span class="tag">À toi de jouer</span></div>
+      <p>Calculer&nbsp;:</p>
+      <div class="grid3">
+        <span><var>A</var> = (−3) + (−5) = <i class="bl s"></i></span>
+        <span><var>B</var> = (+1) + (+9) = <i class="bl s"></i></span>
+        <span><var>C</var> = (+4) + (+7) = <i class="bl s"></i></span>
+        <span><var>D</var> = (−13) + (−7) = <i class="bl s"></i></span>
+        <span><var>E</var> = (+26) + (−20) = <i class="bl s"></i></span>
+        <span><var>F</var> = (−36) + (+18) = <i class="bl s"></i></span>
+        <span><var>G</var> = (+40) + (−60) = <i class="bl s"></i></span>
+        <span><var>H</var> = (−13) + (+7) = <i class="bl s"></i></span>
+        <span><var>I</var> = (+41) + (−17) = <i class="bl s"></i></span>
+      </div>
+    </section>
+
+    <div class="box ok">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Solution</p>
+      <div class="grid9">
+        <span><var>A</var> = −8</span>
+        <span><var>B</var> = 10</span>
+        <span><var>C</var> = 11</span>
+        <span><var>D</var> = −20</span>
+        <span><var>E</var> = 6</span>
+        <span><var>F</var> = −18</span>
+        <span><var>G</var> = −20</span>
+        <span><var>H</var> = −6</span>
+        <span><var>I</var> = 24</span>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="n">3</span>Somme de plusieurs nombres relatifs</h3>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <p>Pour additionner plusieurs nombres relatifs, on peut calculer <mark>de la gauche vers la droite</mark>, deux nombres à la fois.</p>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemple</p>
+      <div class="calc told">
+        <var>A</var><span>=</span><span><span class="u">(+3) + (−5)</span> + (−4) + (+9)</span><span class="hint"></span>
+        <span></span><span>=</span><span><span class="u">(−2) + (−4)</span> + (+9)</span><span class="hint">(+3) + (−5) = (−2)</span>
+        <span></span><span>=</span><span>(−6) + (+9)</span><span class="hint">(−2) + (−4) = (−6)</span>
+        <span></span><span>=</span><span class="res">(+3)</span><span class="hint">(−6) + (+9) = (+3)</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <p>Pour additionner plusieurs nombres relatifs, on peut aussi <mark>regrouper</mark> tous les positifs d’abord, puis tous les négatifs.</p>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemple</p>
+      <div class="calc told">
+        <var>B</var><span>=</span><span>(+3) + (−5) + (−4) + (+9)</span><span class="hint"></span>
+        <span></span><span>=</span><span><span class="u">(+3) + (+9)</span> + <span class="u alt">(−5) + (−4)</span></span><span class="hint">les positifs d’abord, puis les négatifs</span>
+        <span></span><span>=</span><span>(+12) + (−9)</span><span class="hint">(+3) + (+9) = (+12) et (−5) + (−4) = (−9)</span>
+        <span></span><span>=</span><span class="res">(+3)</span><span class="hint">(+12) + (−9) = (+3)</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Les nombres relatifs&nbsp;: addition et soustraction</span><span></span><span class="pg">3 / 6</span></footer>
+</main>
+
+<!-- ===================== Page 4 ===================== -->
+<main class="sheet">
+
+  <div class="stack">
+
+    <h2 class="sec"><span class="rn">II</span>Soustraction de deux nombres relatifs<svg class="deco" aria-hidden="true"><use href="#i-minus"/></svg></h2>
+
+    <section class="ex">
+      <div class="ex-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Activité 4</h2><span class="tag">Températures du matin et du soir</span></div>
+      <div class="split mid">
+        <div class="side">
+          <p>En un lieu donné, on a relevé la température le matin (<var>M</var>) et le soir (<var>S</var>), en degrés Celsius.</p>
+          <p class="gap-s">On s’intéresse à la variation de la température entre le matin et le soir, c’est-à-dire à la différence <b class="m"><var>S</var> − <var>M</var></b>.</p>
+          <p class="gap-s">Par exemple, s’il faisait <b class="m">(+5)</b> le soir et <b class="m">(−2)</b> le matin, on calcule <b class="m">(+5) − (−2)</b>. Pour cela, on peut s’aider du schéma ci-contre.</p>
+        </div>
+        <svg class="nl fix" data-from="-3" data-to="6" data-unit="8.4" data-labels="all" data-points="Matin:-2:sun,Soir:5:moon" data-spans="-2:5:?" role="img" aria-label="Droite graduée : le matin à −2, le soir à 5, et la variation à trouver"></svg>
+      </div>
+      <p class="q gap-m"><span class="n">1</span><span class="t">Compléter le tableau suivant&nbsp;:</span></p>
+      <div class="tw"><table class="tbl temp">
+        <colgroup><col style="width:44mm"><col span="6"></colgroup>
+        <tr><th>Température du matin (<var>M</var>)</th><td>10</td><td>13</td><td>−2</td><td>5</td><td>1</td><td>−4</td></tr>
+        <tr><th>Température du soir (<var>S</var>)</th><td>13</td><td>10</td><td>5</td><td>−2</td><td>−4</td><td>−1</td></tr>
+        <tr><th>Variation (<var>S</var> − <var>M</var>)</th><td>(+13) − (+10)</td><td>(+10) − (+13)</td><td>(+5) − (−2)</td><td>(−2) − (+5)</td><td>(−4) − (+1)</td><td>(−1) − (−4)</td></tr>
+        <tr><th>Résultat</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table></div>
+      <div class="q gap-m">
+        <span class="n">2</span>
+        <div class="t">
+          <p>Voici comment justifier la différence de deux nombres relatifs sans l’aide d’un schéma. Pour calculer par exemple <b class="m">(+5) − (−2)</b>, on remarque que <b class="m">(−2) + (+2) = 0</b> et on écrit&nbsp;:</p>
+          <div class="split mid gap-s">
+            <div class="calc fix">
+              <span>(+5) − (−2)</span><span>=</span><span>(+5) − (−2) + 0</span>
+              <span></span><span>=</span><span>(+5) <span class="x">− (−2)</span> <span class="x">+ (−2)</span> + (+2)</span>
+              <span></span><span>=</span><span>(+5) + (+2)</span>
+              <span></span><span>=</span><span class="res">+7</span>
+            </div>
+            <p class="hint side">On retire (−2), puis on ajoute (−2)&nbsp;: cela s’annule.<br>Soustraire (−2) revient donc à ajouter son opposé (+2).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="sub"><span class="n">1</span>Soustraction</h3>
+
+    <div class="box meth">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Méthode</p>
+      <div class="split mid">
+        <div class="side">
+          <p>Pour soustraire un nombre relatif, on <mark>ajoute son opposé</mark>.</p>
+          <p>Autrement dit, si <var>a</var> et <var>b</var> sont deux nombres relatifs, alors&nbsp;:</p>
+        </div>
+        <p class="formula fix"><var>a</var> − <var>b</var> = <var>a</var> + (−<var>b</var>)</p>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>1,2 − 5 = 1,2 + (−5) = −3,8</li>
+        <li>(−2,5) − (−7) = (−2,5) + (+7) = 4,5</li>
+      </ul>
+    </div>
+
+    <div class="box rem">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>Remarque</p>
+      <p>La différence de deux nombres relatifs <mark>égaux</mark> est égale à <mark>zéro</mark>.</p>
+      <p class="cap gap-s">Exemples&nbsp;:</p>
+      <ul class="eqs four">
+        <li>(−11) − (−11) = 0</li>
+        <li>(−7,5) − (−7,5) = 0</li>
+        <li>(−2,3) − (−2,3) = 0</li>
+        <li>(−9,35) − (−9,35) = 0</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer class="foot"><span class="run">Les nombres relatifs&nbsp;: addition et soustraction</span><span></span><span class="pg">4 / 6</span></footer>
+</main>
+
+<!-- ===================== Page 5 ===================== -->
+<main class="sheet">
+
+  <div class="stack">
+
+    <h3 class="sub"><span class="n">2</span>Suppression des parenthèses</h3>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <ul class="signs">
+        <li>
+          <span class="combo"><b>+</b><b>+</b><svg class="to" aria-hidden="true"><use href="#i-right"/></svg><b class="r">+</b></span>
+          <span>Quand deux signes <b class="m">+</b> se suivent, on les remplace par <b class="m">+</b>.</span>
+          <span class="eg">3 + (+5) = 3 + 5</span>
+        </li>
+        <li>
+          <span class="combo"><b>−</b><b>−</b><svg class="to" aria-hidden="true"><use href="#i-right"/></svg><b class="r">+</b></span>
+          <span>Quand deux signes <b class="m">−</b> se suivent, on les remplace par <b class="m">+</b>.</span>
+          <span class="eg">3 − (−5) = 3 + 5</span>
+        </li>
+        <li>
+          <span class="combo"><b>+</b><b>−</b><small>ou</small><b>−</b><b>+</b><svg class="to" aria-hidden="true"><use href="#i-right"/></svg><b class="r">−</b></span>
+          <span>Quand deux signes contraires se suivent, on les remplace par <b class="m">−</b>.</span>
+          <span class="eg">5 + (−3) = 5 − 3<br>3 − (+5) = 3 − 5</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <ul class="eqs">
+        <li>5,7 + (+1,3) = 5,7 + 1,3 = 7</li>
+        <li>−7,5 − (−2,5) = −7,5 + 2,5 = −5</li>
+        <li>2,3 + (−1) = 2,3 − 1 = 1,3</li>
+        <li>−9,3 − (+6,3) = −9,3 − 6,3 = −15,6</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Règle</p>
+      <ul class="signs two">
+        <li>
+          <span class="combo"><b>+</b>( … )</span>
+          <span>Si une parenthèse est précédée du signe <b class="m">+</b>, on peut supprimer la parenthèse <mark>sans rien changer</mark>.</span>
+        </li>
+        <li>
+          <span class="combo"><b>−</b>( … )</span>
+          <span>Si une parenthèse est précédée du signe <b class="m">−</b>, on peut supprimer la parenthèse à condition de <mark>changer tous les signes</mark> des termes entre parenthèses.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <div class="lines">
+        <span>5,7 + (4 + 1,3)</span><span>=</span><span>5,7 + 4 + 1,3</span><span>=</span><span>9,7 + 1,3</span><span>=</span><span class="res">11</span>
+        <span>−7,5 + (3 − 2,5)</span><span>=</span><span>−7,5 + 3 − 2,5</span><span>=</span><span>−4,5 − 2,5</span><span>=</span><span class="res">−7</span>
+        <span>2,3 − (5 − 1)</span><span>=</span><span>2,3 − 5 + 1</span><span>=</span><span>−2,7 + 1</span><span>=</span><span class="res">−1,7</span>
+        <span>−9,3 − (−3 + 6,3)</span><span>=</span><span>−9,3 + 3 − 6,3</span><span>=</span><span>−6,3 − 6,3</span><span>=</span><span class="res">−12,6</span>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="n">3</span>Distance entre deux points</h3>
+
+    <div class="box prop">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg>Propriété</p>
+      <p>Pour calculer la distance entre deux points d’une droite graduée, on effectue la différence entre la <mark>plus grande</mark> abscisse et la <mark>plus petite</mark> abscisse.</p>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemple</p>
+      <div class="split mid">
+        <div class="side">
+          <p>Sur la droite graduée ci-contre, on a placé les points A et B. Calculer la distance AB.</p>
+          <p class="gap-s">L’abscisse de A est (−2) et l’abscisse de B est (+3). La plus grande de ces abscisses est celle de B, donc&nbsp;:</p>
+          <p class="formula">AB = (+3) − (−2) = (+3) + (+2) = 5</p>
+        </div>
+        <svg class="nl fix" data-from="-4" data-to="4" data-unit="8.6" data-labels="all" data-points="A:-2,B:3" data-spans="-2:3:AB" role="img" aria-label="Droite graduée de −4 à 4 avec le point A d’abscisse −2 et le point B d’abscisse 3"></svg>
+      </div>
+    </div>
+
+    <p class="warn"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg><b>Attention&nbsp;!</b>Une distance est toujours positive.</p>
+
+  </div>
+
+  <footer class="foot"><span class="run">Les nombres relatifs&nbsp;: addition et soustraction</span><span></span><span class="pg">5 / 6</span></footer>
+</main>
+
+<!-- ===================== Page 6 ===================== -->
+<main class="sheet">
+
+  <div class="stack">
+
+    <h3 class="sub"><span class="n">4</span>Addition et soustraction de plusieurs nombres relatifs</h3>
+
+    <h4 class="sub minor"><span class="n">a</span>Calcul sans parenthèses</h4>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <div class="cols2 rule">
+        <div>
+          <div class="calc">
+            <var>A</var><span>=</span><span><span class="u">−2 + 4</span> − 6 + 8 − 10 + 12 − 14</span>
+            <span></span><span>=</span><span><span class="u">2 − 6</span> + 8 − 10 + 12 − 14</span>
+            <span></span><span>=</span><span><span class="u">−4 + 8</span> − 10 + 12 − 14</span>
+            <span></span><span>=</span><span><span class="u">4 − 10</span> + 12 − 14</span>
+            <span></span><span>=</span><span><span class="u">−6 + 12</span> − 14</span>
+            <span></span><span>=</span><span>6 − 14</span>
+            <span></span><span>=</span><span class="res">−8</span>
+          </div>
+          <p class="hint">On calcule de la gauche vers la droite.</p>
+        </div>
+        <div>
+          <div class="calc">
+            <var>B</var><span>=</span><span>5 − 4,2 <span class="x">+ 8</span> + 5,6 <span class="x">− 8</span> − 3,2</span>
+            <span></span><span>=</span><span>5 − 4,2 + 5,6 − 3,2</span>
+            <span></span><span>=</span><span><span class="u">5 + 5,6</span> <span class="u alt">− 4,2 − 3,2</span></span>
+            <span></span><span>=</span><span>10,6 − 7,4</span>
+            <span></span><span>=</span><span class="res">3,2</span>
+          </div>
+          <p class="hint">8 et −8 sont opposés&nbsp;: leur somme est nulle. On regroupe ensuite les positifs, puis les négatifs.</p>
+        </div>
+      </div>
+    </div>
+
+    <h4 class="sub minor"><span class="n">b</span>Calcul avec parenthèses</h4>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Exemples</p>
+      <div class="cols2 rule">
+        <div class="calc">
+          <var>C</var><span>=</span><span>−6,8 + 8,7 + (−3,2)</span>
+          <span></span><span>=</span><span>1,9 + (−3,2)</span>
+          <span></span><span>=</span><span>1,9 − 3,2</span>
+          <span></span><span>=</span><span class="res">−1,3</span>
+        </div>
+        <div class="calc">
+          <var>D</var><span>=</span><span>−3 + (−2) + 5 + 17</span>
+          <span></span><span>=</span><span><span class="x">−5</span> <span class="x">+ 5</span> + 17</span>
+          <span></span><span>=</span><span class="res">17</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Première méthode</p>
+      <p class="cap">On calcule d’abord l’intérieur des parenthèses.</p>
+      <div class="cols2 rule">
+        <div class="calc">
+          <var>E</var><span>=</span><span>−9 + (5 − 13) − (−2,6 − 3)</span>
+          <span></span><span>=</span><span>−9 + (−8) − (−5,6)</span>
+          <span></span><span>=</span><span>−9 − 8 + 5,6</span>
+          <span></span><span>=</span><span>5,6 − 9 − 8</span>
+          <span></span><span>=</span><span>5,6 − 17</span>
+          <span></span><span>=</span><span class="res">−11,4</span>
+        </div>
+        <div class="calc">
+          <var>F</var><span>=</span><span>2 − [7 − (11 − 23)] − (−14 + 8)</span>
+          <span></span><span>=</span><span>2 − [7 − (−12)] − (−6)</span>
+          <span></span><span>=</span><span>2 − (7 + 12) + 6</span>
+          <span></span><span>=</span><span>2 − 19 + 6</span>
+          <span></span><span>=</span><span>−17 + 6</span>
+          <span></span><span>=</span><span class="res">−11</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="egs">
+      <p class="lbl"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Deuxième méthode</p>
+      <p class="cap">On supprime d’abord les parenthèses.</p>
+      <div class="cols2 rule">
+        <div class="calc">
+          <var>E</var><span>=</span><span>−9 + (5 − 13) − (−2,6 − 3)</span>
+          <span></span><span>=</span><span>−9 + 5 − 13 + 2,6 + 3</span>
+          <span></span><span>=</span><span>−4 − 13 + 2,6 + 3</span>
+          <span></span><span>=</span><span>−17 + 2,6 + 3</span>
+          <span></span><span>=</span><span>−14,4 + 3</span>
+          <span></span><span>=</span><span class="res">−11,4</span>
+        </div>
+        <div class="calc">
+          <var>F</var><span>=</span><span>2 − [7 − (11 − 23)] − (−14 + 8)</span>
+          <span></span><span>=</span><span>2 − [7 − 11 + 23] + 14 − 8</span>
+          <span></span><span>=</span><span>2 − 7 + 11 − 23 + 14 − 8</span>
+          <span></span><span>=</span><span>2 + 11 + 14 − 7 − 23 − 8</span>
+          <span></span><span>=</span><span>27 − 38</span>
+          <span></span><span>=</span><span class="res">−11</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <span class="run">Les nombres relatifs&nbsp;: addition et soustraction</span>
+    <div class="bye">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--pencil)" stroke="var(--ink)" stroke-width="1.1" stroke-linejoin="round"/>
+        <circle cx="10" cy="11.4" r=".9" fill="var(--ink)"/><circle cx="14" cy="11.4" r=".9" fill="var(--ink)"/>
+        <path d="M10.6 13.4q1.4 1.5 2.8 0" fill="none" stroke="var(--ink)" stroke-width=".8" stroke-linecap="round"/>
+      </svg>
+      Bon travail !
+    </div>
+    <span class="pg">6 / 6</span>
+  </footer>
+</main>
+
+<script src="figures.js"></script>
+</body>
+</html>
